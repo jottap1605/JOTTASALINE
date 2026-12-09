@@ -64,13 +64,9 @@ async def mais(pg,falhas):
     if not await pg.evaluate("document.getElementById('dlg-loc').open"):falhas.append(f'Ajustar não abriu: {k}');continue
     await pg.evaluate("document.getElementById('dlg-loc').close('cancel')");await pg.wait_for_timeout(100)
     if antes!=await pg.evaluate("JSON.stringify(__t().ARTX)+JSON.stringify(__t().ART)"):falhas.append(f'Ajustar mudou o mockup só de abrir e cancelar: {k}')
-  # 4) Nova peça: Cancelar não perde a peça; OK salva e começa outra
-  r=await pg.evaluate("""()=>{const c0=window.confirm,id=__t().P.id,n=__t().pecas.filter(q=>!q.rascunho).length;
-    window.confirm=()=>false;document.getElementById('b-nova').click();const ficou=__t().P.id===id;
-    window.confirm=()=>true;document.getElementById('b-nova').click();const salvou=__t().pecas.filter(q=>!q.rascunho).length===n+1&&__t().P.id!==id;
-    window.confirm=c0;return [ficou,salvou]}""")
-  if not r[0]:falhas.append('Nova peça: Cancelar perdeu a peça aberta')
-  if not r[1]:falhas.append('Nova peça: OK não salvou a anterior')
+  # 4) v111: o Arquivo da Peça tem só Salvar e Pôr no mapa
+  r=await pg.evaluate("[...document.querySelector('.barra-peca .arq-m').querySelectorAll('button')].map(b=>b.id)")
+  if r!=['b-salvar','b-mapa']:falhas.append(f'Arquivo da Peça com opções erradas: {r}')
 
 async def escala_ao_abrir(pg,falhas):
   # mockup criado no site, com as linhas conferidas (sem as marcas antigas): reabrir o site não pode mudar a escala

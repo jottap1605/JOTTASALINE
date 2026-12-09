@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="110";</script>
+<script>var VERSAO="111";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -374,7 +374,7 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 </section>
 <!-- ================= PEÇA ================= -->
 <section class="tela on" id="t-peca">
- <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn claro arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-salvar">Salvar<small>Ctrl+S</small></button><button type="button" id="b-nova">Nova peça</button><button type="button" id="b-dup-atual">Duplicar</button><button type="button" id="b-mapa">Pôr no mapa</button></div></div><div class="ferrs"><button type="button" class="btn claro arq-b" id="b-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9.5 5.5 12 3l2.5 2.5M9.5 18.5 12 21l2.5-2.5M5.5 9.5 3 12l2.5 2.5M18.5 9.5 21 12l-2.5 2.5"/></svg><span>Ajustar estampas</span></button><button type="button" class="btn claro arq-b" id="b-padronizar" title="As próximas peças deste modelo já começam com o lugar e o tamanho das estampas desta peça"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/><path d="m11.6 14.6 1.9 1.9 3.8-3.9"/></svg><span>Padronizar modelo</span></button></div><b class="bp-nome" id="pc-nome">—</b><div class="botoes"><button class="btn claro" id="b-volta-pedido" hidden data-ir="pedido">← Pedido</button></div></div>
+ <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn claro arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-salvar">Salvar<small>Ctrl+S</small></button><button type="button" id="b-mapa">Pôr no mapa</button></div></div><div class="ferrs"><button type="button" class="btn claro arq-b" id="b-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9.5 5.5 12 3l2.5 2.5M9.5 18.5 12 21l2.5-2.5M5.5 9.5 3 12l2.5 2.5M18.5 9.5 21 12l-2.5 2.5"/></svg><span>Ajustar estampas</span></button><button type="button" class="btn claro arq-b" id="b-padronizar" title="As próximas peças deste modelo já começam com o lugar e o tamanho das estampas desta peça"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/><path d="m11.6 14.6 1.9 1.9 3.8-3.9"/></svg><span>Padronizar modelo</span></button></div><b class="bp-nome" id="pc-nome">—</b><div class="botoes"><button class="btn claro" id="b-volta-pedido" hidden data-ir="pedido">← Pedido</button></div></div>
  <div class="editor">
   <div class="palco">
     <div class="vistas">
@@ -1116,7 +1116,7 @@ function ancoraNota(t,A){const F=A&&A.fr;if(!F)return null;const T=String(t||'')
   if(/OMBRO/.test(T))return [F.cx-w*.5,F.ombro+g*.25];
   return null}
 /* contorno da peça (com cabide) na foto do mockup, sem as margens vazias: para a ficha mostrar todos os mockups do mesmo tamanho */
-function bbPeca(im,cab){if(im._bb)return im._bb;const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height;try{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0,W,H);if(cab)x.drawImage(cab,0,0,W,H);
+function bbPeca(im,cab){if(im._bb&&im._bbCab===(cab||null))return im._bb;im._bbCab=cab||null; /* v111: o cabide pode chegar depois da foto; sem isso o contorno antigo cortava o cabide */const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height;try{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0,W,H);if(cab)x.drawImage(cab,0,0,W,H);
   const d=x.getImageData(0,0,W,H).data;let x0=W,x1=-1,y0=H,y1=-1;for(let j=0;j<H;j+=2)for(let i=0;i<W;i+=2)if(d[(j*W+i)*4+3]>20){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
   if(x1<0)return im._bb={x:0,y:0,w:W,h:H};x0=Math.max(0,x0-2);y0=Math.max(0,y0-2);x1=Math.min(W-1,x1+2);y1=Math.min(H-1,y1+2);return im._bb={x:x0,y:y0,w:x1-x0+1,h:y1-y0+1}}catch(e){return {x:0,y:0,w:W,h:H}}}
 /* quantas linhas o texto ocupa numa largura, medindo com a fonte da ficha (Arial) */
@@ -1140,6 +1140,8 @@ function fichaHTML0(p){
   const bf=IMG[`${p.artigo}-frente-peca`],bc=IMG[`${p.artigo}-costas-peca`];
   const enc_=(im,cab,B)=>{if(!im)return {s:1,ox:B.x,oy:B.y,bb:{x:0,y:0,w:1,h:1}};const bb=bbPeca(im,cab),s=Math.min(B.w/bb.w,B.h/bb.h);return {s,bb,ox:B.x+(B.w-bb.w*s)/2,oy:B.y+(B.h-bb.h*s)/2}};
   const TF=enc_(bf,IMG[`${p.artigo}-frente-cabide`],MF),TC=enc_(bc,IMG[`${p.artigo}-costas-cabide`],MC);
+  /* v111: frente e costas na MESMA escala (as duas fotos têm a mesma medida), cada uma inteira e centrada na sua caixa: as costas nunca ficam menores que a frente */
+  if(bf&&bc){const s=Math.min(TF.s,TC.s);for(const[T,B]of[[TF,MF],[TC,MC]]){T.s=s;T.ox=B.x+(B.w-T.bb.w*s)/2;T.oy=B.y+(B.h-T.bb.h*s)/2}}
   const pf=(bx,by)=>[TF.ox+(bx-TF.bb.x)*TF.s,TF.oy+(by-TF.bb.y)*TF.s], pc=(bx,by)=>[TC.ox+(bx-TC.bb.x)*TC.s,TC.oy+(by-TC.bb.y)*TC.s];
   const linhas=[];const L=(a,b,cor)=>linhas.push(`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${cor}" stroke-width="1"/>`);
   const call=(x,y,w,h,chave,cor,txt,ty,tx,tw)=>ab(x,y,w,h,'call',`<div class="im"><img src="${pretoURL(chave)}" alt=""></div><div class="c">COR: ${esc(String(cor).toUpperCase())}</div>`)+(txt?ab(tx??x-10,ty,tw??w+20,null,'vm',esc(txt)):'');
@@ -1555,8 +1557,8 @@ function padronizarAgora(){const A=ART[P.artigo],K=padChaves(P);if(!Object.keys(
   toast('Padrão de '+A.nome+' guardado ('+r.join(', ')+')'+(n?' e '+n+' peça(s) salva(s) atualizada(s)':''));preencher();if(typeof atualizarMapa==='function')try{atualizarMapa()}catch(e){}}
 $('#b-padronizar').onclick=padronizarAgora;
 
-$('#b-dup-atual').onclick=()=>{const c=JSON.parse(JSON.stringify(P));c.id='p'+Date.now();c.ref=(P.ref?P.ref+' ':'')+'(CÓPIA)';delete c.rascunho;P=c;gravar('atual',P);desenharExtras();preencher();pintarEditor();guardarP();toast('Cópia aberta. Clique em Salvar para guardar.')};
-$('#b-nova').onclick=()=>{let msg='Nova peça';
+if($('#b-dup-atual'))$('#b-dup-atual').onclick=()=>{const c=JSON.parse(JSON.stringify(P));c.id='p'+Date.now();c.ref=(P.ref?P.ref+' ':'')+'(CÓPIA)';delete c.rascunho;P=c;gravar('atual',P);desenharExtras();preencher();pintarEditor();guardarP();toast('Cópia aberta. Clique em Salvar para guardar.')};
+if($('#b-nova'))$('#b-nova').onclick=()=>{let msg='Nova peça';
   /* peça não salva: OK = salva e começa outra; Cancelar = pergunta de novo antes de perder o que foi feito (antes ela sumia e o aviso dizia "foi salva") */
   if(!pecas.some(q=>q.id===P.id&&!q.rascunho)){if(confirm('Esta peça ainda não foi salva na Biblioteca. Salvar antes de começar outra?')){salvar(true);msg='Nova peça (a anterior foi salva)'}
     else if(confirm('Começar outra peça SEM salvar esta? O que você fez nela vai se perder.'))msg='Nova peça (a anterior não foi salva)';else return}
