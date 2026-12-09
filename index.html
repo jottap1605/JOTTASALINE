@@ -2166,13 +2166,18 @@ let iaMod=null;
 async function recorteIA(c){const msg=t=>{const e=$('#da-prev');if(e)e.innerHTML='<span class="aviso">'+t+'</span>'};
   if(!iaMod){msg('Preparando o recorte com IA…');iaMod=await import('./arquivos/ia/recorte.js')}
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));let ult=-1;
-  const out=await iaMod.removeBackground(blob,{publicPath:new URL('arquivos/ia/',location.href).href,model:'small',device:'cpu',output:{format:'image/png'},
+  const out=await iaMod.removeBackground(blob,{publicPath:new URL('arquivos/ia/',location.href).href,model:'medium',device:'cpu',output:{format:'image/png'},
     progress:(k,a,b)=>{if(b&&/fetch/.test(k)){const pc=Math.round(a/b*100);if(pc!==ult){ult=pc;msg('Baixando o recorte com IA (só na 1ª vez)… '+pc+'%')}}}});
   msg('Recortando com IA…');const im=await createImageBitmap(out),k=document.createElement('canvas');k.width=c.width;k.height=c.height;const kx=k.getContext('2d');kx.drawImage(im,0,0,c.width,c.height);
   /* v92: da IA só vale o contorno (transparência). A cor vem sempre da foto original, e cada ponto ou é peça ou é fundo:
      no tablet/Safari, os pontos meio transparentes da IA voltavam com cor estragada (manchas escuras, amarelas e vermelhas na borda). A borda lisa vem da redução depois. */
   const m=kx.getImageData(0,0,k.width,k.height).data,o=c.getContext('2d').getImageData(0,0,c.width,c.height),d=o.data;
-  for(let i=3;i<d.length;i+=4)d[i]=d[i]===0?0:(m[i]>=128?255:0);kx.clearRect(0,0,k.width,k.height);kx.putImageData(o,0,0);return k}
+  /* v112: só computador (Chrome): a borda meio transparente da IA fica (alças finas e contorno liso). A cor da beira é limpa do fundo:
+     tira a parte da cor da parede que vazou (cor = (foto - (1-a)·parede) / a), para não sobrar fio claro em volta */
+  const W=c.width,H=c.height,bd=[];for(let i=0;i<W;i+=4){bd.push(i,(H-1)*W+i)}for(let j=0;j<H;j+=4){bd.push(j*W,j*W+W-1)}
+  const med=q=>{const v=bd.map(p=>d[p*4+q]).sort((x,y)=>x-y);return v[v.length>>1]},F=[med(0),med(1),med(2)];
+  for(let i=0;i<d.length;i+=4){const al=d[i+3]===0?0:m[i+3];if(al<8||(al<235&&Math.abs(d[i]-F[0])+Math.abs(d[i+1]-F[1])+Math.abs(d[i+2]-F[2])<24)){d[i+3]=0;continue} /* meio transparente e da cor da parede = parede (vão entre as alças) */if(al<250){const t=al/255;for(let q=0;q<3;q++)d[i+q]=Math.max(0,Math.min(255,Math.round((d[i+q]-(1-t)*F[q])/t)))}d[i+3]=al>=250?255:al}
+  kx.clearRect(0,0,k.width,k.height);kx.putImageData(o,0,0);return k}
 /* v112: foto que já vem recortada (PNG com fundo transparente) fica como está: a IA só estragava o contorno (alças finas) */
 function jaRecortada(c){const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0,t=0;for(let i=3;i<d.length;i+=40){t++;if(d[i]<20)n++}return n>t*.05}
 async function talvezIA(c){if(!$('#da-ia')||!$('#da-ia').checked||jaRecortada(c))return c;try{return await recorteIA(c)}catch(e){console.error(e);toast('O recorte com IA não deu certo. Usei o recorte normal.');return c}}
