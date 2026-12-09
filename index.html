@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="103";</script>
+<script>var VERSAO="104";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -293,11 +293,35 @@ header .acoes button{text-align:left;padding:8px 12px;border-radius:10px}
 body{padding-left:212px}
 .palco{top:16px}
 #b-est{scroll-margin-top:16px}
+/* v104: menu com rodapé (Acesso, Sair), Biblioteca numa janela ao lado, Arquivo, ferramentas com ícones */
+header nav{flex:1 1 auto}
+header .rodape-menu{order:4;display:flex;flex-direction:column;gap:4px;border-top:1px solid #ffffff22;padding-top:10px}
+header .rodape-menu button{display:flex;align-items:center;gap:12px;background:none;border:0;color:#ffffffc0;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-menu svg{width:20px;height:20px;flex:none}
+#b-voltar{display:none!important}
+#bib-menu{position:fixed;top:0;bottom:0;left:212px;width:230px;z-index:60;background:#26231c;color:#fff;padding:24px 12px;display:flex;flex-direction:column;gap:4px;box-shadow:12px 0 40px #0004}
+#bib-menu[hidden]{display:none}
+#bib-menu>b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffffff90;font-weight:600;padding:0 12px 10px}
+#bib-menu button{display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;cursor:pointer;text-align:left}
+#bib-menu button:hover{background:#ffffff17}#bib-menu button.on{background:#fff;color:var(--ink)}#bib-menu svg{width:21px;height:21px;flex:none}
+.bib-tit{font-size:14px;color:var(--mute);margin:0 0 12px}.bib-tit span{margin:0 4px}.bib-tit b{color:var(--ink);font-weight:600}
+.barra-peca{flex-wrap:nowrap;justify-content:flex-start;gap:14px}.barra-peca>.botoes{margin-left:auto;align-items:center}.bp-nome{min-width:0}
+.arq{position:relative}.arq-b{display:flex;align-items:center;gap:8px}.arq-b svg{width:19px;height:19px}
+.arq-m{position:absolute;top:calc(100% + 6px);left:0;z-index:45;min-width:230px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #0002;padding:6px;display:flex;flex-direction:column}
+.arq-m[hidden]{display:none}
+.arq-m button{display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;border-radius:8px;padding:10px 12px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;text-align:left}
+.arq-m button:hover{background:#f1ede6}.arq-m small{color:var(--mute);font-size:12px}
+.ferr-b{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.ferr-b:hover,.ferr-b:focus-visible{background:#f1ede6}.ferr-b svg{width:22px;height:22px}
+.ferr-ajuda{border:0;color:var(--mute);cursor:help}.barra-peca>.botoes{gap:8px;overflow:visible!important}
+.ferr-b[data-dica]:hover::after,.ferr-b[data-dica]:focus-visible::after{content:attr(data-dica);position:absolute;left:calc(100% + 10px);top:0;z-index:50;width:max-content;max-width:300px;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;font-weight:400;padding:8px 11px;border-radius:8px;white-space:normal;text-align:left;pointer-events:none}
+.ferr-b.dica-baixo[data-dica]:hover::after,.ferr-b.dica-baixo[data-dica]:focus-visible::after{left:auto;right:0;top:calc(100% + 8px)}
+#t-ficha .folha-wrap{background:none;padding:0}
 /* v103: barra da peça fica parada no alto; o quadro do desenho ocupa o resto da altura da tela */
 #t-peca>.barra-peca{position:sticky;top:16px;z-index:5;box-shadow:0 -16px 0 var(--bg)}
 #t-peca .editor{grid-template-columns:400px minmax(0,1fr)}
 #t-peca .palco{top:calc(28px + var(--bp,65px));height:calc(100vh - 72px - var(--bp,65px));display:flex;flex-direction:column}
-#t-peca .vistas{flex:1 1 0;min-height:0;align-items:center}
+#t-peca .vistas{flex:1 1 0;min-width:0;min-height:0;height:100%;align-content:center;align-items:center}
 #t-peca .vistas canvas{margin:0 auto}
 }
 @media print{body{padding-left:0}}
@@ -308,13 +332,15 @@ body{padding-left:212px}
   <div class="marca"><img class="logo" src="arquivos/logo-clara.png" width="564" height="311" alt="Jotta's Aline"><span id="salvo" aria-live="polite">Salvo ✓</span></div>
   <div class="acoes"><button id="b-voltar" hidden>← Voltar</button><button id="b-desfazer" hidden>↶ Desfazer</button></div>
   <nav>
-    <button data-t="pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6M9 19h3"/></svg><span>Pedido</span></button>
     <button data-t="peca" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 3 6.2l2.2 4.1 2.3-1.1V21h9V9.2l2.3 1.1L21 6.2 15.5 3a3.5 3.5 0 0 1-7 0z"/></svg><span>Peça</span></button>
-    <button data-t="ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 15h7M9 19h4"/></svg><span>Ficha técnica</span></button>
-    <button data-t="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.2"/></svg><span>Mapa</span></button>
-    <button data-t="salvas" data-bib><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m15.5 5.2 3.6-1 3.4 15.3-3.6 1z"/></svg><span>Biblioteca</span></button>
+    <button data-t="ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.8h9L19 7.3v13.9H5.5z"/><path d="M14.5 2.8v4.5H19"/><path d="M10.6 9.6 8.4 10.9l.9 1.6.9-.4v4.6h4.2v-4.6l.9.4.9-1.6-2.2-1.3a1.5 1.5 0 0 1-2.9 0z"/></svg><span>Ficha técnica</span></button>
+    <button data-t="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 4.5h18.4M4.5 4.5v16M19.5 4.5v16M3 20.5h3M18 20.5h3"/><path d="M8.6 4.5v2M12 4.5v2M15.4 4.5v2"/><path d="M7.4 6.5h2.4l.6 7.5H6.8zM10.8 6.5h2.4l.7 9.5h-3.8zM14.2 6.5h2.4l.6 6h-3.6z"/></svg><span>Mapa</span></button>
+    <button data-t="pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="16.5" rx="2"/><path d="M9 3h6v3H9z"/><path d="m8 11.2 1.3 1.3 2.4-2.5M14 11.5h2.5M8 16.2l1.3 1.3 2.4-2.5M14 16.5h2.5"/></svg><span>Pedido</span></button>
+    <button type="button" data-bib data-bibmenu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Biblioteca</span></button>
   </nav>
+  <div class="rodape-menu"><button type="button" data-nv="acesso" id="b-acesso" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M16 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.3a5.5 5.5 0 0 1 3 5.2"/></svg><span>Acesso</span></button><button type="button" data-nv="sair" id="b-sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5H6.5A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5H14"/><path d="M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/></svg><span>Sair</span></button></div>
 </header>
+<div id="bib-menu" class="naoimprime" hidden><b>Biblioteca</b><button type="button" data-t="salvas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 3 6.2l2.2 4.1 2.3-1.1V21h9V9.2l2.3 1.1L21 6.2 15.5 3a3.5 3.5 0 0 1-7 0z"/></svg><span>Peças salvas</span></button><button type="button" data-t="fichas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.8h9L19 7.3v13.9H5.5z"/><path d="M14.5 2.8v4.5H19"/><path d="M10.6 9.6 8.4 10.9l.9 1.6.9-.4v4.6h4.2v-4.6l.9.4.9-1.6-2.2-1.3a1.5 1.5 0 0 1-2.9 0z"/></svg><span>Fichas</span></button><button type="button" data-t="mapas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 4.5h18.4M4.5 4.5v16M19.5 4.5v16M3 20.5h3M18 20.5h3"/><path d="M8.6 4.5v2M12 4.5v2M15.4 4.5v2"/><path d="M7.4 6.5h2.4l.6 7.5H6.8zM10.8 6.5h2.4l.7 9.5h-3.8zM14.2 6.5h2.4l.6 6h-3.6z"/></svg><span>Mapas</span></button><button type="button" data-t="mockups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V6.8a2 2 0 1 1 2-2"/><path d="M12 8 3.3 14.6a1 1 0 0 0 .6 1.8h16.2a1 1 0 0 0 .6-1.8z"/></svg><span>Mockups</span></button><button type="button" data-t="estampas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 3.5 3.5 3.5-3.5 4.5 4.5"/></svg><span>Estampas</span></button><button type="button" data-t="cores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5s6 6.4 6 10.6a6 6 0 0 1-12 0c0-4.2 6-10.6 6-10.6z"/><path d="M9.2 14.5a2.9 2.9 0 0 0 2.8 2.8"/></svg><span>Cores</span></button></div>
 <main>
 <!-- ================= PEDIDO ================= -->
 <section class="tela" id="t-pedido">
@@ -344,18 +370,12 @@ body{padding-left:212px}
 </section>
 <!-- ================= PEÇA ================= -->
 <section class="tela on" id="t-peca">
- <div class="barra-peca naoimprime"><div><small>Peça aberta</small><b id="pc-nome">—</b></div><div class="botoes"><button class="btn claro" id="b-volta-pedido" hidden data-ir="pedido">← Pedido</button><button class="btn" id="b-salvar" title="Guarda na Biblioteca e baixa o mockup (PNG)">Salvar</button><button class="btn claro" id="b-nova">Nova peça</button><button class="btn claro" id="b-dup-atual">Duplicar</button><button class="btn claro" id="b-mapa">Pôr no mapa</button></div></div>
+ <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn claro arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4.5 4.5V21H6z"/><path d="M14 3v4.5h4.5"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-salvar">Salvar<small>Ctrl+S</small></button><button type="button" id="b-nova">Nova peça</button><button type="button" id="b-dup-atual">Duplicar</button><button type="button" id="b-mapa">Pôr no mapa</button></div></div><div class="bp-nome"><small>Peça aberta</small><b id="pc-nome">—</b></div><div class="botoes"><button type="button" class="ferr-b dica-baixo" id="b-loc" data-dica="Ajustar onde ficam as estampas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9.5 5.5 12 3l2.5 2.5M9.5 18.5 12 21l2.5-2.5M5.5 9.5 3 12l2.5 2.5M18.5 9.5 21 12l-2.5 2.5"/></svg></button><button type="button" class="ferr-b dica-baixo" id="b-padronizar" data-dica="Padronizar este modelo com esta peça: o lugar e o tamanho das estampas desta peça viram o padrão do modelo. As próximas peças já começam assim, e as peças salvas com as mesmas estampas são atualizadas."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/><path d="m11.6 14.6 1.9 1.9 3.8-3.9"/></svg></button><span class="ferr-b ferr-ajuda dica-baixo" tabindex="0" data-dica="Clique numa estampa do desenho para abrir as opções dela. Arraste para subir ou descer (só nesta peça). O desenho não altera as medidas da ficha."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2h.01"/></svg></span><button class="btn claro" id="b-volta-pedido" hidden data-ir="pedido">← Pedido</button></div></div>
  <div class="editor">
   <div class="palco">
     <div class="vistas">
       <figure><canvas id="cv-frente"></canvas><figcaption>FRENTE</figcaption></figure>
       <figure><canvas id="cv-costas"></canvas><figcaption>COSTAS</figcaption></figure>
-    </div>
-    <button class="btn claro naoimprime" id="b-loc" type="button" style="margin-top:8px;width:100%">Ajustar onde ficam as estampas</button>
-    <p class="aviso">Clique numa estampa do desenho para abrir as opções dela. Arraste para subir ou descer (só nesta peça). O desenho não altera as medidas da ficha.</p>
-    <div class="pad-box naoimprime">
-      <button class="btn claro" id="b-padronizar" type="button" style="width:100%">Padronizar este modelo com esta peça</button><button class="btn claro" id="b-padrao-limpar" type="button" style="width:100%;margin-top:8px" hidden>Apagar o padrão deste modelo</button>
-      <p class="aviso" id="pad-aviso" style="margin:8px 0 0;white-space:normal">Usa o lugar e o tamanho das estampas desta peça como padrão do modelo. As próximas peças já começam assim, e as peças salvas com as mesmas estampas são atualizadas.</p>
     </div>
   </div>
   <div class="painel">
@@ -443,13 +463,11 @@ body{padding-left:212px}
 </section>
 <!-- ================= FICHA ================= -->
 <section class="tela" id="t-ficha">
-  <div class="barra-peca naoimprime"><div><small>Ficha aberta</small><b id="fc-nome">—</b></div><div class="botoes">
-    <button class="btn" id="b-saida-ficha" title="Guarda na Biblioteca e baixa o arquivo (PNG ou PDF)">Salvar</button>
-    <button class="btn claro" id="b-imp-ficha">Imprimir</button>
+  <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn claro arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4.5 4.5V21H6z"/><path d="M14 3v4.5h4.5"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-saida-ficha">Salvar<small>Ctrl+S</small></button><button type="button" id="b-imp-ficha">Imprimir<small>Ctrl+P</small></button></div></div><div class="bp-nome"><small>Ficha aberta</small><b id="fc-nome">—</b></div><div class="botoes">
+    <span class="ferr-b ferr-ajuda dica-baixo" tabindex="0" data-dica="Clique em qualquer texto para editar. Arraste o ponto da linha para onde ela deve apontar e a bolinha ✥ para mover um quadro. Para apagar uma nota, passe o mouse nela e clique no ×. O que muda aqui não altera o desenho."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2h.01"/></svg></span>
     <button class="btn claro" id="b-nota">+ Nota de costura</button>
     <button class="btn claro" id="b-fx">+ Estampa</button>
   </div></div>
-  <p class="aviso naoimprime" style="margin:0 0 10px">Clique em qualquer texto para editar. Arraste o ponto da linha para onde ela deve apontar e a bolinha ✥ para mover um quadro. Para apagar uma nota, passe o mouse nela e clique no ×. O que muda aqui não altera o desenho.</p>
   <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha" id="ficha"></div></div></div>
 </section>
 <!-- ================= MAPA ================= -->
@@ -959,6 +977,9 @@ function caberPalco(){const v=document.querySelector('#t-peca .vistas');if(!v)re
   const cap=v.querySelector('figcaption'),H=v.clientHeight-(cap?cap.offsetHeight+2:20),W=(v.clientWidth-8)/2;
   cs.forEach(c=>{if(!c.width)return;const a=c.height/c.width,w=Math.max(80,Math.min(W,H/a));c.style.width=w+'px';c.style.height=w*a+'px'})}
 if('ResizeObserver' in window)new ResizeObserver(()=>caberPalco()).observe(document.querySelector('#t-peca .vistas'));addEventListener('resize',caberPalco);
+document.addEventListener('click',e=>{const b=e.target.closest('.arq-b');$$('.arq-m').forEach(m=>{if(b&&m.parentElement===b.parentElement)m.hidden=!m.hidden;else m.hidden=true})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.arq-m').forEach(m=>m.hidden=true);if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();
+  const alvo=k==='s'?{peca:'#b-salvar',ficha:'#b-saida-ficha',mapa:'#b-pdf-mapa'}[telaAtual]:k==='p'?{ficha:'#b-imp-ficha',mapa:'#b-imp-mapa'}[telaAtual]:null;if(!alvo)return;e.preventDefault();if(document.activeElement)document.activeElement.blur();setTimeout(()=>$(alvo).click(),0)});
 function pintarEditor(){if(pintarEditor.r)return;pintarEditor.r=requestAnimationFrame(()=>{pintarEditor.r=0;
   for(const l of['frente','costas']){const src=desenhar(P,l),cv=$('#cv-'+l),x=cv.getContext('2d');if(cv.width!==src.width||cv.height!==src.height){cv.width=src.width;cv.height=src.height;caberPalco()}else x.clearRect(0,0,cv.width,cv.height);x.drawImage(src,0,0)}})
 }
@@ -994,7 +1015,7 @@ function preencher(){
   $('#f-modelo').placeholder=ART[P.artigo].nome;$('#f-tingTexto').placeholder=P.ting.toUpperCase();
   $('#b-volta-pedido').hidden=!(pedido&&pedido.ids&&pedido.ids.includes(P.id));
   $$('.cbx').forEach(c=>c.sync());syncFaixas();
-  $('#b-padrao-limpar').hidden=!temPadrao(P);
+
   $('#f-cor-todas').value=P.corTodas||P.fr.cor||'BRANCO';dgBotao();
   if(!ART[P.artigo][painelSel==='co'?'co':'fr']&&(painelSel==='fr'||painelSel==='barra'||painelSel==='co'))painelSel=ART[P.artigo].fr?'fr':'co';
   if(painelSel[0]==='x'&&!(P.extras||[])[+painelSel.slice(1)])painelSel='fr';
@@ -1452,9 +1473,12 @@ function avisoErro(m){const t=Date.now();if(t-(avisoErro.t||0)<20000)return;avis
 addEventListener('error',e=>{if(e.message&&!/ResizeObserver|Script error/i.test(e.message))avisoErro('Algo deu errado. Se não salvou, clique em Salvar de novo.')});
 addEventListener('unhandledrejection',()=>avisoErro('Algo deu errado. Se não salvou, clique em Salvar de novo.'));
 function encaixar(){ // folha A4 cabe na largura da tela
-  $$('.folha-espaco').forEach(w=>{const f=w.firstElementChild;const larg=w.parentElement.clientWidth-24;const s=w.parentElement.classList.contains('cheia')?1:Math.min(larg/1123,Math.max(1,(innerHeight-100)/794));
+  $$('.folha-espaco').forEach(w=>{const f=w.firstElementChild;const larg=w.parentElement.clientWidth-24;const pc=innerWidth>=1000&&w.closest('#t-ficha'),alt=pc?innerHeight-w.parentElement.getBoundingClientRect().top-scrollY-40:0,s=w.parentElement.classList.contains('cheia')?1:pc&&alt>300?Math.min(larg/1123,alt/794):Math.min(larg/1123,Math.max(1,(innerHeight-100)/794));
     f.style.margin='0';f.style.transform=`scale(${s})`;w.style.height=(794*s)+'px';w.style.width=(1123*s)+'px';w.style.margin='0 auto'});
 }
+function rodapeMenu(){const a=$('#b-acesso'),s=$('#b-sair');if(a)a.hidden=!(window.NUVEM&&NUVEM.email==='jottap1605@gmail.com');if(s)s.title=window.NUVEM&&NUVEM.email?'Sair ('+NUVEM.email+')':'Sair'}
+document.addEventListener('click',e=>{const m=$('#bib-menu');if(!m)return;const b=e.target.closest('[data-bibmenu]');if(b){m.hidden=!m.hidden;return}if(!m.hidden&&!e.target.closest('#bib-menu'))m.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#bib-menu'))$('#bib-menu').hidden=true});
 const BIB=[['salvas','Peças salvas'],['fichas','Fichas'],['mapas','Mapas'],['mockups','Mockups'],['estampas','Estampas'],['cores','Cores']];
 let telaAtual=null;const pilha=[];
 function ir(t,voltando){document.querySelectorAll('.folha-wrap.cheia').forEach(w=>{w.classList.remove('cheia');const b=w.querySelector('.amplia');if(b)b.textContent='Ampliar'});document.documentElement.style.overflow='';
@@ -1465,7 +1489,8 @@ function ir(t,voltando){document.querySelectorAll('.folha-wrap.cheia').forEach(w
   $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t||(b.hasAttribute('data-bib')&&naBib)));
   if(naBib){const sec=$('#t-'+t);let sn=sec.querySelector('.subnav');if(!sn){sn=document.createElement('div');sn.className='subnav naoimprime';sec.prepend(sn);
       }
-    sn.innerHTML=BIB.map(([k,n])=>`<button data-t="${k}" class="${k===t?'on':''}">${n}</button>`).join('')+(window.NUVEM&&NUVEM.email==='jottap1605@gmail.com'?'<button data-nv="acesso" style="margin-left:auto">Acesso</button>':'')+'<button data-nv="sair" title="'+(window.NUVEM?NUVEM.email:'')+'">Sair</button>'}
+    sn.className='bib-tit naoimprime';sn.innerHTML='Biblioteca <span>/</span> <b>'+BIB.find(([k])=>k===t)[1]+'</b>'}
+  rodapeMenu();$('#bib-menu').hidden=true;$$('#bib-menu [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   $$('.cbx-p').forEach(x=>x.hidden=true);$$('.tela').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
   if(t==='ficha')$('#ficha').innerHTML=fichaHTML(P);
   if(t==='mapa'){$('#m-nome').value=mapa.nome;$('#m-lado').value=mapa.lado||'frente';$('#m-legenda').checked=!!mapa.legenda;preencherMapaEst();$('#mapa').innerHTML=mapaHTML();listarMapa()}
@@ -1534,7 +1559,6 @@ function padronizarAgora(){const A=ART[P.artigo],K=padChaves(P);if(!Object.keys(
   toast('Padrão de '+A.nome+' guardado ('+r.join(', ')+')'+(n?' e '+n+' peça(s) salva(s) atualizada(s)':''));preencher();if(typeof atualizarMapa==='function')try{atualizarMapa()}catch(e){}}
 $('#b-padronizar').onclick=padronizarAgora;
 
-$('#b-padrao-limpar').onclick=()=>{if(!confirm('Apagar os padrões guardados de '+ART[P.artigo].nome+'? As peças já salvas não mudam.'))return;const n=limparPadroes(P);toast(n+' padrão(ões) apagado(s)');preencher()};
 $('#b-dup-atual').onclick=()=>{const c=JSON.parse(JSON.stringify(P));c.id='p'+Date.now();c.ref=(P.ref?P.ref+' ':'')+'(CÓPIA)';delete c.rascunho;P=c;gravar('atual',P);desenharExtras();preencher();pintarEditor();guardarP();toast('Cópia aberta. Clique em Salvar para guardar.')};
 $('#b-nova').onclick=()=>{let msg='Nova peça';
   /* peça não salva: OK = salva e começa outra; Cancelar = pergunta de novo antes de perder o que foi feito (antes ela sumia e o aviso dizia "foi salva") */
@@ -2672,7 +2696,7 @@ $('#dg-p').addEventListener('click',e=>{e.stopPropagation();const d=P.deg=P.deg|
 /* v101: na tela Peça a lista abre numa aba lateral por cima do painel da esquerda, da altura da tela (antes abria para baixo e obrigava a rolar a página); o desenho continua à vista */
 function lateral(pn){const pai=pn.closest('#t-peca .painel');pn.classList.toggle('lado',!!pai);if(!pai)return;
   const r=pai.getBoundingClientRect(),h=document.querySelector('header').getBoundingClientRect().bottom;
-  pn.style.setProperty('--lx',Math.round(r.left)+'px');pn.style.setProperty('--lw',Math.round(r.width)+'px');pn.style.setProperty('--ly',(h>innerHeight*.8?16:Math.round(Math.max(h,0)+12))+'px');
+  pn.style.setProperty('--lx',Math.round(r.right+12)+'px');pn.style.setProperty('--lw',Math.round(Math.min(380,innerWidth-r.right-28))+'px');pn.style.setProperty('--ly',(h>innerHeight*.8?16:Math.round(Math.max(h,0)+12))+'px');
   const L=pn.closest('label')||(pn.parentElement&&pn.parentElement.parentElement);let t='';if(L)for(const n of L.childNodes){if(n.nodeType===3&&n.data.trim()){t=n.data.trim();break}}
   pn.dataset.tit=t}
 const semAcento=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
