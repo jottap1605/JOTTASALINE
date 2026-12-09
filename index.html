@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="106";</script>
+<script>var VERSAO="107";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -1761,7 +1761,17 @@ const medLoc=(id,c)=>{if(!(ARTX[id]&&ARTX[id].dif))return null;const L=medDe(id)
 const medDe=id=>{if(MEDX[id])return MEDX[id];const m=MED0.find(m=>m.id===id);if(m)return m;const A=ART[id]||{};
   if(ARTX[id]&&ARTX[id].dif)return {id,g:'PRODUTOS DIFERENCIADOS',nome:A.nome||id,fr:'',frG:[],mini:[],ass:[],nuca:'',car:'',bar:'',nota:'',ref:'ABAIXO DA COSTURA DA GOLA'};
   const B=[['PP / P / M',20],['G / 2G',21],['3G / 4G',22]];return {id,g:'MOCKUPS NOVOS',nome:A.nome||id,fr:A.frontal??9,frG:[],mini:B,ass:B,nuca:A.nuca??2,car:2,nota:'',ref:'ABAIXO DA COSTURA DA GOLA'}};
-function aplicarMed(){for(const id of new Set([...MED0.map(m=>m.id),...Object.keys(MEDX)])){const m=medDe(id),A=ART[id];if(!A)continue;
+/* v107: peças INFANTIS usam sempre as medidas infantis (o vestido infantil criado pelo nome "VESTIDO INFANTIL" não achava
+   "VESTIDO INFANTIL COM MANGA" e ficava com as medidas de adulto: PP / P / M…). Só mexe em artigo com INFANTIL no nome
+   que esteja com grade de adulto (ou sem medidas); os outros mockups não são tocados. */
+function medInfantilId(nome){const n=String(nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();if(!/\bINFANTIL\b/.test(n))return null;
+  if(/VESTIDO/.test(n))return 'vestido-infantil-manga';if(/MANGA LONGA/.test(n))return 'manga-longa-infantil';return 'camiseta-infantil'}
+function migrarInfantis(){let mudou=false;for(const k in ART){const x=ARTX[k]||{},A=ART[k];if(!A||x.dif||x.semMed||MED0.some(m=>m.id===k))continue;
+    const nome=x.nome||A.nome,alvo=medInfantilId(nome);if(!alvo)continue;const M=MEDX[k];
+    const adulto=!M||(!(M.frG&&M.frG.length)&&[...(M.mini||[]),...(M.ass||[])].some(r=>/\bPP\b|\b2G\b/.test(String(r&&r[0]))));if(!adulto)continue;
+    const b=MEDX[alvo]||MED0.find(m=>m.id===alvo);if(!b)continue;MEDX[k]={...JSON.parse(JSON.stringify(b)),id:k,nome};mudou=true}
+  if(mudou)gravar('medidas',MEDX);return mudou}
+function aplicarMed(){try{migrarInfantis()}catch(e){console.error(e)}for(const id of new Set([...MED0.map(m=>m.id),...Object.keys(MEDX)])){const m=medDe(id),A=ART[id];if(!A)continue;
   if(m.fr!=null&&m.fr!=='')A.frontal=+m.fr;if(m.mini&&m.mini.length)A.mini=[0,1,2].map(i=>+((m.mini[i]||m.mini[m.mini.length-1])[1]));A.frG=(m.frG&&m.frG.length)?m.frG:null;A.arteG=(m.arteG&&m.arteG.length)?m.arteG:null;A.arteGm=(m.arteGm&&m.arteGm.length)?m.arteGm:null;A.refMed=String(m.ref||'ABAIXO DA COSTURA DA GOLA').toUpperCase();
   if((m.fr==null||m.fr==='')&&A.frG)A.frontal=+A.frG[0][1];
   if(m.nuca!==''&&m.nuca!=null)A.nuca=+m.nuca;if(m.car!==''&&m.car!=null)A.carimboCm=+m.car;A.miniG=m.mini;A.miniX=(m.miniX!=null&&m.miniX!=='')?+m.miniX:null}}
@@ -1886,9 +1896,9 @@ $('#mk-lista').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.mkcpad){const k=t.dataset.mkcpad,x=ARTX[k]=ARTX[k]||{};if(t.checked)x.costPad=1;else{delete x.costPad;if(!String(x.costura||'').trim())x.costura=(ART['camiseta-unissex']&&ART['camiseta-unissex'].costura)||''}if(!salvarArtx())return;aplicarArtx();atualizarTudo();const d=t.closest('details');if(d)abrirMk(d);toast(t.checked?'Este artigo segue as notas da CAMISETA UNISSEX':'Notas próprias deste artigo');return}
   if(t.dataset.mkusa){const k=t.dataset.mkusa;usarMed(k,t.checked);const w=[...document.querySelectorAll('[data-mkmedw]')].find(x=>x.dataset.mkmedw===k);if(w)w.hidden=!t.checked;redesenharMed(k);return}});
 /* ligar/desligar as medidas padrão de um mockup; desligar não apaga as medidas guardadas */
-const achadoDe=nome=>{const nn=semAcento(nome||'').replace(/[^a-z0-9 ]/g,'');return MED0.filter(m=>semAcento(m.nome).replace(/[^a-z0-9 ]/g,'').split(' ').filter(w=>w.length>2).every(w=>nn.includes(w))).sort((a,b)=>b.nome.length-a.nome.length)[0]};
+const achadoDe=nome=>{const inf=medInfantilId(nome);if(inf)return MED0.find(m=>m.id===inf);const nn=semAcento(nome||'').replace(/[^a-z0-9 ]/g,'');return MED0.filter(m=>semAcento(m.nome).replace(/[^a-z0-9 ]/g,'').split(' ').filter(w=>w.length>2).every(w=>nn.includes(w))).sort((a,b)=>b.nome.length-a.nome.length)[0]};
 function usarMed(k,comMed){const x=ARTX[k]=ARTX[k]||{};if(comMed)delete x.semMed;else x.semMed=1;salvarArtx();let falta=false;
-  if(comMed&&!MEDX[k]&&!MED0.some(m=>m.id===k)){const nome=x.nome||(ART[k]&&ART[k].nome)||'';const nn=semAcento(nome).replace(/[^a-z0-9 ]/g,'');const achado=MED0.filter(m=>semAcento(m.nome).replace(/[^a-z0-9 ]/g,'').split(' ').filter(w=>w.length>2).every(w=>nn.includes(w))).sort((a,b)=>b.nome.length-a.nome.length)[0];
+  if(comMed&&!MEDX[k]&&!MED0.some(m=>m.id===k)){const nome=x.nome||(ART[k]&&ART[k].nome)||'';const achado=achadoDe(nome);
     MEDX[k]=achado?{...JSON.parse(JSON.stringify(MEDX[achado.id]||achado)),id:k,g:achado.g}:{...medDe(k),nome};MEDX[k].nome=nome;gravar('medidas',MEDX);if(achado)toast('Usei as medidas de '+achado.nome);else falta=true}
   aplicarMed();atualizarTudo();return falta}
 let artAberto=null,artImgs={};
@@ -2252,7 +2262,7 @@ $('#dlg-art').addEventListener('close',()=>{const k=artAberto,v=$('#dlg-art').re
   if(!salvarArtx())return;
   aplicarArtx();if(usouLin){for(const k2 in miniCache)delete miniCache[k2];vistaCache.clear()}for(const l of['frente','costas'])if(artImgs[l]){const im=artImgs[l];im.fk=claridade(im);IMG[`${k}-${l}-peca`]=im;IMG[`${k}-${l}-cabide`]=artImgs[l+'Cab']||null}
   if($('#dlg-art').dataset.dif)x.dif=1;const comMed=$('#dlg-art').dataset.dif?false:(novo?$('#da-med').checked:!x.semMed);if(comMed)delete x.semMed;else x.semMed=1;salvarArtx();
-  let falta=false;if(comMed&&!MEDX[k]){const nn=semAcento(x.nome).replace(/[^a-z0-9 ]/g,'');const achado=MED0.filter(m=>semAcento(m.nome).replace(/[^a-z0-9 ]/g,'').split(' ').filter(w=>w.length>2).every(w=>nn.includes(w))).sort((a,b)=>b.nome.length-a.nome.length)[0];
+  let falta=false;if(comMed&&!MEDX[k]){const achado=achadoDe(x.nome);
     MEDX[k]=achado?{...JSON.parse(JSON.stringify(MEDX[achado.id]||achado)),id:k,g:achado.g}:{...medDe(k),nome:x.nome};MEDX[k].nome=x.nome;gravar('medidas',MEDX);aplicarMed();if(achado)toast('Mockup guardado — usei as medidas de '+achado.nome);else falta=true}
   if(MEDX[k]&&MEDX[k].nome!==x.nome){MEDX[k].nome=x.nome;gravar('medidas',MEDX)}
   listarMockups();atualizarTudo();if(!novo)toast('Mockup guardado');
