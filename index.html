@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="112";</script>
+<script>var VERSAO="113";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -674,7 +674,7 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
   <div class="zbar"><button class="btn claro" data-z="-1">−</button><button class="btn claro" data-z="1">+</button><span id="z-lado" style="color:#fff;margin:0 auto"></span><button class="btn" data-z="0">Fechar</button></div>
   <div class="zarea"><img id="z-img" alt=""></div>
 </div>
-<div id="toast" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#17150f;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50"></div>
+<div id="toast" class="naoimprime" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#17150f;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -759,13 +759,18 @@ const miniOuFr=p=>String(p.fr&&p.fr.pos).startsWith('mini')?'mini':'frontal';
 function padChaves(p){const k={};if(p.fr&&p.fr.est)k.fr=`${p.artigo}|fr|${miniOuFr(p)}|${p.fr.est}`;if(p.co&&p.co.est)k.co=`${p.artigo}|co|${p.co.pos}|${p.co.est}`;if(p.barra)k.barra=`${p.artigo}|barra|${p.barra}`;if(p.carimbo)k.car=`${p.artigo}|car|${p.carimbo}`;return k}
 const padX=(p,x)=>x&&x.est&&x.onde&&x.lado?`${p.artigo}|x|${x.lado}|${x.onde}|${x.est}`:null;
 /* reset=true (troca de modelo): o que não tem padrão volta ao início do modelo, em vez de carregar o ajuste do modelo anterior */
-function aplicarPadroes(p,reset,quais,so){if(!p||!ART[p.artigo])return;const q=quais||['fr','co','barra','car','x'],K=padChaves(p);let d;
-  if(so)for(const r in K)if(!so.has(K[r]))delete K[r]; /* so: aplica só as chaves recém-padronizadas (peças salvas) */
-  if(q.includes('fr')&&p.fr&&(d=K.fr&&PAD[K.fr])){p.fr.dist=d.dist;p.fr.vz=d.vz;p.fr.dx=d.dx;p.fr.larg=d.larg||''}
-  if(q.includes('co')&&p.co){if(d=K.co&&PAD[K.co]){p.co.dist=d.dist;p.co.vz=d.vz;p.co.dx=d.dx;p.co.larg=d.larg||''}else if(reset){p.co.vz=1;p.co.larg=''}}
-  if(q.includes('barra')){if(d=K.barra&&PAD[K.barra]){p.barraVz=d.vz;p.barraDy=d.dy;p.barraLarg=d.larg||''}else if(reset){p.barraVz=undefined;p.barraDy=undefined;p.barraLarg=''}}
-  if(q.includes('car')&&(d=K.car&&PAD[K.car])){CAR={dist:d.dist,larg:d.larg};gravar('carPadrao',CAR)}
-  if(q.includes('x'))for(const x of p.extras||[]){const k=padX(p,x);if(k&&PAD[k]&&(!so||so.has(k))){d=PAD[k];x.dx=d.dx;x.dy=d.dy;x.vz=d.vz;x.larg=d.larg||''}else if(reset&&!so){x.dx=0;x.dy=0;x.vz=1;x.larg=''}}}
+/* v113: o LUGAR é padrão do artigo (chave com * no fim), vale para qualquer estampa; o TAMANHO continua sendo de cada estampa.
+   Padrões antigos (por estampa): o lugar vem do da própria estampa, senão do da BRAVA, senão de qualquer um do mesmo lugar. */
+const estrela=k=>k.replace(/\|[^|]*$/,'|*');
+function lugarPad(k){if(!k)return null;const s=estrela(k);if(PAD[s])return PAD[s];if(PAD[k])return PAD[k];const pre=s.slice(0,-1),ks=Object.keys(PAD).filter(c=>c.startsWith(pre)&&PAD[c]);return PAD[ks.find(c=>/brava/i.test(c))||ks[0]]||null}
+function aplicarPadroes(p,reset,quais,so){if(!p||!ART[p.artigo])return;const q=quais||['fr','co','barra','car','x'],K=padChaves(p);
+  const vale=k=>!so||so.has(k)||so.has(estrela(k)),tam=k=>(!so||so.has(k))?PAD[k]:null,L=k=>k&&vale(k)?lugarPad(k):null;let d,t;
+  if(q.includes('fr')&&p.fr&&K.fr){if(d=L(K.fr)){p.fr.dist=d.dist;p.fr.dx=d.dx}if(t=tam(K.fr)){p.fr.vz=t.vz;p.fr.larg=t.larg||''}else if(!so){p.fr.vz=1;p.fr.larg=''}}
+  if(q.includes('co')&&p.co){if(K.co&&(d=L(K.co))){p.co.dist=d.dist;p.co.dx=d.dx}if(K.co&&(t=tam(K.co))){p.co.vz=t.vz;p.co.larg=t.larg||''}else if(!so){p.co.vz=1;p.co.larg=''}}
+  if(q.includes('barra')){if(K.barra&&(d=L(K.barra)))p.barraDy=d.dy;else if(reset)p.barraDy=undefined;if(K.barra&&(t=tam(K.barra))){p.barraVz=t.vz;p.barraLarg=t.larg||''}else if(!so){p.barraVz=undefined;p.barraLarg=''}}
+  if(q.includes('car')&&K.car&&(d=L(K.car))){CAR={dist:d.dist,larg:d.larg};gravar('carPadrao',CAR)}
+  if(q.includes('x'))for(const x of p.extras||[]){const k=padX(p,x);if(!k||!vale(k)){if(reset&&!so){x.dx=0;x.dy=0;x.vz=1;x.larg=''}continue}
+    if(d=lugarPad(k)){x.dx=d.dx;x.dy=d.dy}else if(reset){x.dx=0;x.dy=0}if(t=tam(k)){x.vz=t.vz;x.larg=t.larg||''}else if(!so){x.vz=1;x.larg=''}}}
 function padronizarDe(p){const K=padChaves(p),r=[];r.chaves=new Set();
   if(K.fr){PAD[K.fr]={dist:p.fr.dist,vz:+p.fr.vz||1,dx:+p.fr.dx||0,larg:p.fr.larg||''};r.push('frente')}
   if(K.co){PAD[K.co]={dist:p.co.dist,vz:+p.co.vz||1,dx:+p.co.dx||0,larg:p.co.larg||''};r.push('costas')}
@@ -773,9 +778,10 @@ function padronizarDe(p){const K=padChaves(p),r=[];r.chaves=new Set();
   if(K.car){PAD[K.car]={dist:CAR.dist,larg:CAR.larg};r.push('carimbo')}
   for(const x of p.extras||[]){const k=padX(p,x);if(k){PAD[k]={dx:+x.dx||0,dy:+x.dy||0,vz:+x.vz||1,larg:x.larg||''};r.push('estampa extra')}}
   for(const k of Object.values(K))r.chaves.add(k);for(const x of p.extras||[]){const k=padX(p,x);if(k)r.chaves.add(k)}
+  for(const k of[...r.chaves]){const s=estrela(k);PAD[s]={...PAD[k]};r.chaves.add(s)} /* v113: o lugar vale para o artigo inteiro */
   gravar('padroes',PAD);return r}
 /* peças salvas do mesmo modelo com as mesmas estampas acompanham o padrão (pedido dele em 04/12) */
-function pecasAfetadas(p,chaves){const K=chaves;return pecas.filter(q=>q.id!==p.id&&q.artigo===p.artigo&&!q.rascunho&&(()=>{const kq=padChaves(q);return Object.entries(kq).some(([r,k])=>r!=='car'&&K.has(k))||(q.extras||[]).some(x=>K.has(padX(q,x)))})())}
+function pecasAfetadas(p,chaves){const K=chaves;return pecas.filter(q=>q.id!==p.id&&q.artigo===p.artigo&&!q.rascunho&&(()=>{const kq=padChaves(q);return Object.entries(kq).some(([r,k])=>r!=='car'&&(K.has(k)||K.has(estrela(k))))||(q.extras||[]).some(x=>{const k=padX(q,x);return k&&(K.has(k)||K.has(estrela(k)))})})())}
 const temPadrao=p=>Object.keys(PAD).some(k=>k.startsWith(p.artigo+'|'));
 function limparPadroes(p){let n=0;for(const k of Object.keys(PAD))if(k.startsWith(p.artigo+'|')){PAD[k]=undefined;delete PAD[k];n++}gravar('padroes',PAD);return n}
 let pecas=ler('pecas',[]), mapa=ler('mapa',{nome:'',texto:'',lado:'frente',itens:[]});
@@ -877,6 +883,20 @@ const degPos=p=>{const d=p.deg||{},n=degCores(p).length;const ps=(d.pos||[]).sli
 const degEstilo=p=>{const d=p.deg||{};return d.estilo||d.dir||'v'};
 /* reduz a arte em etapas (metade por vez): reduzir de uma vez só serrilha e estraga texturas finas */
 const cacheRed=new WeakMap();
+/* v113: arte que veio de fundo branco (PNG/JPG) guarda na beirada pontos misturados com o branco: na peça escura viram um fio branco.
+   Só na beirada (até 3 pontos do vazio): o ponto claro perto de um ponto mais escuro da própria arte vira a cor da arte, meio transparente.
+   O miolo da arte e as partes claras de verdade (longe de um tom mais escuro) não mudam. Não mexe no arquivo guardado. */
+function semFioBranco(im){if(im._sfb)return im._sfb;const W=im.width,H=im.height;if(!W||!H||W*H>6e6)return im;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0);
+  const o=x.getImageData(0,0,W,H),a=o.data,N=W*H,dist=new Uint8Array(N).fill(255),f=new Int32Array(N);let i0=0,i1=0;
+  for(let p=0;p<N;p++)if(a[p*4+3]<20){dist[p]=0;f[i1++]=p}
+  if(!i1||i1===N)return im._sfb=im;
+  while(i0<i1){const p=f[i0++],d=dist[p];if(d>=3)continue;const px=p%W;for(const q of[px>0?p-1:-1,px<W-1?p+1:-1,p-W,p+W])if(q>=0&&q<N&&dist[q]>d+1){dist[q]=d+1;f[i1++]=q}}
+  const L=p=>.3*a[p*4]+.59*a[p*4+1]+.11*a[p*4+2],b=new Uint8ClampedArray(a);
+  for(let p=0;p<N;p++){if(!(dist[p]>=1&&dist[p]<=3)||a[p*4+3]<20)continue;const lp=L(p);if(lp<120)continue;
+    const px=p%W,py=(p/W)|0;let k=-1,lk=lp;for(let dy=-4;dy<=4;dy++){const y=py+dy;if(y<0||y>=H)continue;for(let dx=-4;dx<=4;dx++){const xx=px+dx;if(xx<0||xx>=W)continue;const q=y*W+xx;if(a[q*4+3]>200&&dist[q]>dist[p]){const l=L(q);if(l<lk){lk=l;k=q}}}}
+    if(k<0||lk>lp-25)continue;const t=Math.max(0,Math.min(1,(255-lp)/(255-lk)));if(t>=.98)continue;
+    b[p*4]=a[k*4];b[p*4+1]=a[k*4+1];b[p*4+2]=a[k*4+2];b[p*4+3]=Math.round(a[p*4+3]*t)}
+  o.data.set(b);x.putImageData(o,0,0);return im._sfb=c}
 function reduzir(src,w,h){if(!src.width||src.width<=w*1.5)return src;let m=cacheRed.get(src);if(!m)cacheRed.set(src,m=new Map());const k=w+'x'+h;if(m.has(k))return m.get(k);
   let cur=src,cw=src.width,ch=src.height;
   while(cw>w*1.5){const nw=Math.max(w,Math.round(cw/2)),nh=Math.max(h,Math.round(ch/2)),t=document.createElement('canvas');t.width=nw;t.height=nh;const z=t.getContext('2d');z.imageSmoothingEnabled=true;z.imageSmoothingQuality='high';z.drawImage(cur,0,0,nw,nh);cur=t;cw=nw;ch=nh}
@@ -888,7 +908,8 @@ function ehTextura(im){if(im._tex!=null)return im._tex;const c=document.createEl
   return im._tex=(op>50&&mid/op>.2)||(ta>50&&tr/ta>.3)}
 function tingir(img,hex,w,h,hex2,dir){
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';
-  x.drawImage(reduzir(img,w,h),0,0,w,h);x.globalCompositeOperation='source-in';
+  x.drawImage(reduzir(img,w,h),0,0,w,h);
+  x.globalCompositeOperation='source-in';
   if(hex2){const L=Array.isArray(hex2)?hex2:[hex,hex2],PS=tingir.pos;const g=dir==='h'?x.createLinearGradient(0,0,w,0):dir==='d'?x.createLinearGradient(0,0,w,h):dir==='d2'?x.createLinearGradient(w,0,0,h):dir==='r'?x.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h)*.6):x.createLinearGradient(0,0,0,h);
     L.forEach((c,i)=>g.addColorStop(PS&&PS[i]!=null?Math.min(1,Math.max(0,PS[i]/100)):(L.length>1?i/(L.length-1):0),c));x.fillStyle=g}else x.fillStyle=hex;
   x.fillRect(0,0,w,h);return c;
@@ -954,9 +975,12 @@ function desenhar(p,lado,k=1){
   for(const e of posicoes(p,lado)){const im=IMG['e-'+e.chave];if(!im)continue;
     const w=Math.max(1,Math.round(e.w*k)),h=Math.max(1,Math.round(e.h*k));
     const dg=p.deg&&p.deg.on?p.deg:null;if(e.gola){const G=e.gola;y.save();y.beginPath();y.ellipse(G.cx*k,G.cy*k,G.rx*k,Math.max(1,G.ry)*k,0,0,Math.PI);y.lineTo((G.cx-G.rx)*k,0);y.lineTo((G.cx+G.rx)*k,0);y.closePath();y.clip()}else if(e.clip){y.save();y.beginPath();y.rect(0,0,W,e.clip*k);y.clip()}
-    const src_=(/ILUSTRAD|ORIGINAL/.test(String(e.cor).toUpperCase())||(String(e.cor)==='SEM COR'&&!dg)?reduzir(im,w,h):(tingir.pos=dg?degPos(p):null,tingir(daTinta(e.chave,im),hexDe('pant',e.cor),w,h,dg?degCores(p).map(c=>hexDe('pant',c)):null,dg&&degEstilo(p))));if(e.rot){y.save();y.translate((e.x+e.w/2)*k,(e.y+e.h/2)*k);y.rotate(e.rot*Math.PI/180);y.drawImage(src_,-w/2,-h/2,w,h);y.restore()}else y.drawImage(src_,e.x*k,e.y*k,w,h);if(e.clip)y.restore()}
+    const src_=(/ILUSTRAD|ORIGINAL/.test(String(e.cor).toUpperCase())||(String(e.cor)==='SEM COR'&&!dg)?reduzir(semFioBranco(im),w,h):(tingir.pos=dg?degPos(p):null,tingir(daTinta(e.chave,im),hexDe('pant',e.cor),w,h,dg?degCores(p).map(c=>hexDe('pant',c)):null,dg&&degEstilo(p))));if(e.rot){y.save();y.translate((e.x+e.w/2)*k,(e.y+e.h/2)*k);y.rotate(e.rot*Math.PI/180);y.drawImage(src_,-w/2,-h/2,w,h);y.restore()}else y.drawImage(src_,e.x*k,e.y*k,w,h);if(e.clip)y.restore()}
   const T=document.createElement('canvas');T.width=W;T.height=H;const t=T.getContext('2d');
-  t.drawImage(L,0,0);t.globalCompositeOperation='multiply';t.filter='brightness(1.1)';t.drawImage(base,0,0,W,H);t.filter='none';
+  /* v113: borda branca em qualquer estampa: na beirada a estampa é meio transparente, e o "multiply" misturava ali a foto SEM a cor
+     da peça (clara). Agora a cor da estampa entra cheia no multiply e só depois a beirada volta a ser meio transparente. */
+  {const o=y.getImageData(0,0,W,H),d=o.data;for(let i=3;i<d.length;i+=4)if(d[i])d[i]=255;const L2=document.createElement('canvas');L2.width=W;L2.height=H;L2.getContext('2d').putImageData(o,0,0);t.drawImage(L2,0,0)}
+  t.globalCompositeOperation='multiply';t.filter='brightness(1.1)';t.drawImage(base,0,0,W,H);t.filter='none';
   t.globalCompositeOperation='destination-in';t.drawImage(L,0,0);
   x.save();x.globalCompositeOperation='source-atop';x.drawImage(T,0,0);x.restore();
   if(cab)x.drawImage(cab,0,0,W,H);
@@ -965,17 +989,23 @@ function desenhar(p,lado,k=1){
 /* travadas: cada desenho leva ~50 ms no computador (bem mais no tablet). Barrinhas e digitação pediam vários por segundo e
    enfileiravam. Agora junta tudo num desenho só por quadro de tela, sempre com a peça como está naquele momento. */
 /* v103: desenho do tamanho que cabe no quadro (largura e altura), sem sobrar espaço vazio embaixo */
+/* v113: a peça é desenhada já no tamanho em que aparece na tela (e na nitidez da tela). Antes era desenhada grande e o navegador
+   reduzia depois, e nessa redução sumiam pontos do traço fino das estampas (nuca, carimbo, letras) */
+function kTela(l){const base=IMG[`${P.artigo}-${l}-peca`],v=document.querySelector('#t-peca .vistas');if(!base||!v||innerWidth<1000||!v.clientHeight)return 1;
+  const bw=base.naturalWidth||base.width,bh=base.naturalHeight||base.height,cap=v.querySelector('figcaption'),H=v.clientHeight-(cap?cap.offsetHeight+2:20),W=(v.clientWidth-8)/2;
+  const w=Math.max(80,Math.min(W,H*bw/bh))*(window.devicePixelRatio||1);return Math.min(2,Math.max(.2,Math.ceil(w/bw*20)/20))}
 function caberPalco(){const v=document.querySelector('#t-peca .vistas');if(!v)return;const cs=['frente','costas'].map(l=>$('#cv-'+l));
   const b=document.querySelector('#t-peca>.barra-peca');if(b&&b.offsetHeight)document.documentElement.style.setProperty('--bp',b.offsetHeight+'px');
   if(innerWidth<1000||!v.clientHeight){cs.forEach(c=>{c.style.width='';c.style.height=''});return}
   const cap=v.querySelector('figcaption'),H=v.clientHeight-(cap?cap.offsetHeight+2:20),W=(v.clientWidth-8)/2;
-  cs.forEach(c=>{if(!c.width)return;const a=c.height/c.width,w=Math.max(80,Math.min(W,H/a));c.style.width=w+'px';c.style.height=w*a+'px'})}
+  cs.forEach(c=>{if(!c.width)return;const a=c.height/c.width,w=Math.max(80,Math.min(W,H/a));c.style.width=w+'px';c.style.height=w*a+'px'});
+  if(['frente','costas'].some(l=>{const c=$('#cv-'+l);return c.width&&Math.abs(kTela(l)-(c._k||1))>.06}))pintarEditor()}
 if('ResizeObserver' in window)new ResizeObserver(()=>caberPalco()).observe(document.querySelector('#t-peca .vistas'));addEventListener('resize',caberPalco);
 document.addEventListener('click',e=>{const b=e.target.closest('.arq-b');$$('.arq-m').forEach(m=>{if(b&&m.parentElement===b.parentElement)m.hidden=!m.hidden;else m.hidden=true})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.arq-m').forEach(m=>m.hidden=true);if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();
   const alvo=k==='s'?{peca:'#b-salvar',ficha:'#b-saida-ficha',mapa:'#b-pdf-mapa'}[telaAtual]:k==='p'?{ficha:'#b-imp-ficha',mapa:'#b-imp-mapa'}[telaAtual]:null;if(!alvo)return;e.preventDefault();if(document.activeElement)document.activeElement.blur();setTimeout(()=>$(alvo).click(),0)});
 function pintarEditor(){if(pintarEditor.r)return;pintarEditor.r=requestAnimationFrame(()=>{pintarEditor.r=0;
-  for(const l of['frente','costas']){const src=desenhar(P,l),cv=$('#cv-'+l),x=cv.getContext('2d');if(cv.width!==src.width||cv.height!==src.height){cv.width=src.width;cv.height=src.height;caberPalco()}else x.clearRect(0,0,cv.width,cv.height);x.drawImage(src,0,0)}})
+  for(const l of['frente','costas']){const cv=$('#cv-'+l);cv._k=kTela(l);const src=desenhar(P,l,cv._k),x=cv.getContext('2d');if(cv.width!==src.width||cv.height!==src.height){cv.width=src.width;cv.height=src.height;caberPalco()}else x.clearRect(0,0,cv.width,cv.height);x.drawImage(src,0,0)}})
 }
 
 // ---------- formulário ----------
@@ -1485,7 +1515,7 @@ function ir(t,voltando){document.querySelectorAll('.folha-wrap.cheia').forEach(w
   telaAtual=t;$('#b-voltar').hidden=!pilha.length;try{undoBase(ctxDe(t));botaoUndo()}catch(e){}
   const naBib=BIB.some(([k])=>k===t);
   $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t||(b.hasAttribute('data-bib')&&naBib)));
-  if(naBib){const sec=$('#t-'+t);let sn=sec.querySelector('.subnav');if(!sn){sn=document.createElement('div');sn.className='subnav naoimprime';sec.prepend(sn);
+  if(naBib){const sec=$('#t-'+t);let sn=sec.querySelector('.subnav,.bib-tit'); /* v113: achava só .subnav e criava outro título a cada visita */if(!sn){sn=document.createElement('div');sn.className='subnav naoimprime';sec.prepend(sn);
       }
     sn.className='bib-tit naoimprime';sn.innerHTML='Biblioteca <span>/</span> <b>'+BIB.find(([k])=>k===t)[1]+'</b>'}
   rodapeMenu();$('#bib-menu').hidden=true;$$('#bib-menu [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
@@ -2176,7 +2206,13 @@ async function recorteIA(c){const msg=t=>{const e=$('#da-prev');if(e)e.innerHTML
      tira a parte da cor da parede que vazou (cor = (foto - (1-a)·parede) / a), para não sobrar fio claro em volta */
   const W=c.width,H=c.height,bd=[];for(let i=0;i<W;i+=4){bd.push(i,(H-1)*W+i)}for(let j=0;j<H;j+=4){bd.push(j*W,j*W+W-1)}
   const med=q=>{const v=bd.map(p=>d[p*4+q]).sort((x,y)=>x-y);return v[v.length>>1]},F=[med(0),med(1),med(2)];
-  for(let i=0;i<d.length;i+=4){const al=d[i+3]===0?0:m[i+3];if(al<8||(al<235&&Math.abs(d[i]-F[0])+Math.abs(d[i+1]-F[1])+Math.abs(d[i+2]-F[2])<24)){d[i+3]=0;continue} /* meio transparente e da cor da parede = parede (vão entre as alças) */if(al<250){const t=al/255;for(let q=0;q<3;q++)d[i+q]=Math.max(0,Math.min(255,Math.round((d[i+q]-(1-t)*F[q])/t)))}d[i+3]=al>=250?255:al}
+  for(let i=0;i<d.length;i+=4){let al=d[i+3]===0?0:m[i+3];if(al>=8&&al<250&&Math.abs(d[i]-F[0])+Math.abs(d[i+1]-F[1])+Math.abs(d[i+2]-F[2])>90)al=255; /* v113: bem diferente da parede = tecido cheio (a IA deixava névoa meio transparente dentro da peça) */if(al<8||(al<235&&Math.abs(d[i]-F[0])+Math.abs(d[i+1]-F[1])+Math.abs(d[i+2]-F[2])<24)){d[i+3]=0;continue} /* meio transparente e da cor da parede = parede (vão entre as alças) */if(al<250){const t=al/255;for(let q=0;q<3;q++)d[i+q]=Math.max(0,Math.min(255,Math.round((d[i+q]-(1-t)*F[q])/t)))}d[i+3]=al>=250?255:al}
+  /* v113: peça de cor bem diferente da parede (escura ou colorida): a sombra cinza na parede que a IA deixou (faixa clara entre as peças
+     ou embaixo da barra) sai. Peça clara em parede clara não passa por aqui (o tecido seria confundido com a sombra) */
+  {const v=[];for(let i=0;i<d.length;i+=4*7)if(d[i+3]>=250)v.push(i);const md=q=>{const s=v.map(i=>d[i+q]).sort((x,y)=>x-y);return s[s.length>>1]||0};
+    if(v.length>100){const P=[md(0),md(1),md(2)],pm=Math.max(...P),pn=Math.min(...P);if(Math.abs(P[0]-F[0])+Math.abs(P[1]-F[1])+Math.abs(P[2]-F[2])>150&&pm&&(pm-pn)/pm>.2) /* só peça colorida: em peça cinza/preta o brilho do tecido seria confundido com a sombra */
+      for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]),dp=Math.abs(d[i]-P[0])+Math.abs(d[i+1]-P[1])+Math.abs(d[i+2]-P[2]),dw=Math.abs(d[i]-F[0])+Math.abs(d[i+1]-F[1])+Math.abs(d[i+2]-F[2]);
+        if(mx-mn<.1*mx+8&&dw<170&&dw*2<dp)d[i+3]=0}}}
   kx.clearRect(0,0,k.width,k.height);kx.putImageData(o,0,0);return k}
 /* v112: foto que já vem recortada (PNG com fundo transparente) fica como está: a IA só estragava o contorno (alças finas) */
 function jaRecortada(c){const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0,t=0;for(let i=3;i<d.length;i+=40){t++;if(d[i]<20)n++}return n>t*.05}
@@ -2236,10 +2272,26 @@ function tirarFundo(c){ // foto com fundo (branco/cinza/colorido), inteira ou co
   for(let p=W;p<W*(H-1);p++)if(!fundo[p]&&op(p)&&(fundo[p-1]||fundo[p+1]||fundo[p-W]||fundo[p+W])&&dif(p,p)===0&&Math.abs(a[p*4]-ref[0])+Math.abs(a[p*4+1]-ref[1])+Math.abs(a[p*4+2]-ref[2])<90)a[p*4+3]=128;
   x.putImageData(im,0,0);return true}
 function separarFoto(c){tirarFundo(c);const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,op=(i,j)=>d[(j*W+i)*4+3]>30;
+  /* v113: procura as duas peças pelo formato (dois pedaços grandes de tecido), não só pela proporção da foto. Antes, quando sobrava
+     uma névoa meio transparente no vão (recorte com IA) ou a foto era mais estreita, não separava: ficava uma peça só,
+     e a outra peça ia junto com os cabides */
+  {const s=Math.max(1,Math.round(Math.max(W,H)/400)),w=Math.ceil(W/s),h=Math.ceil(H/s),m=new Uint8Array(w*h);
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){const y=Math.min(H-1,j*s);let t=0;for(;t<s;t++){const x=Math.min(W-1,i*s+t);if(d[(y*W+x)*4+3]<=128)break}if(t===s)m[j*w+i]=1} /* célula cheia só se a linha toda for tecido: vão estreito entre as peças não some na redução */
+    const lab=new Int32Array(w*h),fila=new Int32Array(w*h),pecas=[];let n=0,tot=0;
+    for(let p0=0;p0<w*h;p0++){if(!m[p0]||lab[p0])continue;n++;let a=0,b=0,sx=0,x0=w,x1=0;lab[p0]=n;fila[b++]=p0;
+      while(a<b){const p=fila[a++],px=p%w;sx+=px;if(px<x0)x0=px;if(px>x1)x1=px;for(const q of[px>0?p-1:-1,px<w-1?p+1:-1,p-w,p+w])if(q>=0&&q<w*h&&m[q]&&!lab[q]){lab[q]=n;fila[b++]=q}}
+      pecas.push({n:b,cx:sx/b,x0,x1});tot+=b}
+    const g=pecas.filter(q=>q.n>tot*.15).sort((u,v)=>u.cx-v.cx);
+    if(g.length>=2){const A=g[0],B=g[g.length-1];let melhor=-1,menor=1e9;const ini=Math.round(A.cx*s),fim=Math.round(B.cx*s);
+      for(let i=ini;i<fim;i++){let k=0;for(let j=0;j<H;j+=2)if(d[(j*W+i)*4+3]>128)k++;if(k<menor||(k===menor&&Math.abs(i-(ini+fim)/2)<Math.abs(melhor-(ini+fim)/2))){menor=k;melhor=i}}
+      if(melhor>0)return {frente:cortar(c,0,melhor),costas:cortar(c,melhor,W)}}}
   if(W<H*.9)return {frente:c};let melhor=-1,menor=1e9;
   for(let i=Math.round(W*.35);i<Math.round(W*.65);i++){let n=0;for(let j=0;j<H;j+=2)if(op(i,j))n++;if(n<menor||(n===menor&&Math.abs(i-W/2)<Math.abs(melhor-W/2))){menor=n;melhor=i}}
   /* foto larga = frente e costas; foto mais estreita (regata, cropped, bolsa) também separa quando há um vão vazio no meio */
-  if(W<H*1.4&&menor>Math.max(2,H*.005))return {frente:c};
+  /* v113: as duas peças encostando (sombra ou ponta da manga): o meio quase vazio (menos de 15% da coluna mais cheia) também separa,
+     desde que cada lado tenha pelo menos um quarto da roupa */
+  if(W<H*1.4&&menor>Math.max(2,H*.005)){let mx=0,esq=0,tot=0;for(let i=0;i<W;i+=2){let n=0;for(let j=0;j<H;j+=2)if(op(i,j))n++;if(n>mx)mx=n;tot+=n;if(i<melhor)esq+=n}
+    if(!(menor<mx*.15&&esq>tot*.25&&tot-esq>tot*.25))return {frente:c}}
   return {frente:cortar(c,0,melhor),costas:cortar(c,melhor,W)}}
 function soltos(a,b,W,H){ /* pedaços que não encostam no corpo principal da peça passam de a (peça) para b (cabide) */
   const N=W*H,lab=new Int32Array(N),fila=new Int32Array(N);let cor=0,maior=0,tamMaior=0,mud=false;
@@ -2248,6 +2300,7 @@ function soltos(a,b,W,H){ /* pedaços que não encostam no corpo principal da pe
     if(fim>tamMaior){tamMaior=fim;maior=cor}}
   /* v89: pedaço solto claro (fiapo de tecido ou de luz) não vira cabide: ficaria branco por cima da cor. Só pedaço escuro ou colorido (gancho, madeira) vai para o cabide */
   const sl=new Float64Array(cor+1),sn=new Float64Array(cor+1);for(let q=0;q<N;q++)if(lab[q]&&lab[q]!==maior){const p=q*4,mx=Math.max(a[p],a[p+1],a[p+2]),mn=Math.min(a[p],a[p+1],a[p+2]);sl[lab[q]]+=(mx>0&&(mx-mn)/mx>.18)?0:(a[p]+a[p+1]+a[p+2])/3;sn[lab[q]]++}
+  for(let q=0;q<N;q++)if(lab[q]&&lab[q]!==maior&&sn[lab[q]]>tamMaior*.2)lab[q]=maior; /* v113: pedaço grande é peça (outra parte da roupa), nunca cabide */
   for(let q=0;q<N;q++)if(lab[q]&&lab[q]!==maior){const p=q*4;if(sl[lab[q]]/sn[lab[q]]<185){b[p]=a[p];b[p+1]=a[p+1];b[p+2]=a[p+2];b[p+3]=a[p+3]}a[p+3]=0;mud=true}
   return mud}
 /* v89: separa no dobro do tamanho e reduz depois: a redução deixa as bordas lisas (sem serrilhado) */
@@ -2785,7 +2838,7 @@ function abrirZoom(lado,q=P){
   zNivel=1;$('#z-img').style.width='';$('#z-img').style.height='';$('.zarea').classList.remove('z');$('#zoom').hidden=false;
 }
 for(const lado of['frente','costas']){const cv=$('#cv-'+lado);let ar=null,raf=0;
-  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height,cv.width/r.width]};
+  const pt=e=>{const r=cv.getBoundingClientRect(),k=cv._k||1;return[(e.clientX-r.left)*cv.width/k/r.width,(e.clientY-r.top)*cv.height/k/r.height,cv.width/k/r.width]};
   cv.addEventListener('pointerdown',e=>{const[x,y,k]=pt(e);const es=posicoes(P,lado);const m=14*k; // no desenho só se muda a ALTURA da estampa (o tamanho é na barrinha)
     const hit=es.reverse().find(q=>x>=q.x-m&&x<=q.x+q.w+m&&y>=q.y-m&&y<=q.y+q.h+m);
     ar={x0:e.clientX,y0:e.clientY,k,hit,moveu:false,esc:ART[P.artigo].esc};
@@ -2797,7 +2850,7 @@ for(const lado of['frente','costas']){const cv=$('#cv-'+lado);let ar=null,raf=0;
   cv.addEventListener('pointermove',e=>{if(!ar||!ar.hit)return;const dx=(e.clientX-ar.x0)*ar.k,dy=(e.clientY-ar.y0)*ar.k;if(!ar.moveu&&Math.hypot(dx,dy)<6*ar.k)return;
     if(!ar.moveu){ar.moveu=true;marcarDesfazer()}const v=Math.round((ar.v0+dy/ar.esc)*10)/10,p=ar.hit.papel;
     if(p==='frente'||p==='costas')ar.alvo.dist=String(Math.max(0,v));else if(p==='barra')P.barraDy=v;else if(p==='carimbo')CAR.dist=String(Math.max(0,v));else ar.alvo.dy=v;
-    if(!raf)raf=requestAnimationFrame(()=>{raf=0;const src=desenhar(P,lado);cv.getContext('2d').clearRect(0,0,cv.width,cv.height);cv.getContext('2d').drawImage(src,0,0)})});
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;const src=desenhar(P,lado,cv._k||1);cv.getContext('2d').clearRect(0,0,cv.width,cv.height);cv.getContext('2d').drawImage(src,0,0)})});
   const fim=e=>{if(!ar)return;const a=ar;ar=null;if(a.moveu){const p=a.hit.papel;if(p==='carimbo')gravar('carPadrao',CAR);
       guardarP();if(p==='frente')guardarMiniPadrao();preencher();desenharExtras();pintarEditor();toast('Altura mudada só no desenho (a ficha não muda)')}
     else if(a.hit&&e.type==='pointerup'){const p=a.hit.papel,k=p==='frente'?'fr':p==='costas'?'co':p==='carimbo'?'car':p==='barra'?'barra':p.startsWith('extra')?'x'+p.slice(5):null;

@@ -4,6 +4,7 @@ Tudo aqui foi aprovado pelo João Pedro. **Nenhuma mudança pode desfazer uma de
 Antes de mexer no site: ler esta lista. Depois de ele aprovar algo visível: acrescentar a linha no topo, no mesmo commit.
 Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do projeto).
 
+- 2026-12-09: padronização de LUGAR é por artigo (vale para qualquer estampa); o tamanho continua de cada estampa (v113)
 - 2026-12-09 (v112b): recorte com IA usa o modelo "medium" (melhor, ~90 MB na 1ª vez) e mantém a borda meio transparente da IA, limpando a cor da parede (só computador; a v92 tinha cortado isso por causa do Safari no tablet).
 - 2026-12-09 (v112): mockup novo: foto que já vem recortada (PNG transparente) não passa pela IA; sem madeira de cabide, as linhas finas ficam na peça (alças a fio); fio claro em volta da peça é tirado.
 - 2026-12-09 (v111): na ficha, frente e costas na mesma escala (costas nunca menores) e o cabide sempre inteiro. Arquivo da Peça só com Salvar e Pôr no mapa (sem Nova peça e Duplicar).
