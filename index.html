@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="107";</script>
+<script>var VERSAO="108";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -1180,7 +1180,7 @@ function fichaHTML0(p){
     ponto([alvo&&alvo[0]<L0+70?L0-3:L0+143,top+hN/2],alvo,'#2e3192','c'+i);
   });
   // estampas (vermelho): um quadro por estampa, com tipo, tamanho e localização
-  const caixa=(x,top,w,it,ih0=110)=>{const lt=String(O(it.id,'loc',it.loc||'')).replace(/\(ARTE COM /gi,'(ARTE '),semTam=/\(ARTE /i.test(lt),tamD=semTam?String(O(it.id,'tam','')):O(it.id,'tam',it.tam||(it.cm?fmtCm(it.cm):tamTxt(it.chave))),ih=Math.min(ih0,it.ihP||91),cpl=Math.floor((w-8)/6.4);
+  const caixa=(x,top,w,it,ih0=110)=>{const lt=String(O(it.id,'loc',it.loc||'')).replace(/\(ARTE COM /gi,'(ARTE '),semTam=/\(ARTE /i.test(lt)||(it.inf&&!it.tam),tamD=semTam?String(O(it.id,'tam','')):O(it.id,'tam',it.tam||(it.cm?fmtCm(it.cm):tamTxt(it.chave))),ih=Math.min(ih0,it.ihP||91),cpl=Math.floor((w-8)/6.4);
     const tt=String(O(it.id,'tam','')),nt=tt.includes('\n')?tt.split('\n').length:1;
     const corT=p.deg&&p.deg.on?'COR: DEGRADÊ '+degCores(p).join(' > '):'COR: '+(/^SEM COR$/i.test(String(it.cor||''))?'ILUSTRADA':String(it.cor||'')),tamV='TAMANHO: '+String(tamD||''),dl=nLinhas(corT.toUpperCase(),w-14,'10.5px Arial')+1+nLinhas(tamV.toUpperCase(),w-14,'10.5px Arial');
     const hh=(it.titulo?18:0)+ih+12+dl*14+10+(lt?nLinhas(lt.toUpperCase(),w-12,'bold 10px Arial')*13+11:12);
@@ -1204,7 +1204,7 @@ function fichaHTML0(p){
       const al=alvoDe('b'+it.id,it.alvo);if(al)ponto([al[0]<L0+w/2?L0:L0+w,T0+(it.titulo?18:0)+30],al,'#e3201b','b'+it.id)})};
   const meio=e=>[e.x+e.w/2,e.y+e.h/2];
   const itF=posicoes(p,'frente').filter(e=>!e.papel.startsWith('extra')&&e.papel!=='carimbo').map(e=>e.papel==='frente'
-    ?{id:'fr',chave:e.chave,cor:e.cor,tipo:p.fr.tipo,cm:e.cm,tam:tamFrente(p),loc:medLoc(p.artigo,'fr')??textoFrente(p),alvo:pf(...meio(e))}
+    ?{id:'fr',chave:e.chave,cor:e.cor,tipo:p.fr.tipo,cm:e.cm,tam:tamFrente(p),inf:medDe(p.artigo).g==='INFANTIL',loc:medLoc(p.artigo,'fr')??textoFrente(p),alvo:pf(...meio(e))}
     :{id:'barra',ihP:89,chave:e.chave,cor:e.cor,cm:e.cm,tipo:p.barraTipo||p.sereiaTipo,loc:medLoc(p.artigo,'bar')??'3,5CM DA COSTURA LATERAL\n3,5CM DA COSTURA DA BARRA\nAO LADO ESQUERDO\nDE QUEM VESTE',alvo:pf(...meio(e))});
   const extra=(lado,ordem,pp)=>posicoes(p,lado).filter(e=>e.papel.startsWith('extra')).map(e=>{const x=p.extras[+e.papel.slice(5)];
      return (x.ordem||'auto')===ordem?{id:'x'+e.papel.slice(5),chave:e.chave,cor:e.cor,cm:e.cm,tipo:x.tipo,tam:x.tam,loc:(x.loc||(x.onde&&medLoc(p.artigo,'n:'+x.onde))||'').toUpperCase(),alvo:pp(...meio(e))}:null}).filter(Boolean);
@@ -1775,16 +1775,20 @@ function modeloDe(nome){const n=String(nome||'').normalize('NFD').replace(/[\u03
   if(t('CALCA'))return 'calca';if(t('MANGA LONGA'))return 'manga-longa';if(t('UNISSEX')||t('CAMISETA'))return 'camiseta-unissex';return null}
 const CART_DO_MODELO={'camiseta-unissex':'CAMISETA UNISSEX','manga-longa':'CAMISETA MANGA LONGA','babylook-acinturada':'BABY LOOK ANTIGA','babylook-reta':'BABY LOOK RETA','cropped-manga':'CROPPED COM MANGA','cropped-afio':'CROPPED NADADOR','cropped-ribana':'CROPPED REGATA RIBANA','regata-machao':'REGATA MACHÃO','regata-friso':'REGATA COM FRISO','regata-ribana':'REGATA RIBANA','vestido-manga':'VESTIDO COM MANGA','vestido-nadador':'VESTIDO NADADOR','vestido-alca-fio':'VESTIDO ALÇA FIO','body-baby':'BODY BABY','camiseta-infantil':'CAMISETA INFANTIL','manga-longa-infantil':'MANGA LONGA INFANTIL','vestido-infantil-manga':'VESTIDO INFANTIL COM MANGA'};
 const MODELO_DA_CART=Object.fromEntries(Object.entries(CART_DO_MODELO).map(([a,b])=>[b,a]));
-function modeloDoArtigo(k){if(MED0.some(m=>m.id===k))return k;const x=ARTX[k]||{};if(x.modelo&&MED0.some(m=>m.id===x.modelo))return x.modelo;
-  if(x.cartela&&MODELO_DA_CART[x.cartela])return MODELO_DA_CART[x.cartela];return modeloDe(x.nome||(ART[k]&&ART[k].nome))}
+/* infantil x adulto vem do artigo (nome com INFANTIL): isso manda mais que as posições aplicadas de um artigo adulto
+   (ex.: vestido infantil com as posições do VESTIDO COM MANGA continua infantil: 4 cm / 5,5 cm por tamanho) */
+const ehInfantil=id=>{const m=MED0.find(x=>x.id===id);return !!(m&&m.g==='INFANTIL')};
+function modeloDoArtigo(k){const x=ARTX[k]||{},porNome=modeloDe(x.nome||(ART[k]&&ART[k].nome));
+  let base=MED0.some(m=>m.id===k)?k:(x.modelo&&MED0.some(m=>m.id===x.modelo))?x.modelo:(x.cartela&&MODELO_DA_CART[x.cartela])||null;
+  if(porNome&&base&&ehInfantil(porNome)&&!ehInfantil(base))return porNome;return base||porNome}
 function cartelaDoArtigo(k){return (ARTX[k]&&ARTX[k].cartela)||CART_DO_MODELO[modeloDoArtigo(k)]||''}
 /* mockup criado pelo usuário que ficou com as medidas automáticas de adulto porque o nome não bateu: passa para as do seu modelo.
    Só mexe se as medidas dele forem exatamente as automáticas (nunca editadas) ou se for infantil com grade de adulto. */
 function migrarModelos(){let mudou=false;const B=JSON.stringify([['PP / P / M',20],['G / 2G',21],['3G / 4G',22]]);
-  for(const k in ART){const x=ARTX[k]||{},A=ART[k];if(!A||x.dif||x.semMed||MED0.some(m=>m.id===k))continue;
-    const nome=x.nome||A.nome,alvo=modeloDoArtigo(k);if(!alvo)continue;const b=MEDX[alvo]||MED0.find(m=>m.id===alvo);if(!b)continue;const M=MEDX[k];
+  for(const k in ART){const x=ARTX[k]||{},A=ART[k];if(!A||x.dif||x.semMed)continue;
+    const nome=x.nome||A.nome,alvo=modeloDoArtigo(k);if(!alvo||alvo===k)continue;const b=MEDX[alvo]||MED0.find(m=>m.id===alvo);if(!b)continue;const M=MEDX[k]||MED0.find(m=>m.id===k);
     const auto=!M||(M.g==='MOCKUPS NOVOS'&&!(M.frG&&M.frG.length)&&!(M.arteG&&M.arteG.length)&&JSON.stringify(M.mini)===B&&JSON.stringify(M.ass)===B&&!M.locs);
-    const infAdulto=b.g==='INFANTIL'&&M&&!(M.frG&&M.frG.length)&&[...(M.mini||[]),...(M.ass||[])].some(r=>/\bPP\b|\b2G\b/.test(String(r&&r[0])));
+    const infAdulto=b.g==='INFANTIL'&&M&&M.g!=='INFANTIL'&&!(M.frG&&M.frG.length);
     if(!auto&&!infAdulto)continue;MEDX[k]={...JSON.parse(JSON.stringify(b)),id:k,nome};mudou=true}
   if(mudou)gravar('medidas',MEDX);return mudou}
 function aplicarMed(){try{migrarModelos()}catch(e){console.error(e)}for(const id of new Set([...MED0.map(m=>m.id),...Object.keys(MEDX)])){const m=medDe(id),A=ART[id];if(!A)continue;
