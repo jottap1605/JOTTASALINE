@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="112";</script>
+<script>var VERSAO="113";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -674,7 +674,7 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
   <div class="zbar"><button class="btn claro" data-z="-1">−</button><button class="btn claro" data-z="1">+</button><span id="z-lado" style="color:#fff;margin:0 auto"></span><button class="btn" data-z="0">Fechar</button></div>
   <div class="zarea"><img id="z-img" alt=""></div>
 </div>
-<div id="toast" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#17150f;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50"></div>
+<div id="toast" class="naoimprime" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#17150f;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -759,13 +759,18 @@ const miniOuFr=p=>String(p.fr&&p.fr.pos).startsWith('mini')?'mini':'frontal';
 function padChaves(p){const k={};if(p.fr&&p.fr.est)k.fr=`${p.artigo}|fr|${miniOuFr(p)}|${p.fr.est}`;if(p.co&&p.co.est)k.co=`${p.artigo}|co|${p.co.pos}|${p.co.est}`;if(p.barra)k.barra=`${p.artigo}|barra|${p.barra}`;if(p.carimbo)k.car=`${p.artigo}|car|${p.carimbo}`;return k}
 const padX=(p,x)=>x&&x.est&&x.onde&&x.lado?`${p.artigo}|x|${x.lado}|${x.onde}|${x.est}`:null;
 /* reset=true (troca de modelo): o que não tem padrão volta ao início do modelo, em vez de carregar o ajuste do modelo anterior */
-function aplicarPadroes(p,reset,quais,so){if(!p||!ART[p.artigo])return;const q=quais||['fr','co','barra','car','x'],K=padChaves(p);let d;
-  if(so)for(const r in K)if(!so.has(K[r]))delete K[r]; /* so: aplica só as chaves recém-padronizadas (peças salvas) */
-  if(q.includes('fr')&&p.fr&&(d=K.fr&&PAD[K.fr])){p.fr.dist=d.dist;p.fr.vz=d.vz;p.fr.dx=d.dx;p.fr.larg=d.larg||''}
-  if(q.includes('co')&&p.co){if(d=K.co&&PAD[K.co]){p.co.dist=d.dist;p.co.vz=d.vz;p.co.dx=d.dx;p.co.larg=d.larg||''}else if(reset){p.co.vz=1;p.co.larg=''}}
-  if(q.includes('barra')){if(d=K.barra&&PAD[K.barra]){p.barraVz=d.vz;p.barraDy=d.dy;p.barraLarg=d.larg||''}else if(reset){p.barraVz=undefined;p.barraDy=undefined;p.barraLarg=''}}
-  if(q.includes('car')&&(d=K.car&&PAD[K.car])){CAR={dist:d.dist,larg:d.larg};gravar('carPadrao',CAR)}
-  if(q.includes('x'))for(const x of p.extras||[]){const k=padX(p,x);if(k&&PAD[k]&&(!so||so.has(k))){d=PAD[k];x.dx=d.dx;x.dy=d.dy;x.vz=d.vz;x.larg=d.larg||''}else if(reset&&!so){x.dx=0;x.dy=0;x.vz=1;x.larg=''}}}
+/* v113: o LUGAR é padrão do artigo (chave com * no fim), vale para qualquer estampa; o TAMANHO continua sendo de cada estampa.
+   Padrões antigos (por estampa): o lugar vem do da própria estampa, senão do da BRAVA, senão de qualquer um do mesmo lugar. */
+const estrela=k=>k.replace(/\|[^|]*$/,'|*');
+function lugarPad(k){if(!k)return null;const s=estrela(k);if(PAD[s])return PAD[s];if(PAD[k])return PAD[k];const pre=s.slice(0,-1),ks=Object.keys(PAD).filter(c=>c.startsWith(pre)&&PAD[c]);return PAD[ks.find(c=>/brava/i.test(c))||ks[0]]||null}
+function aplicarPadroes(p,reset,quais,so){if(!p||!ART[p.artigo])return;const q=quais||['fr','co','barra','car','x'],K=padChaves(p);
+  const vale=k=>!so||so.has(k)||so.has(estrela(k)),tam=k=>(!so||so.has(k))?PAD[k]:null,L=k=>k&&vale(k)?lugarPad(k):null;let d,t;
+  if(q.includes('fr')&&p.fr&&K.fr){if(d=L(K.fr)){p.fr.dist=d.dist;p.fr.dx=d.dx}if(t=tam(K.fr)){p.fr.vz=t.vz;p.fr.larg=t.larg||''}else if(!so){p.fr.vz=1;p.fr.larg=''}}
+  if(q.includes('co')&&p.co){if(K.co&&(d=L(K.co))){p.co.dist=d.dist;p.co.dx=d.dx}if(K.co&&(t=tam(K.co))){p.co.vz=t.vz;p.co.larg=t.larg||''}else if(!so){p.co.vz=1;p.co.larg=''}}
+  if(q.includes('barra')){if(K.barra&&(d=L(K.barra)))p.barraDy=d.dy;else if(reset)p.barraDy=undefined;if(K.barra&&(t=tam(K.barra))){p.barraVz=t.vz;p.barraLarg=t.larg||''}else if(!so){p.barraVz=undefined;p.barraLarg=''}}
+  if(q.includes('car')&&K.car&&(d=L(K.car))){CAR={dist:d.dist,larg:d.larg};gravar('carPadrao',CAR)}
+  if(q.includes('x'))for(const x of p.extras||[]){const k=padX(p,x);if(!k||!vale(k)){if(reset&&!so){x.dx=0;x.dy=0;x.vz=1;x.larg=''}continue}
+    if(d=lugarPad(k)){x.dx=d.dx;x.dy=d.dy}else if(reset){x.dx=0;x.dy=0}if(t=tam(k)){x.vz=t.vz;x.larg=t.larg||''}else if(!so){x.vz=1;x.larg=''}}}
 function padronizarDe(p){const K=padChaves(p),r=[];r.chaves=new Set();
   if(K.fr){PAD[K.fr]={dist:p.fr.dist,vz:+p.fr.vz||1,dx:+p.fr.dx||0,larg:p.fr.larg||''};r.push('frente')}
   if(K.co){PAD[K.co]={dist:p.co.dist,vz:+p.co.vz||1,dx:+p.co.dx||0,larg:p.co.larg||''};r.push('costas')}
@@ -773,9 +778,10 @@ function padronizarDe(p){const K=padChaves(p),r=[];r.chaves=new Set();
   if(K.car){PAD[K.car]={dist:CAR.dist,larg:CAR.larg};r.push('carimbo')}
   for(const x of p.extras||[]){const k=padX(p,x);if(k){PAD[k]={dx:+x.dx||0,dy:+x.dy||0,vz:+x.vz||1,larg:x.larg||''};r.push('estampa extra')}}
   for(const k of Object.values(K))r.chaves.add(k);for(const x of p.extras||[]){const k=padX(p,x);if(k)r.chaves.add(k)}
+  for(const k of[...r.chaves]){const s=estrela(k);PAD[s]={...PAD[k]};r.chaves.add(s)} /* v113: o lugar vale para o artigo inteiro */
   gravar('padroes',PAD);return r}
 /* peças salvas do mesmo modelo com as mesmas estampas acompanham o padrão (pedido dele em 04/12) */
-function pecasAfetadas(p,chaves){const K=chaves;return pecas.filter(q=>q.id!==p.id&&q.artigo===p.artigo&&!q.rascunho&&(()=>{const kq=padChaves(q);return Object.entries(kq).some(([r,k])=>r!=='car'&&K.has(k))||(q.extras||[]).some(x=>K.has(padX(q,x)))})())}
+function pecasAfetadas(p,chaves){const K=chaves;return pecas.filter(q=>q.id!==p.id&&q.artigo===p.artigo&&!q.rascunho&&(()=>{const kq=padChaves(q);return Object.entries(kq).some(([r,k])=>r!=='car'&&(K.has(k)||K.has(estrela(k))))||(q.extras||[]).some(x=>{const k=padX(q,x);return k&&(K.has(k)||K.has(estrela(k)))})})())}
 const temPadrao=p=>Object.keys(PAD).some(k=>k.startsWith(p.artigo+'|'));
 function limparPadroes(p){let n=0;for(const k of Object.keys(PAD))if(k.startsWith(p.artigo+'|')){PAD[k]=undefined;delete PAD[k];n++}gravar('padroes',PAD);return n}
 let pecas=ler('pecas',[]), mapa=ler('mapa',{nome:'',texto:'',lado:'frente',itens:[]});
@@ -888,7 +894,11 @@ function ehTextura(im){if(im._tex!=null)return im._tex;const c=document.createEl
   return im._tex=(op>50&&mid/op>.2)||(ta>50&&tr/ta>.3)}
 function tingir(img,hex,w,h,hex2,dir){
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';
-  x.drawImage(reduzir(img,w,h),0,0,w,h);x.globalCompositeOperation='source-in';
+  x.drawImage(reduzir(img,w,h),0,0,w,h);
+  /* v113: arte pequena (nuca, carimbo, letras finas): ao reduzir, o traço fino vira meio transparente e some (letras lavadas, com borda clara).
+     Reforça a parte meio transparente para o traço continuar cheio e legível */
+  if(w*h<160000&&(img.width||0)>w*1.3){const o=x.getImageData(0,0,w,h),d=o.data;for(let i=3;i<d.length;i+=4){const a=d[i];if(a>0&&a<255)d[i]=Math.min(255,Math.round(255*Math.pow(a/255,.45)))}x.putImageData(o,0,0)}
+  x.globalCompositeOperation='source-in';
   if(hex2){const L=Array.isArray(hex2)?hex2:[hex,hex2],PS=tingir.pos;const g=dir==='h'?x.createLinearGradient(0,0,w,0):dir==='d'?x.createLinearGradient(0,0,w,h):dir==='d2'?x.createLinearGradient(w,0,0,h):dir==='r'?x.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h)*.6):x.createLinearGradient(0,0,0,h);
     L.forEach((c,i)=>g.addColorStop(PS&&PS[i]!=null?Math.min(1,Math.max(0,PS[i]/100)):(L.length>1?i/(L.length-1):0),c));x.fillStyle=g}else x.fillStyle=hex;
   x.fillRect(0,0,w,h);return c;
@@ -1485,7 +1495,7 @@ function ir(t,voltando){document.querySelectorAll('.folha-wrap.cheia').forEach(w
   telaAtual=t;$('#b-voltar').hidden=!pilha.length;try{undoBase(ctxDe(t));botaoUndo()}catch(e){}
   const naBib=BIB.some(([k])=>k===t);
   $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t||(b.hasAttribute('data-bib')&&naBib)));
-  if(naBib){const sec=$('#t-'+t);let sn=sec.querySelector('.subnav');if(!sn){sn=document.createElement('div');sn.className='subnav naoimprime';sec.prepend(sn);
+  if(naBib){const sec=$('#t-'+t);let sn=sec.querySelector('.subnav,.bib-tit'); /* v113: achava só .subnav e criava outro título a cada visita */if(!sn){sn=document.createElement('div');sn.className='subnav naoimprime';sec.prepend(sn);
       }
     sn.className='bib-tit naoimprime';sn.innerHTML='Biblioteca <span>/</span> <b>'+BIB.find(([k])=>k===t)[1]+'</b>'}
   rodapeMenu();$('#bib-menu').hidden=true;$$('#bib-menu [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
@@ -2394,7 +2404,10 @@ $('#du-arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
   let r;try{r=await processarArquivo(f)}catch(err){$('#du-prev').innerHTML='<span class="aviso">Não consegui abrir este arquivo.</span>';return}
   upImg=r.c;upImg._knock=r.knock;if(r.larg)$('#du-larg').value=r.larg;$('#du-prev').innerHTML='';$('#du-prev').append(miniCanvas(r.c));
   if(r.pdf)$('#du-prev').insertAdjacentHTML('beforeend','<div class="aviso" style="width:100%;text-align:center">PDF lido em alta qualidade. A largura real veio do arquivo.</div>');
-  if(!$('#du-nome').value)$('#du-nome').value=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').toUpperCase()};
+  if(!$('#du-nome').value){let n=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').toUpperCase();
+    /* v113: nome do arquivo com a medida (ex.: SANTA CATARINA 34CM): a medida vai para a largura, o nome fica só o nome */
+    const m=n.match(/\s*(\d+(?:[.,]\d+)?)\s*CM\b/);if(m){if(!upImg||!upImg._larg)$('#du-larg').value=m[1].replace(',','.');n=n.replace(m[0],' ')}
+    $('#du-nome').value=n.replace(/\s+/g,' ').trim()}};
 let trocaArq=null;
 $('#de-arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#de-prev').innerHTML='<span class="aviso">Lendo o arquivo…</span>';
   try{trocaArq=await processarArquivo(f)}catch(err){$('#de-prev').innerHTML='<span class="aviso">Não consegui abrir este arquivo.</span>';return}
@@ -2407,7 +2420,7 @@ $('#dlg-up').addEventListener('close',async()=>{const {sel,car}=subindo||{};subi
   const nome=($('#du-nome').value||'ESTAMPA').toUpperCase(),w=+$('#du-larg').value||10,h=w*upImg.height/upImg.width,k='up:'+Date.now(),src=upImg.toDataURL('image/png');
   const u={k,nome,w,h,src,car:car?1:0,knock:upImg._knock?1:0};UPS.push(u);try{await guardarUpImg(u);guardarUPS()}catch(e){UPS.pop();toast('Arquivo grande demais para guardar neste aparelho');return}
   EST[k]={nome:u.nome,w,h,car:u.car,up:1,knock:u.knock};IMG['e-'+k]=upImg;
-  if($('#du-semcor').checked){INFO[k]={...(INFO[k]||{}),cor:'SEM COR'};gravar('estinfo',INFO)} /* v96: ilustração colorida entra sem aplicar cor */
+  INFO[k]={...(INFO[k]||{}),salva:1,tipo:'ESTAMPA',larg:String(w),...(car?{loc:'CARIMBO INTERNO'}:{}),...($('#du-semcor').checked?{cor:'SEM COR'}:{})};gravar('estinfo',INFO); /* v113: já nasce com tipo, largura e (carimbo) local preenchidos. v96: ilustração colorida entra sem aplicar cor */
   if(sel){garantirOpcao(sel,k);sel.querySelector(`option[value="${k}"]`).textContent=u.nome;sel.value=k;sel.dispatchEvent(new Event('change',{bubbles:true}))}
   atualizarTudo();if($('#t-estampas').classList.contains('on'))listarEst();abrirEst(k)});
 
