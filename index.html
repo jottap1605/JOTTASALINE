@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="102";</script>
+<script>var VERSAO="103";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -269,8 +269,8 @@ dialog::backdrop{background:#0006}
 .mk-art>summary b{font-size:15px;font-weight:600;display:block}.mk-art>summary small{display:block;font-size:12px;color:var(--mute)}
 .mk-corpo{padding:0 14px 14px}
 .mk-sec{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--mute);margin:14px 0 8px}
-.mk-sec-l{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}.mk-pad{font-weight:400;letter-spacing:0}
-.check.mk-usa{min-height:0;font-size:14px;font-weight:500;letter-spacing:0;gap:8px}.check.mk-usa input{width:20px;height:20px;flex:none}
+.mk-sec-l{display:flex;align-items:center;justify-content:flex-start;gap:8px 22px;flex-wrap:wrap;margin-top:18px}
+.check.mk-usa{min-height:0;font:inherit;letter-spacing:inherit;color:inherit;text-transform:uppercase;gap:8px;cursor:pointer}.check.mk-usa input{width:18px;height:18px;flex:none;margin:0}.check.mk-usa input:disabled{opacity:.6}
 .mk-mini{width:56px;height:64px;object-fit:contain;flex:none;background:#faf8f5;border-radius:8px}.mk-vazio{display:grid;place-items:center;font-size:9px;line-height:1.1;text-align:center;color:var(--mute)}
 #dlg-loc{max-width:min(960px,96vw)}#dlg-loc canvas,.loc-wrap{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#dl-rot{touch-action:pan-x;width:100%}.loc-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}.loc-wrap figure{margin:0;text-align:center;font-size:12px;color:var(--mute)}.loc-wrap canvas{touch-action:none;background:#faf8f5;border-radius:8px;display:block;margin:0 auto;cursor:grab;max-width:100%}
 .lin-wrap{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.lin-wrap figure{margin:0;text-align:center;font-size:12px;color:var(--mute)}.lin-wrap canvas{touch-action:none;background:#faf8f5;border-radius:8px;display:block;cursor:ns-resize}
@@ -293,6 +293,12 @@ header .acoes button{text-align:left;padding:8px 12px;border-radius:10px}
 body{padding-left:212px}
 .palco{top:16px}
 #b-est{scroll-margin-top:16px}
+/* v103: barra da peça fica parada no alto; o quadro do desenho ocupa o resto da altura da tela */
+#t-peca>.barra-peca{position:sticky;top:16px;z-index:5;box-shadow:0 -16px 0 var(--bg)}
+#t-peca .editor{grid-template-columns:400px minmax(0,1fr)}
+#t-peca .palco{top:calc(28px + var(--bp,65px));height:calc(100vh - 72px - var(--bp,65px));display:flex;flex-direction:column}
+#t-peca .vistas{flex:1 1 0;min-height:0;align-items:center}
+#t-peca .vistas canvas{margin:0 auto}
 }
 @media print{body{padding-left:0}}
 </style>
@@ -443,7 +449,7 @@ body{padding-left:212px}
     <button class="btn claro" id="b-nota">+ Nota de costura</button>
     <button class="btn claro" id="b-fx">+ Estampa</button>
   </div></div>
-  <p class="aviso naoimprime" style="margin:0 0 10px">Clique em qualquer texto para editar. Arraste o ponto da linha para onde ela deve apontar e a bolinha ✥ para mover um quadro. Para apagar uma nota, passe o mouse nela e clique no ×. Tamanho por grade: um por linha (ex.: PP/P: 20 CM). O que muda aqui não altera o desenho.</p>
+  <p class="aviso naoimprime" style="margin:0 0 10px">Clique em qualquer texto para editar. Arraste o ponto da linha para onde ela deve apontar e a bolinha ✥ para mover um quadro. Para apagar uma nota, passe o mouse nela e clique no ×. O que muda aqui não altera o desenho.</p>
   <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha" id="ficha"></div></div></div>
 </section>
 <!-- ================= MAPA ================= -->
@@ -849,7 +855,7 @@ function registrarUndo(c){undoBase(c);const U=UNDO[c];if(U.rest)return;let j;try
 function undoHook(k){if(k==='mapa')registrarUndo('mapa');else if(k==='medidas'||k==='x')registrarUndo('medidas')}
 function botaoUndo(){try{const b=document.getElementById('b-desfazer'),U=UNDO&&UNDO[ctxDe(telaAtual)];if(b)b.hidden=!(U&&U.pilha.length)}catch(e){}}
 function marcarDesfazer(){registrarUndo('peca')}
-function guardarP(){marcarDesfazer();gravar('atual',P);const i=pecas.findIndex(p=>p.id===P.id),c=JSON.parse(JSON.stringify(P));const salva=i>=0&&!pecas[i].rascunho;if(i>=0&&!salva){pecas[i]=c;gravar('pecas',pecas)}const t=document.getElementById('pc-nome');if(t)t.textContent=nomeAberto(P)+(salva?(JSON.stringify(pecas[i])===JSON.stringify(c)?' ✓':' — mudanças ainda não salvas'):' — ainda não salva')}
+function guardarP(){marcarDesfazer();gravar('atual',P);const i=pecas.findIndex(p=>p.id===P.id),c=JSON.parse(JSON.stringify(P));const salva=i>=0&&!pecas[i].rascunho;if(i>=0&&!salva){pecas[i]=c;gravar('pecas',pecas)}const t=document.getElementById('pc-nome');if(t)t.textContent=nomeAberto(P)}
 const hexDe0=(tipo,n)=>(cores[tipo].find(c=>c.n===n)||cores[tipo].find(c=>c.n.toUpperCase()===String(n).toUpperCase())||{h:'#cccccc'}).h;
 const hexDe=(tipo,n)=>n==='SEM COR'?(tipo==='ting'?'#ffffff':'#cccccc'):hexDe0(tipo,n);
 
@@ -946,8 +952,15 @@ function desenhar(p,lado,k=1){
 }
 /* travadas: cada desenho leva ~50 ms no computador (bem mais no tablet). Barrinhas e digitação pediam vários por segundo e
    enfileiravam. Agora junta tudo num desenho só por quadro de tela, sempre com a peça como está naquele momento. */
+/* v103: desenho do tamanho que cabe no quadro (largura e altura), sem sobrar espaço vazio embaixo */
+function caberPalco(){const v=document.querySelector('#t-peca .vistas');if(!v)return;const cs=['frente','costas'].map(l=>$('#cv-'+l));
+  const b=document.querySelector('#t-peca>.barra-peca');if(b&&b.offsetHeight)document.documentElement.style.setProperty('--bp',b.offsetHeight+'px');
+  if(innerWidth<1000||!v.clientHeight){cs.forEach(c=>{c.style.width='';c.style.height=''});return}
+  const cap=v.querySelector('figcaption'),H=v.clientHeight-(cap?cap.offsetHeight+2:20),W=(v.clientWidth-8)/2;
+  cs.forEach(c=>{if(!c.width)return;const a=c.height/c.width,w=Math.max(80,Math.min(W,H/a));c.style.width=w+'px';c.style.height=w*a+'px'})}
+if('ResizeObserver' in window)new ResizeObserver(()=>caberPalco()).observe(document.querySelector('#t-peca .vistas'));addEventListener('resize',caberPalco);
 function pintarEditor(){if(pintarEditor.r)return;pintarEditor.r=requestAnimationFrame(()=>{pintarEditor.r=0;
-  for(const l of['frente','costas']){const src=desenhar(P,l),cv=$('#cv-'+l),x=cv.getContext('2d');if(cv.width!==src.width||cv.height!==src.height){cv.width=src.width;cv.height=src.height}else x.clearRect(0,0,cv.width,cv.height);x.drawImage(src,0,0)}})
+  for(const l of['frente','costas']){const src=desenhar(P,l),cv=$('#cv-'+l),x=cv.getContext('2d');if(cv.width!==src.width||cv.height!==src.height){cv.width=src.width;cv.height=src.height;caberPalco()}else x.clearRect(0,0,cv.width,cv.height);x.drawImage(src,0,0)}})
 }
 
 // ---------- formulário ----------
@@ -986,7 +999,7 @@ function preencher(){
   if(!ART[P.artigo][painelSel==='co'?'co':'fr']&&(painelSel==='fr'||painelSel==='barra'||painelSel==='co'))painelSel=ART[P.artigo].fr?'fr':'co';
   if(painelSel[0]==='x'&&!(P.extras||[])[+painelSel.slice(1)])painelSel='fr';
   $('#f-car-dist').value=CAR.dist??2;$('#f-car-larg').value=CAR.larg||'';$('#f-car-larg').placeholder=P.carimbo&&EST[P.carimbo]?String(Math.round(EST[P.carimbo].w*10)/10).replace('.',','):'';syncFaixas();
-  tilesEst();mostrarPainel();$('#pc-nome').textContent=nomeAberto(P)+(pecas.some(q=>q.id===P.id&&!q.rascunho)?' ✓':' — ainda não salva');
+  tilesEst();mostrarPainel();$('#pc-nome').textContent=nomeAberto(P);
   $$('#f-grade input').forEach(i=>i.value=P.grade[i.dataset.g]||'');somar();
 }
 function somar(){
@@ -1840,8 +1853,8 @@ function abrirMk(d){const k=d.dataset.k,c=d.querySelector('.mk-corpo');if(!c)ret
   const fotos=foto('frente')+foto('costas');
   c.innerHTML=`<div class="mk-sec">FOTOS</div><div class="mk-fotos">${fotos||'<span class="aviso">Sem foto ainda</span>'}</div>
     <div class="botoes" style="margin-top:8px"><button type="button" class="btn claro" data-art="${esc(k)}">Trocar foto ou nome</button>${fotos?`<button type="button" class="btn claro" data-loc="${esc(k)}">Ajustar onde ficam as estampas</button>`:''}</div>
-    <div class="mk-sec mk-sec-l"><span>NOTAS DE COSTURA <span class="mk-pad">${k==='camiseta-unissex'?'(estas são as notas padrão)':'(padrão: as da CAMISETA UNISSEX)'}</span></span>${k!=='camiseta-unissex'?`<label class="check mk-usa"><input type="checkbox" data-mkcpad="${esc(k)}"${costPad?' checked':''}> Usar notas de costura padrão</label>`:''}</div>${notasMk(k,a.costura||'',costPad)}
-    ${dif?`<div class="mk-sec">MEDIDAS DE CADA ESTAMPA</div><p class="aviso" style="margin:0 0 6px">${Object.values(medDe(k).locs||{}).some(v=>v)?'Escreva onde fica cada estampa: o texto vai igual para a ficha técnica.':'Ainda em branco: preencha quando tiver as medidas deste produto.'}</p><div data-mkmedc="${esc(k)}">${mdCorpo(k)}</div>`:`<div class="mk-sec mk-sec-l"><span>MEDIDAS DE CADA ESTAMPA <span class="mk-pad">(padrão)</span></span><label class="check mk-usa"><input type="checkbox" data-mkusa="${esc(k)}"${comMed?' checked':''}> Usar medidas padrão de estampa</label></div>
+    <div class="mk-sec mk-sec-l"><span>NOTAS DE COSTURA (PADRÃO DA CAMISETA UNISSEX)</span><label class="check mk-usa"${k==='camiseta-unissex'?' title="As notas deste artigo são o padrão"':''}><input type="checkbox" data-mkcpad="${esc(k)}"${costPad||k==='camiseta-unissex'?' checked':''}${k==='camiseta-unissex'?' disabled':''}> Usar notas de costura padrão</label></div>${notasMk(k,a.costura||'',costPad)}
+    ${dif?`<div class="mk-sec">MEDIDAS DE CADA ESTAMPA</div><p class="aviso" style="margin:0 0 6px">${Object.values(medDe(k).locs||{}).some(v=>v)?'Escreva onde fica cada estampa: o texto vai igual para a ficha técnica.':'Ainda em branco: preencha quando tiver as medidas deste produto.'}</p><div data-mkmedc="${esc(k)}">${mdCorpo(k)}</div>`:`<div class="mk-sec mk-sec-l"><span>MEDIDAS DE CADA ESTAMPA</span><label class="check mk-usa"><input type="checkbox" data-mkusa="${esc(k)}"${comMed?' checked':''}> Usar medidas padrão de estampa</label></div>
     <div data-mkmedw="${esc(k)}"${comMed?'':' hidden'}><div data-mkmedc="${esc(k)}">${comMed?mdCorpo(k):''}</div></div>`}`}
 $('#mk-lista').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.mk-art')&&d.open)abrirMk(d)},true);
 $('#mk-busca').addEventListener('input',listarMockups);
