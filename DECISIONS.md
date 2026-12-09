@@ -4,6 +4,7 @@ Tudo aqui foi aprovado pelo João Pedro. **Nenhuma mudança pode desfazer uma de
 Antes de mexer no site: ler esta lista. Depois de ele aprovar algo visível: acrescentar a linha no topo, no mesmo commit.
 Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do projeto).
 
+- 2026-12-09 (v111): na ficha, frente e costas na mesma escala (costas nunca menores) e o cabide sempre inteiro. Arquivo da Peça só com Salvar e Pôr no mapa (sem Nova peça e Duplicar).
 - 2026-12-09 (v110): ficha de TODOS os infantis no formato da camiseta infantil, com as medidas do próprio artigo: "2 / 4 / 6 (ARTE 16CM): 4CM", TAMANHO vazio, "(ARTE ??CM)" sem arte; igual em Biblioteca > Mockups. TAMANHO das estampas (sereia inclusive, em todos os modelos) segue a largura cadastrada em Estampas; número antigo guardado na peça não passa por cima.
 - 2026-12-09 (v109): vestido infantil, tamanho da arte frontal: 2 / 4 / 6: ARTE 16 CM; 8 / 10 / 12 / 14: ARTE 21 CM (dado por ele). Saiu o botão "Voltar ao que está na ficha de localização" das medidas.
 - 2026-12-09 (v108): peça com INFANTIL no nome é sempre infantil, mesmo que tenha as posições padrão de um artigo adulto. Vestido infantil: frontal 2 / 4 / 6: 4 cm e 8 / 10 / 12 / 14: 5,5 cm. Infantil sem medida de arte por tamanho: TAMANHO fica vazio.
