@@ -1,6 +1,6 @@
-"""Teste da Biblioteca da equipe (v115): duas contas (dono e colega) na mesma nuvem de mentira.
+"""Teste da Biblioteca da equipe (v117): duas contas (dono e colega) na mesma nuvem de mentira.
 Uso (na pasta do site): python3 testes/equipe.py [pasta para prints]
-Começa com dados do jeito antigo (v114: cada um na sua conta) e confere que, na v115, tudo vai para a equipe,
+Começa com dados do jeito antigo (v114: cada um na sua conta) e confere que, na v117, tudo vai para a equipe,
 que a colega vê o que o dono fez (e o contrário), que a Biblioteca se atualiza e quem pode apagar."""
 import asyncio,json,os,sys,threading,http.server,functools
 from playwright.async_api import async_playwright
@@ -78,12 +78,12 @@ async def main():
     await pg2.evaluate(NOVA.replace('X','REF-COLEGA-1'));await pg2.wait_for_timeout(1500);await pg2.evaluate("NUVEM.esvaziar()");await c2.close()
     # 2) v115: o dono entra
     c,pg=await abrir(b,DONO)
-    ok(await pg.evaluate(REFS)==['REF-DONO-1','REF-DONO-2'],'v115 dono: vê as peças dele')
+    ok(await pg.evaluate(REFS)==['REF-DONO-1','REF-DONO-2'],'v117 dono: vê as peças dele')
     ok('prasc' not in (get('p/pecas') or {}),'rascunho do dono não foi para a equipe')
     ok(await pg.evaluate("__t().pecas.some(p=>p.id==='prasc')"),'dono continua com o rascunho dele')
     # 3) a colega entra
     c2,pg2=await abrir(b,COLEGA)
-    r=await pg2.evaluate(REFS);print(r,list((get('p/pecas') or {}).keys()),list((get('u/colega/i/pecas') or {}).keys()));ok(r==['REF-COLEGA-1','REF-DONO-1','REF-DONO-2'],'v115 colega: vê as peças do dono')
+    r=await pg2.evaluate(REFS);print(r,list((get('p/pecas') or {}).keys()),list((get('u/colega/i/pecas') or {}).keys()));ok(r==['REF-COLEGA-1','REF-DONO-1','REF-DONO-2'],'v117 colega: vê as peças do dono')
     ok(not await pg2.evaluate("__t().pecas.some(p=>p.id==='prasc')"),'colega não vê o rascunho do dono')
     ok(await pg2.evaluate(f"(__t().MEDX[{json.dumps(medid)}]||{{}}).teste")=='DONO-EDITOU','colega vê a medida que o dono mudou')
     ok([f['ref'] for f in await pg2.evaluate("__t().IDB.todos('fichas')")]==['REF-DONO-1'],'colega vê a ficha do dono')
@@ -121,7 +121,7 @@ async def main():
     n=len(pg.msgs);await pg.evaluate(f"()=>{{const t=__t();t.MEDX[{json.dumps(medid)}].teste='EDITADO-NA-V115';t.gravar('medidas',t.MEDX)}}");await pg.wait_for_timeout(1500);await pg.evaluate("NUVEM.esvaziar()")
     ok(len(pg.msgs)==n,'mudar um padrão não pergunta mais "vale só na sua conta"')
     await pg2.wait_for_timeout(2000);await pg2.evaluate("ir('mockups')");await pg2.wait_for_function("window.__t&&document.getElementById('nuvem-tela').style.display==='none'&&!NUVEM.novidade",timeout=60000);await pg2.wait_for_timeout(2000)
-    ok(await pg2.evaluate(f"__t().MEDX[{json.dumps(medid)}].teste")=='EDITADO-NA-V115','colega vê a mudança de medida feita na v115')
+    ok(await pg2.evaluate(f"__t().MEDX[{json.dumps(medid)}].teste")=='EDITADO-NA-V115','colega vê a mudança de medida feita na v117')
     await b.close()
   print('ERROS:',erros);print('FALHAS:',falhas)
 asyncio.run(main())
