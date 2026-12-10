@@ -3036,7 +3036,8 @@ async function subirChave(k){
   if(Object.keys(up).length){if(Object.keys(up).some(x=>x.startsWith('p/')))up['p/_rev/t']=revNova();await db.ref().update(up)}
   if(ITENS[k])lsSet('al__b_'+k,raw===null?'null':raw)}
 /* marca de "a Biblioteca mudou": os outros computadores comparam com a que viram ao abrir */
-function revNova(){const r=JSON.stringify({t:Date.now(),u:N.uid});N.rev=r;return r}
+function dev(){let d=lsGet('al__dev');if(!d){d=Math.random().toString(36).slice(2,10);lsSet('al__dev',d)}return d} /* este computador */
+function revNova(){const r=JSON.stringify({t:Date.now(),u:dev()});N.rev=r;return r}
 N.subir=function(){N.fila=N.fila.then(async()=>{if(!N.on||!navigator.onLine)return;const s=sujo();if(!s.size)return;
   for(const k of[...s]){try{await subirChave(k);const s2=sujo();s2.delete(k);lsSet('al__sujo',JSON.stringify([...s2]))}catch(e){console.error('subir',k,e);window.avisoErro&&avisoErro('Não consegui mandar para a nuvem agora. Está guardado neste aparelho e eu tento de novo.')}}}).catch(e=>console.error(e));return N.fila};
 
@@ -3097,10 +3098,11 @@ async function puxar(){
   const u='u/'+N.uid;
   await juntarEquipe();
   msg('Trazendo a Biblioteca…');
-  const P={};const [ls,ii]=await comTempo(Promise.all([val(db.ref(u+'/ls')),val(db.ref(u+'/i')),...PCH.map(async k=>{P[k]=await val(db.ref('p/'+k))})]),temLocal()?15000:40000);
+  const P={};const [ls,ii]=await comTempo(Promise.all([val(db.ref(u+'/ls')),val(db.ref(u+'/i')),...PCH.map(async k=>{P[k]=await val(db.ref('p/'+k))})]),temLocal()?30000:60000);
+  if(N.semNuvem)throw new Error('tarde'); /* chegou depois do tempo: o site já abriu com a cópia deste computador; não mexe mais */
   const S={ls,i:ii};
   N.rev=(P._rev||{}).t||'';N.autor={};for(const k in(P._autor||{})){N.autor[k]={};for(const e in P._autor[k])N.autor[k][dec(e)]=P._autor[k][e]}
-  const pendente=sujo();
+  const pendente=sujo();N.faltou=pendente.size>0||idbSujo().length>0;
   /* Biblioteca da equipe (+ peças ainda não salvas desta pessoa) */
   for(const k of COMP){const m={},pk=P[k]||{};N.pad[k]=new Set();N.padVal[k]={};
     for(const e in pk){if(lapide(pk[e]))continue;const id=dec(e);m[id]=pk[e];N.pad[k].add(id);N.padVal[k][id]=pk[e]}
@@ -3126,22 +3128,46 @@ async function puxar(){
   for(const id of faltam){msg('Trazendo fichas… '+(++n)+' de '+faltam.length);barra(n/faltam.length);
     try{const h=await val(db.ref(`p/fh/${enc(id)}`));const meta=J(fi[id])||{};await idbOp(d,'fichas','readwrite',s=>s.put({...meta,id,html:h&&h!=='-'?h:''}));vistas[id]=fi[id]}catch(e){console.error('ficha',id,e)}}
   lsSet('al__fiv',JSON.stringify(vistas));
+  if(N.semNuvem){d.close();return}
   for(const id of locais)if(!fi[id]&&!pendIdb.has('fichas|'+id))await idbOp(d,'fichas','readwrite',s=>s.delete(id));
   for(const id in ma){const v=J(ma[id]);if(v&&!pendIdb.has('mapas|'+id))await idbOp(d,'mapas','readwrite',s=>s.put(v))}
   const mloc=await idbOp(d,'mapas','readonly',s=>s.getAllKeys());for(const id of mloc)if(!ma[id]&&!pendIdb.has('mapas|'+id))await idbOp(d,'mapas','readwrite',s=>s.delete(id));
   d.close()}
 
+/* ---------- indicador no menu: a Biblioteca deste computador está em dia? ---------- */
+const hora=t=>{const d=new Date(+t);return (d.toDateString()===new Date().toDateString()?'':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' ')+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
+function estado(){let el=document.getElementById('nv-sync');const r=document.querySelector('.rodape-menu');if(!r)return;
+  if(!el){el=document.createElement('button');el.type='button';el.id='nv-sync';r.insertBefore(el,r.firstChild);el.onclick=()=>recarregar(location.hash.slice(1));
+    const c=document.createElement('style');c.textContent='#nv-sync{font-size:12.5px!important;line-height:1.3}#nv-sync i{width:9px;height:9px;border-radius:50%;flex:none;margin:0 5px}';document.head.appendChild(c)}
+  const pend=sujo().size+idbSujo().length,puxou=lsGet('al__puxou');let cor,t;
+  if(N.semNuvem){cor='#e0574f';t='Sem conexão com a nuvem · cópia deste computador'+(puxou?' de '+hora(puxou):'')+' · clique para tentar'}
+  else if(N.novidade){cor='#e3a33b';t='Biblioteca com novidades · clique para atualizar'}
+  else if(pend){cor='#e3a33b';t=navigator.onLine?'Enviando para a nuvem…':'Sem internet · guardado neste computador'}
+  else{cor='#5fb878';t='Biblioteca em dia'+(puxou?' · atualizada às '+hora(puxou):'')}
+  const h='<i style="background:'+cor+'"></i><span>'+t+'</span>';if(el.innerHTML!==h)el.innerHTML=h;el.title='Versão '+(window.VERSAO||'')+' · clique para buscar de novo na nuvem'}
+N.estado=estado;
+
 /* ---------- a Biblioteca mudou em outro computador ---------- */
 const BIB=['salvas','fichas','mapas','mockups','estampas','cores','medidas'];
 async function recarregar(t){avisar('Atualizando a Biblioteca…');try{await comTempo(N.esvaziar(),8000)}catch(e){}
   if(t)history.replaceState(null,'','#'+t);location.reload()}
-function novidade(r){if(!r||r===N.rev)return;const x=J(r)||{};if(x.u===N.uid)return;N.rev=r;N.novidade=true;
+function novidade(r){if(!r||r===N.rev)return;const x=J(r)||{};if(x.u===dev())return;N.rev=r;N.novidade=true;estado();
   if(document.visibilityState==='hidden')return; /* recarrega quando voltar para a aba */
+  /* já está na Biblioteca e não está escrevendo nada: atualiza na hora */
+  const a=document.activeElement,escrevendo=a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)),janela=document.querySelector('dialog[open]');
+  if(BIB.includes(location.hash.slice(1))&&!escrevendo&&!janela){recarregar(location.hash.slice(1));return}
   aviso.onclick=()=>recarregar(location.hash.slice(1));aviso.style.cursor='pointer';
   avisar('A Biblioteca foi atualizada · clique para ver')}
 function vigiar(){
   try{db.ref('p/_rev/t').on('value',s=>novidade(s.val()))}catch(e){}
-  setInterval(()=>{if(navigator.onLine&&!N.novidade)db.ref('p/_rev/t').once('value').then(s=>novidade(s.val())).catch(()=>{})},60000);
+  /* a cada 30 s: confere se a Biblioteca mudou; se abriu sem a nuvem e ela voltou, atualiza */
+  setInterval(()=>{if(!navigator.onLine||N.novidade)return;comTempo(db.ref('p/_rev/t').once('value'),20000).then(s=>{
+    if(N.semNuvem){N.novidade=true;N.rev=s.val()||N.rev;estado();if(BIB.includes(location.hash.slice(1))||document.visibilityState==='hidden')recarregar(location.hash.slice(1));return}
+    novidade(s.val());if(!N.novidade){lsSet('al__puxou',String(Date.now()));estado()}}).catch(()=>{})
+    /* ao abrir, o que estava esperando para subir não foi trocado pela nuvem: depois que subir, busca de novo */
+    if(N.faltou&&!sujo().size&&!idbSujo().length){N.faltou=false;N.novidade=true;estado()}},30000);
+  window.addEventListener('online',()=>{if(N.semNuvem){N.novidade=true;estado()}});
+  setInterval(estado,5000);estado();
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&N.novidade)recarregar(location.hash.slice(1))});
   N.antesDeIr=(t,voltando)=>{if(N.novidade&&BIB.includes(t)&&!voltando){recarregar(t);return true}return false}}
 
@@ -3175,8 +3201,9 @@ async function entrou(user){
   if(lsGet('al__dono')&&lsGet('al__dono')!==N.uid){ /* outra pessoa neste aparelho: limpa o que era da anterior */
     for(const k of Object.keys(localStorage))if(k.startsWith(PFX))remOrig.call(localStorage,k);try{indexedDB.deleteDatabase('jottas-aline')}catch(e){}}
   lsSet('al__dono',N.uid);N.on=true;
-  if(!navigator.onLine&&temLocal()){avisar('Sem internet: abrindo o que está neste aparelho',5000);abrirSite();return}
-  try{await puxar()}catch(e){console.error(e);if(!lsGet('al__b_artx')&&!lsGet(PFX+'atual')){msg('Não consegui falar com a nuvem. Confira a internet e tente de novo.');mostra('nv-sair');return}avisar('Sem internet: abrindo o que está neste aparelho',5000)}
+  if(!navigator.onLine&&temLocal()){N.semNuvem=true;abrirSite();return}
+  try{await comTempo(puxar(),temLocal()?90000:600000)}catch(e){console.error(e);N.semNuvem=true;if(!lsGet('al__b_artx')&&!lsGet(PFX+'atual')){msg('Não consegui falar com a nuvem. Confira a internet e tente de novo.');mostra('nv-sair');return}N.semNuvem=true}
+  if(!N.semNuvem)lsSet('al__puxou',String(Date.now()));
   if(!lsGet('al__levou')&&temDadosAntigos()){ /* pergunta em cada aparelho que tem o site antigo */
     msg('Este computador tem peças, fichas, estampas e mockups da versão antiga. Levar tudo para a sua conta? Nada é apagado daqui.');mostra('nv-levar','nv-pular');
     $n('nv-levar').onclick=async()=>{mostra('nv-barra');msg('Juntando os dados…');N.levarDepois=await lerAntigos();abrirSite()};

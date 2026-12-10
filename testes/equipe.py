@@ -113,10 +113,11 @@ async def main():
     await pg2.evaluate("__t().IDB.del('fichas','fREF1')");await pg2.wait_for_timeout(500)
     ok(len(await pg2.evaluate("__t().IDB.todos('fichas')"))==1,'colega não consegue apagar a ficha do dono')
     # 8) o dono apaga a peça da colega? (já apagada) -> dono apaga REF-DONO-2 e a colega deixa de ver
+    await pg.wait_for_timeout(2000);await pg.wait_for_function("window.__t&&window.NUVEM&&!NUVEM.iniciando&&document.getElementById('nuvem-tela').style.display==='none'",timeout=90000)  # o dono pode ter recarregado sozinho (estava na Biblioteca)
     pd=await pg.evaluate("__t().pecas.find(p=>p.ref==='REF-DONO-2').id")
     await pg.evaluate(f"()=>{{const t=__t();t.pecas.splice(t.pecas.findIndex(p=>p.id==='{pd}'),1);t.gravar('pecas',t.pecas)}}");await pg.wait_for_timeout(1500);await pg.evaluate("NUVEM.esvaziar()")
     await pg2.wait_for_timeout(2000);await pg2.evaluate("ir('salvas')");await pg2.wait_for_function("window.__t&&document.getElementById('nuvem-tela').style.display==='none'&&!NUVEM.novidade",timeout=60000);await pg2.wait_for_timeout(2000)
-    ok('REF-DONO-2' not in await pg2.evaluate(REFS),'o dono apaga e some para a colega')
+    r=await pg2.evaluate(REFS);ok('REF-DONO-2' not in r,'o dono apaga e some para a colega')
     OUT and await pg2.screenshot(path=OUT+'/3-colega-depois.png')
     n=len(pg.msgs);await pg.evaluate(f"()=>{{const t=__t();t.MEDX[{json.dumps(medid)}].teste='EDITADO-NA-V115';t.gravar('medidas',t.MEDX)}}");await pg.wait_for_timeout(1500);await pg.evaluate("NUVEM.esvaziar()")
     ok(len(pg.msgs)==n,'mudar um padrão não pergunta mais "vale só na sua conta"')
