@@ -333,6 +333,13 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 .mk-i span{display:flex;flex-direction:column;min-width:0;font-size:12px;line-height:1.25}.mk-i b{font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.mk-i small{color:var(--mute,#777)}
 @media (max-width:999px){.fc-corpo{grid-template-columns:1fr}.fc-mk{position:static;max-height:260px}}
 @media print{.fc-corpo{display:block!important}}
+.fc-corpo.mp{grid-template-columns:250px minmax(0,1fr)}
+.mp-l{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute,#777)}.mp-l input,.mp-l select{font-size:16px}
+.mp-c{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:8px;font-size:13px;text-align:left;color:var(--ink,#111)}.mk-i.on span{padding-right:22px}.mp-c input{width:20px;height:20px;flex:none}.mp-amb{margin:-2px 0 6px 8px}
+.mp-est summary{cursor:pointer;font-size:13px;padding:4px 0}.mp-est #m-estbox{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.mk-i{position:relative}.mk-n{position:absolute;right:6px;top:6px;font-style:normal;font-size:11px;font-weight:700;background:var(--ink,#111);color:#fff;border-radius:10px;min-width:20px;height:20px;display:grid;place-items:center}
+.mk-todos{float:right;font:inherit;font-size:11px;text-transform:none;letter-spacing:0;border:1px solid #d6d0c6;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer}
+#mapa .mfig{cursor:default}#mapa .mfig .rm{opacity:0;transition:opacity .15s}#mapa .mfig:hover .rm{opacity:1}
 /* v103: barra da peça fica parada no alto; o quadro do desenho ocupa o resto da altura da tela */
 #t-peca>.barra-peca{position:sticky;top:16px;z-index:5;box-shadow:0 -16px 0 var(--bg)}
 #t-peca .editor{grid-template-columns:400px minmax(0,1fr)}
@@ -485,27 +492,18 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 </section>
 <!-- ================= MAPA ================= -->
 <section class="tela" id="t-mapa">
- <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn claro arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-pdf-mapa">Salvar<small>Ctrl+S</small></button><button type="button" id="b-imp-mapa">Imprimir<small>Ctrl+P</small></button></div></div><div class="ferrs"><button type="button" class="btn claro arq-b" id="b-todas-mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><path d="M17 13.5v7M13.5 17h7"/></svg><span>Pôr todas as peças</span></button><button type="button" class="btn claro arq-b" id="b-arrumar-mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 11-11"/><path d="m13.5 7.5 3 3"/><path d="M17 3v3M15.5 4.5h3M20 9v3M18.5 10.5h3M8 3v2M7 4h2"/></svg><span>Arrumar sozinho</span></button><button type="button" class="btn claro arq-b" id="b-limpa-mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l1 14h9l1-14"/><path d="M10 10.5v6.5M14 10.5v6.5"/></svg><span>Esvaziar mapa</span></button></div><b class="bp-nome" id="mp-nome">—</b><div class="botoes"></div></div>
-  <div class="bloco naoimprime" style="margin-bottom:12px">
-    <div class="linha">
-      <label>Nome do mapa<input type="text" id="m-nome" placeholder="EX.: MAPA TRIBOS"></label>
-      <label>Mostrar<select id="m-lado"><option value="frente">Só a frente de todas</option><option value="costas">Só as costas de todas</option><option value="ambos">Frente e costas de todas</option><option value="um">Frente e costas de um por modelo (os outros só a frente)</option><option value="escolher">Eu escolho quais mostram frente e costas (as outras só a frente)</option></select></label>
-    </div>
-    <label style="margin-top:10px;flex-direction:row;align-items:center;gap:8px;display:flex"><input type="checkbox" id="m-legenda" style="width:22px;height:22px;flex:none"> Mostrar nome e cor embaixo de cada peça (uso interno)</label>
-    <h4 class="sub">Estampas e carimbos no mapa</h4>
-    <p class="aviso" style="margin:0 0 6px">Escolha uma estampa ou um carimbo para pôr no mapa.</p>
-    <div class="linha" id="m-estbox">
-      <label>Estampa<select id="m-est" class="selest"></select></label>
-      <label>Carimbo<select id="m-car" class="selcar"></select></label>
-      <label>Cor<select id="m-est-cor" class="selpant"></select></label>
-    </div>
-    <div class="mlista" id="m-est-lista"></div>
-    <h4 class="sub">Peças do mapa</h4>
-    <p class="aviso" style="margin:0">“+ Pôr” inclui a peça. As setas mudam a ordem e × tira.</p>
-    <div class="mlista" id="m-lista"></div>
-    <p class="aviso">No mapa, arraste para mover e puxe ↘ para mudar o tamanho. “Arrumar sozinho” organiza tudo em grade.</p>
-  </div>
-  <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha mapa" id="mapa"></div></div></div>
+ <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn claro arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-pdf-mapa">Salvar<small>Ctrl+S</small></button><button type="button" id="b-imp-mapa">Imprimir<small>Ctrl+P</small></button></div></div><div class="ferrs"><button type="button" class="btn claro arq-b" id="b-limpa-mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l1 14h9l1-14"/><path d="M10 10.5v6.5M14 10.5v6.5"/></svg><span>Esvaziar mapa</span></button></div><b class="bp-nome" id="mp-nome">—</b><div class="botoes"></div></div>
+  <div class="fc-corpo mp"><aside class="fc-mk naoimprime">
+    <label class="mp-l">Nome do mapa<input type="text" id="m-nome" placeholder="EX.: MAPA TRIBOS"></label>
+    <label class="mp-l">Mostrar<select id="m-lado"><option value="frente">Só a frente</option><option value="costas">Só as costas</option><option value="ambos">Frente e costas</option><option value="um">Frente e costas de um por modelo</option><option value="escolher">Eu escolho quais mostram frente e costas</option></select></label>
+    <label class="mp-c"><input type="checkbox" id="m-legenda"> Nome e cor embaixo de cada peça</label>
+    <details class="mp-est"><summary>Estampas e carimbos soltos</summary>
+      <div id="m-estbox"><label class="mp-l">Estampa<select id="m-est" class="selest"></select></label><label class="mp-l">Carimbo<select id="m-car" class="selcar"></select></label><label class="mp-l">Cor<select id="m-est-cor" class="selpant"></select></label></div>
+      <div class="mlista" id="m-est-lista"></div></details>
+    <b>Mockups</b><input type="search" id="m-busca" placeholder="Procurar">
+    <div id="m-lista"></div>
+  </aside>
+  <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha mapa" id="mapa"></div></div></div></div>
 </section>
 <!-- ================= SALVAS ================= -->
 <section class="tela" id="t-salvas"><div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Procurar peça<input type="search" id="s-busca" placeholder="REFERÊNCIA, NOME, CLIENTE, PEDIDO, COR…"></label><label>Ordenar<select id="s-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigas</option><option value="art">Artigo (A–Z)</option></select></label></div></div><div id="lista-salvas"></div></section>
@@ -1294,31 +1292,23 @@ function ladosMapa(itens){const modo=mapa.lado||'frente',vistos=new Set(),r=new 
 const cacheMapaFig=new Map();
 function figMapa(p,l){const k=l+'|'+(window.verDesenho||0)+'|'+JSON.stringify(p);let u=cacheMapaFig.get(k);
   if(!u){const b=IMG[`${p.artigo}-${l}-peca`];u=desenhar(p,l,b&&b.width>1400?1400/b.width:1).toDataURL('image/png');if(cacheMapaFig.size>200)cacheMapaFig.clear();cacheMapaFig.set(k,u)}return u}
+/* v116: MAPA EM GRADE AUTOMÁTICA (pedido dele: o mapa antigo, de arrastar e puxar, ficava torto e dava trabalho).
+   Peças (e estampas soltas) entram numa grade alinhada, todas do mesmo tamanho, na ordem em que ele clicou na lista de Mockups.
+   O número de colunas é o que deixa cada peça maior na folha. Não tem arrastar nem "arrumar": está sempre arrumado. */
 function mapaHTML(){
-  const itens=mapa.itens.map(id=>pecas.find(p=>p.id===id)).filter(Boolean);mapa.pos=mapa.pos||{};
-  const LM=ladosMapa(itens),vis=[];for(const p of itens){for(const l of LM.get(p.id))if(IMG[`${p.artigo}-${l}-peca`])vis.push({p,l,k:p.id+'|'+l})}
-  const n=Math.max(1,vis.length),cols=n<=4?n:n<=8?4:n<=12?6:Math.ceil(Math.sqrt(n*1.6)),rows=Math.ceil(n/cols);
-  const X0=22,Y0=62,W=1123-44,H=794-62-22,g=10,cw=(W-g*(cols-1))/cols,ch=(H-g*(rows-1))/rows;
-  const figs=vis.map((v,i)=>{let q=mapa.pos[v.k];if(!q){q={x:X0+(i%cols)*(cw+g),y:Y0+Math.floor(i/cols)*(ch+g),w:cw,h:ch}}
-    const st=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;
-    if(v.k==='texto')return `<div class="mfig mtexto" data-k="texto" style="${st}">${esc(mapa.texto)}<span class="alca naoimprime">↘</span></div>`;
-    return `<figure class="mfig" data-k="${esc(v.k)}" style="${st}"><img src="${figMapa(v.p,v.l)}" alt="">${mapa.legenda?`<figcaption>${esc(v.p.nome||'')} ${esc(String(v.p.ting||'').split('/')[0])}</figcaption>`:''}<span class="alca naoimprime">↘</span></figure>`});
-  /* estampas e carimbos soltos no mapa */
-  (mapa.est||[]).forEach((e,i)=>{const k='e:'+e.id,q=mapa.pos[k]||{x:60+(i%6)*40,y:90+(i%6)*40,w:220,h:160},u=estMapaURL(e.chave,e.cor);if(!u)return;
-    figs.push(`<figure class="mfig mest" data-k="${esc(k)}" style="left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px"><img src="${u}" alt=""><button type="button" class="rm naoimprime" data-rm="${esc(e.id)}" aria-label="Tirar">×</button><span class="alca naoimprime">↘</span></figure>`)});
-  return `<div class="tit">SANTACOSTA<br><b>MAPA ${esc(mapa.nome.toUpperCase())}</b></div>${figs.join('')||'<p style="position:absolute;left:22px;top:70px;color:#888">Nenhuma peça no mapa ainda. Use “+ Pôr” na lista acima.</p>'}`;
+  const itens=mapa.itens.map(id=>pecas.find(p=>p.id===id)).filter(Boolean);
+  const LM=ladosMapa(itens),cel=[];for(const p of itens){for(const l of LM.get(p.id))if(IMG[`${p.artigo}-${l}-peca`])cel.push({p,l,k:p.id+'|'+l})}
+  (mapa.est||[]).forEach(e=>{const u=estMapaURL(e.chave,e.cor);if(u)cel.push({e,u,k:'e:'+e.id})});
+  const n=cel.length,X0=22,Y0=64,W=1123-44,H=794-Y0-18,g=14,cap=mapa.legenda?28:0,AR=.78;
+  let best={c:1,s:0};for(let c=1;c<=Math.max(1,n);c++){const r=Math.ceil(Math.max(1,n)/c),cw=(W-g*(c-1))/c,ch=(H-g*(r-1))/r-cap,sz=Math.min(cw,ch*AR);if(sz>best.s)best={c,s:sz}}
+  const cols=best.c,rows=Math.ceil(Math.max(1,n)/cols),cw=best.s,ch=best.s/AR+cap,gw=cols*cw+(cols-1)*g,gh=rows*ch+(rows-1)*g,x0=X0+(W-gw)/2,y0=Y0+(H-gh)/2;
+  const figs=cel.map((v,i)=>{const r=Math.floor(i/cols),nr=Math.min(cols,n-r*cols),xr=x0+(gw-(nr*cw+(nr-1)*g))/2; /* última linha centralizada */
+    const st=`left:${xr+(i%cols)*(cw+g)}px;top:${y0+r*(ch+g)}px;width:${cw}px;height:${ch}px`;
+    if(v.e)return `<figure class="mfig mest" data-k="${esc(v.k)}" style="${st}"><img src="${v.u}" alt=""><button type="button" class="rm naoimprime" data-rm="${esc(v.e.id)}" aria-label="Tirar">×</button></figure>`;
+    return `<figure class="mfig" data-k="${esc(v.k)}" style="${st}"><img src="${figMapa(v.p,v.l)}" alt="">${mapa.legenda?`<figcaption>${esc(v.p.nome||v.p.ref||'')}<br>${esc(String(v.p.ting||'').split('/')[0])}</figcaption>`:''}<button type="button" class="rm naoimprime" data-mout="${esc(v.p.id)}" aria-label="Tirar do mapa">×</button></figure>`});
+  return `<div class="tit">SANTACOSTA<br><b>MAPA ${esc(String(mapa.nome||'').toUpperCase())}</b></div>${figs.join('')||'<p style="position:absolute;left:22px;top:70px;color:#888">Clique nos mockups da lista ao lado para pôr no mapa.</p>'}`;
 }
-{let arr=null;
- $('#mapa').addEventListener('pointerdown',e=>{const f=e.target.closest('.mfig');if(!f||e.target.closest('.rm'))return;e.preventDefault();
-   const s=$('#mapa').getBoundingClientRect().width/1123;
-   arr={f,s,x:e.clientX,y:e.clientY,l:f.offsetLeft,t:f.offsetTop,w:f.offsetWidth,h:f.offsetHeight,res:!!e.target.closest('.alca')};
-   f.classList.add('arrastando');f.setPointerCapture(e.pointerId)});
- $('#mapa').addEventListener('pointermove',e=>{if(!arr)return;const dx=(e.clientX-arr.x)/arr.s,dy=(e.clientY-arr.y)/arr.s,f=arr.f;
-   if(arr.res){const k=Math.max(.25,(arr.w+dx)/arr.w);f.style.width=arr.w*k+'px';f.style.height=arr.h*k+'px'}
-   else{f.style.left=Math.max(0,Math.min(1123-arr.w,arr.l+dx))+'px';f.style.top=Math.max(0,Math.min(794-arr.h,arr.t+dy))+'px'}});
- const fim=()=>{if(!arr)return;const f=arr.f;f.classList.remove('arrastando');mapa.pos=mapa.pos||{};
-   mapa.pos[f.dataset.k]={x:f.offsetLeft,y:f.offsetTop,w:f.offsetWidth,h:f.offsetHeight};arr=null;gravar('mapa',mapa)};
- $('#mapa').addEventListener('pointerup',fim);$('#mapa').addEventListener('pointercancel',fim);}
+$('#mapa').addEventListener('click',e=>{const b=e.target.closest('[data-mout]');if(!b)return;mapa.itens=mapa.itens.filter(i=>i!==b.dataset.mout);gravar('mapa',mapa);atualizarMapa()});
 
 // ---------- ficha em PNG (desenha a ficha num canvas, funciona no iPad) ----------
 /* v94: a imagem entra no PNG como aparece na tela. Antes ela era esticada até encher a caixa inteira; no mapa a caixa
@@ -1653,21 +1643,28 @@ $('#t-mapa').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.mamb!=null){mapa.ambos=mapa.ambos||{};if(t.checked)mapa.ambos[t.dataset.mamb]=1;else delete mapa.ambos[t.dataset.mamb];gravar('mapa',mapa);atualizarMapa()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||!b.closest('#t-mapa'))return;const id=b.dataset.rm;mapa.est=(mapa.est||[]).filter(x=>x.id!==id);if(mapa.pos)delete mapa.pos['e:'+id];gravar('mapa',mapa);atualizarMapa()});
 $('#b-limpa-mapa').onclick=()=>{if(!mapa.itens.length)return;mapa.itens=[];gravar('mapa',mapa);atualizarMapa();toast('Mapa vazio')};
-$('#b-arrumar-mapa').onclick=()=>{mapa.pos={};gravar('mapa',mapa);atualizarMapa();toast('Mapa arrumado em grade')};
-$('#b-todas-mapa').onclick=()=>{pecas.filter(p=>!p.rascunho).forEach(p=>{if(!mapa.itens.includes(p.id))mapa.itens.push(p.id)});gravar('mapa',mapa);atualizarMapa()};
 const miniaturas={};
-function listarMapa(){const no=mapa.itens.map(id=>pecas.find(p=>p.id===id)).filter(Boolean),fora=pecas.filter(p=>!p.rascunho&&!mapa.itens.includes(p.id));
-  const nome=p=>esc([p.ref,ART[p.artigo].nome,p.ting].filter(Boolean).join(' · '));
-  $('#m-lista').innerHTML=(no.map((p,i)=>`<div class="it on"><img data-mmini="${esc(p.id)}" alt=""><span>${i+1}. ${nome(p)}</span>${(mapa.lado==='escolher')?`<label class="mcheck" style="display:flex;align-items:center;gap:4px;font-size:13px"><input type="checkbox" data-mamb="${esc(p.id)}" ${(mapa.ambos||{})[p.id]?'checked':''} style="width:22px;height:22px;flex:none">Frente e costas</label>`:''}<button class="btn claro" data-mv="${p.id}|-1" aria-label="Antes">↑</button><button class="btn claro" data-mv="${p.id}|1" aria-label="Depois">↓</button><button class="btn perigo" data-mout="${p.id}" aria-label="Tirar">×</button></div>`).join('')
-   +fora.map(p=>`<div class="it"><img data-mmini="${esc(p.id)}" alt=""><span>${nome(p)}</span><button class="btn" data-min="${p.id}">+ Pôr</button></div>`).join(''))||'<div class="aviso">Nenhuma peça salva ainda.</div>';miniMapaVer()}
+/* v116: lista "Mockups" do mapa: clicar põe a peça no mapa (fica marcada com o número da ordem); clicar de novo tira.
+   Grupos: peças do pedido (com "Pôr todas") e peças salvas. O mapa nunca puxa peças sozinho. */
+function listarMapa(){const L=$('#m-lista');if(!L)return;const q=semAcento(($('#m-busca')||{}).value||'').trim();
+  const ok=p=>!q||semAcento([p.ref,p.nome,p.produto,descricaoPeca(p),(ART[p.artigo]||{}).nome].join(' ')).includes(q);
+  const item=p=>{const n=mapa.itens.indexOf(p.id);return `<button type="button" class="mk-i${n>=0?' on':''}" ${n>=0?'data-mout':'data-min'}="${esc(p.id)}"><img data-mmini="${esc(p.id)}" alt=""><span><b>${esc(descricaoPeca(p)||(ART[p.artigo]||{}).nome||'Peça')}</b>${p.ref?`<small>${esc(p.ref)}</small>`:''}</span>${n>=0?`<i class="mk-n">${n+1}</i>`:''}</button>${n>=0&&mapa.lado==='escolher'?`<label class="mp-c mp-amb"><input type="checkbox" data-mamb="${esc(p.id)}" ${(mapa.ambos||{})[p.id]?'checked':''}> Frente e costas</label>`:''}`};
+  let h='';const vistos=new Set();
+  let pd=[];try{pd=pedido&&pedido.ids?pedido.ids.map(pecaPorId).filter(Boolean):[]}catch(e){}
+  if(pd.length){pd.forEach(p=>vistos.add(p.id));const f=pd.filter(ok);if(f.length)h+=`<h4>Pedido${pedido.info&&pedido.info.pedido?' '+esc(pedido.info.pedido):''} <button type="button" class="mk-todos" data-mtodos="1">Pôr todas</button></h4>`+f.map(item).join('')}
+  const sv=pecas.filter(p=>!p.rascunho&&!vistos.has(p.id)&&ok(p)).sort((a,b)=>dataPeca(b)-dataPeca(a));
+  h+=`<h4>Peças salvas</h4>`+(sv.length?sv.map(item).join(''):'<p class="aviso">Nenhuma peça salva encontrada. Salve a peça na aba Peça.</p>');
+  L.innerHTML=h;miniMapaVer()}
+{let tb=0;$('#m-busca').addEventListener('input',e=>{e.stopPropagation();clearTimeout(tb);tb=setTimeout(listarMapa,200)})}
 const miniMapa=p=>{const k=p.id+'|'+(window.verDesenho||0)+'|'+JSON.stringify(p).length;return miniaturas[k]||(miniaturas[k]=desenhar(p,'frente',.12).toDataURL())};
 let mapaObs=null;
 function miniMapaVer(){mapaObs=mapaObs||new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;mapaObs.unobserve(e.target);const p=pecas.find(q=>q.id===e.target.dataset.mmini);
     if(p)setTimeout(()=>{try{e.target.src=miniMapa(p)}catch(x){console.error(x)}},0)}),{rootMargin:'200px 0px'});
-  $$('#m-lista img[data-mmini]').forEach(i=>mapaObs.observe(i))}
+  $$('#m-lista img[data-mmini]').forEach(i=>{const p=pecas.find(q=>q.id===i.dataset.mmini),k=p&&(p.id+'|'+(window.verDesenho||0)+'|'+JSON.stringify(p).length);if(k&&miniaturas[k])i.src=miniaturas[k];else mapaObs.observe(i)})}
 function atualizarMapa(){$('#mapa').innerHTML=mapaHTML();listarMapa();listarMapaEst();encaixar()}
 $('#m-lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.min)mapa.itens.push(b.dataset.min);
+  if(b.dataset.mtodos){try{pedido.ids.forEach(id=>{if(pecaPorId(id)&&!mapa.itens.includes(id))mapa.itens.push(id)})}catch(x){}}
+  if(b.dataset.min&&!mapa.itens.includes(b.dataset.min))mapa.itens.push(b.dataset.min);
   if(b.dataset.mout)mapa.itens=mapa.itens.filter(i=>i!==b.dataset.mout);
   if(b.dataset.mv){const[id,d]=b.dataset.mv.split('|'),i=mapa.itens.indexOf(id),j=i+(+d);if(j<0||j>=mapa.itens.length)return;[mapa.itens[i],mapa.itens[j]]=[mapa.itens[j],mapa.itens[i]]}
   gravar('mapa',mapa);atualizarMapa()});
