@@ -333,6 +333,20 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 .mk-i span{display:flex;flex-direction:column;min-width:0;font-size:12px;line-height:1.25}.mk-i b{font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.mk-i small{color:var(--mute,#777)}
 @media (max-width:999px){.fc-corpo{grid-template-columns:1fr}.fc-mk{position:static;max-height:260px}}
 @media print{.fc-corpo{display:block!important}}
+/* v118: desenho dele (10/12): lista de Mockups larga (cerca de 1/3 da tela) sempre aberta à esquerda; a folha encosta à direita.
+   A largura da lista é a que sobra da folha, nunca menos de 1/3: sem vazio entre a lista e a folha nem à direita da folha. */
+.fc-corpo.fc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:stretch}
+.fc-lista{background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;height:var(--fh,auto)}
+.fc-lista .mk-topo{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}.fc-lista .mk-topo b{font-size:17px}
+.fc-lista .mk-topo input{flex:1;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px}
+#fc-mk-l{flex:1;overflow:auto;padding:4px 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px;align-content:start}
+#fc-mk-l h4{grid-column:1/-1;margin:12px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#fc-mk-l .aviso{grid-column:1/-1}
+#fc-mk-l .mk-i{width:auto;max-width:100%;flex:none;flex-direction:column;align-items:stretch;gap:6px;padding:8px;margin:0;background:#faf8f4;border-radius:12px}
+#fc-mk-l .mk-i img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:8px}
+#fc-mk-l .mk-i span{font-size:13px}#fc-mk-l .mk-i b{-webkit-line-clamp:2}
+#fc-mk-l .mk-i.on{border-color:var(--ink);background:#fff3d6}
+@media (max-width:999px){.fc-corpo.fc{grid-template-columns:1fr}.fc-lista{height:320px}}
 .fc-corpo.mp{grid-template-columns:250px minmax(0,1fr)}
 .mp-l{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute,#777)}.mp-l input,.mp-l select{font-size:16px}
 .mp-c{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:8px;font-size:13px;text-align:left;color:var(--ink,#111)}.mk-i.on span{padding-right:22px}.mp-c input{width:20px;height:20px;flex:none}.mp-amb{margin:-2px 0 6px 8px}
@@ -348,6 +362,8 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 #t-peca .vistas canvas{margin:0 auto}
 }
 @media print{body{padding-left:0}}
+
+@media (max-width:999px){.fc-lista{max-width:100%;overflow:hidden}#fc-mk-l{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mk-i{width:auto!important;max-width:100%}}
 </style>
 </head>
 <body>
@@ -487,7 +503,7 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 <!-- ================= FICHA ================= -->
 <section class="tela" id="t-ficha">
  <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn claro arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-saida-ficha">Salvar<small>Ctrl+S</small></button><button type="button" id="b-imp-ficha">Imprimir<small>Ctrl+P</small></button></div></div><div class="ferrs"><button type="button" class="btn claro arq-b" id="b-nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 10h11M4 14h7"/><path d="M18 13v7M14.5 16.5h7"/></svg><span>Nota de costura</span></button><button type="button" class="btn claro arq-b" id="b-fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="13" rx="2"/><circle cx="7.3" cy="10.3" r="1.4"/><path d="m3.5 17 4-4 2.8 2.8 2.2-2.2 3 3"/><path d="M19.5 2.5v6M16.5 5.5h6"/></svg><span>Estampa</span></button></div><b class="bp-nome" id="fc-nome">—</b><div class="botoes"></div></div>
-  <div class="fc-corpo"><aside class="fc-mk naoimprime"><b>Mockups</b><input type="search" id="fc-mk-b" placeholder="Procurar"><div id="fc-mk-l"></div></aside>
+  <div class="fc-corpo fc"><aside class="fc-lista naoimprime"><div class="mk-topo"><b>Mockups</b><input type="search" id="fc-mk-b" placeholder="Procurar"></div><div id="fc-mk-l"></div></aside>
   <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha" id="ficha"></div></div></div></div>
 </section>
 <!-- ================= MAPA ================= -->
@@ -1462,6 +1478,7 @@ async function listarFichas(){const q=semAcento($('#fg-busca').value||'').trim()
 $('#fg-busca').addEventListener('input',listarFichas);
 $('#fc-mk-l').addEventListener('click',e=>{const b=e.target.closest('[data-fmk]');if(b)escolherMockup(b.dataset.fmk)});
 {let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
+{let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
 $('#fg-lista').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const fs=await IDB.todos('fichas');
   if(b.dataset.fver){const f=fs.find(x=>x.id===b.dataset.fver);if(!f)return;fichaAberta=f;$('#fv').innerHTML=f.html;ir('fichaver');encaixar()}
   if(b.dataset.fdel){if(!confirm('Apagar esta ficha guardada? (a peça continua salva)'))return;await IDB.del('fichas',b.dataset.fdel);listarFichas()}});
@@ -1528,7 +1545,7 @@ function avisoErro(m){const t=Date.now();if(t-(avisoErro.t||0)<20000)return;avis
 addEventListener('error',e=>{if(e.message&&!/ResizeObserver|Script error/i.test(e.message))avisoErro('Algo deu errado. Se não salvou, clique em Salvar de novo.')});
 addEventListener('unhandledrejection',()=>avisoErro('Algo deu errado. Se não salvou, clique em Salvar de novo.'));
 function encaixar(){ // folha A4 cabe na largura da tela
-  $$('.folha-espaco').forEach(w=>{const f=w.firstElementChild;const larg=w.parentElement.clientWidth-24;const pc=innerWidth>=1000&&w.closest('#t-ficha'),alt=pc?innerHeight-w.parentElement.getBoundingClientRect().top-scrollY-40:0,s=w.parentElement.classList.contains('cheia')?1:pc&&alt>300?Math.min(larg/1123,alt/794):Math.min(larg/1123,Math.max(1,(innerHeight-100)/794));
+  $$('.folha-espaco').forEach(w=>{const f=w.firstElementChild;const fc=innerWidth>=1000&&w.closest('.fc-corpo.fc')&&!w.parentElement.classList.contains('cheia');if(fc){const c=w.closest('.fc-corpo.fc'),cw=c.clientWidth,top=c.getBoundingClientRect().top,alt=innerHeight-top-24,s=Math.max(.3,Math.min(alt/794,(cw-16-280)/1123));f.style.margin='0';f.style.transform=`scale(${s})`;w.style.height=(794*s)+'px';w.style.width=(1123*s)+'px';w.style.margin='0';c.style.setProperty('--fh',(794*s)+'px');return}const larg=w.parentElement.clientWidth-24;const pc=innerWidth>=1000&&w.closest('#t-ficha'),alt=pc?innerHeight-w.parentElement.getBoundingClientRect().top-scrollY-40:0,s=w.parentElement.classList.contains('cheia')?1:pc&&alt>300?Math.min(larg/1123,alt/794):Math.min(larg/1123,Math.max(1,(innerHeight-100)/794));
     f.style.margin='0';f.style.transform=`scale(${s})`;w.style.height=(794*s)+'px';w.style.width=(1123*s)+'px';w.style.margin='0 auto'});
 }
 function rodapeMenu(){const a=$('#b-acesso'),s=$('#b-sair');if(a)a.hidden=!(window.NUVEM&&NUVEM.email==='jottap1605@gmail.com');if(s)s.title=window.NUVEM&&NUVEM.email?'Sair ('+NUVEM.email+')':'Sair'}
@@ -1699,16 +1716,17 @@ function fichaDe(q,t){const f=JSON.parse(JSON.stringify(q));delete f.rascunho;f.
   return f}
 function fonteF(id){return id===P.id?P:pecas.find(p=>p.id===id)}
 function guardarF(){if(!F)return;registrarUndo('ficha');gravar('ficha',F)}
-function abrirFicha(){const tP=+ler('atualT',0)||0,escolhida=F&&F.fonte&&(+F.t||0)>=tP;let q=escolhida?fonteF(F.fonte):null;
+function abrirFicha(){try{fecharMockups()}catch(e){}const tP=+ler('atualT',0)||0,escolhida=F&&F.fonte&&(+F.t||0)>=tP;let q=escolhida?fonteF(F.fonte):null;
   F=q?fichaDe(q,F.t):fichaDe(P,tP);gravar('ficha',F);undoBase('ficha');
   $('#ficha').innerHTML=fichaHTML(F);listarMockupsFicha();try{nomesAbertos()}catch(e){}}
-function escolherMockup(id){const q=fonteF(id);if(!q)return;F=fichaDe(q,Date.now());gravar('ficha',F);
+function fecharMockups(){}
+function escolherMockup(id){const q=fonteF(id);if(!q)return;fecharMockups();F=fichaDe(q,Date.now());gravar('ficha',F);
   if(telaAtual==='ficha'){$('#ficha').innerHTML=fichaHTML(F);listarMockupsFicha();try{nomesAbertos()}catch(e){}encaixar()}}
 function listarMockupsFicha(){const box=$('#fc-mk-l');if(!box)return;const q=semAcento($('#fc-mk-b').value||'').trim(),vistos=new Set([P.id]);
   const ok=p=>!q||semAcento([p.ref,p.nome,p.produto,descricaoPeca(p),(ART[p.artigo]||{}).nome].join(' ')).includes(q);
   const item=(p,img)=>`<button type="button" class="mk-i${F&&F.fonte===p.id?' on':''}" data-fmk="${esc(p.id)}">${img}<span><b>${esc(descricaoPeca(p)||(ART[p.artigo]||{}).nome||'Peça')}</b>${p.ref?`<small>${esc(p.ref)}</small>`:''}</span></button>`;
   let h='';
-  if(ok(P)){let src='';try{const b=IMG[`${P.artigo}-frente-peca`];src=desenhar(P,'frente',b&&b.width?Math.min(1,160/b.width):.2).toDataURL('image/png')}catch(e){}
+  if(ok(P)){let src='';try{const b=IMG[`${P.artigo}-frente-peca`];src=desenhar(P,'frente',b&&b.width?Math.min(1,360/b.width):.3).toDataURL('image/png')}catch(e){}
     h+=`<h4>Peça aberta</h4>`+item(P,`<img src="${src}" alt="">`)}
   let pd=[];try{pd=pedido&&pedido.ids?pedido.ids.map(pecaPorId).filter(Boolean):[]}catch(e){}
   pd=pd.filter(p=>!vistos.has(p.id)&&ok(p));pd.forEach(p=>vistos.add(p.id));
