@@ -347,7 +347,7 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 #fc-mk-l .mk-i span{font-size:13px}#fc-mk-l .mk-i b{-webkit-line-clamp:2}
 #fc-mk-l .mk-i.on{border-color:var(--ink);background:#fff3d6}
 @media (max-width:999px){.fc-corpo.fc{grid-template-columns:1fr}.fc-lista{height:320px}}
-#m-lista{flex:1;overflow:auto;padding:4px 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px;align-content:start}
+#m-lista{flex:1;overflow:auto;padding:4px 14px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
 #m-lista h4{grid-column:1/-1;margin:12px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}#m-lista .aviso{grid-column:1/-1}
 #m-lista .mk-w{display:flex;flex-direction:column;gap:4px;min-width:0}
 #m-lista .mk-i{width:auto;max-width:100%;flex:none;flex-direction:column;align-items:stretch;gap:6px;padding:8px;margin:0;background:#faf8f4;border-radius:12px}
@@ -527,7 +527,7 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
       <div class="mlista" id="m-est-lista"></div></div></div></div>
     <input type="text" id="m-nome" class="mp-nome" placeholder="NOME DO MAPA (CLIENTE)" autocomplete="off" aria-label="Nome do mapa">
     <select id="m-lado" class="mp-lado" aria-label="Mostrar"><option value="frente">Só a frente</option><option value="costas">Só as costas</option><option value="ambos">Frente e costas</option><option value="um">Frente e costas de um por modelo</option><option value="escolher">Eu escolho quais mostram frente e costas</option></select>
-    <label class="mp-c mp-leg"><input type="checkbox" id="m-legenda"> Nome e cor embaixo</label><div class="botoes"></div></div>
+    <div class="botoes"></div></div>
   <div class="fc-corpo fc mp"><aside class="fc-lista naoimprime"><div class="mk-topo"><b>Mockups</b><input type="search" id="m-busca" placeholder="Procurar"></div>
     <div id="m-lista"></div>
   </aside>
@@ -1340,13 +1340,13 @@ function mapaHTML(){
   const itens=mapa.itens.map(id=>pecas.find(p=>p.id===id)).filter(Boolean);
   const LM=ladosMapa(itens),cel=[];for(const p of itens){for(const l of LM.get(p.id))if(IMG[`${p.artigo}-${l}-peca`])cel.push({p,l,k:p.id+'|'+l})}
   (mapa.est||[]).forEach(e=>{const u=estMapaURL(e.chave,e.cor);if(u)cel.push({e,u,k:'e:'+e.id})});
-  const n=cel.length,X0=22,Y0=64,W=1123-44,H=794-Y0-18,g=14,cap=mapa.legenda?28:0,AR=.78;
+  const n=cel.length,X0=22,Y0=64,W=1123-44,H=794-Y0-18,g=14,cap=0,AR=.78;
   let best={c:1,s:0};for(let c=1;c<=Math.max(1,n);c++){const r=Math.ceil(Math.max(1,n)/c),cw=(W-g*(c-1))/c,ch=(H-g*(r-1))/r-cap,sz=Math.min(cw,ch*AR);if(sz>best.s)best={c,s:sz}}
   const cols=best.c,rows=Math.ceil(Math.max(1,n)/cols),cw=best.s,ch=best.s/AR+cap,gw=cols*cw+(cols-1)*g,gh=rows*ch+(rows-1)*g,x0=X0+(W-gw)/2,y0=Y0+(H-gh)/2;
   const figs=cel.map((v,i)=>{const r=Math.floor(i/cols),nr=Math.min(cols,n-r*cols),xr=x0+(gw-(nr*cw+(nr-1)*g))/2; /* última linha centralizada */
     const st=`left:${xr+(i%cols)*(cw+g)}px;top:${y0+r*(ch+g)}px;width:${cw}px;height:${ch}px`;
     if(v.e)return `<figure class="mfig mest" data-k="${esc(v.k)}" style="${st}"><img src="${v.u}" alt=""><button type="button" class="rm naoimprime" data-rm="${esc(v.e.id)}" aria-label="Tirar">×</button></figure>`;
-    return `<figure class="mfig" data-k="${esc(v.k)}" style="${st}"><img src="${figMapa(v.p,v.l)}" alt="">${mapa.legenda?`<figcaption>${esc(v.p.nome||v.p.ref||'')}<br>${esc(String(v.p.ting||'').split('/')[0])}</figcaption>`:''}<button type="button" class="rm naoimprime" data-mout="${esc(v.p.id)}" aria-label="Tirar do mapa">×</button></figure>`});
+    return `<figure class="mfig" data-k="${esc(v.k)}" style="${st}"><img src="${figMapa(v.p,v.l)}" alt=""><button type="button" class="rm naoimprime" data-mout="${esc(v.p.id)}" aria-label="Tirar do mapa">×</button></figure>`});
   return `<div class="tit">SANTACOSTA<br><b>MAPA ${esc(String(mapa.nome||'').toUpperCase())}</b></div>${figs.join('')||'<p style="position:absolute;left:22px;top:70px;color:#888">Clique nos mockups da lista ao lado para pôr no mapa.</p>'}`;
 }
 $('#mapa').addEventListener('click',e=>{const b=e.target.closest('[data-mout]');if(!b)return;mapa.itens=mapa.itens.filter(i=>i!==b.dataset.mout);gravar('mapa',mapa);atualizarMapa()});
@@ -1557,7 +1557,7 @@ function avisoErro(m){const t=Date.now();if(t-(avisoErro.t||0)<20000)return;avis
 addEventListener('error',e=>{if(e.message&&!/ResizeObserver|Script error/i.test(e.message))avisoErro('Algo deu errado. Se não salvou, clique em Salvar de novo.')});
 addEventListener('unhandledrejection',()=>avisoErro('Algo deu errado. Se não salvou, clique em Salvar de novo.'));
 function encaixar(){ // folha A4 cabe na largura da tela
-  $$('.folha-espaco').forEach(w=>{const f=w.firstElementChild;const fc=innerWidth>=1000&&w.closest('.fc-corpo.fc')&&!w.parentElement.classList.contains('cheia');if(fc){const c=w.closest('.fc-corpo.fc'),cw=c.clientWidth,top=c.getBoundingClientRect().top,alt=innerHeight-top-24,s=Math.max(.3,Math.min(alt/794,(cw-16-280)/1123));f.style.margin='0';f.style.transform=`scale(${s})`;w.style.height=(794*s)+'px';w.style.width=(1123*s)+'px';w.style.margin='0';c.style.setProperty('--fh',(794*s)+'px');if(c.classList.contains('mp')){const H=Math.max(794*s,alt),pw=w.parentElement;c.style.setProperty('--fh',H+'px');pw.style.background='#fff';pw.style.borderRadius='14px';pw.style.height=H+'px';pw.style.boxSizing='border-box';pw.style.paddingTop='0'}return}const larg=w.parentElement.clientWidth-24;const pc=innerWidth>=1000&&w.closest('#t-ficha'),alt=pc?innerHeight-w.parentElement.getBoundingClientRect().top-scrollY-40:0,s=w.parentElement.classList.contains('cheia')?1:pc&&alt>300?Math.min(larg/1123,alt/794):Math.min(larg/1123,Math.max(1,(innerHeight-100)/794));
+  $$('.folha-espaco').forEach(w=>{const f=w.firstElementChild;const fc=innerWidth>=1000&&w.closest('.fc-corpo.fc')&&!w.parentElement.classList.contains('cheia');if(fc){const c=w.closest('.fc-corpo.fc'),cw=c.clientWidth,top=c.getBoundingClientRect().top,alt=innerHeight-top-24,s=Math.max(.3,Math.min(alt/794,(cw-16-(c.classList.contains('mp')?400:280))/1123));f.style.margin='0';f.style.transform=`scale(${s})`;w.style.height=(794*s)+'px';w.style.width=(1123*s)+'px';w.style.margin='0';c.style.setProperty('--fh',(794*s)+'px');if(c.classList.contains('mp')){const H=Math.max(794*s,alt),pw=w.parentElement;c.style.setProperty('--fh',H+'px');pw.style.background='#fff';pw.style.borderRadius='14px';pw.style.height=H+'px';pw.style.boxSizing='border-box';pw.style.paddingTop='0'}return}const larg=w.parentElement.clientWidth-24;const pc=innerWidth>=1000&&w.closest('#t-ficha'),alt=pc?innerHeight-w.parentElement.getBoundingClientRect().top-scrollY-40:0,s=w.parentElement.classList.contains('cheia')?1:pc&&alt>300?Math.min(larg/1123,alt/794):Math.min(larg/1123,Math.max(1,(innerHeight-100)/794));
     f.style.margin='0';f.style.transform=`scale(${s})`;w.style.height=(794*s)+'px';w.style.width=(1123*s)+'px';w.style.margin='0 auto'});
 }
 function rodapeMenu(){const a=$('#b-acesso'),s=$('#b-sair');if(a)a.hidden=!(window.NUVEM&&NUVEM.email==='jottap1605@gmail.com');if(s)s.title=window.NUVEM&&NUVEM.email?'Sair ('+NUVEM.email+')':'Sair'}
@@ -1580,7 +1580,7 @@ function ir(t,voltando){if(window.NUVEM&&NUVEM.antesDeIr&&NUVEM.antesDeIr(t,volt
   $$('.cbx-p').forEach(x=>x.hidden=true);$$('.tela').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
   if(t==='ficha')abrirFicha();
   if(t==='pedido'&&ehDoPedido(P)){P=pecaPropria();gravar('atual',P);desenharExtras();preencher();pintarEditor()}
-  if(t==='mapa'){$('#m-nome').value=mapa.nome;$('#m-lado').value=mapa.lado||'frente';$('#m-legenda').checked=!!mapa.legenda;preencherMapaEst();$('#mapa').innerHTML=mapaHTML();listarMapa()}
+  if(t==='mapa'){$('#m-nome').value=mapa.nome;$('#m-lado').value=mapa.lado||'frente';preencherMapaEst();$('#mapa').innerHTML=mapaHTML();listarMapa()}
   if(t==='salvas')listar();
   if(t==='estampas')listarEst();
   if(t==='mockups')listarMockups();
@@ -1591,7 +1591,7 @@ function ir(t,voltando){if(window.NUVEM&&NUVEM.antesDeIr&&NUVEM.antesDeIr(t,volt
   try{nomesAbertos()}catch(e){}requestAnimationFrame(encaixar);scrollTo(0,0);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-ir]');if(b)ir(b.dataset.t||b.dataset.ir)});
-function mostrarMapaTela(){$('#m-nome').value=mapa.nome||'';$('#m-lado').value=mapa.lado||'frente';$('#m-legenda').checked=!!mapa.legenda;preencherMapaEst();$('#mapa').innerHTML=mapaHTML();listarMapa();encaixar()}
+function mostrarMapaTela(){$('#m-nome').value=mapa.nome||'';$('#m-lado').value=mapa.lado||'frente';preencherMapaEst();$('#mapa').innerHTML=mapaHTML();listarMapa();encaixar()}
 function restaurarMedidas(o){for(const k of Object.keys(MEDX))delete MEDX[k];Object.assign(MEDX,o.m);gravar('medidas',MEDX);
   for(const k in o.c){const x=ARTX[k];if(!x)continue;for(const f of['costura','costPad','semMed']){if(o.c[k][f]===undefined)delete x[f];else x[f]=o.c[k][f]}}
   salvarArtx();aplicarArtx();aplicarMed();atualizarTudo();if(telaAtual==='mockups')listarMockups()}
@@ -1672,7 +1672,7 @@ $('#b-pdf-mapa').onclick=()=>{if(mapaComNome())saida('mapa')};$('#b-imp-mapa').o
 $('#b-mp-est').addEventListener('click',e=>{e.stopPropagation();$('#mp-pop').hidden=!$('#mp-pop').hidden});
 document.addEventListener('click',e=>{const p=$('#mp-pop');if(p&&!p.hidden&&!e.target.closest('.mp-estw')&&!e.target.closest('.cbx-p'))p.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=$('#mp-pop');if(p)p.hidden=true}});
-$('#t-mapa').addEventListener('input',e=>{if(e.target.closest('.cbx')||e.target.id==='m-est'||e.target.id==='m-car'||e.target.id==='m-est-cor'||e.target.dataset.mcor!=null||e.target.dataset.mamb!=null)return;mapa.nome=$('#m-nome').value;try{nomesAbertos()}catch(e){}mapa.lado=$('#m-lado').value;mapa.legenda=$('#m-legenda').checked;gravar('mapa',mapa);listarMapa();clearTimeout(ir.t);ir.t=setTimeout(()=>{$('#mapa').innerHTML=mapaHTML();encaixar()},400)});
+$('#t-mapa').addEventListener('input',e=>{if(e.target.closest('.cbx')||e.target.id==='m-est'||e.target.id==='m-car'||e.target.id==='m-est-cor'||e.target.dataset.mcor!=null||e.target.dataset.mamb!=null)return;mapa.nome=$('#m-nome').value;try{nomesAbertos()}catch(e){}mapa.lado=$('#m-lado').value;mapa.legenda=false;gravar('mapa',mapa);listarMapa();clearTimeout(ir.t);ir.t=setTimeout(()=>{$('#mapa').innerHTML=mapaHTML();encaixar()},400)});
 /* v97: estampas/carimbos no mapa */
 function preencherMapaEst(){const a=$('#m-est'),c=$('#m-car'),k=$('#m-est-cor');if(!a)return;
   opcoes(a,listaEst(false).filter(([v])=>!v.startsWith('__')),'Escolher estampa…');opcoes(c,listaEst(true).filter(([v])=>!v.startsWith('__')),'Escolher carimbo…');
