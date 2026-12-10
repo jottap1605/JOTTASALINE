@@ -322,6 +322,24 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 .ferr-b[data-dica]:hover::after,.ferr-b[data-dica]:focus-visible::after{content:attr(data-dica);position:absolute;left:calc(100% + 10px);top:0;z-index:50;width:max-content;max-width:300px;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;font-weight:400;padding:8px 11px;border-radius:8px;white-space:normal;text-align:left;pointer-events:none}
 .ferr-b.dica-baixo[data-dica]:hover::after,.ferr-b.dica-baixo[data-dica]:focus-visible::after{left:0;top:calc(100% + 8px)}
 #t-ficha .folha-wrap{background:none;padding:0}
+/* v116: lista de Mockups ao lado da ficha */
+.fc-corpo{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:start}
+.fc-mk{background:#fff;border:1px solid var(--linha,#e5e0d8);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - var(--bp,60px) - 90px);overflow:auto;position:sticky;top:8px}
+.fc-mk>b{font-size:15px}.fc-mk input{font-size:16px;padding:8px 10px;border:1px solid #d6d0c6;border-radius:8px;width:100%}
+.fc-mk h4{margin:8px 0 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute,#777)}
+.mk-i{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#faf8f4;border:1px solid transparent;border-radius:8px;padding:6px;cursor:pointer;font:inherit;color:inherit;margin-bottom:4px}
+.mk-i:hover{border-color:#d6d0c6}.mk-i.on{border-color:var(--ink,#111);background:#fff3d6}
+.mk-i img{width:46px;height:56px;object-fit:contain;flex:none;background:#fff;border-radius:4px}
+.mk-i span{display:flex;flex-direction:column;min-width:0;font-size:12px;line-height:1.25}.mk-i b{font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.mk-i small{color:var(--mute,#777)}
+@media (max-width:999px){.fc-corpo{grid-template-columns:1fr}.fc-mk{position:static;max-height:260px}}
+@media print{.fc-corpo{display:block!important}}
+.fc-corpo.mp{grid-template-columns:250px minmax(0,1fr)}
+.mp-l{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute,#777)}.mp-l input,.mp-l select{font-size:16px}
+.mp-c{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:8px;font-size:13px;text-align:left;color:var(--ink,#111)}.mk-i.on span{padding-right:22px}.mp-c input{width:20px;height:20px;flex:none}.mp-amb{margin:-2px 0 6px 8px}
+.mp-est summary{cursor:pointer;font-size:13px;padding:4px 0}.mp-est #m-estbox{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.mk-i{position:relative}.mk-n{position:absolute;right:6px;top:6px;font-style:normal;font-size:11px;font-weight:700;background:var(--ink,#111);color:#fff;border-radius:10px;min-width:20px;height:20px;display:grid;place-items:center}
+.mk-todos{float:right;font:inherit;font-size:11px;text-transform:none;letter-spacing:0;border:1px solid #d6d0c6;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer}
+#mapa .mfig{cursor:default}#mapa .mfig .rm{opacity:0;transition:opacity .15s}#mapa .mfig:hover .rm{opacity:1}
 /* v103: barra da peça fica parada no alto; o quadro do desenho ocupa o resto da altura da tela */
 #t-peca>.barra-peca{position:sticky;top:16px;z-index:5;box-shadow:0 -16px 0 var(--bg)}
 #t-peca .editor{grid-template-columns:400px minmax(0,1fr)}
@@ -469,31 +487,23 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 <!-- ================= FICHA ================= -->
 <section class="tela" id="t-ficha">
  <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn claro arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-saida-ficha">Salvar<small>Ctrl+S</small></button><button type="button" id="b-imp-ficha">Imprimir<small>Ctrl+P</small></button></div></div><div class="ferrs"><button type="button" class="btn claro arq-b" id="b-nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 10h11M4 14h7"/><path d="M18 13v7M14.5 16.5h7"/></svg><span>Nota de costura</span></button><button type="button" class="btn claro arq-b" id="b-fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="13" rx="2"/><circle cx="7.3" cy="10.3" r="1.4"/><path d="m3.5 17 4-4 2.8 2.8 2.2-2.2 3 3"/><path d="M19.5 2.5v6M16.5 5.5h6"/></svg><span>Estampa</span></button></div><b class="bp-nome" id="fc-nome">—</b><div class="botoes"></div></div>
-  <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha" id="ficha"></div></div></div>
+  <div class="fc-corpo"><aside class="fc-mk naoimprime"><b>Mockups</b><input type="search" id="fc-mk-b" placeholder="Procurar"><div id="fc-mk-l"></div></aside>
+  <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha" id="ficha"></div></div></div></div>
 </section>
 <!-- ================= MAPA ================= -->
 <section class="tela" id="t-mapa">
- <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn claro arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-pdf-mapa">Salvar<small>Ctrl+S</small></button><button type="button" id="b-imp-mapa">Imprimir<small>Ctrl+P</small></button></div></div><div class="ferrs"><button type="button" class="btn claro arq-b" id="b-todas-mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><path d="M17 13.5v7M13.5 17h7"/></svg><span>Pôr todas as peças</span></button><button type="button" class="btn claro arq-b" id="b-arrumar-mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 11-11"/><path d="m13.5 7.5 3 3"/><path d="M17 3v3M15.5 4.5h3M20 9v3M18.5 10.5h3M8 3v2M7 4h2"/></svg><span>Arrumar sozinho</span></button><button type="button" class="btn claro arq-b" id="b-limpa-mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l1 14h9l1-14"/><path d="M10 10.5v6.5M14 10.5v6.5"/></svg><span>Esvaziar mapa</span></button></div><b class="bp-nome" id="mp-nome">—</b><div class="botoes"></div></div>
-  <div class="bloco naoimprime" style="margin-bottom:12px">
-    <div class="linha">
-      <label>Nome do mapa<input type="text" id="m-nome" placeholder="EX.: MAPA TRIBOS"></label>
-      <label>Mostrar<select id="m-lado"><option value="frente">Só a frente de todas</option><option value="costas">Só as costas de todas</option><option value="ambos">Frente e costas de todas</option><option value="um">Frente e costas de um por modelo (os outros só a frente)</option><option value="escolher">Eu escolho quais mostram frente e costas (as outras só a frente)</option></select></label>
-    </div>
-    <label style="margin-top:10px;flex-direction:row;align-items:center;gap:8px;display:flex"><input type="checkbox" id="m-legenda" style="width:22px;height:22px;flex:none"> Mostrar nome e cor embaixo de cada peça (uso interno)</label>
-    <h4 class="sub">Estampas e carimbos no mapa</h4>
-    <p class="aviso" style="margin:0 0 6px">Escolha uma estampa ou um carimbo para pôr no mapa.</p>
-    <div class="linha" id="m-estbox">
-      <label>Estampa<select id="m-est" class="selest"></select></label>
-      <label>Carimbo<select id="m-car" class="selcar"></select></label>
-      <label>Cor<select id="m-est-cor" class="selpant"></select></label>
-    </div>
-    <div class="mlista" id="m-est-lista"></div>
-    <h4 class="sub">Peças do mapa</h4>
-    <p class="aviso" style="margin:0">“+ Pôr” inclui a peça. As setas mudam a ordem e × tira.</p>
-    <div class="mlista" id="m-lista"></div>
-    <p class="aviso">No mapa, arraste para mover e puxe ↘ para mudar o tamanho. “Arrumar sozinho” organiza tudo em grade.</p>
-  </div>
-  <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha mapa" id="mapa"></div></div></div>
+ <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn claro arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-pdf-mapa">Salvar<small>Ctrl+S</small></button><button type="button" id="b-imp-mapa">Imprimir<small>Ctrl+P</small></button></div></div><div class="ferrs"><button type="button" class="btn claro arq-b" id="b-limpa-mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l1 14h9l1-14"/><path d="M10 10.5v6.5M14 10.5v6.5"/></svg><span>Esvaziar mapa</span></button></div><b class="bp-nome" id="mp-nome">—</b><div class="botoes"></div></div>
+  <div class="fc-corpo mp"><aside class="fc-mk naoimprime">
+    <label class="mp-l">Nome do mapa<input type="text" id="m-nome" placeholder="EX.: MAPA TRIBOS"></label>
+    <label class="mp-l">Mostrar<select id="m-lado"><option value="frente">Só a frente</option><option value="costas">Só as costas</option><option value="ambos">Frente e costas</option><option value="um">Frente e costas de um por modelo</option><option value="escolher">Eu escolho quais mostram frente e costas</option></select></label>
+    <label class="mp-c"><input type="checkbox" id="m-legenda"> Nome e cor embaixo de cada peça</label>
+    <details class="mp-est"><summary>Estampas e carimbos soltos</summary>
+      <div id="m-estbox"><label class="mp-l">Estampa<select id="m-est" class="selest"></select></label><label class="mp-l">Carimbo<select id="m-car" class="selcar"></select></label><label class="mp-l">Cor<select id="m-est-cor" class="selpant"></select></label></div>
+      <div class="mlista" id="m-est-lista"></div></details>
+    <b>Mockups</b><input type="search" id="m-busca" placeholder="Procurar">
+    <div id="m-lista"></div>
+  </aside>
+  <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha mapa" id="mapa"></div></div></div></div>
 </section>
 <!-- ================= SALVAS ================= -->
 <section class="tela" id="t-salvas"><div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Procurar peça<input type="search" id="s-busca" placeholder="REFERÊNCIA, NOME, CLIENTE, PEDIDO, COR…"></label><label>Ordenar<select id="s-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigas</option><option value="art">Artigo (A–Z)</option></select></label></div></div><div id="lista-salvas"></div></section>
@@ -858,15 +868,23 @@ function novaPeca(){
   aplicarPadroes(q,false);return q; /* v95: já nasce com o padrão do modelo + estampa */
 }
 let P=ler('atual',null)||novaPeca();
+/* v116: PEDIDO É UMA COISA, PEÇA É OUTRA. Antes, a peça do pedido aberta ontem continuava na aba Peça ao abrir o site: a peça nova feita
+   em cima dela mudava a peça do pedido e levava Nº do pedido, nome e grade para a ficha. Agora a peça do pedido só fica aberta enquanto
+   ele mexe nela a partir do Pedido; ao abrir o site (ou voltar ao Pedido) a aba Peça volta para a peça dele ("propria"). */
+function ehDoPedido(q){if(!q)return false;if(q.rascunho)return true;let pd;try{pd=pedido}catch(e){pd=ler('pedido',null)}return !!(pd&&pd.ids&&pd.ids.includes(q.id))}
+function pecaPropria(){const q=ler('propria',null);return q&&!ehDoPedido(q)?q:novaPeca()}
+if(ehDoPedido(P)){P=pecaPropria();gravar('atual',P)}
+/* v116: a FICHA tem os seus próprios dados (F), separados da peça e do pedido. Ver abrirFicha. */
+var F=ler('ficha',null);
 /* v98: DESFAZER DE CADA TELA. Cada tela tem a sua própria lista do que foi mexido: Peça e Ficha desfazem a peça aberta,
    Mapa desfaz o mapa, Mockups desfaz as Medidas e as notas de costura. Várias mudanças seguidas (<1 s) viram um passo só. */
 var UNDO=null;
 const undoNovo=()=>({pilha:[],ult:null,t:0,id:null,rest:0});
-const ctxDe=t=>t==='mapa'?'mapa':t==='mockups'?'medidas':'peca';
-const undoSnap={peca:()=>JSON.stringify(P),mapa:()=>JSON.stringify(mapa),
+const ctxDe=t=>t==='mapa'?'mapa':t==='mockups'?'medidas':t==='ficha'?'ficha':'peca';
+const undoSnap={peca:()=>JSON.stringify(P),ficha:()=>JSON.stringify(F),mapa:()=>JSON.stringify(mapa),
   medidas:()=>JSON.stringify({m:MEDX,c:Object.fromEntries(Object.keys(ARTX).map(k=>[k,{costura:ARTX[k].costura,costPad:ARTX[k].costPad,semMed:ARTX[k].semMed}]))})};
-function undoBase(c){if(!UNDO)UNDO={peca:undoNovo(),mapa:undoNovo(),medidas:undoNovo()};const U=UNDO[c];let j;try{j=undoSnap[c]()}catch(e){return}
-  if(c==='peca'&&U.id!==P.id){U.pilha=[];U.id=P.id;U.ult=j;return}if(U.ult==null)U.ult=j}
+function undoBase(c){if(!UNDO)UNDO={peca:undoNovo(),ficha:undoNovo(),mapa:undoNovo(),medidas:undoNovo()};const U=UNDO[c];let j;try{j=undoSnap[c]()}catch(e){return}
+  if(c==='peca'&&U.id!==P.id){U.pilha=[];U.id=P.id;U.ult=j;return}if(c==='ficha'&&U.id!==(F&&F.id)){U.pilha=[];U.id=F&&F.id;U.ult=j;return}if(U.ult==null)U.ult=j}
 function registrarUndo(c){undoBase(c);const U=UNDO[c];if(U.rest)return;let j;try{j=undoSnap[c]()}catch(e){return}
   if(U.ult==null||j===U.ult){botaoUndo();return}
   if(j.length<3e6&&(Date.now()-U.t>900||!U.pilha.length)){U.pilha.push(U.ult);if(U.pilha.length>40)U.pilha.shift();U.t=Date.now()}
@@ -874,7 +892,7 @@ function registrarUndo(c){undoBase(c);const U=UNDO[c];if(U.rest)return;let j;try
 function undoHook(k){if(k==='mapa')registrarUndo('mapa');else if(k==='medidas'||k==='x')registrarUndo('medidas')}
 function botaoUndo(){try{const b=document.getElementById('b-desfazer'),U=UNDO&&UNDO[ctxDe(telaAtual)];if(b)b.hidden=!(U&&U.pilha.length)}catch(e){}}
 function marcarDesfazer(){registrarUndo('peca')}
-function guardarP(){marcarDesfazer();gravar('atual',P);const i=pecas.findIndex(p=>p.id===P.id),c=JSON.parse(JSON.stringify(P));const salva=i>=0&&!pecas[i].rascunho;if(i>=0&&!salva){pecas[i]=c;gravar('pecas',pecas)}const t=document.getElementById('pc-nome');if(t)t.textContent=nomeAberto(P)}
+function guardarP(){marcarDesfazer();gravar('atual',P);gravar('atualT',Date.now());if(!ehDoPedido(P))gravar('propria',P);const i=pecas.findIndex(p=>p.id===P.id),c=JSON.parse(JSON.stringify(P));const salva=i>=0&&!pecas[i].rascunho;if(i>=0&&!salva){pecas[i]=c;gravar('pecas',pecas)}const t=document.getElementById('pc-nome');if(t)t.textContent=nomeAberto(P)}
 const hexDe0=(tipo,n)=>(cores[tipo].find(c=>c.n===n)||cores[tipo].find(c=>c.n.toUpperCase()===String(n).toUpperCase())||{h:'#cccccc'}).h;
 const hexDe=(tipo,n)=>n==='SEM COR'?(tipo==='ting'?'#ffffff':'#cccccc'):hexDe0(tipo,n);
 
@@ -1272,31 +1290,23 @@ function ladosMapa(itens){const modo=mapa.lado||'frente',vistos=new Set(),r=new 
 const cacheMapaFig=new Map();
 function figMapa(p,l){const k=l+'|'+(window.verDesenho||0)+'|'+JSON.stringify(p);let u=cacheMapaFig.get(k);
   if(!u){const b=IMG[`${p.artigo}-${l}-peca`];u=desenhar(p,l,b&&b.width>1400?1400/b.width:1).toDataURL('image/png');if(cacheMapaFig.size>200)cacheMapaFig.clear();cacheMapaFig.set(k,u)}return u}
+/* v116: MAPA EM GRADE AUTOMÁTICA (pedido dele: o mapa antigo, de arrastar e puxar, ficava torto e dava trabalho).
+   Peças (e estampas soltas) entram numa grade alinhada, todas do mesmo tamanho, na ordem em que ele clicou na lista de Mockups.
+   O número de colunas é o que deixa cada peça maior na folha. Não tem arrastar nem "arrumar": está sempre arrumado. */
 function mapaHTML(){
-  const itens=mapa.itens.map(id=>pecas.find(p=>p.id===id)).filter(Boolean);mapa.pos=mapa.pos||{};
-  const LM=ladosMapa(itens),vis=[];for(const p of itens){for(const l of LM.get(p.id))if(IMG[`${p.artigo}-${l}-peca`])vis.push({p,l,k:p.id+'|'+l})}
-  const n=Math.max(1,vis.length),cols=n<=4?n:n<=8?4:n<=12?6:Math.ceil(Math.sqrt(n*1.6)),rows=Math.ceil(n/cols);
-  const X0=22,Y0=62,W=1123-44,H=794-62-22,g=10,cw=(W-g*(cols-1))/cols,ch=(H-g*(rows-1))/rows;
-  const figs=vis.map((v,i)=>{let q=mapa.pos[v.k];if(!q){q={x:X0+(i%cols)*(cw+g),y:Y0+Math.floor(i/cols)*(ch+g),w:cw,h:ch}}
-    const st=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;
-    if(v.k==='texto')return `<div class="mfig mtexto" data-k="texto" style="${st}">${esc(mapa.texto)}<span class="alca naoimprime">↘</span></div>`;
-    return `<figure class="mfig" data-k="${esc(v.k)}" style="${st}"><img src="${figMapa(v.p,v.l)}" alt="">${mapa.legenda?`<figcaption>${esc(v.p.nome||'')} ${esc(String(v.p.ting||'').split('/')[0])}</figcaption>`:''}<span class="alca naoimprime">↘</span></figure>`});
-  /* estampas e carimbos soltos no mapa */
-  (mapa.est||[]).forEach((e,i)=>{const k='e:'+e.id,q=mapa.pos[k]||{x:60+(i%6)*40,y:90+(i%6)*40,w:220,h:160},u=estMapaURL(e.chave,e.cor);if(!u)return;
-    figs.push(`<figure class="mfig mest" data-k="${esc(k)}" style="left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px"><img src="${u}" alt=""><button type="button" class="rm naoimprime" data-rm="${esc(e.id)}" aria-label="Tirar">×</button><span class="alca naoimprime">↘</span></figure>`)});
-  return `<div class="tit">SANTACOSTA<br><b>MAPA ${esc(mapa.nome.toUpperCase())}</b></div>${figs.join('')||'<p style="position:absolute;left:22px;top:70px;color:#888">Nenhuma peça no mapa ainda. Use “+ Pôr” na lista acima.</p>'}`;
+  const itens=mapa.itens.map(id=>pecas.find(p=>p.id===id)).filter(Boolean);
+  const LM=ladosMapa(itens),cel=[];for(const p of itens){for(const l of LM.get(p.id))if(IMG[`${p.artigo}-${l}-peca`])cel.push({p,l,k:p.id+'|'+l})}
+  (mapa.est||[]).forEach(e=>{const u=estMapaURL(e.chave,e.cor);if(u)cel.push({e,u,k:'e:'+e.id})});
+  const n=cel.length,X0=22,Y0=64,W=1123-44,H=794-Y0-18,g=14,cap=mapa.legenda?28:0,AR=.78;
+  let best={c:1,s:0};for(let c=1;c<=Math.max(1,n);c++){const r=Math.ceil(Math.max(1,n)/c),cw=(W-g*(c-1))/c,ch=(H-g*(r-1))/r-cap,sz=Math.min(cw,ch*AR);if(sz>best.s)best={c,s:sz}}
+  const cols=best.c,rows=Math.ceil(Math.max(1,n)/cols),cw=best.s,ch=best.s/AR+cap,gw=cols*cw+(cols-1)*g,gh=rows*ch+(rows-1)*g,x0=X0+(W-gw)/2,y0=Y0+(H-gh)/2;
+  const figs=cel.map((v,i)=>{const r=Math.floor(i/cols),nr=Math.min(cols,n-r*cols),xr=x0+(gw-(nr*cw+(nr-1)*g))/2; /* última linha centralizada */
+    const st=`left:${xr+(i%cols)*(cw+g)}px;top:${y0+r*(ch+g)}px;width:${cw}px;height:${ch}px`;
+    if(v.e)return `<figure class="mfig mest" data-k="${esc(v.k)}" style="${st}"><img src="${v.u}" alt=""><button type="button" class="rm naoimprime" data-rm="${esc(v.e.id)}" aria-label="Tirar">×</button></figure>`;
+    return `<figure class="mfig" data-k="${esc(v.k)}" style="${st}"><img src="${figMapa(v.p,v.l)}" alt="">${mapa.legenda?`<figcaption>${esc(v.p.nome||v.p.ref||'')}<br>${esc(String(v.p.ting||'').split('/')[0])}</figcaption>`:''}<button type="button" class="rm naoimprime" data-mout="${esc(v.p.id)}" aria-label="Tirar do mapa">×</button></figure>`});
+  return `<div class="tit">SANTACOSTA<br><b>MAPA ${esc(String(mapa.nome||'').toUpperCase())}</b></div>${figs.join('')||'<p style="position:absolute;left:22px;top:70px;color:#888">Clique nos mockups da lista ao lado para pôr no mapa.</p>'}`;
 }
-{let arr=null;
- $('#mapa').addEventListener('pointerdown',e=>{const f=e.target.closest('.mfig');if(!f||e.target.closest('.rm'))return;e.preventDefault();
-   const s=$('#mapa').getBoundingClientRect().width/1123;
-   arr={f,s,x:e.clientX,y:e.clientY,l:f.offsetLeft,t:f.offsetTop,w:f.offsetWidth,h:f.offsetHeight,res:!!e.target.closest('.alca')};
-   f.classList.add('arrastando');f.setPointerCapture(e.pointerId)});
- $('#mapa').addEventListener('pointermove',e=>{if(!arr)return;const dx=(e.clientX-arr.x)/arr.s,dy=(e.clientY-arr.y)/arr.s,f=arr.f;
-   if(arr.res){const k=Math.max(.25,(arr.w+dx)/arr.w);f.style.width=arr.w*k+'px';f.style.height=arr.h*k+'px'}
-   else{f.style.left=Math.max(0,Math.min(1123-arr.w,arr.l+dx))+'px';f.style.top=Math.max(0,Math.min(794-arr.h,arr.t+dy))+'px'}});
- const fim=()=>{if(!arr)return;const f=arr.f;f.classList.remove('arrastando');mapa.pos=mapa.pos||{};
-   mapa.pos[f.dataset.k]={x:f.offsetLeft,y:f.offsetTop,w:f.offsetWidth,h:f.offsetHeight};arr=null;gravar('mapa',mapa)};
- $('#mapa').addEventListener('pointerup',fim);$('#mapa').addEventListener('pointercancel',fim);}
+$('#mapa').addEventListener('click',e=>{const b=e.target.closest('[data-mout]');if(!b)return;mapa.itens=mapa.itens.filter(i=>i!==b.dataset.mout);gravar('mapa',mapa);atualizarMapa()});
 
 // ---------- ficha em PNG (desenha a ficha num canvas, funciona no iPad) ----------
 /* v94: a imagem entra no PNG como aparece na tela. Antes ela era esticada até encher a caixa inteira; no mapa a caixa
@@ -1341,7 +1351,7 @@ function fichaPNG(raiz,K=3){if(!raiz||!raiz.isConnected)throw new Error('folha f
 }
 /* v102: nome da peça aberta (Peça e Ficha): o mesmo nome com que a ficha é salva, sem o código (o código só nasce na ficha) */
 function nomeAberto(q){return descricaoPeca(q)||'Peça nova'}
-function nomesAbertos(){const f=$('#fc-nome');if(f)f.textContent=nomeAberto(P);const m=$('#mp-nome');if(m){const n=(mapa.nome||'').trim().toUpperCase();m.textContent=n||'Dê um nome ao mapa';m.classList.toggle('sem-nome',!n)}}
+function nomesAbertos(){const f=$('#fc-nome');if(f)f.textContent=F?(F.ref||nomeAberto(F)):'Escolha o mockup';const m=$('#mp-nome');if(m){const n=(mapa.nome||'').trim().toUpperCase();m.textContent=n||'Dê um nome ao mapa';m.classList.toggle('sem-nome',!n)}}
 function descricaoPeca(q){const tg=String(q.ting||'').split('/')[0].trim(),f=q.fr&&q.fr.est?q.fr:(q.co&&q.co.est?q.co:null);
   const cor=f?(/ORIGINAL|ILUSTRAD|^SEM COR$/i.test(f.cor||'')?'ILUSTRADA':String(f.cor||'').split('/')[0].trim()):'';
   return [ART[q.artigo]?ART[q.artigo].nome:'',tg,f?nomeEst(f.est):'',cor].filter(Boolean).join(' ').toUpperCase()}
@@ -1386,9 +1396,9 @@ const dataBR=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit
 function fixarRascunho(q){delete q.rascunho;const ch=chavePeca(q);const o=pecas.find(p=>p!==q&&!p.rascunho&&chavePeca(p)===ch);
   if(o){const novo=JSON.parse(JSON.stringify(q));novo.id=o.id;pecas[pecas.indexOf(o)]=novo;q.rascunho=1;gravar('pecas',pecas);return novo}
   gravar('pecas',pecas);return q}
-function fixarDaFicha(r){const q=pecaDe(r);if(q===P){salvar(true);return P}if(q&&q.rascunho)return fixarRascunho(q);return q}
+function fixarDaFicha(r){const q=pecaDe(r);if(q&&q===F)return F;if(q===P){salvar(true);return P}if(q&&q.rascunho)return fixarRascunho(q);return q}
 async function guardarFicha(raiz,q0){const q=q0||pecaDe(raiz)||P;if(!q)return;try{const clone=raiz.cloneNode(true);clone.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
-  await IDB.put('fichas',{id:'f'+q.id,pid:q.id,ref:q.ref||'',nome:descricaoPeca(q),artigo:ART[q.artigo]?ART[q.artigo].nome:'',data:Date.now(),html:clone.outerHTML,thumb:fichaPNG(raiz,.4).toDataURL('image/jpeg',.75)})}catch(e){toast('Não consegui guardar a ficha na biblioteca')}}
+  await IDB.put('fichas',{id:'f'+q.id,pid:q.fonte||q.id,dados:q===F?JSON.parse(JSON.stringify(F)):undefined,ref:q.ref||'',nome:descricaoPeca(q),artigo:ART[q.artigo]?ART[q.artigo].nome:'',data:Date.now(),html:clone.outerHTML,thumb:fichaPNG(raiz,.4).toDataURL('image/jpeg',.75)})}catch(e){toast('Não consegui guardar a ficha na biblioteca')}}
 let saidaAlvo=null;
 /* v100: SALVAR UNIFICADO + PEÇA QUE SUMIA DA FICHA.
    Erro antigo: o botão guardava a folha que estava na tela quando ele foi clicado. Se a ficha fosse redesenhada antes de salvar
@@ -1435,10 +1445,12 @@ async function listarFichas(){const q=semAcento($('#fg-busca').value||'').trim()
   $('#fg-lista').innerHTML=fs.length?fs.map(f=>`<div class="cartao"><img loading="lazy" decoding="async" src="${f.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc(f.ref||f.nome||'SEM REF.')}</b><span>${esc([f.nome,f.artigo].filter(Boolean).join(' · '))}<br>Guardada em ${dataBR(f.data)}</span>
     <div class="botoes caixa-bt"><button class="btn" data-fver="${f.id}">Ver</button><button class="btn perigo" data-fdel="${f.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhuma ficha guardada ainda. Ela entra aqui quando você clica em Salvar ou Imprimir na ficha.</div>'}
 $('#fg-busca').addEventListener('input',listarFichas);
+$('#fc-mk-l').addEventListener('click',e=>{const b=e.target.closest('[data-fmk]');if(b)escolherMockup(b.dataset.fmk)});
+{let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
 $('#fg-lista').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const fs=await IDB.todos('fichas');
   if(b.dataset.fver){const f=fs.find(x=>x.id===b.dataset.fver);if(!f)return;fichaAberta=f;$('#fv').innerHTML=f.html;ir('fichaver');encaixar()}
   if(b.dataset.fdel){if(!confirm('Apagar esta ficha guardada? (a peça continua salva)'))return;await IDB.del('fichas',b.dataset.fdel);listarFichas()}});
-$('#b-fv-peca').onclick=()=>{const f=fichaAberta;const q=f&&pecas.find(p=>p.id===f.pid);if(!q){toast('A peça desta ficha não está mais nas Peças salvas');return}P=JSON.parse(JSON.stringify(q));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca')};
+$('#b-fv-peca').onclick=()=>{const f=fichaAberta;let q=f&&pecas.find(p=>p.id===f.pid&&!p.rascunho);if(!q&&f&&f.dados){q={...f.dados,id:idNovoPeca()};delete q.fonte;delete q.t}if(!q){toast('A peça desta ficha não está mais nas Peças salvas');return}P=JSON.parse(JSON.stringify(q));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca')};
 function estavel(o){return JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,c)=>{r[c]=v[c];return r},{}):v)}
 async function guardarMapa(avisar){try{const nome=(mapa.nome||'MAPA').toUpperCase();const conteudo=JSON.parse(JSON.stringify(mapa));
   /* mesmo nome + mesmo conteúdo = o mesmo mapa (atualiza); outro nome ou outro conteúdo = mapa novo */
@@ -1521,7 +1533,8 @@ function ir(t,voltando){document.querySelectorAll('.folha-wrap.cheia').forEach(w
     sn.className='bib-tit naoimprime';sn.innerHTML='Biblioteca <span>/</span> <b>'+BIB.find(([k])=>k===t)[1]+'</b>'}
   rodapeMenu();$('#bib-menu').hidden=true;$$('#bib-menu [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   $$('.cbx-p').forEach(x=>x.hidden=true);$$('.tela').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
-  if(t==='ficha')$('#ficha').innerHTML=fichaHTML(P);
+  if(t==='ficha')abrirFicha();
+  if(t==='pedido'&&ehDoPedido(P)){P=pecaPropria();gravar('atual',P);desenharExtras();preencher();pintarEditor()}
   if(t==='mapa'){$('#m-nome').value=mapa.nome;$('#m-lado').value=mapa.lado||'frente';$('#m-legenda').checked=!!mapa.legenda;preencherMapaEst();$('#mapa').innerHTML=mapaHTML();listarMapa()}
   if(t==='salvas')listar();
   if(t==='estampas')listarEst();
@@ -1540,7 +1553,8 @@ function restaurarMedidas(o){for(const k of Object.keys(MEDX))delete MEDX[k];Obj
 $('#b-desfazer').onclick=()=>{const c=ctxDe(telaAtual),U=UNDO&&UNDO[c];if(!U||!U.pilha.length)return;const ant=U.pilha.pop();U.rest=1;
   try{if(c==='peca'){P=JSON.parse(ant);gravar('atual',P);
       const i=pecas.findIndex(p=>p.id===P.id);if(i>=0&&pecas[i].rascunho){pecas[i]=JSON.parse(ant);gravar('pecas',pecas)}
-      desenharExtras();preencher();pintarEditor();if(telaAtual==='ficha')$('#ficha').innerHTML=fichaHTML(P),encaixar()}
+      desenharExtras();preencher();pintarEditor()}
+    else if(c==='ficha'){F=JSON.parse(ant);gravar('ficha',F);$('#ficha').innerHTML=fichaHTML(F);encaixar()}
     else if(c==='mapa'){mapa=JSON.parse(ant);gravar('mapa',mapa);mostrarMapaTela()}
     else restaurarMedidas(JSON.parse(ant))}finally{U.rest=0}
   U.ult=ant;U.t=Date.now();botaoUndo();toast('Desfeito')};
@@ -1593,7 +1607,7 @@ if($('#b-nova'))$('#b-nova').onclick=()=>{let msg='Nova peça';
   /* peça não salva: OK = salva e começa outra; Cancelar = pergunta de novo antes de perder o que foi feito (antes ela sumia e o aviso dizia "foi salva") */
   if(!pecas.some(q=>q.id===P.id&&!q.rascunho)){if(confirm('Esta peça ainda não foi salva na Biblioteca. Salvar antes de começar outra?')){salvar(true);msg='Nova peça (a anterior foi salva)'}
     else if(confirm('Começar outra peça SEM salvar esta? O que você fez nela vai se perder.'))msg='Nova peça (a anterior não foi salva)';else return}
-  const ant=P;P=novaPeca();Object.assign(P,{pedido:ant.pedido,colecao:ant.colecao,nome:ant.nome});guardarP();desenharExtras();preencher();pintarEditor();toast(msg)};
+  P=novaPeca();guardarP();desenharExtras();preencher();pintarEditor();toast(msg)};
 function imprimir(tela){const cf=ler('impressao',{papel:'A4',margem:'5'}),P0={A4:[297,210],A3:[420,297],Letter:[279.4,215.9]}[cf.papel]||[297,210],m=+cf.margem||0;
   const aw=P0[0]-2*m,ah=P0[1]-2*m,s=Math.min(aw/297,ah/210),fw=297*s,fh=210*s;let st=$('#css-impressao');if(!st){st=document.createElement('style');st.id='css-impressao';document.head.append(st)}
   st.textContent=`@media print{@page{size:${cf.papel==='Letter'?'letter':cf.papel} landscape;margin:${m}mm}
@@ -1627,28 +1641,69 @@ $('#t-mapa').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.mamb!=null){mapa.ambos=mapa.ambos||{};if(t.checked)mapa.ambos[t.dataset.mamb]=1;else delete mapa.ambos[t.dataset.mamb];gravar('mapa',mapa);atualizarMapa()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||!b.closest('#t-mapa'))return;const id=b.dataset.rm;mapa.est=(mapa.est||[]).filter(x=>x.id!==id);if(mapa.pos)delete mapa.pos['e:'+id];gravar('mapa',mapa);atualizarMapa()});
 $('#b-limpa-mapa').onclick=()=>{if(!mapa.itens.length)return;mapa.itens=[];gravar('mapa',mapa);atualizarMapa();toast('Mapa vazio')};
-$('#b-arrumar-mapa').onclick=()=>{mapa.pos={};gravar('mapa',mapa);atualizarMapa();toast('Mapa arrumado em grade')};
-$('#b-todas-mapa').onclick=()=>{pecas.filter(p=>!p.rascunho).forEach(p=>{if(!mapa.itens.includes(p.id))mapa.itens.push(p.id)});gravar('mapa',mapa);atualizarMapa()};
 const miniaturas={};
-function listarMapa(){const no=mapa.itens.map(id=>pecas.find(p=>p.id===id)).filter(Boolean),fora=pecas.filter(p=>!p.rascunho&&!mapa.itens.includes(p.id));
-  const nome=p=>esc([p.ref,ART[p.artigo].nome,p.ting].filter(Boolean).join(' · '));
-  $('#m-lista').innerHTML=(no.map((p,i)=>`<div class="it on"><img data-mmini="${esc(p.id)}" alt=""><span>${i+1}. ${nome(p)}</span>${(mapa.lado==='escolher')?`<label class="mcheck" style="display:flex;align-items:center;gap:4px;font-size:13px"><input type="checkbox" data-mamb="${esc(p.id)}" ${(mapa.ambos||{})[p.id]?'checked':''} style="width:22px;height:22px;flex:none">Frente e costas</label>`:''}<button class="btn claro" data-mv="${p.id}|-1" aria-label="Antes">↑</button><button class="btn claro" data-mv="${p.id}|1" aria-label="Depois">↓</button><button class="btn perigo" data-mout="${p.id}" aria-label="Tirar">×</button></div>`).join('')
-   +fora.map(p=>`<div class="it"><img data-mmini="${esc(p.id)}" alt=""><span>${nome(p)}</span><button class="btn" data-min="${p.id}">+ Pôr</button></div>`).join(''))||'<div class="aviso">Nenhuma peça salva ainda.</div>';miniMapaVer()}
+/* v116: lista "Mockups" do mapa: clicar põe a peça no mapa (fica marcada com o número da ordem); clicar de novo tira.
+   Grupos: peças do pedido (com "Pôr todas") e peças salvas. O mapa nunca puxa peças sozinho. */
+function listarMapa(){const L=$('#m-lista');if(!L)return;const q=semAcento(($('#m-busca')||{}).value||'').trim();
+  const ok=p=>!q||semAcento([p.ref,p.nome,p.produto,descricaoPeca(p),(ART[p.artigo]||{}).nome].join(' ')).includes(q);
+  const item=p=>{const n=mapa.itens.indexOf(p.id);return `<button type="button" class="mk-i${n>=0?' on':''}" ${n>=0?'data-mout':'data-min'}="${esc(p.id)}"><img data-mmini="${esc(p.id)}" alt=""><span><b>${esc(descricaoPeca(p)||(ART[p.artigo]||{}).nome||'Peça')}</b>${p.ref?`<small>${esc(p.ref)}</small>`:''}</span>${n>=0?`<i class="mk-n">${n+1}</i>`:''}</button>${n>=0&&mapa.lado==='escolher'?`<label class="mp-c mp-amb"><input type="checkbox" data-mamb="${esc(p.id)}" ${(mapa.ambos||{})[p.id]?'checked':''}> Frente e costas</label>`:''}`};
+  let h='';const vistos=new Set();
+  let pd=[];try{pd=pedido&&pedido.ids?pedido.ids.map(pecaPorId).filter(Boolean):[]}catch(e){}
+  if(pd.length){pd.forEach(p=>vistos.add(p.id));const f=pd.filter(ok);if(f.length)h+=`<h4>Pedido${pedido.info&&pedido.info.pedido?' '+esc(pedido.info.pedido):''} <button type="button" class="mk-todos" data-mtodos="1">Pôr todas</button></h4>`+f.map(item).join('')}
+  const sv=pecas.filter(p=>!p.rascunho&&!vistos.has(p.id)&&ok(p)).sort((a,b)=>dataPeca(b)-dataPeca(a));
+  h+=`<h4>Peças salvas</h4>`+(sv.length?sv.map(item).join(''):'<p class="aviso">Nenhuma peça salva encontrada. Salve a peça na aba Peça.</p>');
+  L.innerHTML=h;miniMapaVer()}
+{let tb=0;$('#m-busca').addEventListener('input',e=>{e.stopPropagation();clearTimeout(tb);tb=setTimeout(listarMapa,200)})}
 const miniMapa=p=>{const k=p.id+'|'+(window.verDesenho||0)+'|'+JSON.stringify(p).length;return miniaturas[k]||(miniaturas[k]=desenhar(p,'frente',.12).toDataURL())};
 let mapaObs=null;
 function miniMapaVer(){mapaObs=mapaObs||new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;mapaObs.unobserve(e.target);const p=pecas.find(q=>q.id===e.target.dataset.mmini);
     if(p)setTimeout(()=>{try{e.target.src=miniMapa(p)}catch(x){console.error(x)}},0)}),{rootMargin:'200px 0px'});
-  $$('#m-lista img[data-mmini]').forEach(i=>mapaObs.observe(i))}
+  $$('#m-lista img[data-mmini]').forEach(i=>{const p=pecas.find(q=>q.id===i.dataset.mmini),k=p&&(p.id+'|'+(window.verDesenho||0)+'|'+JSON.stringify(p).length);if(k&&miniaturas[k])i.src=miniaturas[k];else mapaObs.observe(i)})}
 function atualizarMapa(){$('#mapa').innerHTML=mapaHTML();listarMapa();listarMapaEst();encaixar()}
 $('#m-lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.min)mapa.itens.push(b.dataset.min);
+  if(b.dataset.mtodos){try{pedido.ids.forEach(id=>{if(pecaPorId(id)&&!mapa.itens.includes(id))mapa.itens.push(id)})}catch(x){}}
+  if(b.dataset.min&&!mapa.itens.includes(b.dataset.min))mapa.itens.push(b.dataset.min);
   if(b.dataset.mout)mapa.itens=mapa.itens.filter(i=>i!==b.dataset.mout);
   if(b.dataset.mv){const[id,d]=b.dataset.mv.split('|'),i=mapa.itens.indexOf(id),j=i+(+d);if(j<0||j>=mapa.itens.length)return;[mapa.itens[i],mapa.itens[j]]=[mapa.itens[j],mapa.itens[i]]}
   gravar('mapa',mapa);atualizarMapa()});
 
 // ---------- escrever direto na ficha ----------
 function linV2(o){o=o||{};if(o.__v!==2){for(const k in o)if(!/^n/.test(k))delete o[k];o.__v=2}return o}
-function pecaDe(el){const r=el.closest('[data-pid]');if(!r)return null;const id=r.dataset.pid;return id===P.id?P:pecas.find(p=>p.id===id)}
+function pecaDe(el){const r=el.closest('[data-pid]');if(!r)return null;const id=r.dataset.pid;if(F&&id===F.id)return F;return id===P.id?P:pecas.find(p=>p.id===id)}
+/* v116: FICHA = mockup escolhido + REF, Nº do pedido e nome.
+   A lista "Mockups" ao lado da ficha mostra a peça aberta, as peças do pedido e as peças salvas. A ficha traz tudo do mockup
+   (modelo, tingimento, estampas, cores, lugares, tamanhos, notas de costura) e começa com REF, Nº do pedido, nome, grade e obs.
+   em branco. Peça do pedido já vem com os dados do pedido. Escrever na ficha não muda a peça nem o pedido.
+   Ao entrar na aba: vale o último que ele mexeu (o mockup que escolheu na lista ou a peça da aba Peça). */
+const FICHA_K=['ref','pedido','nome','obs','previsao','grade','ov','costura','colecao','modelo','tingTexto'];
+const semRefF=q=>{const c=chavePeca(q);return c.slice(c.indexOf('|'))};
+function fichaDe(q,t){const f=JSON.parse(JSON.stringify(q));delete f.rascunho;f.fonte=q.id;f.t=t||Date.now();
+  const ant=F&&F.fonte===q.id&&semRefF(F)===semRefF(q)?F:null;
+  if(ant){f.id=ant.id;for(const k of FICHA_K)if(ant[k]!==undefined)f[k]=JSON.parse(JSON.stringify(ant[k]));f.extras=[...(f.extras||[]).filter(x=>!x.daFicha),...(ant.extras||[]).filter(x=>x.daFicha)]}
+  else{f.id='fc'+Date.now();if(!ehDoPedido(q)){f.ref='';f.pedido='';f.nome='';f.obs='';f.previsao='';f.grade={};f.ov={}}}
+  return f}
+function fonteF(id){return id===P.id?P:pecas.find(p=>p.id===id)}
+function guardarF(){if(!F)return;registrarUndo('ficha');gravar('ficha',F)}
+function abrirFicha(){const tP=+ler('atualT',0)||0,escolhida=F&&F.fonte&&(+F.t||0)>=tP;let q=escolhida?fonteF(F.fonte):null;
+  F=q?fichaDe(q,F.t):fichaDe(P,tP);gravar('ficha',F);undoBase('ficha');
+  $('#ficha').innerHTML=fichaHTML(F);listarMockupsFicha();try{nomesAbertos()}catch(e){}}
+function escolherMockup(id){const q=fonteF(id);if(!q)return;F=fichaDe(q,Date.now());gravar('ficha',F);
+  if(telaAtual==='ficha'){$('#ficha').innerHTML=fichaHTML(F);listarMockupsFicha();try{nomesAbertos()}catch(e){}encaixar()}}
+function listarMockupsFicha(){const box=$('#fc-mk-l');if(!box)return;const q=semAcento($('#fc-mk-b').value||'').trim(),vistos=new Set([P.id]);
+  const ok=p=>!q||semAcento([p.ref,p.nome,p.produto,descricaoPeca(p),(ART[p.artigo]||{}).nome].join(' ')).includes(q);
+  const item=(p,img)=>`<button type="button" class="mk-i${F&&F.fonte===p.id?' on':''}" data-fmk="${esc(p.id)}">${img}<span><b>${esc(descricaoPeca(p)||(ART[p.artigo]||{}).nome||'Peça')}</b>${p.ref?`<small>${esc(p.ref)}</small>`:''}</span></button>`;
+  let h='';
+  if(ok(P)){let src='';try{const b=IMG[`${P.artigo}-frente-peca`];src=desenhar(P,'frente',b&&b.width?Math.min(1,160/b.width):.2).toDataURL('image/png')}catch(e){}
+    h+=`<h4>Peça aberta</h4>`+item(P,`<img src="${src}" alt="">`)}
+  let pd=[];try{pd=pedido&&pedido.ids?pedido.ids.map(pecaPorId).filter(Boolean):[]}catch(e){}
+  pd=pd.filter(p=>!vistos.has(p.id)&&ok(p));pd.forEach(p=>vistos.add(p.id));
+  if(pd.length)h+=`<h4>Pedido${pedido.info&&pedido.info.pedido?' '+esc(pedido.info.pedido):''}</h4>`+pd.map(p=>item(p,`<img data-vis="${esc(p.id)}" alt="">`)).join('');
+  const sv=pecas.filter(p=>!p.rascunho&&!vistos.has(p.id)&&ok(p)).sort((a,b)=>dataPeca(b)-dataPeca(a)).slice(0,80);
+  h+=`<h4>Peças salvas</h4>`+(sv.length?sv.map(p=>item(p,`<img data-vis="${esc(p.id)}" alt="">`)).join(''):'<p class="aviso">Nenhuma peça salva encontrada.</p>');
+  box.innerHTML=h;vistasNaTela(box)}
+function abrirDoPedido(id){const q=pecaPorId(id);if(!q)return;if(!ehDoPedido(P))gravar('propria',P);
+  P=JSON.parse(JSON.stringify(q));gravar('atual',P);gravar('atualT',Date.now());desenharExtras();preencher();pintarEditor();ir('peca')}
+function guardarQ(q){if(q===F)guardarF();else if(q===P)guardarP();else gravar('pecas',pecas)}
 function gravarEd(el){
   const q=pecaDe(el);if(!q)return false;const c=el.dataset.c;q.ov=q.ov||{};
   const multi=c==='obs'||c.endsWith('.loc')||c.endsWith('.tam');let v=el.innerText.replace(/\u00a0/g,' ').split('\n').map(t=>t.trim()).filter((t,i,a)=>multi?true:t).join(multi?'\n':' ').trim().toUpperCase();
@@ -1667,7 +1722,7 @@ function gravarEd(el){
 }
 function redesenharFichas(){try{nomesAbertos()}catch(e){}
   const a=document.activeElement,c=a&&a.dataset&&a.dataset.c,r=a&&a.closest&&a.closest('[data-pid]'),pid=r&&r.dataset.pid;
-  if($('#t-ficha').classList.contains('on'))$('#ficha').innerHTML=fichaHTML(P);
+  if($('#t-ficha').classList.contains('on')&&F)$('#ficha').innerHTML=fichaHTML(F);
   if($('#t-lote').classList.contains('on'))mostrarLote();
   encaixar();
   if(c&&pid){const el=document.querySelector(`[data-pid="${pid}"] [data-c="${CSS.escape(c)}"]`);if(el){el.focus();const s=getSelection(),rg=document.createRange();rg.selectNodeContents(el);rg.collapse(false);s.removeAllRanges();s.addRange(rg)}}
@@ -1681,38 +1736,38 @@ document.addEventListener('click',e=>{if(!e.target.closest||e.target.closest('.e
  document.addEventListener('pointermove',e=>{if(!dp)return;const nx=dp.l+(e.clientX-dp.x)/dp.s,ny=dp.t+(e.clientY-dp.y)/dp.s;dp.h.style.left=nx+'px';dp.h.style.top=ny+'px';
    dp.fa.querySelectorAll(`[data-l="${dp.k}"]`).forEach(el=>{if(el.tagName==='line'){el.setAttribute('x2',nx+13);el.setAttribute('y2',ny+13)}else{el.setAttribute('cx',nx+13);el.setAttribute('cy',ny+13)}})});
  const solta=()=>{if(!dp)return;const d=dp;dp=null;d.h.classList.remove('on');const q=pecaDe(d.h);if(!q)return;LIN[q.artigo]=linV2(LIN[q.artigo]);LIN[q.artigo][d.k]=[d.h.offsetLeft+13,d.h.offsetTop+13];if(q.pts)delete q.pts[d.k];gravar('linhas',LIN);
-   if(q===P)guardarP();else gravar('pecas',pecas)};
+   guardarQ(q)};
  document.addEventListener('pointerup',solta);document.addEventListener('pointercancel',solta);}
 {let dm=null; // arrastar um quadro inteiro (título, estampa, textos e medidas juntos)
  document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.fichaA .mv');if(!h)return;e.preventDefault();const bx=h.parentElement,fa=h.closest('.fichaA'),s=fa.getBoundingClientRect().width/1123;
    dm={h,bx,fa,s,x:e.clientX,y:e.clientY,l:bx.offsetLeft,t:bx.offsetTop,k:h.dataset.mv};bx.style.outline='2px dashed #e3b000';h.setPointerCapture(e.pointerId)});
  document.addEventListener('pointermove',e=>{if(!dm)return;dm.bx.style.left=Math.max(0,Math.min(1123-dm.bx.offsetWidth,dm.l+(e.clientX-dm.x)/dm.s))+'px';dm.bx.style.top=Math.max(0,Math.min(794-dm.bx.offsetHeight,dm.t+(e.clientY-dm.y)/dm.s))+'px'});
  const solta=()=>{if(!dm)return;const d=dm;dm=null;d.bx.style.outline='';const q=pecaDe(d.h);if(!q)return;LIN[q.artigo]=linV2(LIN[q.artigo]);LIN[q.artigo][d.k]=[d.bx.offsetLeft,d.bx.offsetTop];gravar('linhas',LIN);
-   if($('#t-ficha').classList.contains('on'))$('#ficha').innerHTML=fichaHTML(P);if($('#t-lote').classList.contains('on'))mostrarLote();encaixar()};
+   if($('#t-ficha').classList.contains('on')&&F)$('#ficha').innerHTML=fichaHTML(F);if($('#t-lote').classList.contains('on'))mostrarLote();encaixar()};
  document.addEventListener('pointerup',solta);document.addEventListener('pointercancel',solta);}
 
 let fichaPendente=false;
 function talvezRedesenhar(){setTimeout(()=>{const a=document.activeElement;if(a&&a.matches&&a.matches('.fichaA .ed'))return; // ainda escrevendo noutro campo: espera
   if(!fichaPendente)return;fichaPendente=false;redesenharFichas();desenharExtras();preencher();pintarEditor()},350)}
 document.addEventListener('focusout',e=>{const el=e.target;if(!(el.matches&&el.matches('.fichaA .ed')))return;
-  if(el.innerText!==el._antes){const q=pecaDe(el);if(q&&gravarEd(el)){if(q===P)guardarP();else gravar('pecas',pecas);fichaPendente=true}}
+  if(el.innerText!==el._antes){const q=pecaDe(el);if(q&&gravarEd(el)){guardarQ(q);fichaPendente=true}}
   talvezRedesenhar()});
 document.addEventListener('keydown',e=>{const el=e.target;if(e.key==='Enter'&&el.matches&&el.matches('.fichaA .ed')){const c=el.dataset.c;if(!(c==='obs'||c.endsWith('.loc')||c.endsWith('.tam'))){e.preventDefault();el.blur()}}});
 document.addEventListener('paste',e=>{const el=e.target.closest&&e.target.closest('.fichaA .ed');if(!el)return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'))});
 /* v101: apagar uma nota de costura pela bolinha × (antes só apagando todo o texto dela) */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.fichaA [data-rmnota]');if(!b)return;e.preventDefault();e.stopPropagation();const q=pecaDe(b);if(!q)return;
   const l=(q.costura||'').split('\n').filter(t=>t.trim());l.splice(+b.dataset.rmnota,1);q.costura=l.join('\n');
-  if(q===P){guardarP();preencher()}else gravar('pecas',pecas);redesenharFichas();toast('Nota apagada')},true);
-$('#b-nota').onclick=()=>{const l=(P.costura||'').split('\n').filter(t=>t.trim());l.push('NOVA NOTA');P.costura=l.join('\n');guardarP();preencher();$('#ficha').innerHTML=fichaHTML(P);encaixar();
+  guardarQ(q);if(q===P)preencher();redesenharFichas();toast('Nota apagada')},true);
+$('#b-nota').onclick=()=>{if(!F)return;const l=(F.costura||'').split('\n').filter(t=>t.trim());l.push('NOVA NOTA');F.costura=l.join('\n');guardarF();$('#ficha').innerHTML=fichaHTML(F);encaixar();
   const el=$(`#ficha [data-c="cost:${l.length-1}"]`);if(el){el.focus();const s=getSelection(),rg=document.createRange();rg.selectNodeContents(el);s.removeAllRanges();s.addRange(rg)}};
 // + Estampa direto na ficha (ex.: manga)
-function fxLugares(){const L=(ART[P.artigo].lugares||{})[$('#fx-lado').value]||{};$('#fx-onde').innerHTML=Object.keys(L).map(k=>`<option>${esc(k)}</option>`).join('');if(/manga/i.test(Object.keys(L).join()))$('#fx-onde').value=Object.keys(L).find(k=>/manga/i.test(k))}
+function fxLugares(){const L=(ART[(F||P).artigo].lugares||{})[$('#fx-lado').value]||{};$('#fx-onde').innerHTML=Object.keys(L).map(k=>`<option>${esc(k)}</option>`).join('');if(/manga/i.test(Object.keys(L).join()))$('#fx-onde').value=Object.keys(L).find(k=>/manga/i.test(k))}
 $('#b-fx').onclick=()=>{$('#fx-est').innerHTML=listaEst().filter(([k])=>!k.startsWith('__')).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');
-  $('#fx-cor').innerHTML=cores.pant.map(c=>`<option>${esc(c.n)}</option>`).join('');$('#fx-est').value='sereia';$('#fx-lado').value=ART[P.artigo].fr?'frente':'costas';fxLugares();$('#fx-txt').value='';$('#fx-loc').value='';$('#dlg-fx').showModal()};
+  $('#fx-cor').innerHTML=cores.pant.map(c=>`<option>${esc(c.n)}</option>`).join('');$('#fx-est').value='sereia';$('#fx-lado').value=ART[(F||P).artigo].fr?'frente':'costas';fxLugares();$('#fx-txt').value='';$('#fx-loc').value='';$('#dlg-fx').showModal()};
 $('#fx-lado').onchange=fxLugares;
 $('#dlg-fx').addEventListener('close',()=>{if($('#dlg-fx').returnValue!=='ok')return;const t=$('#fx-txt').value.trim();
-  P.extras=P.extras||[];P.extras.push({lado:$('#fx-lado').value,onde:$('#fx-onde').value,est:t?'txt:'+t.toLowerCase():$('#fx-est').value,cor:$('#fx-cor').value,tipo:$('#fx-tipo').value,ordem:'depois',loc:$('#fx-loc').value.toUpperCase(),tam:''});
-  guardarP();novaEstampaTalvez(P.extras[P.extras.length-1].est);desenharExtras();pintarEditor();$('#ficha').innerHTML=fichaHTML(P);encaixar();toast('Estampa colocada na ficha')});
+  if(!F)return;F.extras=F.extras||[];F.extras.push({lado:$('#fx-lado').value,onde:$('#fx-onde').value,est:t?'txt:'+t.toLowerCase():$('#fx-est').value,cor:$('#fx-cor').value,tipo:$('#fx-tipo').value,ordem:'depois',loc:$('#fx-loc').value.toUpperCase(),tam:'',daFicha:1});
+  guardarF();novaEstampaTalvez(F.extras[F.extras.length-1].est);$('#ficha').innerHTML=fichaHTML(F);encaixar();toast('Estampa colocada na ficha')});
 
 function estampasDe(p){p=semPos(p);const deg=p.deg&&p.deg.on?'DEGRADÊ '+degCores(p).map(c=>String(c).toUpperCase()).join(' > '):'';
   const um=(rot,k,c)=>{const cor=deg||String(c||'').toUpperCase();return rot+': '+nomeEst(k)+(cor?' · '+cor:'')};const r=[];
@@ -2719,9 +2774,9 @@ $('#pd-rev').addEventListener('change',e=>{const t=e.target;if(!pedido||(t.value
   gravar('pecas',pecas);salvarPedido();mostrarPedido()});
 $('#pd-rev').addEventListener('click',e=>{const t=e.target;
   const z=t.closest('[data-z1]');if(z){abrirZoom(z.dataset.z1,pecaPorId(z.closest('.pd-peca').dataset.id));return}
-  if(t.dataset.pe){P=JSON.parse(JSON.stringify(pecaPorId(t.dataset.pe)));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca');return}
+  if(t.dataset.pe){abrirDoPedido(t.dataset.pe);return}
   if(t.dataset.px){excluirDoPedido(t.dataset.px);return}
-  if(t.dataset.pf){P=JSON.parse(JSON.stringify(pecaPorId(t.dataset.pf)));gravar('atual',P);preencher();ir('ficha');return}
+  if(t.dataset.pf){escolherMockup(t.dataset.pf);ir('ficha');return}
   if(t.id==='pd-mapa'){pedido.ids.forEach(id=>{if(!mapa.itens.includes(id))mapa.itens.push(id)});gravar('mapa',mapa);toast('Peças no mapa')}});
 $('#pd-arq').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';
   if(/\.xls$/i.test(f.name)){$('#pd-rev').innerHTML='<div class="vazio">Esse arquivo é do Excel antigo (.xls). Abra no Excel e salve como .xlsx, ou copie as células e cole na planilha abaixo.</div>';return}
@@ -2753,7 +2808,7 @@ $('#pd-ler').onclick=()=>{
 let lote=ler('lote',[]);
 function mostrarLote(){const ps=lote.map(id=>pecas.find(p=>p.id===id)).filter(Boolean);
   $('#lote').innerHTML=ps.length?ps.map(p=>`<div class="lote-f"><div class="botoes naoimprime" style="margin-bottom:6px"><button class="btn claro" data-abrirl="${p.id}">Editar esta peça</button><button class="btn claro" data-pngl="${p.id}">Salvar esta ficha</button></div><div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha">${fichaHTML(p)}</div></div></div></div>`).join(''):'<div class="vazio">Nenhum pedido lido ainda.</div>'}
-$('#lote').addEventListener('click',e=>{const b=e.target.closest('[data-abrirl]');if(!b)return;P=JSON.parse(JSON.stringify(pecas.find(p=>p.id===b.dataset.abrirl)));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca')});
+$('#lote').addEventListener('click',e=>{const b=e.target.closest('[data-abrirl]');if(!b)return;abrirDoPedido(b.dataset.abrirl)});
 $('#lote').addEventListener('click',e=>{const b=e.target.closest('[data-pngl]');if(b)saida('lote','salvar',b.dataset.pngl)});
 $('#b-lote-mapa').onclick=()=>{lote.forEach(id=>{if(!mapa.itens.includes(id))mapa.itens.push(id)});gravar('mapa',mapa);toast('Peças no mapa')};
 
