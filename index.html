@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="117";</script>
+<script>var VERSAO="118";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -769,19 +769,19 @@ let PAD=ler('padroes',{});
 const miniOuFr=p=>String(p.fr&&p.fr.pos).startsWith('mini')?'mini':'frontal';
 function padChaves(p){const k={};if(p.fr&&p.fr.est)k.fr=`${p.artigo}|fr|${miniOuFr(p)}|${p.fr.est}`;if(p.co&&p.co.est)k.co=`${p.artigo}|co|${p.co.pos}|${p.co.est}`;if(p.barra)k.barra=`${p.artigo}|barra|${p.barra}`;if(p.carimbo)k.car=`${p.artigo}|car|${p.carimbo}`;return k}
 const padX=(p,x)=>x&&x.est&&x.onde&&x.lado?`${p.artigo}|x|${x.lado}|${x.onde}|${x.est}`:null;
-/* reset=true (troca de modelo): o que não tem padrão volta ao início do modelo, em vez de carregar o ajuste do modelo anterior */
+/* reset=true (troca de modelo): o LUGAR sem padrão volta ao início do modelo; o TAMANHO sem padrão fica como ele ajustou (v118) */
 /* v113: o LUGAR é padrão do artigo (chave com * no fim), vale para qualquer estampa; o TAMANHO continua sendo de cada estampa.
    Padrões antigos (por estampa): o lugar vem do da própria estampa, senão do da BRAVA, senão de qualquer um do mesmo lugar. */
 const estrela=k=>k.replace(/\|[^|]*$/,'|*');
 function lugarPad(k){if(!k)return null;const s=estrela(k);if(PAD[s])return PAD[s];if(PAD[k])return PAD[k];const pre=s.slice(0,-1),ks=Object.keys(PAD).filter(c=>c.startsWith(pre)&&PAD[c]);return PAD[ks.find(c=>/brava/i.test(c))||ks[0]]||null}
 function aplicarPadroes(p,reset,quais,so){if(!p||!ART[p.artigo])return;const q=quais||['fr','co','barra','car','x'],K=padChaves(p);
   const vale=k=>!so||so.has(k)||so.has(estrela(k)),tam=k=>(!so||so.has(k))?PAD[k]:null,L=k=>k&&vale(k)?lugarPad(k):null;let d,t;
-  if(q.includes('fr')&&p.fr&&K.fr){if(d=L(K.fr)){p.fr.dist=d.dist;p.fr.dx=d.dx}if(t=tam(K.fr)){p.fr.vz=t.vz;p.fr.larg=t.larg||''}else if(!so){p.fr.vz=1;p.fr.larg=''}}
-  if(q.includes('co')&&p.co){if(K.co&&(d=L(K.co))){p.co.dist=d.dist;p.co.dx=d.dx}if(K.co&&(t=tam(K.co))){p.co.vz=t.vz;p.co.larg=t.larg||''}else if(!so){p.co.vz=1;p.co.larg=''}}
-  if(q.includes('barra')){if(K.barra&&(d=L(K.barra)))p.barraDy=d.dy;else if(reset)p.barraDy=undefined;if(K.barra&&(t=tam(K.barra))){p.barraVz=t.vz;p.barraLarg=t.larg||''}else if(!so){p.barraVz=undefined;p.barraLarg=''}}
+  if(q.includes('fr')&&p.fr&&K.fr){if(d=L(K.fr)){p.fr.dist=d.dist;p.fr.dx=d.dx}if(t=tam(K.fr)){p.fr.vz=t.vz;p.fr.larg=t.larg||''}else if(!so&&!reset){p.fr.vz=1;p.fr.larg=''}}
+  if(q.includes('co')&&p.co){if(K.co&&(d=L(K.co))){p.co.dist=d.dist;p.co.dx=d.dx}if(K.co&&(t=tam(K.co))){p.co.vz=t.vz;p.co.larg=t.larg||''}else if(!so&&!reset){p.co.vz=1;p.co.larg=''}}
+  if(q.includes('barra')){if(K.barra&&(d=L(K.barra)))p.barraDy=d.dy;else if(reset)p.barraDy=undefined;if(K.barra&&(t=tam(K.barra))){p.barraVz=t.vz;p.barraLarg=t.larg||''}else if(!so&&!reset){p.barraVz=undefined;p.barraLarg=''}}
   if(q.includes('car')&&K.car&&(d=L(K.car))){CAR={dist:d.dist,larg:d.larg};gravar('carPadrao',CAR)}
-  if(q.includes('x'))for(const x of p.extras||[]){const k=padX(p,x);if(!k||!vale(k)){if(reset&&!so){x.dx=0;x.dy=0;x.vz=1;x.larg=''}continue}
-    if(d=lugarPad(k)){x.dx=d.dx;x.dy=d.dy}else if(reset){x.dx=0;x.dy=0}if(t=tam(k)){x.vz=t.vz;x.larg=t.larg||''}else if(!so){x.vz=1;x.larg=''}}}
+  if(q.includes('x'))for(const x of p.extras||[]){const k=padX(p,x);if(!k||!vale(k)){if(reset&&!so){x.dx=0;x.dy=0}continue}
+    if(d=lugarPad(k)){x.dx=d.dx;x.dy=d.dy}else if(reset){x.dx=0;x.dy=0}if(t=tam(k)){x.vz=t.vz;x.larg=t.larg||''}else if(!so&&!reset){x.vz=1;x.larg=''}}}
 function padronizarDe(p){const K=padChaves(p),r=[];r.chaves=new Set();
   if(K.fr){PAD[K.fr]={dist:p.fr.dist,vz:+p.fr.vz||1,dx:+p.fr.dx||0,larg:p.fr.larg||''};r.push('frente')}
   if(K.co){PAD[K.co]={dist:p.co.dist,vz:+p.co.vz||1,dx:+p.co.dx||0,larg:p.co.larg||''};r.push('costas')}
@@ -954,10 +954,20 @@ function garantirTexto(chave){
   const t=chave.slice(4),r=escrever(t);let cm=ALF.cmPorPx;if(r.W*cm>28)cm=28/r.W;
   IMG['e-'+chave]=r.c;EST[chave]={nome:t.toUpperCase()+' (alfabeto)',w:r.W*cm,h:r.H*cm,faltou:r.faltou};
 }
+const largMaxDe=A=>A.largMax||Math.min(28,.6*2*((A.fr||A.co).lado?(A.fr.lado-A.fr.cx):230)/A.esc);
+/* v118: tamanho de cada estampa no desenho, em cm (o número da barrinha) */
+function cmDesenho(q){const m={};if(!q||!ART[q.artigo])return m;for(const l of['frente','costas'])for(const e of posicoes(q,l))m[e.papel]=e.w/ART[q.artigo].esc;return m}
+/* v118: ao trocar de mockup, cada estampa fica com o número da barrinha que ele deixou (a não ser que tenha padronizado um tamanho
+   para essa estampa no mockup novo). A frente só diminui se não couber no corpo do mockup novo. */
+function manterTamanhos(p,antes){if(!antes||!ART[p.artigo])return;const K=padChaves(p),agora=cmDesenho(p),A=ART[p.artigo];
+  const f=(papel,chave)=>{if(chave&&PAD[chave])return 0;let a=antes[papel],n=agora[papel];if(!(a>0&&n>0))return 0;if(papel==='frente'&&!String(p.fr.pos).startsWith('mini'))a=Math.min(a,largMaxDe(A));return a/n};
+  const novo=(v,r)=>Math.round((+v||1)*r*1000)/1000;let r;
+  if(p.fr&&(r=f('frente',K.fr)))p.fr.vz=novo(p.fr.vz,r);if(p.co&&(r=f('costas',K.co)))p.co.vz=novo(p.co.vz,r);if(r=f('barra',K.barra))p.barraVz=novo(p.barraVz,r);
+  (p.extras||[]).forEach((x,i)=>{if(r=f('extra'+i,padX(p,x)))x.vz=novo(x.vz,r)})}
 function posicoes(p,lado){ // onde cada estampa cai, em pixels da foto da peça
   [p.fr&&p.fr.est,p.co&&p.co.est,p.carimbo,p.barra,...(p.extras||[]).map(x=>x.est)].forEach(garantirTexto);
   const A=ART[p.artigo],out=[];if(!(lado==='frente'?A.fr:A.co))return out;const SEM=A.sem||[],TAM=A.tam||{},ROT=A.rot||{};
-  const larg=A.largMax||Math.min(28,.6*2*((A.fr||A.co).lado?(A.fr.lado-A.fr.cx):230)/A.esc);
+  const larg=largMaxDe(A);
   const por=(chave,cor,cx,top,ancora,papel,caber,lu,vz)=>{const E=EST[chave];if(!E)return;let wc=E.w,hc=E.h;lu=+String(lu||'').replace(',','.')||+E.larg0||0;
     const lim=caber>1?caber:larg;if(caber&&(chave.startsWith('txt:')||E.up)&&wc>lim){hc*=lim/wc;wc=lim}
     const IL=+String((INFO[chave]||{}).larg||'').replace(',','.');const real=chave.startsWith('txt:')?[wc,hc]:[E.w,E.h];const r0=IL>0?IL:E.up?real[0]:(Math.round(real[0]*2)/2||real[0]);let cm=[r0,real[1]*r0/real[0]]; /* v117: a ficha usa o número que ele digitou (tabela de Estampas ou "Largura real" ao adicionar); só o que nunca teve número digitado (alfabeto, estampas da base) vai arredondado de 0,5 em 0,5 */ /* medida real (vai para a ficha): a de Estampas, senão a do arquivo */
@@ -1072,8 +1082,10 @@ function somar(){
   GRADE.forEach(g=>{const s=[...LOJAS,'PROJETO'].reduce((a,l)=>a+n(l+'|'+g),0);tt+=s;$(`[data-tg="${g}"]`).textContent=s||''});
   $('[data-tt]').textContent=tt||'';
 }
+let cmTroca=null; /* v118: tamanhos no desenho antes de trocar de mockup */
 function ler_form(e){
   const id=e&&e.target.id;
+  const cmAntes=id==='f-artigo'?cmDesenho(P):null;
   const artigoAntes=P.artigo,estAntes={fr:P.fr.est,co:P.co.est,barra:P.barra,car:P.carimbo};
   P.artigo=$('#f-artigo').value;P.ting=$('#f-ting').value;
   for(const k of['fr','co']){P[k].est=$(`#f-${k}-est`).value;if(id===`f-${k}-txt`){const t=$(`#f-${k}-txt`).value.trim();P[k].est=t?'txt:'+t.toLowerCase():''}
@@ -1081,7 +1093,8 @@ function ler_form(e){
     if(id===`f-${k}-est`||id===`f-${k}-txt`){const I=INFO[P[k].est];if(I){if(I.cor){garantirOpcao($(`#f-${k}-cor`),I.cor);$(`#f-${k}-cor`).value=P[k].cor=I.cor}if(I.tipo)$(`#f-${k}-tipo`).value=I.tipo}}P[k].dist=$(`#f-${k}-dist`).value;P[k].tipo=$(`#f-${k}-tipo`).value;
     const d=$(`#f-${k}-dist`).value,lg=$(`#f-${k}-larg`).value;P.ov=P.ov||{};if(String(P[k].dist)!==d)delete P.ov[k+'.loc'];P[k].dist=d;P[k].larg=lg}
   const A=ART[P.artigo];
-  if(id==='f-fr-pos'||id==='f-artigo'){P.fr.dx=0;P.fr.vz=1;P.fr.dist=String(P.fr.pos).startsWith('mini')?A.mini[0]:A.frontal;if(String(P.fr.pos).startsWith('mini'))usarMiniPadrao()}
+  if(id==='f-fr-pos'||id==='f-artigo'){const vz0=P.fr.vz;P.fr.dx=0;P.fr.vz=1;P.fr.dist=String(P.fr.pos).startsWith('mini')?A.mini[0]:A.frontal;if(String(P.fr.pos).startsWith('mini'))usarMiniPadrao();if(id==='f-artigo')P.fr.vz=vz0}
+  /* v118: trocar de mockup não muda o tamanho que ele ajustou na barrinha (só o padrão de tamanho do novo mockup, se ele tiver padronizado, troca) */
   if(id==='f-co-pos'||id==='f-artigo'){P.co.dx=0}
   if(id==='f-co-pos'||id==='f-artigo')P.co.dist=P.co.pos==='nuca'?A.nuca:A.costas;
   P.barra=$('#f-barra').value;P.barraCor=$('#f-barra-cor').value;P.barraTipo=$('#f-barra-tipo').value;{const lg=$('#f-barra-larg').value;P.barraLarg=lg}
@@ -1096,7 +1109,7 @@ function ler_form(e){
   if(id==='f-artigo'&&artigoAntes!==P.artigo){P.costura=A.costura||'';P.costuraBase=P.costura;P.ov=P.ov||{};for(const c of Object.keys(P.ov))if(c.startsWith('cost:'))delete P.ov[c]}
   $$('#f-grade input').forEach(i=>{const v=i.value.replace(/\D/g,'');if(v)P.grade[i.dataset.g]=v;else delete P.grade[i.dataset.g]});
   /* v95: padrão do modelo + estampa */
-  if(id==='f-artigo'&&artigoAntes!==P.artigo)aplicarPadroes(P,true,['fr','co','barra','car']);
+  if(id==='f-artigo'&&artigoAntes!==P.artigo){aplicarPadroes(P,true,['fr','co','barra','car']);cmTroca=cmAntes}
   else if(id==='f-fr-pos'||id==='f-fr-est'||id==='f-fr-txt')aplicarPadroes(P,false,['fr']);
   else if(id==='f-co-pos'||id==='f-co-est'||id==='f-co-txt')aplicarPadroes(P,false,['co']);
   else if(id==='f-barra')aplicarPadroes(P,false,['barra']);
@@ -1107,7 +1120,7 @@ $('#t-peca').addEventListener('change',e=>{if(e.target.closest('.grade')||e.targ
   if(e.target.id==='f-car-dist'||e.target.id==='f-car-larg'){CAR={dist:$('#f-car-dist').value,larg:$('#f-car-larg').value};gravar('carPadrao',CAR);pintarEditor();return}
   if(e.target.id==='f-cor-todas'||e.target.closest('#dg-w')){if(e.target.closest('#dg-w'))return;if(e.target.value&&e.target.value.startsWith('__'))return;const c=$('#f-cor-todas').value;
     if(e.target.id==='f-cor-todas'){P.corTodas=c;const pt=(o,k)=>{o[k]=c};pt(P.fr,'cor');pt(P.co,'cor');pt(P,'barraCor');pt(P,'carimboCor');(P.extras||[]).forEach(x=>pt(x,'cor'));P.ov=P.ov||{};for(const k in P.ov)if(k.endsWith('.cor'))delete P.ov[k]}
-    guardarP();desenharExtras();preencher();pintarEditor();return}if(mudouExtra(e)){if(['txt','est'].includes(e.target.dataset.k))novaEstampaTalvez(P.extras[+e.target.dataset.x].est);return}ler_form(e);{const m=(e.target.id||'').match(/^f-(fr|co)-(txt|est)$/);if(m)setTimeout(()=>novaEstampaTalvez(P[m[1]].est),50);if(e.target.id==='f-barra')setTimeout(()=>novaEstampaTalvez(P.barra),50)}preencher();if(e.target.id==='f-artigo'){(P.extras||[]).forEach(x=>{const L=ART[P.artigo].lugares[x.lado]||{};if(!L[x.onde])x.onde=Object.keys(L)[0]});aplicarPadroes(P,true,['x']);guardarP();desenharExtras()}pintarEditor()});
+    guardarP();desenharExtras();preencher();pintarEditor();return}if(mudouExtra(e)){if(['txt','est'].includes(e.target.dataset.k))novaEstampaTalvez(P.extras[+e.target.dataset.x].est);return}ler_form(e);{const m=(e.target.id||'').match(/^f-(fr|co)-(txt|est)$/);if(m)setTimeout(()=>novaEstampaTalvez(P[m[1]].est),50);if(e.target.id==='f-barra')setTimeout(()=>novaEstampaTalvez(P.barra),50)}preencher();if(e.target.id==='f-artigo'){(P.extras||[]).forEach(x=>{const L=ART[P.artigo].lugares[x.lado]||{};if(!L[x.onde])x.onde=Object.keys(L)[0]});aplicarPadroes(P,true,['x']);manterTamanhos(P,cmTroca);cmTroca=null;guardarP();desenharExtras();preencher()}pintarEditor()});
 $('#t-peca').addEventListener('input',e=>{if(e.target.dataset.xr!=null){const i=+e.target.dataset.xr,x=P.extras[i],A=ART[P.artigo];const el=posicoes(P,x.lado).find(q=>q.papel==='extra'+i);if(!el)return;const v=+e.target.value,f=v/(el.w/A.esc);if(f>0&&isFinite(f))x.vz=Math.round((+x.vz||1)*f*1000)/1000;const t=$(`[data-xt="${i}"]`);if(t)t.textContent=String(v).replace('.',',')+' cm';guardarP();pintarEditor();return}if(e.target.dataset.x!=null){mudouExtra(e);return}if(e.target.matches('#f-grade input')){ler_form(e);somar()}else if(e.target.matches('input[type=text],textarea')&&!/-txt$/.test(e.target.id))ler_form(e)});
 
 // ---------- textos da ficha ----------
