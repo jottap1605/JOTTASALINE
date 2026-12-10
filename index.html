@@ -251,7 +251,7 @@ dialog::backdrop{background:#0006}
 @media print{
   @page{size:A4 landscape;margin:0}
   body{background:#fff}
-  header,nav,.naoimprime,.tela:not(.imprimir){display:none!important}
+  header,nav,.naoimprime,.fixo-oculto,.tela:not(.imprimir){display:none!important}
   main{padding:0;max-width:none}
   .tela.imprimir{display:block!important}
   .folha-wrap{padding:0;background:none;border-radius:0;overflow:visible}
@@ -728,7 +728,7 @@ function aplicarArtx(){window.verDesenho=(window.verDesenho||0)+1;for(const k in
 aplicarArtx();
 const EST={
  'sereia-santacosta':{nome:'SEREIA + SANTACOSTA',w:8.1,h:2.1,vis:2.5,larg0:4.5},
- 'sereia':{nome:'SEREIA',w:1.59,h:2,vis:3,larg0:1},
+ 'sereia':{nome:'SEREIA',w:3,h:3.77,vis:3,larg0:1}, /* v115: medida real da sereia = 3 cm (antes 1,59 saía na ficha como 1,6); o desenho não muda (larg0 x vis) */
  'brava-carimbo':{nome:'CARIMBO BRAVA',w:10.01,h:8.43,car:1},
  'guarda-carimbo':{nome:'CARIMBO GUARDA',w:7.02,h:11.48,car:1}
 };
@@ -942,8 +942,10 @@ function posicoes(p,lado){ // onde cada estampa cai, em pixels da foto da peça
   const larg=A.largMax||Math.min(28,.6*2*((A.fr||A.co).lado?(A.fr.lado-A.fr.cx):230)/A.esc);
   const por=(chave,cor,cx,top,ancora,papel,caber,lu,vz)=>{const E=EST[chave];if(!E)return;let wc=E.w,hc=E.h;lu=+String(lu||'').replace(',','.')||+E.larg0||0;
     const lim=caber>1?caber:larg;if(caber&&(chave.startsWith('txt:')||E.up)&&wc>lim){hc*=lim/wc;wc=lim}
-    const IL=+String((INFO[chave]||{}).larg||'').replace(',','.');const real=chave.startsWith('txt:')?[wc,hc]:[E.w,E.h];const cm=IL>0?[IL,real[1]*IL/real[0]]:real; // medida real (vai para a ficha); a largura da tela da peça é só para o desenho
-    if(lu>0){hc*=lu/wc;wc=lu}
+    const IL=+String((INFO[chave]||{}).larg||'').replace(',','.');const real=chave.startsWith('txt:')?[wc,hc]:[E.w,E.h];let cm=IL>0?[IL,real[1]*IL/real[0]]:real; /* medida real (vai para a ficha): a de Estampas, senão a do arquivo */
+    const base=+E.larg0>0?+E.larg0:wc;if(lu>0){hc*=lu/wc;wc=lu}
+    /* v115: se ele mudou o tamanho na peça (barrinha), a ficha acompanha na mesma proporção: o número da barrinha é o número da ficha */
+    {const f=(wc/base)*(+vz||1);if(f>0&&isFinite(f)&&Math.abs(f-1)>.001)cm=[cm[0]*f,cm[1]*f]}
     const vis=+((INFO[chave]||{}).vis||E.vis||1)*(+vz||1);const w=wc*A.esc*vis,h=hc*A.esc*vis;let X=cx-w/2,Y=top;
     if(ancora==='centro')Y=top-h/2;if(ancora==='barra'){X=cx-w;Y=top-h}out.push({chave,cor,x:X,y:Y,w,h,papel,cm,wd:wc,anc:ancora})};
   if(lado==='frente'){const f=p.fr,aj=(A.ajY||0)*A.esc;
@@ -1090,7 +1092,7 @@ $('#t-peca').addEventListener('change',e=>{if(e.target.closest('.grade')||e.targ
   if(e.target.id==='f-cor-todas'||e.target.closest('#dg-w')){if(e.target.closest('#dg-w'))return;if(e.target.value&&e.target.value.startsWith('__'))return;const c=$('#f-cor-todas').value;
     if(e.target.id==='f-cor-todas'){P.corTodas=c;const pt=(o,k)=>{o[k]=c};pt(P.fr,'cor');pt(P.co,'cor');pt(P,'barraCor');pt(P,'carimboCor');(P.extras||[]).forEach(x=>pt(x,'cor'));P.ov=P.ov||{};for(const k in P.ov)if(k.endsWith('.cor'))delete P.ov[k]}
     guardarP();desenharExtras();preencher();pintarEditor();return}if(mudouExtra(e)){if(['txt','est'].includes(e.target.dataset.k))novaEstampaTalvez(P.extras[+e.target.dataset.x].est);return}ler_form(e);{const m=(e.target.id||'').match(/^f-(fr|co)-(txt|est)$/);if(m)setTimeout(()=>novaEstampaTalvez(P[m[1]].est),50);if(e.target.id==='f-barra')setTimeout(()=>novaEstampaTalvez(P.barra),50)}preencher();if(e.target.id==='f-artigo'){(P.extras||[]).forEach(x=>{const L=ART[P.artigo].lugares[x.lado]||{};if(!L[x.onde])x.onde=Object.keys(L)[0]});aplicarPadroes(P,true,['x']);guardarP();desenharExtras()}pintarEditor()});
-$('#t-peca').addEventListener('input',e=>{if(e.target.dataset.xr!=null){const i=+e.target.dataset.xr,x=P.extras[i],A=ART[P.artigo];const el=posicoes(P,x.lado).find(q=>q.papel==='extra'+i);if(!el)return;const v=+e.target.value,f=v/(el.w/A.esc);if(f>0&&isFinite(f))x.vz=Math.round((+x.vz||1)*f*1000)/1000;const t=$(`[data-xt="${i}"]`);if(t)t.textContent=String(v).replace('.',',')+' cm';guardarP();pintarEditor();return}if(e.target.dataset.x!=null){mudouExtra(e);return}if(e.target.matches('#f-grade input')){ler_form(e);somar()}else if(e.target.matches('input[type=text],textarea')&&!/-txt$/.test(e.target.id))ler_form(e)});
+$('#t-peca').addEventListener('input',e=>{if(e.target.dataset.xr!=null){const i=+e.target.dataset.xr,x=P.extras[i],A=ART[P.artigo];const el=posicoes(P,x.lado).find(q=>q.papel==='extra'+i);if(!el)return;const v=+e.target.value,f=v/el.cm[0];if(f>0&&isFinite(f))x.vz=Math.round((+x.vz||1)*f*1000)/1000;const t=$(`[data-xt="${i}"]`);if(t)t.textContent=String(v).replace('.',',')+' cm';guardarP();pintarEditor();return}if(e.target.dataset.x!=null){mudouExtra(e);return}if(e.target.matches('#f-grade input')){ler_form(e);somar()}else if(e.target.matches('input[type=text],textarea')&&!/-txt$/.test(e.target.id))ler_form(e)});
 
 // ---------- textos da ficha ----------
 /* nome do grupo de tamanhos com barras (1 / 2 / 4) e, se houver, a largura da arte (ARTE 19CM), como na ficha de localização */
@@ -1214,7 +1216,7 @@ function fichaHTML0(p){
     ponto([alvo&&alvo[0]<L0+70?L0-3:L0+143,top+hN/2],alvo,'#2e3192','c'+i);
   });
   // estampas (vermelho): um quadro por estampa, com tipo, tamanho e localização
-  const caixa=(x,top,w,it,ih0=110)=>{const lt=String(O(it.id,'loc',it.loc||'')).replace(/\(ARTE COM /gi,'(ARTE '),semTam=/\(ARTE /i.test(lt)||(it.inf&&!it.tam),cad=+String((INFO[it.chave]||{}).larg||'').replace(',','.')>0,tamO=O(it.id,'tam',null),tamV0=cad&&/^\s*[\d.,]+\s*(X\s*[\d.,]+\s*)?CM\s*$/i.test(String(tamO||''))?null:tamO /* v110: a largura cadastrada em Estampas manda; um número antigo guardado na peça não passa por cima */,tamD=semTam?String(tamV0??''):(tamV0??(it.tam||(it.cm?fmtCm(it.cm):tamTxt(it.chave)))),ih=Math.min(ih0,it.ihP||91),cpl=Math.floor((w-8)/6.4);
+  const caixa=(x,top,w,it,ih0=110)=>{const lt=String(O(it.id,'loc',it.loc||'')).replace(/\(ARTE COM /gi,'(ARTE '),semTam=/\(ARTE /i.test(lt)||(it.inf&&!it.tam),cad=+String((INFO[it.chave]||{}).larg||'').replace(',','.')>0,tamO=O(it.id,'tam',null),tamV0=/^\s*[\d.,]+\s*(X\s*[\d.,]+\s*)?CM\s*$/i.test(String(tamO||''))?null:tamO /* v115: o número vem sempre da peça (barrinha) e de Estampas; um número antigo guardado na ficha não passa por cima */,tamD=semTam?String(tamV0??''):(tamV0??(it.tam||(it.cm?fmtCm(it.cm):tamTxt(it.chave)))),ih=Math.min(ih0,it.ihP||91),cpl=Math.floor((w-8)/6.4);
     const tt=String(O(it.id,'tam','')),nt=tt.includes('\n')?tt.split('\n').length:1;
     const corT=p.deg&&p.deg.on?'COR: DEGRADÊ '+degCores(p).join(' > '):'COR: '+(/^SEM COR$/i.test(String(it.cor||''))?'ILUSTRADA':String(it.cor||'')),tamV='TAMANHO: '+String(tamD||''),dl=nLinhas(corT.toUpperCase(),w-14,'10.5px Arial')+1+nLinhas(tamV.toUpperCase(),w-14,'10.5px Arial');
     const hh=(it.titulo?18:0)+ih+12+dl*14+10+(lt?nLinhas(lt.toUpperCase(),w-12,'bold 10px Arial')*13+11:12);
@@ -1606,6 +1608,9 @@ function imprimir(tela){const cf=ler('impressao',{papel:'A4',margem:'5'}),P0={A4
     .tela.imprimir .lote-f{break-after:page;page-break-after:always}.tela.imprimir .lote-f:last-child{break-after:auto;page-break-after:auto}
     .tela.imprimir .lote-f>*:not(.folha-wrap){display:none!important}}`;
   $('#t-'+tela).classList.add('imprimir');setTimeout(()=>{window.print();$('#t-'+tela).classList.remove('imprimir')},80)}
+/* v115: nenhum aviso flutuante ("Salvando na nuvem…", "Salvo", qualquer outro que vier) sai no papel, venha a impressão do botão ou do Ctrl+P */
+window.addEventListener('beforeprint',()=>{for(const el of document.body.children){try{if(getComputedStyle(el).position==='fixed'&&!el.querySelector('.folha'))el.classList.add('fixo-oculto')}catch(e){}}});
+window.addEventListener('afterprint',()=>{document.querySelectorAll('.fixo-oculto').forEach(el=>el.classList.remove('fixo-oculto'))});
 function mapaComNome(){if((mapa.nome||'').trim())return true;const i=$('#m-nome');toast('Dê um nome ao mapa antes (ex.: MAPA TRIBOS)');if(i){i.focus();i.classList.add('falta');setTimeout(()=>i.classList.remove('falta'),2500)}return false}
 $('#b-pdf-mapa').onclick=()=>{if(mapaComNome())saida('mapa')};$('#b-imp-mapa').onclick=()=>{if(mapaComNome())saida('mapa','print')};
 $('#mp-nome').addEventListener('click',()=>{if(!(mapa.nome||'').trim())$('#m-nome').focus()});
@@ -2483,7 +2488,7 @@ function desenharExtras(){
       <label>Quadro na ficha<select data-x="${i}" data-k="ordem">${op([['auto','Pela altura da estampa'],['antes','Em cima das outras'],['depois','Embaixo das outras']],x.ordem||'auto')}</select></label>
      </div>
      <label style="margin-top:10px">Localização (texto vermelho da ficha)<input type="text" data-x="${i}" data-k="loc" value="${esc(x.loc||'')}" placeholder="EX.: 5CM ABAIXO DA COSTURA DO OMBRO, CENTRALIZADA NA MANGA"></label>
-     <label style="margin-top:10px">Tamanho no desenho<input type="range" min="0.2" max="80" step="0.1" data-xr="${i}" value="${(()=>{const el=posicoes(P,x.lado).find(e=>e.papel==='extra'+i);return el?Math.round(el.w/ART[P.artigo].esc*10)/10:5})()}" style="width:100%"><b data-xt="${i}" style="font-size:14px">${(()=>{const el=posicoes(P,x.lado).find(e=>e.papel==='extra'+i);return el?String(Math.round(el.w/ART[P.artigo].esc*10)/10).replace('.',',')+' cm':''})()}</b></label>
+     <label style="margin-top:10px">Tamanho no desenho<input type="range" min="0.2" max="80" step="0.1" data-xr="${i}" value="${(()=>{const el=posicoes(P,x.lado).find(e=>e.papel==='extra'+i);return el?Math.round(el.cm[0]*10)/10:5})()}" style="width:100%"><b data-xt="${i}" style="font-size:14px">${(()=>{const el=posicoes(P,x.lado).find(e=>e.papel==='extra'+i);return el?String(Math.round(el.cm[0]*10)/10).replace('.',',')+' cm':''})()}</b></label>
      </div>`})()).join('')}
   ligarBuscas();tilesEst();
 }
@@ -2760,12 +2765,12 @@ var FAIXAS=[['f-fr-larg',80,'frente','frente'],['f-co-larg',80,'costas','costas'
 const faixaE=(papel,lado)=>posicoes(P,lado).find(e=>e.papel===papel);
 FAIXAS.forEach(([id,max,papel,lado])=>{const i=$('#'+id);i.style.display='none';const r=document.createElement('input');r.type='range';r.min='0.2';r.max=max;r.step='0.1';r.id=id+'-r';r.style.width='100%';
   const t=document.createElement('span');t.id=id+'-t';t.style.cssText='font-weight:600;font-size:14px';i.after(r,t);
-  r.addEventListener('input',e=>{e.stopPropagation();const el=faixaE(papel,lado);if(!el)return;const A=ART[P.artigo],agora=el.w/A.esc,v=+r.value,f=v/agora;if(!(f>0)||!isFinite(f))return;
+  r.addEventListener('input',e=>{e.stopPropagation();const el=faixaE(papel,lado);if(!el)return;const A=ART[P.artigo],agora=el.cm[0],v=+r.value,f=v/agora;if(!(f>0)||!isFinite(f))return;
     if(papel==='frente')P.fr.vz=Math.round((+P.fr.vz||1)*f*1000)/1000;else if(papel==='costas')P.co.vz=Math.round((+P.co.vz||1)*f*1000)/1000;else if(papel==='barra')P.barraVz=Math.round((+P.barraVz||1)*f*1000)/1000;
     else{CAR.larg=Math.round((+String(CAR.larg||'').replace(',','.')||el.wd)*f*100)/100;gravar('carPadrao',CAR)}
     t.textContent=String(v).replace('.',',')+' cm';guardarP();if(papel==='frente')guardarMiniPadrao();pintarEditor()});
   r.addEventListener('change',e=>e.stopPropagation())});
-function syncFaixas(){if(!FAIXAS||!P||!ART[P.artigo])return;FAIXAS.forEach(([id,max,papel,lado])=>{const r=$('#'+id+'-r'),t=$('#'+id+'-t');if(!r)return;const el=faixaE(papel,lado);const v=el?Math.round(el.w/ART[P.artigo].esc*10)/10:0;
+function syncFaixas(){if(!FAIXAS||!P||!ART[P.artigo])return;FAIXAS.forEach(([id,max,papel,lado])=>{const r=$('#'+id+'-r'),t=$('#'+id+'-t');if(!r)return;const el=faixaE(papel,lado);const v=el?Math.round(el.cm[0]*10)/10:0;
   if(document.activeElement!==r)r.value=Math.min(max,v||1);t.textContent=v?String(v).replace('.',',')+' cm':''})}
 // ---------- estampa mini: o último ajuste dele vira o padrão (lugar, altura e tamanho no desenho) ----------
 /* mini: distância do centro até o bico do peito, lida em cada artigo pela largura do corpo, ou o valor posto em Medidas */
@@ -2963,6 +2968,7 @@ const css=document.createElement('style');css.textContent=`#nuvem-tela{position:
 #nuvem-tela p{font-size:16px;line-height:1.5;margin:0 0 16px;color:#d8d3c8}#nuvem-tela button{display:block;width:100%;min-height:48px;margin:8px 0;border-radius:999px;border:0;background:#f3f0ea;color:#17150f;font:600 16px Jost,system-ui,sans-serif;cursor:pointer}
 #nuvem-tela button.nv-claro{background:transparent;color:#f3f0ea;border:1px solid #6b665b}#nv-barra{height:8px;border-radius:4px;background:#3a362d;overflow:hidden;margin-top:12px}#nv-barra i{display:block;height:100%;width:0;background:#f3f0ea;transition:width .3s}
 #nuvem-tela [hidden]{display:none!important}
+@media print{#nv-aviso,#nuvem-tela{display:none!important}}
 #nv-aviso{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9998;background:#17150f;color:#f3f0ea;padding:8px 14px;border-radius:999px;font:500 13px Jost,system-ui,sans-serif;display:none;white-space:nowrap}`;
 document.head.appendChild(css);document.body.appendChild(tela);
 const $n=id=>document.getElementById(id);
