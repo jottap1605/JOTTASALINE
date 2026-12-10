@@ -210,6 +210,7 @@ span.ed:empty,div.ed:empty{display:inline-block;min-width:40px;min-height:1em}
 .cbx-b span{overflow:hidden;text-overflow:ellipsis}
 .cbx-b>*,.cor>*{pointer-events:none}
 .mini{width:30px;height:30px;flex:none;border-radius:6px;background:#eee center/contain no-repeat;border:1px solid #0001}
+img.mini{object-fit:contain;background:#fff}.cbx img.mini{width:40px!important;height:40px!important;background:#fff!important}.cbx .mk-vazio{width:40px;height:40px;flex:none;font-size:8px;display:grid;place-items:center;text-align:center;color:#999;background:#f3f3f3;border-radius:6px}
 .mini.bola{border-radius:50%}
 .cbx-p{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0002;padding:8px;min-width:240px}
 .cbx-p input{margin-bottom:6px}
@@ -2666,14 +2667,14 @@ function mostrarPedido(){
      <div><b>${esc(p.produto||ART[p.artigo].nome)}</b> · <span class="aviso">${esc(Object.entries(p.grade).map(([g,v])=>g.split('|')[1]+' '+v).join(' · '))}</span>
      <div class="linha" style="margin-top:8px">
       <label>Ref.<input type="text" data-pp="ref" value="${esc(p.ref||'')}" style="max-width:130px"></label>
-      <label>Artigo<select data-pp="artigo" class="selart">${op(Object.entries(ART).map(([k,x])=>[k,x.nome]).sort((a,b)=>a[1].localeCompare(b[1],'pt')),p.artigo)}</select></label>
+      <label style="grid-column:span 2">Mockup<select data-pp="artigo" class="selart">${op(Object.entries(ART).map(([k,x])=>[k,x.nome]).sort((a,b)=>a[1].localeCompare(b[1],'pt')),p.artigo)}</select></label>
       <label>Tingimento<select data-pp="ting" class="selting">${op([[p.ting,p.ting],...listaCor('ting').filter(([k])=>k!==p.ting)],p.ting)}</select></label>
       <label>Estampa da frente<select data-pp="est" class="selest">${op([['','SEM ESTAMPA'],...(p.fr.est&&!listaEst().some(([k])=>k===p.fr.est)?[[p.fr.est,p.fr.est.startsWith('txt:')?p.fr.est.slice(4).toUpperCase()+' (ALFABETO)':p.fr.est]]:[]),...listaEst()],p.fr.est)}</select></label>
       <label>Ou escreva (só nesta peça)<input type="text" data-pp="txt" value="${esc(p.fr.est&&p.fr.est.startsWith('txt:')&&!txtSalvo(p.fr.est)?p.fr.est.slice(4).toUpperCase():'')}"></label>
       <label>Cor da estampa<select data-pp="cor" class="selpant">${op([[p.fr.cor,p.fr.cor],...listaCor('pant').filter(([k])=>k!==p.fr.cor)],p.fr.cor)}</select></label>
      </div>
      ${a.map(t=>`<div class="alerta">${esc(t)}</div>`).join('')}
-     <div class="botoes" style="margin-top:8px"><button class="btn claro" data-pe="${p.id}">Editar peça completa</button><button class="btn claro" data-pf="${p.id}">Ver ficha</button></div></div></div>`}).join('')}</div>
+     <div class="botoes" style="margin-top:8px"><button class="btn claro" data-pe="${p.id}">Editar peça completa</button><button class="btn claro" data-pf="${p.id}">Ver ficha</button><button class="btn claro" data-px="${p.id}">Excluir do pedido</button></div></div></div>`}).join('')}</div>
    <div class="botoes" style="margin-top:12px"><button class="btn" data-ir="lote">Ver todas as fichas</button><button class="btn claro" id="pd-mapa">Pôr todas no mapa</button></div>`;
   $('#pl-limpa').textContent='Limpar pedido';
   ligarBuscas($('#pd-rev'));
@@ -2689,6 +2690,14 @@ function limparPedido(){if(!pedido)return;const ids=new Set(pedido.ids||[]),num=
   if(ids.has(P.id)||(num&&String(P.pedido||'').toUpperCase().trim()===num)){P=novaPeca();gravar('atual',P);desenharExtras();preencher();pintarEditor()}
   $$('#pl input').forEach(i=>i.value='');['pl-cli','pl-num','pl-prev','pl-obs'].forEach(i=>$('#'+i).value='');
   $('#pd-rev').innerHTML='';$('#b-volta-pedido').hidden=true;$('#pl-limpa').textContent='Limpar';toast('Pedido limpo')}
+/* v114: tira UMA peça do pedido (e das fichas do pedido). Se ela não foi salva, sai do sistema e do mapa; salva na Biblioteca continua lá. */
+function excluirDoPedido(id){const q=pecaPorId(id);if(!q||!pedido)return;
+  if(!confirm('Excluir '+(q.produto||(ART[q.artigo]||{}).nome||'esta peça')+(q.ref?' ('+q.ref+')':'')+' do pedido?'+(q.rascunho?'':'\nEla está salva na Biblioteca e continua lá.')))return;
+  pedido.ids=pedido.ids.filter(x=>x!==id);if(pedido.alertas)delete pedido.alertas[id];lote=lote.filter(x=>x!==id);gravar('lote',lote);
+  if(q.rascunho){pecas=pecas.filter(p=>p.id!==id);gravar('pecas',pecas);if(mapa.itens.includes(id)){mapa.itens=mapa.itens.filter(x=>x!==id);gravar('mapa',mapa)}
+    if(P.id===id){P=novaPeca();gravar('atual',P);desenharExtras();preencher();pintarEditor()}}
+  if(!pedido.ids.length){pedido=null;gravar('pedido',null);$('#pd-rev').innerHTML='';$('#pl-limpa').textContent='Limpar';toast('Pedido vazio');return}
+  salvarPedido();mostrarPedido();toast('Peça excluída do pedido')}
 function salvarPedido(){gravar('pedido',{info:pedido.info,obs:pedido.obs,ids:pedido.ids,alertas:pedido.alertas,carimbo:pedido.carimbo,carimboCor:pedido.carimboCor})}
 function emTodas(fn){pedido.ids.forEach(id=>{const q=pecaPorId(id);if(q)fn(q)});gravar('pecas',pecas)}
 $('#pd-rev').addEventListener('change',e=>{const t=e.target;if(!pedido||(t.value||'').startsWith('__'))return;
@@ -2708,6 +2717,7 @@ $('#pd-rev').addEventListener('change',e=>{const t=e.target;if(!pedido||(t.value
 $('#pd-rev').addEventListener('click',e=>{const t=e.target;
   const z=t.closest('[data-z1]');if(z){abrirZoom(z.dataset.z1,pecaPorId(z.closest('.pd-peca').dataset.id));return}
   if(t.dataset.pe){P=JSON.parse(JSON.stringify(pecaPorId(t.dataset.pe)));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca');return}
+  if(t.dataset.px){excluirDoPedido(t.dataset.px);return}
   if(t.dataset.pf){P=JSON.parse(JSON.stringify(pecaPorId(t.dataset.pf)));gravar('atual',P);preencher();ir('ficha');return}
   if(t.id==='pd-mapa'){pedido.ids.forEach(id=>{if(!mapa.itens.includes(id))mapa.itens.push(id)});gravar('mapa',mapa);toast('Peças no mapa')}});
 $('#pd-arq').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';
@@ -2810,7 +2820,7 @@ function lateral(pn){const pai=pn.closest('#t-peca .painel');pn.classList.toggle
   const L=pn.closest('label')||(pn.parentElement&&pn.parentElement.parentElement);let t='';if(L)for(const n of L.childNodes){if(n.nodeType===3&&n.data.trim()){t=n.data.trim();break}}
   pn.dataset.tit=t}
 const semAcento=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-function miniDe(tipo,v){if(tipo==='art')return '';if(!v)return '<i class="mini"></i>';
+function miniDe(tipo,v){if(tipo==='art')return v&&ART[v]?(miniCache[v]?`<img class="mini" alt="" src="${miniCache[v]}">`:`<img class="mini" alt="" data-mkmini="${esc(v)}">`):'';if(!v)return '<i class="mini"></i>';
   if(v.startsWith('__'))return '<i class="mini" style="display:grid;place-items:center;font-size:18px">+</i>';
   if(tipo==='ting')return `<i class="mini bola" style="background:${esc(hexDe('ting',v))}"></i>`;
   if(tipo==='pant')return `<i class="mini bola" style="background:${esc(hexDe('pant',v))}"></i>`;
@@ -2820,12 +2830,12 @@ function buscavel(sel,tipo){
   const w=document.createElement('div');w.className='cbx';sel.after(w);sel.hidden=true;
   w.innerHTML=`<button type="button" class="cbx-b"></button><div class="cbx-p" hidden><input type="search" placeholder="Pesquisar…" autocomplete="off"><ul></ul></div>`;
   const b=w.querySelector('.cbx-b'),pn=w.querySelector('.cbx-p'),q=w.querySelector('input'),ul=w.querySelector('ul');if(sel.classList.contains('selest'))q.placeholder='Procure ou escreva…';
-  w.sync=()=>{const o=sel.selectedOptions[0];const h=miniDe(tipo,sel.value)+`<span>${esc(o?o.textContent:'')}</span>`;if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}};
+  w.sync=()=>{const o=sel.selectedOptions[0];const h=miniDe(tipo,sel.value)+`<span>${esc(o?o.textContent:'')}</span>`;if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;if(tipo==='art')miniArt(b)}};
   const podeCriar=tipo==='est'&&sel.classList.contains('selest');
   const lista=()=>{const t=semAcento(q.value),tt=q.value.trim();let extra='';
     if(podeCriar&&tt&&![...sel.options].some(o=>semAcento(o.textContent.replace(/\s*(\(ALFABETO\))?\s*(·.*)?$/,''))===semAcento(tt)))extra=`<li data-v="__txt:${esc(tt)}">${miniDe(tipo,'__')}<b>✎ ESCREVER “${esc(tt.toUpperCase())}”</b>&nbsp;<small style="color:#888">(só nesta peça, não salva)</small></li>`;
     ul.innerHTML=extra+[...sel.options].sort((a,b)=>(b.value.startsWith('__')?1:0)-(a.value.startsWith('__')?1:0)).filter(o=>o.value.startsWith('__')||semAcento(o.textContent+' '+o.value).includes(t))
-     .map(o=>`<li data-v="${esc(o.value)}" class="${o.value===sel.value?'on':''}">${miniDe(tipo,o.value)}${esc(o.textContent)}</li>`).join('')||'<li style="cursor:default;color:#888">Nada encontrado</li>'};
+     .map(o=>`<li data-v="${esc(o.value)}" class="${o.value===sel.value?'on':''}">${miniDe(tipo,o.value)}${esc(o.textContent)}</li>`).join('')||'<li style="cursor:default;color:#888">Nada encontrado</li>';if(tipo==='art')miniArt(ul)};
   const fechar=()=>{pn.hidden=true};
   b.onclick=()=>{const abrir=pn.hidden;$$('.cbx-p').forEach(x=>x.hidden=true);if(abrir){pn.hidden=false;lateral(pn);q.value='';lista();if(matchMedia('(pointer:fine)').matches)q.focus()}};
   q.oninput=lista;q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const li=ul.querySelector('li[data-v]:not([data-v="__up"]):not([data-v="__nova"])')||ul.querySelector('li[data-v]');if(li)li.click()}};
@@ -2837,6 +2847,8 @@ function buscavel(sel,tipo){
 }
 document.addEventListener('click',e=>{if(!e.target.closest('.cbx'))$$('.cbx-p').forEach(x=>x.hidden=true)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.cbx-p').forEach(x=>x.hidden=true)});
+/* v114: foto pequena de cada mockup na escolha do artigo (desenha aos poucos, sem travar a lista) */
+function miniArt(raiz){const L=[...raiz.querySelectorAll('img[data-mkmini]')];let i=0;const passo=()=>{const t=performance.now();while(i<L.length&&performance.now()-t<30){const im=L[i++];if(im.isConnected)miniDesenhar(im)}if(i<L.length)setTimeout(passo,0)};setTimeout(passo,0)}
 function ligarBuscas(raiz=document){
   $$('.cbx').forEach(c=>{if(raiz.contains(c))c.remove()});
   raiz.querySelectorAll('select.selest,select.selcar').forEach(s=>buscavel(s,'est'));
