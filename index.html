@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="124";</script>
+<script>var VERSAO="125";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -1918,6 +1918,7 @@ function cartelaDoArtigo(k){return (ARTX[k]&&ARTX[k].cartela)||CART_DO_MODELO[mo
    Só mexe se as medidas dele forem exatamente as automáticas (nunca editadas) ou se for infantil com grade de adulto. */
 function migrarModelos(){let mudou=false;const B=JSON.stringify([['PP / P / M',20],['G / 2G',21],['3G / 4G',22]]);
   for(const k in ART){const x=ARTX[k]||{},A=ART[k];if(!A||x.dif||x.semMed)continue;
+    if(MEDX[k]&&MEDX[k].editado)continue; /* v125: o que ele salvou nas Medidas nunca é trocado pela tabela do código (MED0): ela só preenche artigo novo */
     const nome=x.nome||A.nome,alvo=modeloDoArtigo(k);if(!alvo||alvo===k)continue;const b=MEDX[alvo]||MED0.find(m=>m.id===alvo);if(!b)continue;const M=MEDX[k]||MED0.find(m=>m.id===k);
     const auto=!M||(M.g==='MOCKUPS NOVOS'&&!(M.frG&&M.frG.length)&&!(M.arteG&&M.arteG.length)&&JSON.stringify(M.mini)===B&&JSON.stringify(M.ass)===B&&!M.locs);
     const infAdulto=b.g==='INFANTIL'&&M&&M.g!=='INFANTIL'&&!(M.frG&&M.frG.length);
@@ -1994,7 +1995,7 @@ function mdCorpo(id){const m0=MED0.find(x=>x.id===id)||medDe(id),m=medDe(id);
 `}
 $('#mk-lista').addEventListener('change',e=>{const t=e.target;if(!t.dataset.md)return;const[id,campo,i,j]=t.dataset.md.split('|');const m=JSON.parse(JSON.stringify(medDe(id)));
   const v=t.value.trim().toUpperCase(),n=v.replace(',','.');
-  {const N=frNorm(m);m.frG=N.frG;m.arteG=N.arteG}
+  m.editado=1;{const N=frNorm(m);m.frG=N.frG;m.arteG=N.arteG}
   if(campo==='arteU'){const g=m.frG[+i]&&m.frG[+i][0];if(g!=null){m.arteG=(m.arteG||[]).filter(q=>semTr(q[0])!==g);if(n!==''&&isFinite(+n))m.arteG.push([g,+n])}}
   else if(campo==='frG'&&+j===0&&m.frG[+i]){const velho=m.frG[+i][0];m.frG[+i][0]=v;(m.arteG||[]).forEach(q=>{if(semTr(q[0])===velho)q[0]=v})}
   else if(campo==='locs'){m.locs=m.locs||{};m.locs[i]=v}else if(i!=null){m[campo][+i][+j]=+j?(n===''?'':+n):v}else m[campo]=campo==='nota'?v:(n===''?null:+n);
