@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="126";</script>
+<script>var VERSAO="127";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -342,7 +342,7 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
     <button data-t="pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="16.5" rx="2"/><path d="M9 3h6v3H9z"/><path d="m8 11.2 1.3 1.3 2.4-2.5M14 11.5h2.5M8 16.2l1.3 1.3 2.4-2.5M14 16.5h2.5"/></svg><span>Pedido</span></button>
     <button type="button" data-bib data-bibmenu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 3.8 21 9"/><path d="M4 9h16M4.5 18.5h15M3 21h18"/><path d="M6.5 11.5v5M10 11.5v5M14 11.5v5M17.5 11.5v5"/></svg><span>Biblioteca</span></button>
   </nav>
-  <div class="rodape-menu"><button type="button" data-nv="acesso" id="b-acesso" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M16 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.3a5.5 5.5 0 0 1 3 5.2"/></svg><span>Acesso</span></button><button type="button" data-nv="sair" id="b-sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5H6.5A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5H14"/><path d="M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/></svg><span>Sair</span></button></div>
+  <div class="rodape-menu"><div id="ver-menu" style="font-size:11px;color:#ffffff80;padding:0 12px 4px">Versão <span id="ver-n"></span></div><button type="button" data-nv="acesso" id="b-acesso" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M16 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.3a5.5 5.5 0 0 1 3 5.2"/></svg><span>Acesso</span></button><button type="button" data-nv="sair" id="b-sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5H6.5A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5H14"/><path d="M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/></svg><span>Sair</span></button></div>
 </header>
 <div id="bib-menu" class="naoimprime" hidden><b>Biblioteca</b><button type="button" data-t="salvas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V6.8a2 2 0 1 1 2-2"/><path d="M12 8 3.3 14.6a1 1 0 0 0 .6 1.8h16.2a1 1 0 0 0 .6-1.8z"/></svg><span>Peças salvas</span></button><button type="button" data-t="fichas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.8h9L19 7.3v13.9H5.5z"/><path d="M14.5 2.8v4.5H19"/><path d="M8.5 11h7M8.5 9.8v2.4M15.5 9.8v2.4M8.5 15h7M8.5 18h4.5"/></svg><span>Fichas</span></button><button type="button" data-t="mapas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg><span>Mapas</span></button><button type="button" data-t="mockups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 3 6.2l2.2 4.1 2.3-1.1V21h9V9.2l2.3 1.1L21 6.2 15.5 3a3.5 3.5 0 0 1-7 0z"/></svg><span>Mockups</span></button><button type="button" data-t="estampas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 11.5V8.3a2.5 2.5 0 1 1 5 0v3.2"/><path d="M4.5 11.5h15v4h-15z"/><path d="M6.5 15.5V18h11v-2.5"/><path d="M5 21h14"/></svg><span>Estampas</span></button><button type="button" data-t="cores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9v9.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V9"/><ellipse cx="12" cy="9" rx="7" ry="2.2"/><path d="M5.6 8.2C6.4 4.5 9 3 12 3s5.6 1.5 6.4 5.2"/><path d="M8.5 11.1v3.4a1 1 0 0 0 2 0v-3.2"/></svg><span>Cores</span></button></div>
 <main>
@@ -1103,7 +1103,7 @@ function textoFrente(p){
     return G.map((g,i)=>`${semTr(g)}: ${m[Math.min(i,m.length-1)]}cm`).join('\n')+`\n${/FRISO/.test(ref)?'ABAIXO DA COSTURA DO FRISO':'ABAIXO DO PONTO MAIS ALTO DO OMBRO'} MEDINDO PELO CENTRO DO DESENHO, AO LADO ${f.pos==='mini-d'?'DIREITO':'ESQUERDO'} DE QUEM VESTE`}
   /* frontal: se a medida muda por tamanho (infantil), a ficha lista cada grupo de tamanhos */
   /* v110: igual à camiseta infantil, em todos os infantis: "2 / 4 / 6 (ARTE 16CM): 4CM" (sem a medida da arte: "(ARTE ??CM)") */
-  if(A.frG&&A.frG.length){const inf=medDe(p.artigo).g==='INFANTIL';return A.frG.map(r=>{const g=rotG(r[0],A.arteG);return `${g===semTr(r[0])&&inf?g+' (ARTE ??CM)':g}: ${String(r[1]).replace('.',',')}CM`}).join('\n')+`\n${ref} MEDINDO PELA PARTE BAIXA DA ESTAMPA`}
+  if(A.frG&&A.frG.length){const inf=medDe(p.artigo).g==='INFANTIL';return A.frG.map(r=>{const g=rotG(r[0],A.arteG);return `${g}: ${String(r[1]).replace('.',',')}CM`}).join('\n')+`\n${ref} MEDINDO PELA PARTE BAIXA DA ESTAMPA`}
   return `${String(A.frontal).replace('.',',')}cm ${ref} MEDINDO PELA PARTE BAIXA DA ESTAMPA`;
 }
 /* TAMANHO da estampa frontal (infantil): a largura da arte por grupo de tamanhos, uma linha por grupo */
@@ -1503,7 +1503,7 @@ function encaixar(){ // folha A4 cabe na largura da tela
   $$('.folha-espaco').forEach(w=>{const f=w.firstElementChild;const larg=w.parentElement.clientWidth-24;const pc=innerWidth>=1000&&w.closest('#t-ficha'),alt=pc?innerHeight-w.parentElement.getBoundingClientRect().top-scrollY-40:0,s=w.parentElement.classList.contains('cheia')?1:pc&&alt>300?Math.min(larg/1123,alt/794):Math.min(larg/1123,Math.max(1,(innerHeight-100)/794));
     f.style.margin='0';f.style.transform=`scale(${s})`;w.style.height=(794*s)+'px';w.style.width=(1123*s)+'px';w.style.margin='0 auto'});
 }
-function rodapeMenu(){const a=$('#b-acesso'),s=$('#b-sair');if(a)a.hidden=!(window.NUVEM&&NUVEM.email==='jottap1605@gmail.com');if(s)s.title=window.NUVEM&&NUVEM.email?'Sair ('+NUVEM.email+')':'Sair'}
+function rodapeMenu(){const vn=document.getElementById('ver-n');if(vn)vn.textContent=VERSAO;const a=$('#b-acesso'),s=$('#b-sair');if(a)a.hidden=!(window.NUVEM&&NUVEM.email==='jottap1605@gmail.com');if(s)s.title=window.NUVEM&&NUVEM.email?'Sair ('+NUVEM.email+')':'Sair'}
 document.addEventListener('click',e=>{const m=$('#bib-menu');if(!m)return;const b=e.target.closest('[data-bibmenu]');if(b){m.hidden=!m.hidden;if(!m.hidden){const r=b.getBoundingClientRect(),h=m.offsetHeight,y=Math.max(16,Math.min(r.top-12,innerHeight-16-h));m.style.setProperty('--by',y+'px');m.style.setProperty('--bay',Math.round(r.top+r.height/2-y)+'px')}return}if(!m.hidden&&!e.target.closest('#bib-menu'))m.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#bib-menu'))$('#bib-menu').hidden=true});
 addEventListener('scroll',()=>$$('.cbx-p.lado').forEach(p=>{if(!p.hidden)p.hidden=true}),{passive:true});
@@ -1819,6 +1819,7 @@ function cartelaDoArtigo(k){return (ARTX[k]&&ARTX[k].cartela)||CART_DO_MODELO[mo
    Só mexe se as medidas dele forem exatamente as automáticas (nunca editadas) ou se for infantil com grade de adulto. */
 function migrarModelos(){let mudou=false;const B=JSON.stringify([['PP / P / M',20],['G / 2G',21],['3G / 4G',22]]);
   for(const k in ART){const x=ARTX[k]||{},A=ART[k];if(!A||x.dif||x.semMed)continue;
+    if(MEDX[k]&&MEDX[k].editado)continue; /* v127: o que ele salvou nas Medidas nunca é trocado pela tabela do código */
     const nome=x.nome||A.nome,alvo=modeloDoArtigo(k);if(!alvo||alvo===k)continue;const b=MEDX[alvo]||MED0.find(m=>m.id===alvo);if(!b)continue;const M=MEDX[k]||MED0.find(m=>m.id===k);
     const auto=!M||(M.g==='MOCKUPS NOVOS'&&!(M.frG&&M.frG.length)&&!(M.arteG&&M.arteG.length)&&JSON.stringify(M.mini)===B&&JSON.stringify(M.ass)===B&&!M.locs);
     const infAdulto=b.g==='INFANTIL'&&M&&M.g!=='INFANTIL'&&!(M.frG&&M.frG.length);
@@ -1897,7 +1898,7 @@ function mdCorpo(id){const m0=MED0.find(x=>x.id===id)||medDe(id),m=medDe(id);
 $('#mk-lista').addEventListener('change',e=>{const t=e.target;if(!t.dataset.md)return;const[id,campo,i,j]=t.dataset.md.split('|');const m=JSON.parse(JSON.stringify(medDe(id)));
   const v=t.value.trim().toUpperCase(),n=v.replace(',','.');
   if(campo==='locs'){m.locs=m.locs||{};m.locs[i]=v}else if(i!=null){m[campo][+i][+j]=+j?(n===''?'':+n):v}else m[campo]=campo==='nota'?v:(n===''?null:+n);
-  MEDX[id]=m;gravar('medidas',MEDX);aplicarMed();toast('Medida guardada — vale para as próximas peças');redesenharMed(id)});
+  m.editado=1;MEDX[id]=m;gravar('medidas',MEDX);aplicarMed();toast('Medida guardada — vale para as próximas peças');redesenharMed(id)});
 $('#mk-lista').addEventListener('click',e=>{const b=e.target.closest('[data-mdv]');if(!b)return;const id=b.dataset.mdv;delete MEDX[id];gravar('medidas',MEDX);aplicarMed();redesenharMed(id)});
 function redesenharMed(id){const c=[...document.querySelectorAll('[data-mkmedc]')].find(x=>x.dataset.mkmedc===id);if(c)c.innerHTML=mdCorpo(id)}
 
@@ -2867,7 +2868,7 @@ $('#zoom').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(
 /* versão nova: confere ao abrir E toda vez que ele volta para a aba (no iPad a aba fica aberta o dia todo) */
 function conferirVersao(){fetch(location.pathname+'?ver='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/VERSAO="(\d+)"/);
   if(m&&m[1]!==VERSAO&&!sessionStorage.getItem('rec'+m[1])){sessionStorage.setItem('rec'+m[1],1);location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(()=>{})}
-conferirVersao();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')conferirVersao()});
+setTimeout(()=>{try{rodapeMenu()}catch(e){}},0);conferirVersao();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')conferirVersao()});
 
 // ---------- começar ----------
 function migrar(q){if(!q)return q;const up=v=>v?(/ORIGINAL/i.test(String(v))?'SEM COR':String(v).toUpperCase()):v;
