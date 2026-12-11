@@ -1,0 +1,27 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "acesso": {
+      ".read": "auth != null && auth.token.email_verified === true && auth.token.email.toLowerCase() === 'jottap1605@gmail.com'",
+      ".write": "auth != null && auth.token.email_verified === true && auth.token.email.toLowerCase() === 'jottap1605@gmail.com'",
+      "$emailKey": {
+        ".read": "auth != null && auth.token.email_verified === true && $emailKey === auth.token.email.toLowerCase().replace('.', ',')",
+        ".validate": "newData.val() === true"
+      }
+    },
+
+    "p": {
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
+      ".write": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)"
+    },
+
+    "u": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
+        ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)"
+      }
+    }
+  }
+}
