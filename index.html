@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="137";</script>
+<script>var VERSAO="138";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -1007,7 +1007,7 @@ function posicoes(p,lado){ // onde cada estampa cai, em pixels da foto da peça
       else por(f.est,f.cor,A.fr.cx,A.fr.gola+(+f.dist||0)*A.esc+aj,'topo','frente',1,f.larg,f.vz)}
     const bar=p.barra===undefined?(p.sereia===false?'':'sereia'):p.barra;
     if(bar&&!SEM.includes('bar'))por(bar,p.barraCor||p.sereiaCor||'BRANCO',(A.fr.ladoB||A.fr.lado)-3.5*A.esc,(A.fr.barraB||A.fr.barra)-3.5*A.esc+(+p.barraDy||0)*A.esc,'barra','barra',0,p.barraLarg,p.barraVz);
-    if(p.carimbo&&EST[p.carimbo]&&!SEM.includes('car')){const g=A.fr.gola-A.fr.ombro,costura=A.carCos!=null?A.carCos:A.fr.ombro+g*.35,topo=costura+(CAR.dist===''||CAR.dist==null?2:+CAR.dist)*A.esc;por(p.carimbo,corCar(p),A.carX!=null?A.carX:A.fr.cx,topo,'topo','carimbo',0,CAR.larg);const e=out[out.length-1];if(e&&e.papel==='carimbo'&&!(ARTX[p.artigo]&&ARTX[p.artigo].dif)){e.clip=A.fr.gola-1*A.esc;e.gola=A.golaM?{...A.golaM}:golaPadrao(A)}}
+    if(p.carimbo&&EST[p.carimbo]&&!SEM.includes('car')){const g=A.fr.gola-A.fr.ombro,costura=A.carCos!=null?A.carCos:A.fr.ombro+g*.35,topo=costura+(CAR.dist===''||CAR.dist==null?2:+CAR.dist)*A.esc;por(p.carimbo,corCar(p),A.carX!=null?A.carX:A.fr.cx,topo,'topo','carimbo',0,CAR.larg);const e=out[out.length-1];if(e&&e.papel==='carimbo'&&(!(ARTX[p.artigo]&&ARTX[p.artigo].dif)||A.golaM)){e.clip=A.fr.gola-1*A.esc;e.gola=A.golaM?{...A.golaM}:golaPadrao(A,p.artigo)}}
   }else{const f=p.co;if(f.est&&!SEM.includes('nuca'))por(f.est,f.cor,A.co.cx,A.co.gola+(+f.dist||0)*A.esc,'topo','costas',1,f.larg,f.vz)}
   (p.extras||[]).forEach((x,i)=>{if(x.lado!==lado||!x.est)return;
     const nv=(A.novas||[]).find(v=>v.n===x.onde&&v.lado===lado);if(nv){por(x.est,x.cor,nv.x+(+x.dx||0)*A.esc,nv.y+(+x.dy||0)*A.esc,'centro','extra'+i,0,x.larg||nv.w,x.vz);const e=out[out.length-1];if(e&&e.papel==='extra'+i){const tw=(+String(x.larg||'').replace(',','.')||nv.w)*A.esc*(+x.vz||1),f=tw/e.w;if(f>0&&isFinite(f)){const w=e.w*f,h=e.h*f;e.x+=(e.w-w)/2;e.y+=(e.h-h)/2;e.w=w;e.h=h}if(nv.rot)e.rot=nv.rot}return}
@@ -2190,7 +2190,11 @@ const CART_CH=['geoFr','geoCo','miniDx','tam','esc','peito','carCos','carX','gol
 function cartelaAntes(k){const x=ARTX[k]=ARTX[k]||{};if(!x.antesCartela){const a={};for(const c of CART_CH)a[c]=x[c]==null?null:JSON.parse(JSON.stringify(x[c]));x.antesCartela=a}}
 function cartelaDesfazer(k){const x=ARTX[k];if(!x||!x.antesCartela)return false;for(const c of CART_CH){const v=x.antesCartela[c];if(v==null)delete x[c];else x[c]=v}delete x.antesCartela;delete x.cartela;
   if(ART0[k])ART[k]=JSON.parse(JSON.stringify(ART0[k]));return true}
-function golaPadrao(A){const g=A.fr.gola-A.fr.ombro;return {cx:A.fr.cx,cy:A.fr.ombro+g*.15,rx:Math.max(6*A.esc,Math.min(9*A.esc,(A.fr.lado-A.fr.cx)*.34)),ry:(A.fr.gola-.6*A.esc)-(A.fr.ombro+g*.15)}}
+/* v138: máscara da abertura da gola para TODO artigo. Artigo criado por ele com foto em que aparece o lado de dentro da gola (camiseta DRY, etc.):
+   a gola lida fica quase no topo da peça e a máscara sai finíssima (o carimbo some) ou fora do lugar. Só nesse caso (artigo criado, sem máscara guardada,
+   gola lida a menos de 8% da altura) a máscara usa a proporção das camisetas de base (14,5% da altura). Artigos de base e máscara guardada não mudam. */
+function golaPadrao(A,k){let g=A.fr.gola-A.fr.ombro;if(k&&!ART0[k]){const H=(A.fr.barra||0)-A.fr.ombro;if(H>50&&g<H*.08)g=H*.145}return golaPadrao0(A,g)}
+function golaPadrao0(A,g){return {cx:A.fr.cx,cy:A.fr.ombro+g*.15,rx:Math.max(6*A.esc,Math.min(9*A.esc,(A.fr.lado-A.fr.cx)*.34)),ry:(A.fr.ombro+g-.6*A.esc)-(A.fr.ombro+g*.15)}}
 function locIni(k){const A=ART[k];if(!A)return null;const temF=!!(A.fr&&IMG[`${k}-frente-peca`]),temC=!!(A.co&&IMG[`${k}-costas-peca`]);if(!temF&&!temC)return null;
   const e=A.esc,aj=(A.ajY||0)*e,T=A.tam||{},S={k,esc:e,b:{},sem:new Set(A.sem||[]),rot:{...(A.rot||{})},topo:{},meio:{},largPx:0,sel:null,temF,temC};
   const semAnt=A.sem,tamAnt=A.tam;A.sem=null;A.tam=null;
@@ -2200,7 +2204,7 @@ function locIni(k){const A=ART[k];if(!A)return null;const temF=!!(A.fr&&IMG[`${k
       const fe=posicoes(q,'frente'),c=fe.find(z=>z.papel==='carimbo'),b=fe.find(z=>z.papel==='barra');
       if(c)S.b.car={l:'frente',x:c.x+c.w/2,y:c.y,w:c.w/e,h:c.h/e,a:'topo'};
       if(b)S.b.bar={l:'frente',x:b.x+b.w,y:b.y+b.h,w:Math.max(2,b.w/e),h:Math.max(2,b.h/e),a:'barra'}}
-    if(temF&&!(ARTX[k]&&ARTX[k].dif)){const G=A.golaM||golaPadrao(A);S.b.gola={l:'frente',x:G.cx,y:G.cy,w:2*G.rx/e,h:Math.max(.5,G.ry/e),a:'topo',livre:1,mascara:1}}
+    if(temF){const G=A.golaM||golaPadrao(A,k);S.b.gola={l:'frente',x:G.cx,y:G.cy,w:2*G.rx/e,h:Math.max(.5,G.ry/e),a:'topo',livre:1,mascara:1}}
     if(temC){const z=posicoes(q,'costas').find(z=>z.papel==='costas');S.b.nuca={l:'costas',x:z?z.x+z.w/2:A.co.cx,y:z?z.y:A.co.gola+A.nuca*e,w:z?z.w/e:8,h:z?z.h/e:2,a:'topo'}}
     /* v87: no Ajustar aparece a estampa de verdade, no tamanho da peça aberta (se for deste artigo) ou no padrão; não muda nada guardado */
     try{const P0=(typeof P!=='undefined'&&P&&P.artigo===k)?P:null,qr=P0?{...P0,extras:[]}:{...q,fr:{...q.fr,est:'txt:brava'}};
@@ -2302,7 +2306,9 @@ function locGuardar(S){const k=S.k,A=ART[k];if(!A)return false;
     if(B.car){x.carCos=Math.round(B.car.y-(CAR.dist===''||CAR.dist==null?2:+CAR.dist)*e);x.carX=Math.round(B.car.x)}
     if(B.bar){f.ladoB=Math.round(B.bar.x+3.5*e);f.barra=Math.round(B.bar.y+3.5*e);delete f.barraB}
     x.geoFr=f}
-  if(B.gola)x.golaM={cx:Math.round(B.gola.x),cy:Math.round(B.gola.y),rx:Math.round(B.gola.w*e/2),ry:Math.round(B.gola.h*e)};
+  if(B.gola){const gm={cx:Math.round(B.gola.x),cy:Math.round(B.gola.y),rx:Math.round(B.gola.w*e/2),ry:Math.round(B.gola.h*e)},gp=A.fr&&golaPadrao(A,k);
+    /* produto diferenciado: a máscara só passa a valer se ele mexeu nela (senão o carimbo continua como está) */
+    if(!(x.dif&&!A.golaM&&gp&&Math.abs(gm.cx-gp.cx)<=2&&Math.abs(gm.cy-gp.cy)<=2&&Math.abs(gm.rx-gp.rx)<=2&&Math.abs(gm.ry-gp.ry)<=2))x.golaM=gm}
   if(S.largPx)x.peito=Math.round(S.largPx/e*2)/2;
   if(B.nuca)x.geoCo={...A.co,cx:B.nuca.x,gola:Math.round(B.nuca.y-A.nuca*e)};
   x.tam={};for(const n of['fr','mini','car','bar','nuca'])if(B[n]&&B[n].w0){const t=B[n].w/B[n].w0;if(Math.abs(t-1)>.01)x.tam[n]=Math.round(t*1000)/1000}
