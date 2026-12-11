@@ -6,7 +6,7 @@
    - Arquivos (arquivos/..., Firebase, fontes): usa a cópia guardada; se não tiver, busca e guarda.
    - Nuvem (banco do Firebase, login, Cloudinary): não passa por aqui; o site cuida disso.
    Os dados (peças, fichas, mapas) já ficam no aparelho pelo próprio site. */
-const CACHE='aline-v6'; /* v93: nome novo apaga a cópia antiga presa (a v72 guardada como './') */
+const CACHE='aline-v7'; /* v93: nome novo apaga a cópia antiga presa (a v72 guardada como './') */
 const BASE=['./','index.html','manifest.webmanifest','arquivos/logo-clara.png','arquivos/alfabeto.json','arquivos/alfabeto.png',
   'arquivos/icones/icone-192.png','arquivos/icones/icone-512.png','arquivos/icones/apple-icone-180.png',
   'arquivos/pdfjs/pdf.min.mjs','arquivos/pdfjs/pdf.worker.min.mjs','arquivos/jspdf/jspdf.umd.min.js',

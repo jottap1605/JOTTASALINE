@@ -3151,7 +3151,13 @@ N.subir=function(){N.fila=N.fila.then(async()=>{if(!N.on||!navigator.onLine)retu
 const idbSujo=()=>J(lsGet('al__sujoIdb'))||[];
 function marcarIdb(st,id,op){const l=idbSujo().filter(x=>!(x.st===st&&x.id===id));l.push({st,id,op});lsSet('al__sujoIdb',JSON.stringify(l));agendarIdb()}
 let tIdb=0;function agendarIdb(){clearTimeout(tIdb);tIdb=setTimeout(()=>N.subirIdb(),600)}
-async function cloud(src,pasta){const f=new FormData();f.append('file',src);f.append('upload_preset',CLD.preset);f.append('folder',CLD.pasta+'/'+pasta);
+/* v138: confere se é imagem (PNG/JPG/WEBP) e o tamanho (até 10 MB) antes de enviar */
+const CLD_MAX=10*1024*1024;
+function cldConferir(src){const m=/^data:image\/(png|jpe?g|webp);base64,/i.exec(typeof src==='string'?src:'');
+  if(!m)return 'tipo';if(Math.floor((src.length-m[0].length)*3/4)>CLD_MAX)return 'tamanho';return ''}
+function cldAvisar(t){const n=Date.now();if(n-(cldAvisar.t||0)<20000)return;cldAvisar.t=n;avisar(t,7000)}
+async function cloud(src,pasta){const bad=cldConferir(src);if(bad){cldAvisar('Imagem não enviada: use PNG, JPG ou WEBP de até 10 MB. Ela continua salva neste computador.');throw new Error('imagem recusada: '+bad)}
+  const f=new FormData();f.append('file',src);f.append('upload_preset',CLD.preset);f.append('folder',CLD.pasta+'/'+pasta);
   const r=await fetch(`https://api.cloudinary.com/v1_1/${CLD.nuvem}/image/upload`,{method:'POST',body:f});const j=await r.json();if(!j.secure_url)throw new Error('cloudinary '+JSON.stringify(j.error||j));return j.secure_url}
 N.subirIdb=function(){N.fila=N.fila.then(async()=>{if(!N.on||!navigator.onLine)return;const IDB=window.__IDB,u='u/'+N.uid;
   for(const x of idbSujo()){N.pendentes=idbSujo().length;try{
@@ -3163,7 +3169,7 @@ N.subirIdb=function(){N.fila=N.fila.then(async()=>{if(!N.on||!navigator.onLine)r
       else{const v=await IDB.__get('fichas',x.id);if(v){const {html,...meta}=v;await db.ref().update({[`${u}/fi/${enc(x.id)}`]:JSON.stringify(meta),[`${u}/fh/${enc(x.id)}`]:html||''})}}}
     else if(x.st==='mapas'){if(x.op==='del')await db.ref(`${u}/ma/${enc(x.id)}`).remove();else{const v=await IDB.__get('mapas',x.id);if(v)await db.ref(`${u}/ma/${enc(x.id)}`).set(JSON.stringify(v))}}
     lsSet('al__sujoIdb',JSON.stringify(idbSujo().filter(y=>!(y.st===x.st&&y.id===x.id&&y.op===x.op))))
-  }catch(e){console.error('subirIdb',x,e)}}N.pendentes=idbSujo().length}).catch(e=>console.error(e));return N.fila};
+  }catch(e){console.error('subirIdb',x,e);if(x.st==='imgs'&&x.op!=='del'&&!/imagem recusada/.test(e&&e.message||''))cldAvisar('Não foi possível guardar a imagem na nuvem. Ela continua salva neste computador.')}}N.pendentes=idbSujo().length}).catch(e=>console.error(e));return N.fila};
 N.esvaziar=async function(cb){for(let i=0;i<200;i++){await N.subir();await N.subirIdb();const n=idbSujo().length+sujo().size;if(cb)cb(n);if(!n)return true;if(!navigator.onLine)return false;await new Promise(r=>setTimeout(r,500))}return false};
 function ligarIdb(){const IDB=window.__IDB;if(!IDB||IDB.__ligado)return;IDB.__ligado=1;
   IDB.__put=IDB.put.bind(IDB);IDB.__del=IDB.del.bind(IDB);IDB.__get=IDB.get.bind(IDB);
