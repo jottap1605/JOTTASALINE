@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="134";</script>
+<script>var VERSAO="135";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -887,6 +887,8 @@ function claridade(img){ // quanto clarear a foto branca para a cor de tingiment
   const c=document.createElement('canvas'),w=c.width=80,h=c.height=Math.round(80*img.height/img.width);const x=c.getContext('2d');x.drawImage(img,0,0,w,h);
   const d=x.getImageData(0,0,w,h).data,L=[];for(let i=0;i<d.length;i+=4)if(d[i+3]>200)L.push((d[i]+d[i+1]+d[i+2])/3);
   if(!L.length)return 1;L.sort((a,b)=>a-b);const med=L[Math.floor(L.length*.6)];return Math.min(1.35,Math.max(1,250/med))}
+function fatorEst(im){if(im._fe!==undefined)return im._fe;let f=1;try{const c=document.createElement('canvas'),w=c.width=80,h=c.height=Math.max(1,Math.round(80*im.height/im.width));const x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data,L=[];for(let i=0;i<d.length;i+=4)if(d[i+3]>200)L.push((d[i]+d[i+1]+d[i+2])/3);if(L.length){L.sort((a,b)=>a-b);const med=L[Math.floor(L.length*.6)];if(med<190)f=Math.min(2.5,250/Math.max(60,med))}}catch(e){}return im._fe=f}
 // ---------- estado da peça ----------
 function novaPeca(){
   const q={id:'p'+Date.now(),artigo:'camiseta-unissex',ting:((typeof cores!=='undefined'&&cores.ting.find(c=>/1405P/.test(c.n)))||{n:'AZ PACÍFICO 1405P / 11407'}).n,
@@ -1037,7 +1039,8 @@ function desenhar(p,lado,k=1){
   /* v113: borda branca em qualquer estampa: na beirada a estampa é meio transparente, e o "multiply" misturava ali a foto SEM a cor
      da peça (clara). Agora a cor da estampa entra cheia no multiply e só depois a beirada volta a ser meio transparente. */
   {const o=y.getImageData(0,0,W,H),d=o.data;for(let i=3;i<d.length;i+=4)if(d[i])d[i]=255;const L2=document.createElement('canvas');L2.width=W;L2.height=H;L2.getContext('2d').putImageData(o,0,0);t.drawImage(L2,0,0)}
-  t.globalCompositeOperation='multiply';t.filter='brightness(1.1)';t.drawImage(base,0,0,W,H);t.filter='none';
+  /* v135: foto de peça mais escura (artigo novo) deixava a estampa clara escura também. Só nesse caso a estampa recebe o clareamento; fotos claras (as de antes) ficam exatamente como estavam. */
+  t.globalCompositeOperation='multiply';t.filter='brightness('+(1.1*fatorEst(base))+')';t.drawImage(base,0,0,W,H);t.filter='none';
   t.globalCompositeOperation='destination-in';t.drawImage(L,0,0);
   x.save();x.globalCompositeOperation='source-atop';x.drawImage(T,0,0);x.restore();
   if(cab)x.drawImage(cab,0,0,W,H);
@@ -2389,7 +2392,7 @@ $('#mk-aba-n').onclick=()=>abaMockups('n');$('#mk-aba-d').onclick=()=>abaMockups
 function cortar(c,x0,x1){const k=document.createElement('canvas');k.width=x1-x0;k.height=c.height;k.getContext('2d').drawImage(c,x0,0,x1-x0,c.height,0,0,x1-x0,c.height);return k}
 function consertarFundo(im,cab,k,l){ // mockup guardado com fundo: tira o fundo uma vez, separa o cabide de novo e guarda
   const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height;if(!W||!H)return null;const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0);
-  if(!tirarFundo(c))return null;const novo=tirarCabide(c);const X=ARTX[k],g=medirPNG(c,50,ehSemManga(X&&X.nome));
+  if(!tirarFundo(c))return null;const novo=tirarCabide(c,true);const X=ARTX[k],g=medirPNG(c,50,ehSemManga(X&&X.nome));
   let cb=null;if(cab||novo){cb=document.createElement('canvas');cb.width=W;cb.height=H;const z=cb.getContext('2d');if(cab)z.drawImage(cab,0,0,W,H);if(novo)z.drawImage(novo,0,0);X.idb[l+'Cab']=1;IDB.salvarImg({id:`${k}-${l}-cabide`,src:cb.toDataURL('image/png')})}
   if(l==='frente'){X.esc=g.esc;X.geoFr={cx:g.cx,gola:g.gola,ombro:g.ombro,lado:g.lado,barra:g.barra,ladoB:g.sem?g.ladoB:undefined}}else X.geoCo={cx:g.cx,gola:g.gola};
   IDB.salvarImg({id:`${k}-${l}-peca`,src:c.toDataURL('image/png')});salvarArtx();try{aplicarArtx()}catch(e){}return {c,cb}}
@@ -2473,12 +2476,14 @@ function bordaClara(c){const W=c.width,H=c.height,x=c.getContext('2d'),im=x.getI
 function separarLado(src,max){const s2=Math.min(1,2*max/Math.max(src.width,src.height)),g=document.createElement('canvas');g.width=Math.round(src.width*s2);g.height=Math.round(src.height*s2);const gx=g.getContext('2d');gx.imageSmoothingQuality='high';gx.drawImage(src,0,0,g.width,g.height);bordaClara(g);
   const cg=tirarCabide(g),s=Math.min(1,max/Math.max(src.width,src.height)),red=c=>{if(!c)return null;const k=document.createElement('canvas');k.width=Math.round(src.width*s);k.height=Math.round(src.height*s);const kx=k.getContext('2d');kx.imageSmoothingQuality='high';kx.drawImage(c,0,0,k.width,k.height);return k};
   return {peca:red(g),cab:red(cg)}}
-function tirarCabide(c){const W=c.width,H=c.height,x=c.getContext('2d'),im=x.getImageData(0,0,W,H),a=im.data;
+function tirarCabide(c,antigo){const W=c.width,H=c.height,x=c.getContext('2d'),im=x.getImageData(0,0,W,H),a=im.data;
   const cab=document.createElement('canvas');cab.width=W;cab.height=H;const cx=cab.getContext('2d'),ci=cx.createImageData(W,H),b=ci.data;
   const sat=i=>{const mx=Math.max(a[i],a[i+1],a[i+2]),mn=Math.min(a[i],a[i+1],a[i+2]);return mx?(mx-mn)/mx:0};
   const fino=new Uint8Array(H);for(let j=0;j<H;j++){let n=0;for(let i=0;i<W;i++){const p=(j*W+i)*4;if(a[p+3]>30&&sat(p)<.18)n++}fino[j]=n>0&&n<W*.06?1:0} // linhas só com o gancho
   /* v112: só há cabide quando aparece a madeira (cor forte). Sem ela, as linhas finas são alças da peça (alça a fio), não o gancho */
-  let madeira=0;for(let p=0;p<a.length;p+=4)if(a[p+3]>=30&&sat(p)>.22)madeira++;if(madeira<W*H*.002){x.putImageData(im,0,0);return null}
+  let madeira=0;for(let p=0;p<a.length;p+=4)if(a[p+3]>=30&&sat(p)>.22)madeira++;let opacos=0;for(let p=3;p<a.length;p+=4)if(a[p]>=30)opacos++;
+  /* v135: peça de COR FORTE (ex.: verde-limão) não é madeira de cabide: vale só ao inserir foto NOVA; mockups já guardados (consertarFundo) seguem exatamente como antes */
+  if(madeira<W*H*.002||(!antigo&&madeira>opacos*.15)){x.putImageData(im,0,0);return null}
   let tem=false;for(let p=0,q=0;p<a.length;p+=4,q++){if(a[p+3]<30)continue;const j=(q/W)|0;
     const lum=(a[p]+a[p+1]+a[p+2])/3;if(sat(p)>.22||(fino[j]&&lum<190)){ /* gancho é escuro; a ponta clara do ombro fica na camiseta (para tingir) */b[p]=a[p];b[p+1]=a[p+1];b[p+2]=a[p+2];b[p+3]=a[p+3];a[p+3]=0;tem=true}}
   /* v88: o contorno claro do cabide (fio de luz na beira da madeira) não é peça: some o que está colado no cabide e no fundo ao mesmo tempo */
