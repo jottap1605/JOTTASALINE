@@ -11,13 +11,16 @@ import tempfile
 TMP=tempfile.mkdtemp()
 for f,tag in((1,'c'),(.45,'e')):
   for n in 'FV':escura(n,f,f'{TMP}/{n}{tag}.png')
+for n in 'FV':  # foto de peça verde-limão (colorida), com fundo branco, como uma foto de verdade
+  im=Image.open(FT+n+'.png').convert('RGBA');r,g,b,a=im.split();im=Image.merge('RGBA',(r.point(lambda v:v*150//255),g.point(lambda v:v*240//255),b.point(lambda v:v*100//255),a))
+  fundo=Image.new('RGBA',im.size,(255,255,255,255));fundo.alpha_composite(im);fundo.convert('RGB').save(f'{TMP}/{n}v.png')
 async def main():
   falhas=[];erros=[];n404=[]
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     ctx,pg=await abrir(b,1440,900,erros,n404)
     await pg.evaluate("ir('mockups')");await pg.wait_for_timeout(3000)
-    for tag,nome in(('c','NOVO CLARO'),('e','NOVO ESCURO')):
+    for tag,nome in(('c','NOVO CLARO'),('e','NOVO ESCURO'),('v','NOVO VERDE')):
       await pg.evaluate("abrirArt(null)")
       await pg.evaluate("document.getElementById('da-ia')&&(document.getElementById('da-ia').checked=false)")
       await pg.set_input_files('#da-foto-fr',f'{TMP}/F{tag}.png');await pg.wait_for_timeout(2500)
