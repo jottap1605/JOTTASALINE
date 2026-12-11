@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="124";</script>
+<script>var VERSAO="126";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -210,7 +210,6 @@ span.ed:empty,div.ed:empty{display:inline-block;min-width:40px;min-height:1em}
 .cbx-b span{overflow:hidden;text-overflow:ellipsis}
 .cbx-b>*,.cor>*{pointer-events:none}
 .mini{width:30px;height:30px;flex:none;border-radius:6px;background:#eee center/contain no-repeat;border:1px solid #0001}
-img.mini{object-fit:contain;background:#fff}.cbx img.mini{width:40px!important;height:40px!important;background:#fff!important}.cbx .mk-vazio{width:40px;height:40px;flex:none;font-size:8px;display:grid;place-items:center;text-align:center;color:#999;background:#f3f3f3;border-radius:6px}
 .mini.bola{border-radius:50%}
 .cbx-p{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0002;padding:8px;min-width:240px}
 .cbx-p input{margin-bottom:6px}
@@ -251,7 +250,7 @@ dialog::backdrop{background:#0006}
 @media print{
   @page{size:A4 landscape;margin:0}
   body{background:#fff}
-  header,nav,.naoimprime,.fixo-oculto,.tela:not(.imprimir){display:none!important}
+  header,nav,.naoimprime,.tela:not(.imprimir){display:none!important}
   main{padding:0;max-width:none}
   .tela.imprimir{display:block!important}
   .folha-wrap{padding:0;background:none;border-radius:0;overflow:visible}
@@ -321,52 +320,7 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 .ferr-ajuda{border:0;color:var(--mute);cursor:help}.barra-peca>.botoes{gap:8px;overflow:visible!important}
 .ferr-b[data-dica]:hover::after,.ferr-b[data-dica]:focus-visible::after{content:attr(data-dica);position:absolute;left:calc(100% + 10px);top:0;z-index:50;width:max-content;max-width:300px;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;font-weight:400;padding:8px 11px;border-radius:8px;white-space:normal;text-align:left;pointer-events:none}
 .ferr-b.dica-baixo[data-dica]:hover::after,.ferr-b.dica-baixo[data-dica]:focus-visible::after{left:0;top:calc(100% + 8px)}
-#t-ficha .folha-wrap,#t-mapa .folha-wrap{background:none;padding:0}
-/* v116: lista de Mockups ao lado da ficha */
-.fc-corpo{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:start}
-.fc-mk{background:#fff;border:1px solid var(--linha,#e5e0d8);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - var(--bp,60px) - 90px);overflow:auto;position:sticky;top:8px}
-.fc-mk>b{font-size:15px}.fc-mk input{font-size:16px;padding:8px 10px;border:1px solid #d6d0c6;border-radius:8px;width:100%}
-.fc-mk h4{margin:8px 0 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute,#777)}
-.mk-i{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#faf8f4;border:1px solid transparent;border-radius:8px;padding:6px;cursor:pointer;font:inherit;color:inherit;margin-bottom:4px}
-.mk-i:hover{border-color:#d6d0c6}.mk-i.on{border-color:var(--ink,#111);background:#fff3d6}
-.mk-i img{width:46px;height:56px;object-fit:contain;flex:none;background:#fff;border-radius:4px}
-.mk-i span{display:flex;flex-direction:column;min-width:0;font-size:12px;line-height:1.25}.mk-i b{font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.mk-i small{color:var(--mute,#777)}
-@media (max-width:999px){.fc-corpo{grid-template-columns:1fr}.fc-mk{position:static;max-height:260px}}
-@media print{.fc-corpo{display:block!important}}
-/* v118: desenho dele (10/12): lista de Mockups larga (cerca de 1/3 da tela) sempre aberta à esquerda; a folha encosta à direita.
-   A largura da lista é a que sobra da folha, nunca menos de 1/3: sem vazio entre a lista e a folha nem à direita da folha. */
-.fc-corpo.fc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:stretch}
-.fc-lista{background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;height:var(--fh,auto)}
-.fc-lista .mk-topo{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}.fc-lista .mk-topo b{font-size:17px}
-.fc-lista .mk-topo input{flex:1;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px}
-#fc-mk-l{flex:1;overflow:auto;padding:4px 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px;align-content:start}
-#fc-mk-l h4{grid-column:1/-1;margin:12px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-#fc-mk-l .aviso{grid-column:1/-1}
-#fc-mk-l .mk-i{width:auto;max-width:100%;flex:none;flex-direction:column;align-items:stretch;gap:6px;padding:8px;margin:0;background:#faf8f4;border-radius:12px}
-#fc-mk-l .mk-i img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:8px}
-#fc-mk-l .mk-i span{font-size:13px}#fc-mk-l .mk-i b{-webkit-line-clamp:2}
-#fc-mk-l .mk-i.on{border-color:var(--ink);background:#fff3d6}
-@media (max-width:999px){.fc-corpo.fc{grid-template-columns:1fr}.fc-lista{height:320px}}
-#m-lista{flex:1;overflow:auto;padding:4px 14px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
-#m-lista h4{grid-column:1/-1;margin:12px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}#m-lista .aviso{grid-column:1/-1}
-#m-lista .mk-w{display:flex;flex-direction:column;gap:4px;min-width:0}
-#m-lista .mk-i{width:auto;max-width:100%;flex:none;flex-direction:column;align-items:stretch;gap:6px;padding:8px;margin:0;background:#faf8f4;border-radius:12px}
-#m-lista .mk-i img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:8px}
-#m-lista .mk-i span{font-size:13px;padding-right:0}#m-lista .mk-i b{-webkit-line-clamp:2}
-#m-lista .mk-i.on{border-color:var(--ink);background:#fff3d6}#m-lista .mk-n{right:12px;top:12px;min-width:26px;height:26px;font-size:13px;border-radius:13px}
-#m-lista .mp-amb{margin:0 0 0 4px}
-.mp-estw{position:relative}.mp-qt{font-size:12px!important;background:var(--ink);color:#fff;border-radius:10px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 6px}.mp-qt[hidden]{display:none}
-.mp-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:45;width:380px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #0002;padding:14px;display:flex;flex-direction:column;gap:8px}.mp-pop[hidden]{display:none}.mp-pop>b{font-size:15px}
-#m-estbox{display:flex;flex-direction:column;gap:8px}
-#t-mapa .mp-nome{flex:1 1 260px;min-width:180px;max-width:520px;font:inherit;font-size:16px;font-weight:600;text-transform:uppercase;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}#t-mapa .mp-nome:placeholder-shown{border-color:var(--verm)}#t-mapa .mp-nome::placeholder{font-weight:500;color:#c0392b}
-#t-mapa .mp-lado{flex:0 1 250px;min-width:150px;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
-#t-mapa .mp-leg{flex:none;white-space:nowrap;font-size:14px}#t-mapa .barra-peca .arq-b{white-space:nowrap}
-.mp-l{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute,#777)}.mp-l input,.mp-l select{font-size:16px}
-.mp-c{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:8px;font-size:13px;text-align:left;color:var(--ink,#111)}.mk-i.on span{padding-right:22px}.mp-c input{width:20px;height:20px;flex:none}.mp-amb{margin:-2px 0 6px 8px}
-.mp-est summary{cursor:pointer;font-size:13px;padding:4px 0}.mp-est #m-estbox{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.mk-i{position:relative}.mk-n{position:absolute;right:6px;top:6px;font-style:normal;font-size:11px;font-weight:700;background:var(--ink,#111);color:#fff;border-radius:10px;min-width:20px;height:20px;display:grid;place-items:center}
-.mk-todos{float:right;font:inherit;font-size:11px;text-transform:none;letter-spacing:0;border:1px solid #d6d0c6;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer}
-#mapa .mfig{cursor:default}#mapa .mfig .rm{opacity:0;transition:opacity .15s}#mapa .mfig:hover .rm{opacity:1}
+#t-ficha .folha-wrap{background:none;padding:0}
 /* v103: barra da peça fica parada no alto; o quadro do desenho ocupa o resto da altura da tela */
 #t-peca>.barra-peca{position:sticky;top:16px;z-index:5;box-shadow:0 -16px 0 var(--bg)}
 #t-peca .editor{grid-template-columns:400px minmax(0,1fr)}
@@ -375,8 +329,6 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 #t-peca .vistas canvas{margin:0 auto}
 }
 @media print{body{padding-left:0}}
-
-@media (max-width:999px){.fc-lista{max-width:100%;overflow:hidden}#fc-mk-l{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mk-i{width:auto!important;max-width:100%}}
 </style>
 </head>
 <body>
@@ -516,22 +468,31 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 <!-- ================= FICHA ================= -->
 <section class="tela" id="t-ficha">
  <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn claro arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-saida-ficha">Salvar<small>Ctrl+S</small></button><button type="button" id="b-imp-ficha">Imprimir<small>Ctrl+P</small></button></div></div><div class="ferrs"><button type="button" class="btn claro arq-b" id="b-nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 10h11M4 14h7"/><path d="M18 13v7M14.5 16.5h7"/></svg><span>Nota de costura</span></button><button type="button" class="btn claro arq-b" id="b-fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="13" rx="2"/><circle cx="7.3" cy="10.3" r="1.4"/><path d="m3.5 17 4-4 2.8 2.8 2.2-2.2 3 3"/><path d="M19.5 2.5v6M16.5 5.5h6"/></svg><span>Estampa</span></button></div><b class="bp-nome" id="fc-nome">—</b><div class="botoes"></div></div>
-  <div class="fc-corpo fc"><aside class="fc-lista naoimprime"><div class="mk-topo"><b>Mockups</b><input type="search" id="fc-mk-b" placeholder="Procurar"></div><div id="fc-mk-l"></div></aside>
-  <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha" id="ficha"></div></div></div></div>
+  <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha" id="ficha"></div></div></div>
 </section>
 <!-- ================= MAPA ================= -->
 <section class="tela" id="t-mapa">
- <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn claro arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-pdf-mapa">Salvar<small>Ctrl+S</small></button><button type="button" id="b-imp-mapa">Imprimir<small>Ctrl+P</small></button></div></div><div class="ferrs"><button type="button" class="btn claro arq-b" id="b-limpa-mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l1 14h9l1-14"/><path d="M10 10.5v6.5M14 10.5v6.5"/></svg><span>Esvaziar mapa</span></button><div class="mp-estw"><button type="button" class="btn claro arq-b" id="b-mp-est" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="13" rx="2"/><circle cx="7.3" cy="10.3" r="1.4"/><path d="m3.5 17 4-4 2.8 2.8 2.2-2.2 3 3"/><path d="M19.5 2.5v6M16.5 5.5h6"/></svg><span>Estampa</span><b class="mp-qt" id="mp-qt" hidden></b></button>
-    <div class="mp-pop" id="mp-pop" hidden><b>Estampas e carimbos soltos no mapa</b>
-      <div id="m-estbox"><label class="mp-l">Estampa<select id="m-est" class="selest"></select></label><label class="mp-l">Carimbo<select id="m-car" class="selcar"></select></label><label class="mp-l">Cor<select id="m-est-cor" class="selpant"></select></label></div>
-      <div class="mlista" id="m-est-lista"></div></div></div></div>
-    <input type="text" id="m-nome" class="mp-nome" placeholder="NOME DO MAPA (CLIENTE)" autocomplete="off" aria-label="Nome do mapa">
-    <select id="m-lado" class="mp-lado" aria-label="Mostrar"><option value="frente">Só a frente</option><option value="costas">Só as costas</option><option value="ambos">Frente e costas</option><option value="um">Frente e costas de um por modelo</option><option value="escolher">Eu escolho quais mostram frente e costas</option></select>
-    <div class="botoes"></div></div>
-  <div class="fc-corpo fc mp"><aside class="fc-lista naoimprime"><div class="mk-topo"><b>Mockups</b><input type="search" id="m-busca" placeholder="Procurar"></div>
-    <div id="m-lista"></div>
-  </aside>
-  <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha mapa" id="mapa"></div></div></div></div>
+ <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn claro arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-pdf-mapa">Salvar<small>Ctrl+S</small></button><button type="button" id="b-imp-mapa">Imprimir<small>Ctrl+P</small></button></div></div><div class="ferrs"><button type="button" class="btn claro arq-b" id="b-todas-mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><path d="M17 13.5v7M13.5 17h7"/></svg><span>Pôr todas as peças</span></button><button type="button" class="btn claro arq-b" id="b-arrumar-mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 11-11"/><path d="m13.5 7.5 3 3"/><path d="M17 3v3M15.5 4.5h3M20 9v3M18.5 10.5h3M8 3v2M7 4h2"/></svg><span>Arrumar sozinho</span></button><button type="button" class="btn claro arq-b" id="b-limpa-mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l1 14h9l1-14"/><path d="M10 10.5v6.5M14 10.5v6.5"/></svg><span>Esvaziar mapa</span></button></div><b class="bp-nome" id="mp-nome">—</b><div class="botoes"></div></div>
+  <div class="bloco naoimprime" style="margin-bottom:12px">
+    <div class="linha">
+      <label>Nome do mapa<input type="text" id="m-nome" placeholder="EX.: MAPA TRIBOS"></label>
+      <label>Mostrar<select id="m-lado"><option value="frente">Só a frente de todas</option><option value="costas">Só as costas de todas</option><option value="ambos">Frente e costas de todas</option><option value="um">Frente e costas de um por modelo (os outros só a frente)</option><option value="escolher">Eu escolho quais mostram frente e costas (as outras só a frente)</option></select></label>
+    </div>
+    <label style="margin-top:10px;flex-direction:row;align-items:center;gap:8px;display:flex"><input type="checkbox" id="m-legenda" style="width:22px;height:22px;flex:none"> Mostrar nome e cor embaixo de cada peça (uso interno)</label>
+    <h4 class="sub">Estampas e carimbos no mapa</h4>
+    <p class="aviso" style="margin:0 0 6px">Escolha uma estampa ou um carimbo para pôr no mapa.</p>
+    <div class="linha" id="m-estbox">
+      <label>Estampa<select id="m-est" class="selest"></select></label>
+      <label>Carimbo<select id="m-car" class="selcar"></select></label>
+      <label>Cor<select id="m-est-cor" class="selpant"></select></label>
+    </div>
+    <div class="mlista" id="m-est-lista"></div>
+    <h4 class="sub">Peças do mapa</h4>
+    <p class="aviso" style="margin:0">“+ Pôr” inclui a peça. As setas mudam a ordem e × tira.</p>
+    <div class="mlista" id="m-lista"></div>
+    <p class="aviso">No mapa, arraste para mover e puxe ↘ para mudar o tamanho. “Arrumar sozinho” organiza tudo em grade.</p>
+  </div>
+  <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha mapa" id="mapa"></div></div></div>
 </section>
 <!-- ================= SALVAS ================= -->
 <section class="tela" id="t-salvas"><div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Procurar peça<input type="search" id="s-busca" placeholder="REFERÊNCIA, NOME, CLIENTE, PEDIDO, COR…"></label><label>Ordenar<select id="s-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigas</option><option value="art">Artigo (A–Z)</option></select></label></div></div><div id="lista-salvas"></div></section>
@@ -766,14 +727,14 @@ function aplicarArtx(){window.verDesenho=(window.verDesenho||0)+1;for(const k in
 aplicarArtx();
 const EST={
  'sereia-santacosta':{nome:'SEREIA + SANTACOSTA',w:8.1,h:2.1,vis:2.5,larg0:4.5},
- 'sereia':{nome:'SEREIA',w:3,h:3.77,vis:3,larg0:1}, /* v115: medida real da sereia = 3 cm (antes 1,59 saía na ficha como 1,6); o desenho não muda (larg0 x vis) */
+ 'sereia':{nome:'SEREIA',w:1.59,h:2,vis:3,larg0:1},
  'brava-carimbo':{nome:'CARIMBO BRAVA',w:10.01,h:8.43,car:1},
  'guarda-carimbo':{nome:'CARIMBO GUARDA',w:7.02,h:11.48,car:1}
 };
 const PRONTOS=['brava','guarda','ilhadomel']; // escritas prontas com o alfabeto
 let INFO=(()=>{try{return JSON.parse(localStorage.getItem('al_estinfo'))||{}}catch(e){return {}}})(); // dados de cada estampa: {nome,loc,tipo,larg,cor,ref,cli,obs}
 const nomeEst=k=>String((INFO[k]&&INFO[k].nome)||(k.startsWith('txt:')?k.slice(4):(EST[k]?EST[k].nome:k))).replace(/\s*\((?:ALFABETO|[\d,.\s×xX]+CM)\)\s*$/i,'').toUpperCase();
-const rotuloEst=k=>{const E=EST[k],I=INFO[k]||{};const t=I.larg?String(I.larg).replace('.',',')+' CM':(E?String(E.up?E.w:(Math.round(E.w*2)/2||E.w)).replace('.',',')+' CM':'');return nomeEst(k)+(k.startsWith('txt:')?' (ALFABETO)':'')+(t?' · '+t:'')};
+const rotuloEst=k=>{const E=EST[k],I=INFO[k]||{};const t=I.larg?String(I.larg).replace('.',',')+' CM':(E?String(Math.round(E.w*10)/10).replace('.',',')+' CM':'');return nomeEst(k)+(k.startsWith('txt:')?' (ALFABETO)':'')+(t?' · '+t:'')};
 const GRADE=['PP','P','M','G','2G','3G','4G'], LOJAS=['BRAVA','E-COMM','GUARDA','ITAMIRIM'];
 const TING0=[["AVELÃ", "#c45226"], ["RAMI", "#c8b294"], ["AM AÇAFRÃO 1006P", "#e1be63"], ["AM MANTEIGA 10390", "#ebd394"], ["LJ LARANJA 1228P / 11315", "#ff6b05"], ["CL PÊSSEGO 1430P", "#f57278"], ["VM JELLY NEW", "#b03740"], ["VM RED BERRY", "#d1434a"], ["RS ROSE 10769", "#eb5282"], ["ROSA ARRANJO 11509", "#ffbcbf"], ["LS UNICÓRNIO", "#d4b6d2"], ["RX MÁGICO", "#85539d"], ["PRINCESS BLUE", "#5c3bab"], ["AZ ASTER 1007P / 1139P", "#2796d8"], ["AZ MIRAGE 11462", "#608a9f"], ["AZ ESTERLINO 10818", "#92a6af"], ["VD AZULADO 1439P", "#59b8b8"], ["VD LIMO 10718", "#8be1bd"], ["VD MILITAR 348P", "#365434"], ["VD ULTRAMARINE 1403P", "#188471"], ["VD ESMERALDA 1135P", "#30682b"], ["VD GRAVINHA 323P", "#868b6c"], ["VD LÍRIO 1425P / 10837", "#daffbe"], ["BRANCO", "#ffffff"], ["OFF WHITE 9780", "#ebe3d0"], ["BG NATURAL CLASSIC", "#d1c7aa"], ["CZ GELO 339P / 11711", "#bbb6b6"], ["CZ CHUMBO 1033P / 9669", "#4b4946"], ["PRETO", "#1c1c1c"], ["AZ MARINHO MARMORIZADO", "#1f2b44"], ["PRETO MARMORIZADO", "#2a2a2a"], ["RX VELUDO 507P / 10721", "#322e57"], ["RX GLIXONIA 344P", "#603f64"], ["RX PRISMA 10590", "#5c439b"], ["RX OPULÊNCIA 9732", "#5a4f94"], ["RX AMETISTA 1489P / 55076", "#5f3752"], ["LS MÍSTICO 1408P", "#575266"], ["LS RAPSÓDIA 11739", "#b093bb"], ["RX NEON 848P / 10510", "#c858c1"], ["BO AMORA 10949", "#703048"], ["RS ENCANTO 10647", "#9e5c6a"], ["RS SMOCKINS 10147", "#9f405e"], ["RS FÚCSIA GR-3181", "#630833"], ["RS PINK 10751", "#ff78d1"], ["CL SALMÃO 1073P", "#ff9f89"], ["CL MELÃO 898P / 10753", "#ed7a66"], ["LJ ROCHE 9107", "#904434"], ["LJ DAMASCO 8652", "#db8248"], ["LJ ARTESÃ 10897", "#e19944"], ["LJ MEL 1507P / 8790", "#eda24c"], ["VM CHILLI 10788", "#ab4032"], ["VM SHARON 10684", "#a83d37"], ["CL RECIFE 1117P / 11562", "#ffa979"], ["CL BEIJINHO 10778", "#ffc2b1"], ["CL ROSA-DO-DESERTO 10811", "#fe8a82"], ["VM AURORA 11170", "#db3333"], ["VM ROCOCÓ 1280P / 11166", "#a82b2b"], ["VM AZALÉIA 1294P / 10988", "#803244"], ["VM XAROPE 17839", "#bd2030"], ["BO CHOCOLATE 2768P / 8428", "#491a1a"], ["BO RUBI 10871", "#80233f"], ["RS CARMINE 10897", "#863c53"], ["RS GOIABA 549P / 10647", "#c4768e"], ["RS CAMELIA 10828", "#ff6f98"], ["RS FLORAL 1091P / 10482", "#e4c0ca"], ["RS IOGURTE 1073P", "#ff9a93"], ["AZ CÉU 1449P / 11068", "#3496df"], ["AZ PARAQUEDAS 1503P / 10986", "#065296"], ["AZ MARINHO 1407P / 10974", "#254f70"], ["AZ MASÓLICA 1011P", "#1a2f40"], ["AZ POÇA 325P / 11174", "#1b2934"], ["AZ ÍNDIGO 1174P", "#0d283d"], ["AZ PACÍFICO 1405P / 11407", "#264054"], ["AZ NÓRDICO 1413P / 10229", "#78acd1"], ["AZ DUSK 9480", "#8eadc4"], ["AZ BEBÊ 1509P / 11519", "#76c1d1"], ["AZ TOPÁZIO 1498P / 10143", "#4ca9bd"], ["AZ BÁLTICO 9888", "#4cbdb3"], ["CH GRAFITE 1184P / 11190", "#54565b"], ["CZ GRIFO 1427P", "#7f878c"], ["CH FUMAÇA 1033P", "#434447"], ["CQ TRIGO 10783", "#ad8f63"], ["CQ AREIA 10502", "#c4b591"], ["CQ LINHO 10973", "#b8af97"], ["MR TAUPE 1059P", "#59392a"], ["MR CÂNHAMO 1502P", "#9d7e55"], ["MR AMÊNDOA 10690", "#9b583b"], ["MR CASTANHO 8441P", "#9d4d2b"], ["AM CANÁRIO 987P / 9386", "#ffdf53"], ["AM CÍTRICO 10830", "#ffe881"], ["AM MOSTARDA 1292P", "#e8a251"], ["AM CARAMELO 11236", "#bb7c34"], ["VD BROTO 1511-P / 10671", "#5a8142"], ["VD LIMA 10674 / 1504-P", "#2e5320"], ["VD VERDE BRONZE 1497-P / 58072", "#3d4132"], ["VD CIPRESTE 11278 / 11356", "#4e5042"], ["VD SÁLVIA 10999", "#686a5d"], ["VD FLUORESCENTE 10741", "#a1d66c"], ["VD MENTA 10911", "#68ad6c"], ["VD TURQUESA 10910 / 1432-P", "#7db298"], ["VD JADE 1138-P", "#237161"], ["VD AQUARELA 1439-P", "#488b93"], ["VD PETRÓLEO 1183-P / 11281", "#0f5e6f"], ["VD EXCÊNTRICO 1403-P", "#3e753b"], ["VD 17173", "#a8bc49"], ["VD FRESH 17176", "#a8bc49"], ["VD CACTO 17180", "#394030"]]; // tons da cartela do Canva (Catálogo Projetos Santacosta)
 const CAR_COR='GREY 3C'; /* carimbo interno: sempre GREY 3C, a não ser que ele mude na mão em "Cor só deste carimbo" (carimboCorMao) */
@@ -797,19 +758,19 @@ let PAD=ler('padroes',{});
 const miniOuFr=p=>String(p.fr&&p.fr.pos).startsWith('mini')?'mini':'frontal';
 function padChaves(p){const k={};if(p.fr&&p.fr.est)k.fr=`${p.artigo}|fr|${miniOuFr(p)}|${p.fr.est}`;if(p.co&&p.co.est)k.co=`${p.artigo}|co|${p.co.pos}|${p.co.est}`;if(p.barra)k.barra=`${p.artigo}|barra|${p.barra}`;if(p.carimbo)k.car=`${p.artigo}|car|${p.carimbo}`;return k}
 const padX=(p,x)=>x&&x.est&&x.onde&&x.lado?`${p.artigo}|x|${x.lado}|${x.onde}|${x.est}`:null;
-/* reset=true (troca de modelo): o LUGAR sem padrão volta ao início do modelo; o TAMANHO sem padrão fica como ele ajustou (v118) */
+/* reset=true (troca de modelo): o que não tem padrão volta ao início do modelo, em vez de carregar o ajuste do modelo anterior */
 /* v113: o LUGAR é padrão do artigo (chave com * no fim), vale para qualquer estampa; o TAMANHO continua sendo de cada estampa.
    Padrões antigos (por estampa): o lugar vem do da própria estampa, senão do da BRAVA, senão de qualquer um do mesmo lugar. */
 const estrela=k=>k.replace(/\|[^|]*$/,'|*');
 function lugarPad(k){if(!k)return null;const s=estrela(k);if(PAD[s])return PAD[s];if(PAD[k])return PAD[k];const pre=s.slice(0,-1),ks=Object.keys(PAD).filter(c=>c.startsWith(pre)&&PAD[c]);return PAD[ks.find(c=>/brava/i.test(c))||ks[0]]||null}
 function aplicarPadroes(p,reset,quais,so){if(!p||!ART[p.artigo])return;const q=quais||['fr','co','barra','car','x'],K=padChaves(p);
   const vale=k=>!so||so.has(k)||so.has(estrela(k)),tam=k=>(!so||so.has(k))?PAD[k]:null,L=k=>k&&vale(k)?lugarPad(k):null;let d,t;
-  if(q.includes('fr')&&p.fr&&K.fr){if(d=L(K.fr)){p.fr.dist=d.dist;p.fr.dx=d.dx}if(t=tam(K.fr)){p.fr.vz=t.vz;p.fr.larg=t.larg||''}else if(!so&&!reset){p.fr.vz=1;p.fr.larg=''}}
-  if(q.includes('co')&&p.co){if(K.co&&(d=L(K.co))){p.co.dist=d.dist;p.co.dx=d.dx}if(K.co&&(t=tam(K.co))){p.co.vz=t.vz;p.co.larg=t.larg||''}else if(!so&&!reset){p.co.vz=1;p.co.larg=''}}
-  if(q.includes('barra')){if(K.barra&&(d=L(K.barra)))p.barraDy=d.dy;else if(reset)p.barraDy=undefined;if(K.barra&&(t=tam(K.barra))){p.barraVz=t.vz;p.barraLarg=t.larg||''}else if(!so&&!reset){p.barraVz=undefined;p.barraLarg=''}}
+  if(q.includes('fr')&&p.fr&&K.fr){if(d=L(K.fr)){p.fr.dist=d.dist;p.fr.dx=d.dx}if(t=tam(K.fr)){p.fr.vz=t.vz;p.fr.larg=t.larg||''}else if(!so){p.fr.vz=1;p.fr.larg=''}}
+  if(q.includes('co')&&p.co){if(K.co&&(d=L(K.co))){p.co.dist=d.dist;p.co.dx=d.dx}if(K.co&&(t=tam(K.co))){p.co.vz=t.vz;p.co.larg=t.larg||''}else if(!so){p.co.vz=1;p.co.larg=''}}
+  if(q.includes('barra')){if(K.barra&&(d=L(K.barra)))p.barraDy=d.dy;else if(reset)p.barraDy=undefined;if(K.barra&&(t=tam(K.barra))){p.barraVz=t.vz;p.barraLarg=t.larg||''}else if(!so){p.barraVz=undefined;p.barraLarg=''}}
   if(q.includes('car')&&K.car&&(d=L(K.car))){CAR={dist:d.dist,larg:d.larg};gravar('carPadrao',CAR)}
-  if(q.includes('x'))for(const x of p.extras||[]){const k=padX(p,x);if(!k||!vale(k)){if(reset&&!so){x.dx=0;x.dy=0}continue}
-    if(d=lugarPad(k)){x.dx=d.dx;x.dy=d.dy}else if(reset){x.dx=0;x.dy=0}if(t=tam(k)){x.vz=t.vz;x.larg=t.larg||''}else if(!so&&!reset){x.vz=1;x.larg=''}}}
+  if(q.includes('x'))for(const x of p.extras||[]){const k=padX(p,x);if(!k||!vale(k)){if(reset&&!so){x.dx=0;x.dy=0;x.vz=1;x.larg=''}continue}
+    if(d=lugarPad(k)){x.dx=d.dx;x.dy=d.dy}else if(reset){x.dx=0;x.dy=0}if(t=tam(k)){x.vz=t.vz;x.larg=t.larg||''}else if(!so){x.vz=1;x.larg=''}}}
 function padronizarDe(p){const K=padChaves(p),r=[];r.chaves=new Set();
   if(K.fr){PAD[K.fr]={dist:p.fr.dist,vz:+p.fr.vz||1,dx:+p.fr.dx||0,larg:p.fr.larg||''};r.push('frente')}
   if(K.co){PAD[K.co]={dist:p.co.dist,vz:+p.co.vz||1,dx:+p.co.dx||0,larg:p.co.larg||''};r.push('costas')}
@@ -896,23 +857,15 @@ function novaPeca(){
   aplicarPadroes(q,false);return q; /* v95: já nasce com o padrão do modelo + estampa */
 }
 let P=ler('atual',null)||novaPeca();
-/* v116: PEDIDO É UMA COISA, PEÇA É OUTRA. Antes, a peça do pedido aberta ontem continuava na aba Peça ao abrir o site: a peça nova feita
-   em cima dela mudava a peça do pedido e levava Nº do pedido, nome e grade para a ficha. Agora a peça do pedido só fica aberta enquanto
-   ele mexe nela a partir do Pedido; ao abrir o site (ou voltar ao Pedido) a aba Peça volta para a peça dele ("propria"). */
-function ehDoPedido(q){if(!q)return false;if(q.rascunho)return true;let pd;try{pd=pedido}catch(e){pd=ler('pedido',null)}return !!(pd&&pd.ids&&pd.ids.includes(q.id))}
-function pecaPropria(){const q=ler('propria',null);return q&&!ehDoPedido(q)?q:novaPeca()}
-if(ehDoPedido(P)){P=pecaPropria();gravar('atual',P)}
-/* v116: a FICHA tem os seus próprios dados (F), separados da peça e do pedido. Ver abrirFicha. */
-var F=ler('ficha',null);
 /* v98: DESFAZER DE CADA TELA. Cada tela tem a sua própria lista do que foi mexido: Peça e Ficha desfazem a peça aberta,
    Mapa desfaz o mapa, Mockups desfaz as Medidas e as notas de costura. Várias mudanças seguidas (<1 s) viram um passo só. */
 var UNDO=null;
 const undoNovo=()=>({pilha:[],ult:null,t:0,id:null,rest:0});
-const ctxDe=t=>t==='mapa'?'mapa':t==='mockups'?'medidas':t==='ficha'?'ficha':'peca';
-const undoSnap={peca:()=>JSON.stringify(P),ficha:()=>JSON.stringify(F),mapa:()=>JSON.stringify(mapa),
+const ctxDe=t=>t==='mapa'?'mapa':t==='mockups'?'medidas':'peca';
+const undoSnap={peca:()=>JSON.stringify(P),mapa:()=>JSON.stringify(mapa),
   medidas:()=>JSON.stringify({m:MEDX,c:Object.fromEntries(Object.keys(ARTX).map(k=>[k,{costura:ARTX[k].costura,costPad:ARTX[k].costPad,semMed:ARTX[k].semMed}]))})};
-function undoBase(c){if(!UNDO)UNDO={peca:undoNovo(),ficha:undoNovo(),mapa:undoNovo(),medidas:undoNovo()};const U=UNDO[c];let j;try{j=undoSnap[c]()}catch(e){return}
-  if(c==='peca'&&U.id!==P.id){U.pilha=[];U.id=P.id;U.ult=j;return}if(c==='ficha'&&U.id!==(F&&F.id)){U.pilha=[];U.id=F&&F.id;U.ult=j;return}if(U.ult==null)U.ult=j}
+function undoBase(c){if(!UNDO)UNDO={peca:undoNovo(),mapa:undoNovo(),medidas:undoNovo()};const U=UNDO[c];let j;try{j=undoSnap[c]()}catch(e){return}
+  if(c==='peca'&&U.id!==P.id){U.pilha=[];U.id=P.id;U.ult=j;return}if(U.ult==null)U.ult=j}
 function registrarUndo(c){undoBase(c);const U=UNDO[c];if(U.rest)return;let j;try{j=undoSnap[c]()}catch(e){return}
   if(U.ult==null||j===U.ult){botaoUndo();return}
   if(j.length<3e6&&(Date.now()-U.t>900||!U.pilha.length)){U.pilha.push(U.ult);if(U.pilha.length>40)U.pilha.shift();U.t=Date.now()}
@@ -920,7 +873,7 @@ function registrarUndo(c){undoBase(c);const U=UNDO[c];if(U.rest)return;let j;try
 function undoHook(k){if(k==='mapa')registrarUndo('mapa');else if(k==='medidas'||k==='x')registrarUndo('medidas')}
 function botaoUndo(){try{const b=document.getElementById('b-desfazer'),U=UNDO&&UNDO[ctxDe(telaAtual)];if(b)b.hidden=!(U&&U.pilha.length)}catch(e){}}
 function marcarDesfazer(){registrarUndo('peca')}
-function guardarP(){marcarDesfazer();gravar('atual',P);gravar('atualT',Date.now());if(!ehDoPedido(P))gravar('propria',P);const i=pecas.findIndex(p=>p.id===P.id),c=JSON.parse(JSON.stringify(P));const salva=i>=0&&!pecas[i].rascunho;if(i>=0&&!salva){pecas[i]=c;gravar('pecas',pecas)}const t=document.getElementById('pc-nome');if(t)t.textContent=nomeAberto(P)}
+function guardarP(){marcarDesfazer();gravar('atual',P);const i=pecas.findIndex(p=>p.id===P.id),c=JSON.parse(JSON.stringify(P));const salva=i>=0&&!pecas[i].rascunho;if(i>=0&&!salva){pecas[i]=c;gravar('pecas',pecas)}const t=document.getElementById('pc-nome');if(t)t.textContent=nomeAberto(P)}
 const hexDe0=(tipo,n)=>(cores[tipo].find(c=>c.n===n)||cores[tipo].find(c=>c.n.toUpperCase()===String(n).toUpperCase())||{h:'#cccccc'}).h;
 const hexDe=(tipo,n)=>n==='SEM COR'?(tipo==='ting'?'#ffffff':'#cccccc'):hexDe0(tipo,n);
 
@@ -982,23 +935,13 @@ function garantirTexto(chave){
   const t=chave.slice(4),r=escrever(t);let cm=ALF.cmPorPx;if(r.W*cm>28)cm=28/r.W;
   IMG['e-'+chave]=r.c;EST[chave]={nome:t.toUpperCase()+' (alfabeto)',w:r.W*cm,h:r.H*cm,faltou:r.faltou};
 }
-const largMaxDe=A=>A.largMax||Math.min(28,.6*2*((A.fr||A.co).lado?(A.fr.lado-A.fr.cx):230)/A.esc);
-/* v118: tamanho de cada estampa no desenho, em cm (o número da barrinha) */
-function cmDesenho(q){const m={};if(!q||!ART[q.artigo])return m;for(const l of['frente','costas'])for(const e of posicoes(q,l))m[e.papel]=e.w/ART[q.artigo].esc;return m}
-/* v118: ao trocar de mockup, cada estampa fica com o número da barrinha que ele deixou (a não ser que tenha padronizado um tamanho
-   para essa estampa no mockup novo). A frente só diminui se não couber no corpo do mockup novo. */
-function manterTamanhos(p,antes){if(!antes||!ART[p.artigo])return;const K=padChaves(p),agora=cmDesenho(p),A=ART[p.artigo];
-  const f=(papel,chave)=>{if(chave&&PAD[chave])return 0;let a=antes[papel],n=agora[papel];if(!(a>0&&n>0))return 0;if(papel==='frente'&&!String(p.fr.pos).startsWith('mini'))a=Math.min(a,largMaxDe(A));return a/n};
-  const novo=(v,r)=>Math.round((+v||1)*r*1000)/1000;let r;
-  if(p.fr&&(r=f('frente',K.fr)))p.fr.vz=novo(p.fr.vz,r);if(p.co&&(r=f('costas',K.co)))p.co.vz=novo(p.co.vz,r);if(r=f('barra',K.barra))p.barraVz=novo(p.barraVz,r);
-  (p.extras||[]).forEach((x,i)=>{if(r=f('extra'+i,padX(p,x)))x.vz=novo(x.vz,r)})}
 function posicoes(p,lado){ // onde cada estampa cai, em pixels da foto da peça
   [p.fr&&p.fr.est,p.co&&p.co.est,p.carimbo,p.barra,...(p.extras||[]).map(x=>x.est)].forEach(garantirTexto);
   const A=ART[p.artigo],out=[];if(!(lado==='frente'?A.fr:A.co))return out;const SEM=A.sem||[],TAM=A.tam||{},ROT=A.rot||{};
-  const larg=largMaxDe(A);
+  const larg=A.largMax||Math.min(28,.6*2*((A.fr||A.co).lado?(A.fr.lado-A.fr.cx):230)/A.esc);
   const por=(chave,cor,cx,top,ancora,papel,caber,lu,vz)=>{const E=EST[chave];if(!E)return;let wc=E.w,hc=E.h;lu=+String(lu||'').replace(',','.')||+E.larg0||0;
     const lim=caber>1?caber:larg;if(caber&&(chave.startsWith('txt:')||E.up)&&wc>lim){hc*=lim/wc;wc=lim}
-    const IL=+String((INFO[chave]||{}).larg||'').replace(',','.');const real=chave.startsWith('txt:')?[wc,hc]:[E.w,E.h];const r0=IL>0?IL:E.up?real[0]:(Math.round(real[0]*2)/2||real[0]);let cm=[r0,real[1]*r0/real[0]]; /* v117: a ficha usa o número que ele digitou (tabela de Estampas ou "Largura real" ao adicionar); só o que nunca teve número digitado (alfabeto, estampas da base) vai arredondado de 0,5 em 0,5 */ /* medida real (vai para a ficha): a de Estampas, senão a do arquivo */
+    const IL=+String((INFO[chave]||{}).larg||'').replace(',','.');const real=chave.startsWith('txt:')?[wc,hc]:[E.w,E.h];const cm=IL>0?[IL,real[1]*IL/real[0]]:real; // medida real (vai para a ficha); a largura da tela da peça é só para o desenho
     if(lu>0){hc*=lu/wc;wc=lu}
     const vis=+((INFO[chave]||{}).vis||E.vis||1)*(+vz||1);const w=wc*A.esc*vis,h=hc*A.esc*vis;let X=cx-w/2,Y=top;
     if(ancora==='centro')Y=top-h/2;if(ancora==='barra'){X=cx-w;Y=top-h}out.push({chave,cor,x:X,y:Y,w,h,papel,cm,wd:wc,anc:ancora})};
@@ -1110,10 +1053,8 @@ function somar(){
   GRADE.forEach(g=>{const s=[...LOJAS,'PROJETO'].reduce((a,l)=>a+n(l+'|'+g),0);tt+=s;$(`[data-tg="${g}"]`).textContent=s||''});
   $('[data-tt]').textContent=tt||'';
 }
-let cmTroca=null; /* v118: tamanhos no desenho antes de trocar de mockup */
 function ler_form(e){
   const id=e&&e.target.id;
-  const cmAntes=id==='f-artigo'?cmDesenho(P):null;
   const artigoAntes=P.artigo,estAntes={fr:P.fr.est,co:P.co.est,barra:P.barra,car:P.carimbo};
   P.artigo=$('#f-artigo').value;P.ting=$('#f-ting').value;
   for(const k of['fr','co']){P[k].est=$(`#f-${k}-est`).value;if(id===`f-${k}-txt`){const t=$(`#f-${k}-txt`).value.trim();P[k].est=t?'txt:'+t.toLowerCase():''}
@@ -1121,8 +1062,7 @@ function ler_form(e){
     if(id===`f-${k}-est`||id===`f-${k}-txt`){const I=INFO[P[k].est];if(I){if(I.cor){garantirOpcao($(`#f-${k}-cor`),I.cor);$(`#f-${k}-cor`).value=P[k].cor=I.cor}if(I.tipo)$(`#f-${k}-tipo`).value=I.tipo}}P[k].dist=$(`#f-${k}-dist`).value;P[k].tipo=$(`#f-${k}-tipo`).value;
     const d=$(`#f-${k}-dist`).value,lg=$(`#f-${k}-larg`).value;P.ov=P.ov||{};if(String(P[k].dist)!==d)delete P.ov[k+'.loc'];P[k].dist=d;P[k].larg=lg}
   const A=ART[P.artigo];
-  if(id==='f-fr-pos'||id==='f-artigo'){const vz0=P.fr.vz;P.fr.dx=0;P.fr.vz=1;P.fr.dist=String(P.fr.pos).startsWith('mini')?A.mini[0]:A.frontal;if(String(P.fr.pos).startsWith('mini'))usarMiniPadrao();if(id==='f-artigo')P.fr.vz=vz0}
-  /* v118: trocar de mockup não muda o tamanho que ele ajustou na barrinha (só o padrão de tamanho do novo mockup, se ele tiver padronizado, troca) */
+  if(id==='f-fr-pos'||id==='f-artigo'){P.fr.dx=0;P.fr.vz=1;P.fr.dist=String(P.fr.pos).startsWith('mini')?A.mini[0]:A.frontal;if(String(P.fr.pos).startsWith('mini'))usarMiniPadrao()}
   if(id==='f-co-pos'||id==='f-artigo'){P.co.dx=0}
   if(id==='f-co-pos'||id==='f-artigo')P.co.dist=P.co.pos==='nuca'?A.nuca:A.costas;
   P.barra=$('#f-barra').value;P.barraCor=$('#f-barra-cor').value;P.barraTipo=$('#f-barra-tipo').value;{const lg=$('#f-barra-larg').value;P.barraLarg=lg}
@@ -1137,7 +1077,7 @@ function ler_form(e){
   if(id==='f-artigo'&&artigoAntes!==P.artigo){P.costura=A.costura||'';P.costuraBase=P.costura;P.ov=P.ov||{};for(const c of Object.keys(P.ov))if(c.startsWith('cost:'))delete P.ov[c]}
   $$('#f-grade input').forEach(i=>{const v=i.value.replace(/\D/g,'');if(v)P.grade[i.dataset.g]=v;else delete P.grade[i.dataset.g]});
   /* v95: padrão do modelo + estampa */
-  if(id==='f-artigo'&&artigoAntes!==P.artigo){aplicarPadroes(P,true,['fr','co','barra','car']);cmTroca=cmAntes}
+  if(id==='f-artigo'&&artigoAntes!==P.artigo)aplicarPadroes(P,true,['fr','co','barra','car']);
   else if(id==='f-fr-pos'||id==='f-fr-est'||id==='f-fr-txt')aplicarPadroes(P,false,['fr']);
   else if(id==='f-co-pos'||id==='f-co-est'||id==='f-co-txt')aplicarPadroes(P,false,['co']);
   else if(id==='f-barra')aplicarPadroes(P,false,['barra']);
@@ -1148,7 +1088,7 @@ $('#t-peca').addEventListener('change',e=>{if(e.target.closest('.grade')||e.targ
   if(e.target.id==='f-car-dist'||e.target.id==='f-car-larg'){CAR={dist:$('#f-car-dist').value,larg:$('#f-car-larg').value};gravar('carPadrao',CAR);pintarEditor();return}
   if(e.target.id==='f-cor-todas'||e.target.closest('#dg-w')){if(e.target.closest('#dg-w'))return;if(e.target.value&&e.target.value.startsWith('__'))return;const c=$('#f-cor-todas').value;
     if(e.target.id==='f-cor-todas'){P.corTodas=c;const pt=(o,k)=>{o[k]=c};pt(P.fr,'cor');pt(P.co,'cor');pt(P,'barraCor');pt(P,'carimboCor');(P.extras||[]).forEach(x=>pt(x,'cor'));P.ov=P.ov||{};for(const k in P.ov)if(k.endsWith('.cor'))delete P.ov[k]}
-    guardarP();desenharExtras();preencher();pintarEditor();return}if(mudouExtra(e)){if(['txt','est'].includes(e.target.dataset.k))novaEstampaTalvez(P.extras[+e.target.dataset.x].est);return}ler_form(e);{const m=(e.target.id||'').match(/^f-(fr|co)-(txt|est)$/);if(m)setTimeout(()=>novaEstampaTalvez(P[m[1]].est),50);if(e.target.id==='f-barra')setTimeout(()=>novaEstampaTalvez(P.barra),50)}preencher();if(e.target.id==='f-artigo'){(P.extras||[]).forEach(x=>{const L=ART[P.artigo].lugares[x.lado]||{};if(!L[x.onde])x.onde=Object.keys(L)[0]});aplicarPadroes(P,true,['x']);manterTamanhos(P,cmTroca);cmTroca=null;guardarP();desenharExtras();preencher()}pintarEditor()});
+    guardarP();desenharExtras();preencher();pintarEditor();return}if(mudouExtra(e)){if(['txt','est'].includes(e.target.dataset.k))novaEstampaTalvez(P.extras[+e.target.dataset.x].est);return}ler_form(e);{const m=(e.target.id||'').match(/^f-(fr|co)-(txt|est)$/);if(m)setTimeout(()=>novaEstampaTalvez(P[m[1]].est),50);if(e.target.id==='f-barra')setTimeout(()=>novaEstampaTalvez(P.barra),50)}preencher();if(e.target.id==='f-artigo'){(P.extras||[]).forEach(x=>{const L=ART[P.artigo].lugares[x.lado]||{};if(!L[x.onde])x.onde=Object.keys(L)[0]});aplicarPadroes(P,true,['x']);guardarP();desenharExtras()}pintarEditor()});
 $('#t-peca').addEventListener('input',e=>{if(e.target.dataset.xr!=null){const i=+e.target.dataset.xr,x=P.extras[i],A=ART[P.artigo];const el=posicoes(P,x.lado).find(q=>q.papel==='extra'+i);if(!el)return;const v=+e.target.value,f=v/(el.w/A.esc);if(f>0&&isFinite(f))x.vz=Math.round((+x.vz||1)*f*1000)/1000;const t=$(`[data-xt="${i}"]`);if(t)t.textContent=String(v).replace('.',',')+' cm';guardarP();pintarEditor();return}if(e.target.dataset.x!=null){mudouExtra(e);return}if(e.target.matches('#f-grade input')){ler_form(e);somar()}else if(e.target.matches('input[type=text],textarea')&&!/-txt$/.test(e.target.id))ler_form(e)});
 
 // ---------- textos da ficha ----------
@@ -1163,7 +1103,7 @@ function textoFrente(p){
     return G.map((g,i)=>`${semTr(g)}: ${m[Math.min(i,m.length-1)]}cm`).join('\n')+`\n${/FRISO/.test(ref)?'ABAIXO DA COSTURA DO FRISO':'ABAIXO DO PONTO MAIS ALTO DO OMBRO'} MEDINDO PELO CENTRO DO DESENHO, AO LADO ${f.pos==='mini-d'?'DIREITO':'ESQUERDO'} DE QUEM VESTE`}
   /* frontal: se a medida muda por tamanho (infantil), a ficha lista cada grupo de tamanhos */
   /* v110: igual à camiseta infantil, em todos os infantis: "2 / 4 / 6 (ARTE 16CM): 4CM" (sem a medida da arte: "(ARTE ??CM)") */
-  if(A.frG&&A.frG.length){const inf=medDe(p.artigo).g==='INFANTIL';return A.frG.map(r=>{const g=rotG(r[0],A.arteG);return `${g===semTr(r[0])&&inf&&!/\(ARTE /i.test(g)?g+' (ARTE ??CM)':g}: ${String(r[1]).replace('.',',')}CM`}).join('\n')+`\n${ref} MEDINDO PELA PARTE BAIXA DA ESTAMPA`}
+  if(A.frG&&A.frG.length){const inf=medDe(p.artigo).g==='INFANTIL';return A.frG.map(r=>{const g=rotG(r[0],A.arteG);return `${g===semTr(r[0])&&inf?g+' (ARTE ??CM)':g}: ${String(r[1]).replace('.',',')}CM`}).join('\n')+`\n${ref} MEDINDO PELA PARTE BAIXA DA ESTAMPA`}
   return `${String(A.frontal).replace('.',',')}cm ${ref} MEDINDO PELA PARTE BAIXA DA ESTAMPA`;
 }
 /* TAMANHO da estampa frontal (infantil): a largura da arte por grupo de tamanhos, uma linha por grupo */
@@ -1247,11 +1187,9 @@ function fichaHTML0(p){
   h+=ab(286,12,348,34,'lbl',`<b>NOME:</b>${ed('nome',p.nome)}`,'border-right:1px solid #111;border-bottom:1px solid #111');
   h+=ab(286,46,348,34,'lbl',`<b>MODELO:</b>${ed('modelo',p.modelo||A.nome)}`,'border-right:1px solid #111;border-bottom:1px solid #111');
   h+=ab(634,12,472,34,'lbl',`<b>TINGIMENTO:</b>${ed('tingTexto',(p.tingTexto||p.ting).toUpperCase())}`,'border-bottom:1px solid #111');
-  /* v121: as Observações do mockup (Biblioteca > Mockups > medidas) aparecem na ficha quando a peça não tem observação própria */
-  const obsV=p.obs||String((medDe(p.artigo)||{}).nota||'').toUpperCase();
-  const obsCurta=obsV.length<=55&&!obsV.includes('\n');
-  h+=ab(634,46,472,34,'lbl',`<b>OBS:</b>${obsCurta?ed('obs',obsV):'<span style="font-size:12px">VER OBSERVAÇÕES NA FICHA ↓</span>'}`,'border-bottom:1px solid #111');
-  if(!obsCurta)h+=ab(20,690,380,null,'',`<div style="font-weight:700;font-size:11px;margin-bottom:2px">OBSERVAÇÕES DO PEDIDO</div><div class="ed" contenteditable="true" data-c="obs" style="white-space:pre-line">${esc(obsV)}</div>`,'border:1.2px solid #111;border-radius:4px;padding:5px 7px;font-size:11px;line-height:1.3;background:#fffbe8;max-height:86px;overflow:hidden');
+  const obsCurta=(p.obs||'').length<=55&&!(p.obs||'').includes('\n');
+  h+=ab(634,46,472,34,'lbl',`<b>OBS:</b>${obsCurta?ed('obs',p.obs):'<span style="font-size:12px">VER OBSERVAÇÕES NA FICHA ↓</span>'}`,'border-bottom:1px solid #111');
+  if(!obsCurta)h+=ab(20,690,380,null,'',`<div style="font-weight:700;font-size:11px;margin-bottom:2px">OBSERVAÇÕES DO PEDIDO</div><div class="ed" contenteditable="true" data-c="obs" style="white-space:pre-line">${esc(p.obs)}</div>`,'border:1.2px solid #111;border-radius:4px;padding:5px 7px;font-size:11px;line-height:1.3;background:#fffbe8;max-height:86px;overflow:hidden');
   h+=ab(286,80,387,100,'',tab('ADULTO',GRADE,true));
   h+=ab(679,80,427,100,'',tab('INFANTIL',inf,true));
   // corpo
@@ -1275,7 +1213,7 @@ function fichaHTML0(p){
     ponto([alvo&&alvo[0]<L0+70?L0-3:L0+143,top+hN/2],alvo,'#2e3192','c'+i);
   });
   // estampas (vermelho): um quadro por estampa, com tipo, tamanho e localização
-  const caixa=(x,top,w,it,ih0=110)=>{const lt=String(O(it.id,'loc',it.loc||'')).replace(/\(ARTE COM /gi,'(ARTE ').replace(/\s*\(ARTE [^)]*\)/gi,it.id==='fr'&&cadNum(it.chave)?'':'$&'),semTam=/\(ARTE /i.test(lt)||(it.inf&&!it.tam),cad=+String((INFO[it.chave]||{}).larg||'').replace(',','.')>0,tamO=O(it.id,'tam',null),tamV0=tamO /* v118: o que ele escreve no TAMANHO da ficha fica e vence qualquer cálculo */ /* v116: o TAMANHO da ficha vem só do cadastro da estampa (Biblioteca > Estampas); a barrinha da peça não muda a ficha, e um número antigo guardado na ficha não passa por cima */,tamD=semTam?String(tamV0??''):(tamV0??(it.tam||(it.cm?fmtCm(it.cm):tamTxt(it.chave)))),ih=Math.min(ih0,it.ihP||91),cpl=Math.floor((w-8)/6.4);
+  const caixa=(x,top,w,it,ih0=110)=>{const lt=String(O(it.id,'loc',it.loc||'')).replace(/\(ARTE COM /gi,'(ARTE '),semTam=/\(ARTE /i.test(lt)||(it.inf&&!it.tam),cad=+String((INFO[it.chave]||{}).larg||'').replace(',','.')>0,tamO=O(it.id,'tam',null),tamV0=cad&&/^\s*[\d.,]+\s*(X\s*[\d.,]+\s*)?CM\s*$/i.test(String(tamO||''))?null:tamO /* v110: a largura cadastrada em Estampas manda; um número antigo guardado na peça não passa por cima */,tamD=semTam?String(tamV0??''):(tamV0??(it.tam||(it.cm?fmtCm(it.cm):tamTxt(it.chave)))),ih=Math.min(ih0,it.ihP||91),cpl=Math.floor((w-8)/6.4);
     const tt=String(O(it.id,'tam','')),nt=tt.includes('\n')?tt.split('\n').length:1;
     const corT=p.deg&&p.deg.on?'COR: DEGRADÊ '+degCores(p).join(' > '):'COR: '+(/^SEM COR$/i.test(String(it.cor||''))?'ILUSTRADA':String(it.cor||'')),tamV='TAMANHO: '+String(tamD||''),dl=nLinhas(corT.toUpperCase(),w-14,'10.5px Arial')+1+nLinhas(tamV.toUpperCase(),w-14,'10.5px Arial');
     const hh=(it.titulo?18:0)+ih+12+dl*14+10+(lt?nLinhas(lt.toUpperCase(),w-12,'bold 10px Arial')*13+11:12);
@@ -1299,7 +1237,7 @@ function fichaHTML0(p){
       const al=alvoDe('b'+it.id,it.alvo);if(al)ponto([al[0]<L0+w/2?L0:L0+w,T0+(it.titulo?18:0)+30],al,'#e3201b','b'+it.id)})};
   const meio=e=>[e.x+e.w/2,e.y+e.h/2];
   const itF=posicoes(p,'frente').filter(e=>!e.papel.startsWith('extra')&&e.papel!=='carimbo').map(e=>e.papel==='frente'
-    ?{id:'fr',chave:e.chave,cor:e.cor,tipo:p.fr.tipo,cm:e.cm,tam:cadNum(e.chave)?'':tamFrente(p),inf:!cadNum(e.chave)&&medDe(p.artigo).g==='INFANTIL',loc:medLoc(p.artigo,'fr')??textoFrente(p),alvo:pf(...meio(e))}
+    ?{id:'fr',chave:e.chave,cor:e.cor,tipo:p.fr.tipo,cm:e.cm,tam:tamFrente(p),inf:medDe(p.artigo).g==='INFANTIL',loc:medLoc(p.artigo,'fr')??textoFrente(p),alvo:pf(...meio(e))}
     :{id:'barra',ihP:89,chave:e.chave,cor:e.cor,cm:e.cm,tipo:p.barraTipo||p.sereiaTipo,loc:medLoc(p.artigo,'bar')??'3,5CM DA COSTURA LATERAL\n3,5CM DA COSTURA DA BARRA\nAO LADO ESQUERDO\nDE QUEM VESTE',alvo:pf(...meio(e))});
   const extra=(lado,ordem,pp)=>posicoes(p,lado).filter(e=>e.papel.startsWith('extra')).map(e=>{const x=p.extras[+e.papel.slice(5)];
      return (x.ordem||'auto')===ordem?{id:'x'+e.papel.slice(5),chave:e.chave,cor:e.cor,cm:e.cm,tipo:x.tipo,tam:x.tam,loc:(x.loc||(x.onde&&medLoc(p.artigo,'n:'+x.onde))||'').toUpperCase(),alvo:pp(...meio(e))}:null}).filter(Boolean);
@@ -1333,23 +1271,31 @@ function ladosMapa(itens){const modo=mapa.lado||'frente',vistos=new Set(),r=new 
 const cacheMapaFig=new Map();
 function figMapa(p,l){const k=l+'|'+(window.verDesenho||0)+'|'+JSON.stringify(p);let u=cacheMapaFig.get(k);
   if(!u){const b=IMG[`${p.artigo}-${l}-peca`];u=desenhar(p,l,b&&b.width>1400?1400/b.width:1).toDataURL('image/png');if(cacheMapaFig.size>200)cacheMapaFig.clear();cacheMapaFig.set(k,u)}return u}
-/* v116: MAPA EM GRADE AUTOMÁTICA (pedido dele: o mapa antigo, de arrastar e puxar, ficava torto e dava trabalho).
-   Peças (e estampas soltas) entram numa grade alinhada, todas do mesmo tamanho, na ordem em que ele clicou na lista de Mockups.
-   O número de colunas é o que deixa cada peça maior na folha. Não tem arrastar nem "arrumar": está sempre arrumado. */
 function mapaHTML(){
-  const itens=mapa.itens.map(id=>pecas.find(p=>p.id===id)).filter(Boolean);
-  const LM=ladosMapa(itens),cel=[];for(const p of itens){for(const l of LM.get(p.id))if(IMG[`${p.artigo}-${l}-peca`])cel.push({p,l,k:p.id+'|'+l})}
-  (mapa.est||[]).forEach(e=>{const u=estMapaURL(e.chave,e.cor);if(u)cel.push({e,u,k:'e:'+e.id})});
-  const n=cel.length,X0=22,Y0=64,W=1123-44,H=794-Y0-18,g=14,cap=0,AR=.78;
-  let best={c:1,s:0};for(let c=1;c<=Math.max(1,n);c++){const r=Math.ceil(Math.max(1,n)/c),cw=(W-g*(c-1))/c,ch=(H-g*(r-1))/r-cap,sz=Math.min(cw,ch*AR);if(sz>best.s)best={c,s:sz}}
-  const cols=best.c,rows=Math.ceil(Math.max(1,n)/cols),cw=best.s,ch=best.s/AR+cap,gw=cols*cw+(cols-1)*g,gh=rows*ch+(rows-1)*g,x0=X0+(W-gw)/2,y0=Y0+(H-gh)/2;
-  const figs=cel.map((v,i)=>{const r=Math.floor(i/cols),nr=Math.min(cols,n-r*cols),xr=x0+(gw-(nr*cw+(nr-1)*g))/2; /* última linha centralizada */
-    const st=`left:${xr+(i%cols)*(cw+g)}px;top:${y0+r*(ch+g)}px;width:${cw}px;height:${ch}px`;
-    if(v.e)return `<figure class="mfig mest" data-k="${esc(v.k)}" style="${st}"><img src="${v.u}" alt=""><button type="button" class="rm naoimprime" data-rm="${esc(v.e.id)}" aria-label="Tirar">×</button></figure>`;
-    return `<figure class="mfig" data-k="${esc(v.k)}" style="${st}"><img src="${figMapa(v.p,v.l)}" alt=""><button type="button" class="rm naoimprime" data-mout="${esc(v.p.id)}" aria-label="Tirar do mapa">×</button></figure>`});
-  return `<div class="tit">SANTACOSTA<br><b>MAPA ${esc(String(mapa.nome||'').toUpperCase())}</b></div>${figs.join('')||'<p style="position:absolute;left:22px;top:70px;color:#888">Clique nos mockups da lista ao lado para pôr no mapa.</p>'}`;
+  const itens=mapa.itens.map(id=>pecas.find(p=>p.id===id)).filter(Boolean);mapa.pos=mapa.pos||{};
+  const LM=ladosMapa(itens),vis=[];for(const p of itens){for(const l of LM.get(p.id))if(IMG[`${p.artigo}-${l}-peca`])vis.push({p,l,k:p.id+'|'+l})}
+  const n=Math.max(1,vis.length),cols=n<=4?n:n<=8?4:n<=12?6:Math.ceil(Math.sqrt(n*1.6)),rows=Math.ceil(n/cols);
+  const X0=22,Y0=62,W=1123-44,H=794-62-22,g=10,cw=(W-g*(cols-1))/cols,ch=(H-g*(rows-1))/rows;
+  const figs=vis.map((v,i)=>{let q=mapa.pos[v.k];if(!q){q={x:X0+(i%cols)*(cw+g),y:Y0+Math.floor(i/cols)*(ch+g),w:cw,h:ch}}
+    const st=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;
+    if(v.k==='texto')return `<div class="mfig mtexto" data-k="texto" style="${st}">${esc(mapa.texto)}<span class="alca naoimprime">↘</span></div>`;
+    return `<figure class="mfig" data-k="${esc(v.k)}" style="${st}"><img src="${figMapa(v.p,v.l)}" alt="">${mapa.legenda?`<figcaption>${esc(v.p.nome||'')} ${esc(String(v.p.ting||'').split('/')[0])}</figcaption>`:''}<span class="alca naoimprime">↘</span></figure>`});
+  /* estampas e carimbos soltos no mapa */
+  (mapa.est||[]).forEach((e,i)=>{const k='e:'+e.id,q=mapa.pos[k]||{x:60+(i%6)*40,y:90+(i%6)*40,w:220,h:160},u=estMapaURL(e.chave,e.cor);if(!u)return;
+    figs.push(`<figure class="mfig mest" data-k="${esc(k)}" style="left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px"><img src="${u}" alt=""><button type="button" class="rm naoimprime" data-rm="${esc(e.id)}" aria-label="Tirar">×</button><span class="alca naoimprime">↘</span></figure>`)});
+  return `<div class="tit">SANTACOSTA<br><b>MAPA ${esc(mapa.nome.toUpperCase())}</b></div>${figs.join('')||'<p style="position:absolute;left:22px;top:70px;color:#888">Nenhuma peça no mapa ainda. Use “+ Pôr” na lista acima.</p>'}`;
 }
-$('#mapa').addEventListener('click',e=>{const b=e.target.closest('[data-mout]');if(!b)return;mapa.itens=mapa.itens.filter(i=>i!==b.dataset.mout);gravar('mapa',mapa);atualizarMapa()});
+{let arr=null;
+ $('#mapa').addEventListener('pointerdown',e=>{const f=e.target.closest('.mfig');if(!f||e.target.closest('.rm'))return;e.preventDefault();
+   const s=$('#mapa').getBoundingClientRect().width/1123;
+   arr={f,s,x:e.clientX,y:e.clientY,l:f.offsetLeft,t:f.offsetTop,w:f.offsetWidth,h:f.offsetHeight,res:!!e.target.closest('.alca')};
+   f.classList.add('arrastando');f.setPointerCapture(e.pointerId)});
+ $('#mapa').addEventListener('pointermove',e=>{if(!arr)return;const dx=(e.clientX-arr.x)/arr.s,dy=(e.clientY-arr.y)/arr.s,f=arr.f;
+   if(arr.res){const k=Math.max(.25,(arr.w+dx)/arr.w);f.style.width=arr.w*k+'px';f.style.height=arr.h*k+'px'}
+   else{f.style.left=Math.max(0,Math.min(1123-arr.w,arr.l+dx))+'px';f.style.top=Math.max(0,Math.min(794-arr.h,arr.t+dy))+'px'}});
+ const fim=()=>{if(!arr)return;const f=arr.f;f.classList.remove('arrastando');mapa.pos=mapa.pos||{};
+   mapa.pos[f.dataset.k]={x:f.offsetLeft,y:f.offsetTop,w:f.offsetWidth,h:f.offsetHeight};arr=null;gravar('mapa',mapa)};
+ $('#mapa').addEventListener('pointerup',fim);$('#mapa').addEventListener('pointercancel',fim);}
 
 // ---------- ficha em PNG (desenha a ficha num canvas, funciona no iPad) ----------
 /* v94: a imagem entra no PNG como aparece na tela. Antes ela era esticada até encher a caixa inteira; no mapa a caixa
@@ -1394,7 +1340,7 @@ function fichaPNG(raiz,K=3){if(!raiz||!raiz.isConnected)throw new Error('folha f
 }
 /* v102: nome da peça aberta (Peça e Ficha): o mesmo nome com que a ficha é salva, sem o código (o código só nasce na ficha) */
 function nomeAberto(q){return descricaoPeca(q)||'Peça nova'}
-function nomesAbertos(){const f=$('#fc-nome');if(f)f.textContent=F?(F.ref||nomeAberto(F)):'Escolha o mockup';const m=$('#mp-nome');if(m){const n=(mapa.nome||'').trim().toUpperCase();m.textContent=n||'Dê um nome ao mapa';m.classList.toggle('sem-nome',!n)}}
+function nomesAbertos(){const f=$('#fc-nome');if(f)f.textContent=nomeAberto(P);const m=$('#mp-nome');if(m){const n=(mapa.nome||'').trim().toUpperCase();m.textContent=n||'Dê um nome ao mapa';m.classList.toggle('sem-nome',!n)}}
 function descricaoPeca(q){const tg=String(q.ting||'').split('/')[0].trim(),f=q.fr&&q.fr.est?q.fr:(q.co&&q.co.est?q.co:null);
   const cor=f?(/ORIGINAL|ILUSTRAD|^SEM COR$/i.test(f.cor||'')?'ILUSTRADA':String(f.cor||'').split('/')[0].trim()):'';
   return [ART[q.artigo]?ART[q.artigo].nome:'',tg,f?nomeEst(f.est):'',cor].filter(Boolean).join(' ').toUpperCase()}
@@ -1439,9 +1385,9 @@ const dataBR=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit
 function fixarRascunho(q){delete q.rascunho;const ch=chavePeca(q);const o=pecas.find(p=>p!==q&&!p.rascunho&&chavePeca(p)===ch);
   if(o){const novo=JSON.parse(JSON.stringify(q));novo.id=o.id;pecas[pecas.indexOf(o)]=novo;q.rascunho=1;gravar('pecas',pecas);return novo}
   gravar('pecas',pecas);return q}
-function fixarDaFicha(r){const q=pecaDe(r);if(q&&q===F)return F;if(q===P){salvar(true);return P}if(q&&q.rascunho)return fixarRascunho(q);return q}
+function fixarDaFicha(r){const q=pecaDe(r);if(q===P){salvar(true);return P}if(q&&q.rascunho)return fixarRascunho(q);return q}
 async function guardarFicha(raiz,q0){const q=q0||pecaDe(raiz)||P;if(!q)return;try{const clone=raiz.cloneNode(true);clone.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
-  await IDB.put('fichas',{id:'f'+q.id,pid:q.fonte||q.id,dados:q===F?JSON.parse(JSON.stringify(F)):undefined,ref:q.ref||'',nome:descricaoPeca(q),artigo:ART[q.artigo]?ART[q.artigo].nome:'',data:Date.now(),html:clone.outerHTML,thumb:fichaPNG(raiz,.4).toDataURL('image/jpeg',.75)})}catch(e){toast('Não consegui guardar a ficha na biblioteca')}}
+  await IDB.put('fichas',{id:'f'+q.id,pid:q.id,ref:q.ref||'',nome:descricaoPeca(q),artigo:ART[q.artigo]?ART[q.artigo].nome:'',data:Date.now(),html:clone.outerHTML,thumb:fichaPNG(raiz,.4).toDataURL('image/jpeg',.75)})}catch(e){toast('Não consegui guardar a ficha na biblioteca')}}
 let saidaAlvo=null;
 /* v100: SALVAR UNIFICADO + PEÇA QUE SUMIA DA FICHA.
    Erro antigo: o botão guardava a folha que estava na tela quando ele foi clicado. Se a ficha fosse redesenhada antes de salvar
@@ -1488,13 +1434,10 @@ async function listarFichas(){const q=semAcento($('#fg-busca').value||'').trim()
   $('#fg-lista').innerHTML=fs.length?fs.map(f=>`<div class="cartao"><img loading="lazy" decoding="async" src="${f.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc(f.ref||f.nome||'SEM REF.')}</b><span>${esc([f.nome,f.artigo].filter(Boolean).join(' · '))}<br>Guardada em ${dataBR(f.data)}</span>
     <div class="botoes caixa-bt"><button class="btn" data-fver="${f.id}">Ver</button><button class="btn perigo" data-fdel="${f.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhuma ficha guardada ainda. Ela entra aqui quando você clica em Salvar ou Imprimir na ficha.</div>'}
 $('#fg-busca').addEventListener('input',listarFichas);
-$('#fc-mk-l').addEventListener('click',e=>{const b=e.target.closest('[data-fmk]');if(b)escolherMockup(b.dataset.fmk)});
-{let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
-{let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
 $('#fg-lista').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const fs=await IDB.todos('fichas');
   if(b.dataset.fver){const f=fs.find(x=>x.id===b.dataset.fver);if(!f)return;fichaAberta=f;$('#fv').innerHTML=f.html;ir('fichaver');encaixar()}
   if(b.dataset.fdel){if(!confirm('Apagar esta ficha guardada? (a peça continua salva)'))return;await IDB.del('fichas',b.dataset.fdel);listarFichas()}});
-$('#b-fv-peca').onclick=()=>{const f=fichaAberta;let q=f&&pecas.find(p=>p.id===f.pid&&!p.rascunho);if(!q&&f&&f.dados){q={...f.dados,id:idNovoPeca()};delete q.fonte;delete q.t}if(!q){toast('A peça desta ficha não está mais nas Peças salvas');return}P=JSON.parse(JSON.stringify(q));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca')};
+$('#b-fv-peca').onclick=()=>{const f=fichaAberta;const q=f&&pecas.find(p=>p.id===f.pid);if(!q){toast('A peça desta ficha não está mais nas Peças salvas');return}P=JSON.parse(JSON.stringify(q));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca')};
 function estavel(o){return JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,c)=>{r[c]=v[c];return r},{}):v)}
 async function guardarMapa(avisar){try{const nome=(mapa.nome||'MAPA').toUpperCase();const conteudo=JSON.parse(JSON.stringify(mapa));
   /* mesmo nome + mesmo conteúdo = o mesmo mapa (atualiza); outro nome ou outro conteúdo = mapa novo */
@@ -1557,7 +1500,7 @@ function avisoErro(m){const t=Date.now();if(t-(avisoErro.t||0)<20000)return;avis
 addEventListener('error',e=>{if(e.message&&!/ResizeObserver|Script error/i.test(e.message))avisoErro('Algo deu errado. Se não salvou, clique em Salvar de novo.')});
 addEventListener('unhandledrejection',()=>avisoErro('Algo deu errado. Se não salvou, clique em Salvar de novo.'));
 function encaixar(){ // folha A4 cabe na largura da tela
-  $$('.folha-espaco').forEach(w=>{const f=w.firstElementChild;const fc=innerWidth>=1000&&w.closest('.fc-corpo.fc')&&!w.parentElement.classList.contains('cheia');if(fc){const c=w.closest('.fc-corpo.fc'),cw=c.clientWidth,top=c.getBoundingClientRect().top,alt=innerHeight-top-24,s=Math.max(.3,Math.min(alt/794,(cw-16-(c.classList.contains('mp')?400:280))/1123));f.style.margin='0';f.style.transform=`scale(${s})`;w.style.height=(794*s)+'px';w.style.width=(1123*s)+'px';w.style.margin='0';c.style.setProperty('--fh',(794*s)+'px');if(c.classList.contains('mp')){const H=Math.max(794*s,alt),pw=w.parentElement;c.style.setProperty('--fh',H+'px');pw.style.background='#fff';pw.style.borderRadius='14px';pw.style.height=H+'px';pw.style.boxSizing='border-box';pw.style.paddingTop='0'}return}const larg=w.parentElement.clientWidth-24;const pc=innerWidth>=1000&&w.closest('#t-ficha'),alt=pc?innerHeight-w.parentElement.getBoundingClientRect().top-scrollY-40:0,s=w.parentElement.classList.contains('cheia')?1:pc&&alt>300?Math.min(larg/1123,alt/794):Math.min(larg/1123,Math.max(1,(innerHeight-100)/794));
+  $$('.folha-espaco').forEach(w=>{const f=w.firstElementChild;const larg=w.parentElement.clientWidth-24;const pc=innerWidth>=1000&&w.closest('#t-ficha'),alt=pc?innerHeight-w.parentElement.getBoundingClientRect().top-scrollY-40:0,s=w.parentElement.classList.contains('cheia')?1:pc&&alt>300?Math.min(larg/1123,alt/794):Math.min(larg/1123,Math.max(1,(innerHeight-100)/794));
     f.style.margin='0';f.style.transform=`scale(${s})`;w.style.height=(794*s)+'px';w.style.width=(1123*s)+'px';w.style.margin='0 auto'});
 }
 function rodapeMenu(){const a=$('#b-acesso'),s=$('#b-sair');if(a)a.hidden=!(window.NUVEM&&NUVEM.email==='jottap1605@gmail.com');if(s)s.title=window.NUVEM&&NUVEM.email?'Sair ('+NUVEM.email+')':'Sair'}
@@ -1566,8 +1509,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#bib-menu'))$('#
 addEventListener('scroll',()=>$$('.cbx-p.lado').forEach(p=>{if(!p.hidden)p.hidden=true}),{passive:true});
 const BIB=[['salvas','Peças salvas'],['fichas','Fichas'],['mapas','Mapas'],['mockups','Mockups'],['estampas','Estampas'],['cores','Cores']];
 let telaAtual=null;const pilha=[];
-function ir(t,voltando){if(window.NUVEM&&NUVEM.antesDeIr&&NUVEM.antesDeIr(t,voltando))return; /* v123: Biblioteca mudou em outro computador → recarrega */
-  document.querySelectorAll('.folha-wrap.cheia').forEach(w=>{w.classList.remove('cheia');const b=w.querySelector('.amplia');if(b)b.textContent='Ampliar'});document.documentElement.style.overflow='';
+function ir(t,voltando){document.querySelectorAll('.folha-wrap.cheia').forEach(w=>{w.classList.remove('cheia');const b=w.querySelector('.amplia');if(b)b.textContent='Ampliar'});document.documentElement.style.overflow='';
   if(t==='medidas')t='mockups'; /* a aba Medidas agora fica dentro de cada mockup */
   if(!voltando&&telaAtual&&telaAtual!==t){pilha.push(telaAtual);try{history.pushState({t},'','#'+t)}catch(e){}}
   telaAtual=t;$('#b-voltar').hidden=!pilha.length;try{undoBase(ctxDe(t));botaoUndo()}catch(e){}
@@ -1578,9 +1520,8 @@ function ir(t,voltando){if(window.NUVEM&&NUVEM.antesDeIr&&NUVEM.antesDeIr(t,volt
     sn.className='bib-tit naoimprime';sn.innerHTML='Biblioteca <span>/</span> <b>'+BIB.find(([k])=>k===t)[1]+'</b>'}
   rodapeMenu();$('#bib-menu').hidden=true;$$('#bib-menu [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   $$('.cbx-p').forEach(x=>x.hidden=true);$$('.tela').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
-  if(t==='ficha')abrirFicha();
-  if(t==='pedido'&&ehDoPedido(P)){P=pecaPropria();gravar('atual',P);desenharExtras();preencher();pintarEditor()}
-  if(t==='mapa'){$('#m-nome').value=mapa.nome;$('#m-lado').value=mapa.lado||'frente';preencherMapaEst();$('#mapa').innerHTML=mapaHTML();listarMapa()}
+  if(t==='ficha')$('#ficha').innerHTML=fichaHTML(P);
+  if(t==='mapa'){$('#m-nome').value=mapa.nome;$('#m-lado').value=mapa.lado||'frente';$('#m-legenda').checked=!!mapa.legenda;preencherMapaEst();$('#mapa').innerHTML=mapaHTML();listarMapa()}
   if(t==='salvas')listar();
   if(t==='estampas')listarEst();
   if(t==='mockups')listarMockups();
@@ -1591,15 +1532,14 @@ function ir(t,voltando){if(window.NUVEM&&NUVEM.antesDeIr&&NUVEM.antesDeIr(t,volt
   try{nomesAbertos()}catch(e){}requestAnimationFrame(encaixar);scrollTo(0,0);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-ir]');if(b)ir(b.dataset.t||b.dataset.ir)});
-function mostrarMapaTela(){$('#m-nome').value=mapa.nome||'';$('#m-lado').value=mapa.lado||'frente';preencherMapaEst();$('#mapa').innerHTML=mapaHTML();listarMapa();encaixar()}
+function mostrarMapaTela(){$('#m-nome').value=mapa.nome||'';$('#m-lado').value=mapa.lado||'frente';$('#m-legenda').checked=!!mapa.legenda;preencherMapaEst();$('#mapa').innerHTML=mapaHTML();listarMapa();encaixar()}
 function restaurarMedidas(o){for(const k of Object.keys(MEDX))delete MEDX[k];Object.assign(MEDX,o.m);gravar('medidas',MEDX);
   for(const k in o.c){const x=ARTX[k];if(!x)continue;for(const f of['costura','costPad','semMed']){if(o.c[k][f]===undefined)delete x[f];else x[f]=o.c[k][f]}}
   salvarArtx();aplicarArtx();aplicarMed();atualizarTudo();if(telaAtual==='mockups')listarMockups()}
 $('#b-desfazer').onclick=()=>{const c=ctxDe(telaAtual),U=UNDO&&UNDO[c];if(!U||!U.pilha.length)return;const ant=U.pilha.pop();U.rest=1;
   try{if(c==='peca'){P=JSON.parse(ant);gravar('atual',P);
       const i=pecas.findIndex(p=>p.id===P.id);if(i>=0&&pecas[i].rascunho){pecas[i]=JSON.parse(ant);gravar('pecas',pecas)}
-      desenharExtras();preencher();pintarEditor()}
-    else if(c==='ficha'){F=JSON.parse(ant);gravar('ficha',F);$('#ficha').innerHTML=fichaHTML(F);encaixar()}
+      desenharExtras();preencher();pintarEditor();if(telaAtual==='ficha')$('#ficha').innerHTML=fichaHTML(P),encaixar()}
     else if(c==='mapa'){mapa=JSON.parse(ant);gravar('mapa',mapa);mostrarMapaTela()}
     else restaurarMedidas(JSON.parse(ant))}finally{U.rest=0}
   U.ult=ant;U.t=Date.now();botaoUndo();toast('Desfeito')};
@@ -1652,7 +1592,7 @@ if($('#b-nova'))$('#b-nova').onclick=()=>{let msg='Nova peça';
   /* peça não salva: OK = salva e começa outra; Cancelar = pergunta de novo antes de perder o que foi feito (antes ela sumia e o aviso dizia "foi salva") */
   if(!pecas.some(q=>q.id===P.id&&!q.rascunho)){if(confirm('Esta peça ainda não foi salva na Biblioteca. Salvar antes de começar outra?')){salvar(true);msg='Nova peça (a anterior foi salva)'}
     else if(confirm('Começar outra peça SEM salvar esta? O que você fez nela vai se perder.'))msg='Nova peça (a anterior não foi salva)';else return}
-  P=novaPeca();guardarP();desenharExtras();preencher();pintarEditor();toast(msg)};
+  const ant=P;P=novaPeca();Object.assign(P,{pedido:ant.pedido,colecao:ant.colecao,nome:ant.nome});guardarP();desenharExtras();preencher();pintarEditor();toast(msg)};
 function imprimir(tela){const cf=ler('impressao',{papel:'A4',margem:'5'}),P0={A4:[297,210],A3:[420,297],Letter:[279.4,215.9]}[cf.papel]||[297,210],m=+cf.margem||0;
   const aw=P0[0]-2*m,ah=P0[1]-2*m,s=Math.min(aw/297,ah/210),fw=297*s,fh=210*s;let st=$('#css-impressao');if(!st){st=document.createElement('style');st.id='css-impressao';document.head.append(st)}
   st.textContent=`@media print{@page{size:${cf.papel==='Letter'?'letter':cf.papel} landscape;margin:${m}mm}
@@ -1664,21 +1604,16 @@ function imprimir(tela){const cf=ler('impressao',{papel:'A4',margem:'5'}),P0={A4
     .tela.imprimir .lote-f{break-after:page;page-break-after:always}.tela.imprimir .lote-f:last-child{break-after:auto;page-break-after:auto}
     .tela.imprimir .lote-f>*:not(.folha-wrap){display:none!important}}`;
   $('#t-'+tela).classList.add('imprimir');setTimeout(()=>{window.print();$('#t-'+tela).classList.remove('imprimir')},80)}
-/* v115: nenhum aviso flutuante ("Salvando na nuvem…", "Salvo", qualquer outro que vier) sai no papel, venha a impressão do botão ou do Ctrl+P */
-window.addEventListener('beforeprint',()=>{for(const el of document.body.children){try{if(getComputedStyle(el).position==='fixed'&&!el.querySelector('.folha'))el.classList.add('fixo-oculto')}catch(e){}}});
-window.addEventListener('afterprint',()=>{document.querySelectorAll('.fixo-oculto').forEach(el=>el.classList.remove('fixo-oculto'))});
 function mapaComNome(){if((mapa.nome||'').trim())return true;const i=$('#m-nome');toast('Dê um nome ao mapa antes (ex.: MAPA TRIBOS)');if(i){i.focus();i.classList.add('falta');setTimeout(()=>i.classList.remove('falta'),2500)}return false}
 $('#b-pdf-mapa').onclick=()=>{if(mapaComNome())saida('mapa')};$('#b-imp-mapa').onclick=()=>{if(mapaComNome())saida('mapa','print')};
-$('#b-mp-est').addEventListener('click',e=>{e.stopPropagation();$('#mp-pop').hidden=!$('#mp-pop').hidden});
-document.addEventListener('click',e=>{const p=$('#mp-pop');if(p&&!p.hidden&&!e.target.closest('.mp-estw')&&!e.target.closest('.cbx-p'))p.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=$('#mp-pop');if(p)p.hidden=true}});
-$('#t-mapa').addEventListener('input',e=>{if(e.target.closest('.cbx')||e.target.id==='m-est'||e.target.id==='m-car'||e.target.id==='m-est-cor'||e.target.dataset.mcor!=null||e.target.dataset.mamb!=null)return;mapa.nome=$('#m-nome').value;try{nomesAbertos()}catch(e){}mapa.lado=$('#m-lado').value;mapa.legenda=false;gravar('mapa',mapa);listarMapa();clearTimeout(ir.t);ir.t=setTimeout(()=>{$('#mapa').innerHTML=mapaHTML();encaixar()},400)});
+$('#mp-nome').addEventListener('click',()=>{if(!(mapa.nome||'').trim())$('#m-nome').focus()});
+$('#t-mapa').addEventListener('input',e=>{if(e.target.closest('.cbx')||e.target.id==='m-est'||e.target.id==='m-car'||e.target.id==='m-est-cor'||e.target.dataset.mcor!=null||e.target.dataset.mamb!=null)return;mapa.nome=$('#m-nome').value;try{nomesAbertos()}catch(e){}mapa.lado=$('#m-lado').value;mapa.legenda=$('#m-legenda').checked;gravar('mapa',mapa);listarMapa();clearTimeout(ir.t);ir.t=setTimeout(()=>{$('#mapa').innerHTML=mapaHTML();encaixar()},400)});
 /* v97: estampas/carimbos no mapa */
 function preencherMapaEst(){const a=$('#m-est'),c=$('#m-car'),k=$('#m-est-cor');if(!a)return;
   opcoes(a,listaEst(false).filter(([v])=>!v.startsWith('__')),'Escolher estampa…');opcoes(c,listaEst(true).filter(([v])=>!v.startsWith('__')),'Escolher carimbo…');
   opcoes(k,listaCor('pant').filter(([v])=>!v.startsWith('__')));if(![...k.options].some(o=>o.value===mapa.estCor))mapa.estCor='PRETO';k.value=[...k.options].some(o=>o.value==='PRETO')?mapa.estCor:k.options[0].value;
   ligarBuscas($('#m-estbox'));listarMapaEst()}
-function listarMapaEst(){const L=$('#m-est-lista');if(!L)return;const qt=$('#mp-qt'),nq=(mapa.est||[]).length;if(qt){qt.hidden=!nq;qt.textContent=nq}const cs=['SEM COR',...cores.pant.map(c=>c.n).filter(n=>n!=='SEM COR')];
+function listarMapaEst(){const L=$('#m-est-lista');if(!L)return;const cs=['SEM COR',...cores.pant.map(c=>c.n).filter(n=>n!=='SEM COR')];
   L.innerHTML=(mapa.est||[]).map(e=>`<div class="it on"><img src="${estMapaURL(e.chave,e.cor)}" alt="" style="background:#faf8f5"><span style="flex:1;min-width:0">${esc(nomeEst(e.chave))}</span><select data-mcor="${esc(e.id)}" aria-label="Cor" style="flex:none;width:170px;max-width:45%">${cs.map(n=>`<option${n===e.cor?' selected':''}>${esc(n)}</option>`).join('')}</select><button class="btn perigo" data-rm="${esc(e.id)}" aria-label="Tirar">×</button></div>`).join('')}
 function porEstNoMapa(sel){const v=sel.value;if(!v||v.startsWith('__'))return;mapa.est=mapa.est||[];mapa.est.push({id:'m'+Date.now()+'_'+mapa.est.length,chave:v,cor:$('#m-est-cor').value||'PRETO'});mapa.estCor=$('#m-est-cor').value;
   sel.value='';const w=sel.nextElementSibling;if(w&&w.sync)w.sync();gravar('mapa',mapa);atualizarMapa()}
@@ -1688,70 +1623,28 @@ $('#t-mapa').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.mamb!=null){mapa.ambos=mapa.ambos||{};if(t.checked)mapa.ambos[t.dataset.mamb]=1;else delete mapa.ambos[t.dataset.mamb];gravar('mapa',mapa);atualizarMapa()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||!b.closest('#t-mapa'))return;const id=b.dataset.rm;mapa.est=(mapa.est||[]).filter(x=>x.id!==id);if(mapa.pos)delete mapa.pos['e:'+id];gravar('mapa',mapa);atualizarMapa()});
 $('#b-limpa-mapa').onclick=()=>{if(!mapa.itens.length)return;mapa.itens=[];gravar('mapa',mapa);atualizarMapa();toast('Mapa vazio')};
+$('#b-arrumar-mapa').onclick=()=>{mapa.pos={};gravar('mapa',mapa);atualizarMapa();toast('Mapa arrumado em grade')};
+$('#b-todas-mapa').onclick=()=>{pecas.filter(p=>!p.rascunho).forEach(p=>{if(!mapa.itens.includes(p.id))mapa.itens.push(p.id)});gravar('mapa',mapa);atualizarMapa()};
 const miniaturas={};
-/* v116: lista "Mockups" do mapa: clicar põe a peça no mapa (fica marcada com o número da ordem); clicar de novo tira.
-   Grupos: peças do pedido (com "Pôr todas") e peças salvas. O mapa nunca puxa peças sozinho. */
-function listarMapa(){const L=$('#m-lista');if(!L)return;const q=semAcento(($('#m-busca')||{}).value||'').trim();
-  const ok=p=>!q||semAcento([p.ref,p.nome,p.produto,descricaoPeca(p),(ART[p.artigo]||{}).nome].join(' ')).includes(q);
-  const item=p=>{const n=mapa.itens.indexOf(p.id);const b=`<button type="button" class="mk-i${n>=0?' on':''}" ${n>=0?'data-mout':'data-min'}="${esc(p.id)}"><img data-vis="${esc(p.id)}" alt=""><span><b>${esc(descricaoPeca(p)||(ART[p.artigo]||{}).nome||'Peça')}</b>${p.ref?`<small>${esc(p.ref)}</small>`:''}</span>${n>=0?`<i class="mk-n">${n+1}</i>`:''}</button>`;const amb=n>=0&&mapa.lado==='escolher'?`<label class="mp-c mp-amb"><input type="checkbox" data-mamb="${esc(p.id)}" ${(mapa.ambos||{})[p.id]?'checked':''}> Frente e costas</label>`:'';return `<div class="mk-w">${b}${amb}</div>`};
-  let h='';const vistos=new Set();
-  let pd=[];try{pd=pedido&&pedido.ids?pedido.ids.map(pecaPorId).filter(Boolean):[]}catch(e){}
-  if(pd.length){pd.forEach(p=>vistos.add(p.id));const f=pd.filter(ok);if(f.length)h+=`<h4>Pedido${pedido.info&&pedido.info.pedido?' '+esc(pedido.info.pedido):''} <button type="button" class="mk-todos" data-mtodos="1">Pôr todas</button></h4>`+f.map(item).join('')}
-  const sv=pecas.filter(p=>!p.rascunho&&!vistos.has(p.id)&&ok(p)).sort((a,b)=>dataPeca(b)-dataPeca(a));
-  h+=`<h4>Peças salvas</h4>`+(sv.length?sv.map(item).join(''):'<p class="aviso">Nenhuma peça salva encontrada. Salve a peça na aba Peça.</p>');
-  L.innerHTML=h;vistasNaTela(L)}
-{let tb=0;$('#m-busca').addEventListener('input',e=>{e.stopPropagation();clearTimeout(tb);tb=setTimeout(listarMapa,200)})}
+function listarMapa(){const no=mapa.itens.map(id=>pecas.find(p=>p.id===id)).filter(Boolean),fora=pecas.filter(p=>!p.rascunho&&!mapa.itens.includes(p.id));
+  const nome=p=>esc([p.ref,ART[p.artigo].nome,p.ting].filter(Boolean).join(' · '));
+  $('#m-lista').innerHTML=(no.map((p,i)=>`<div class="it on"><img data-mmini="${esc(p.id)}" alt=""><span>${i+1}. ${nome(p)}</span>${(mapa.lado==='escolher')?`<label class="mcheck" style="display:flex;align-items:center;gap:4px;font-size:13px"><input type="checkbox" data-mamb="${esc(p.id)}" ${(mapa.ambos||{})[p.id]?'checked':''} style="width:22px;height:22px;flex:none">Frente e costas</label>`:''}<button class="btn claro" data-mv="${p.id}|-1" aria-label="Antes">↑</button><button class="btn claro" data-mv="${p.id}|1" aria-label="Depois">↓</button><button class="btn perigo" data-mout="${p.id}" aria-label="Tirar">×</button></div>`).join('')
+   +fora.map(p=>`<div class="it"><img data-mmini="${esc(p.id)}" alt=""><span>${nome(p)}</span><button class="btn" data-min="${p.id}">+ Pôr</button></div>`).join(''))||'<div class="aviso">Nenhuma peça salva ainda.</div>';miniMapaVer()}
 const miniMapa=p=>{const k=p.id+'|'+(window.verDesenho||0)+'|'+JSON.stringify(p).length;return miniaturas[k]||(miniaturas[k]=desenhar(p,'frente',.12).toDataURL())};
 let mapaObs=null;
 function miniMapaVer(){mapaObs=mapaObs||new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;mapaObs.unobserve(e.target);const p=pecas.find(q=>q.id===e.target.dataset.mmini);
     if(p)setTimeout(()=>{try{e.target.src=miniMapa(p)}catch(x){console.error(x)}},0)}),{rootMargin:'200px 0px'});
-  $$('#m-lista img[data-mmini]').forEach(i=>{const p=pecas.find(q=>q.id===i.dataset.mmini),k=p&&(p.id+'|'+(window.verDesenho||0)+'|'+JSON.stringify(p).length);if(k&&miniaturas[k])i.src=miniaturas[k];else mapaObs.observe(i)})}
+  $$('#m-lista img[data-mmini]').forEach(i=>mapaObs.observe(i))}
 function atualizarMapa(){$('#mapa').innerHTML=mapaHTML();listarMapa();listarMapaEst();encaixar()}
 $('#m-lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.mtodos){try{pedido.ids.forEach(id=>{if(pecaPorId(id)&&!mapa.itens.includes(id))mapa.itens.push(id)})}catch(x){}}
-  if(b.dataset.min&&!mapa.itens.includes(b.dataset.min))mapa.itens.push(b.dataset.min);
+  if(b.dataset.min)mapa.itens.push(b.dataset.min);
   if(b.dataset.mout)mapa.itens=mapa.itens.filter(i=>i!==b.dataset.mout);
   if(b.dataset.mv){const[id,d]=b.dataset.mv.split('|'),i=mapa.itens.indexOf(id),j=i+(+d);if(j<0||j>=mapa.itens.length)return;[mapa.itens[i],mapa.itens[j]]=[mapa.itens[j],mapa.itens[i]]}
   gravar('mapa',mapa);atualizarMapa()});
 
 // ---------- escrever direto na ficha ----------
 function linV2(o){o=o||{};if(o.__v!==2){for(const k in o)if(!/^n/.test(k))delete o[k];o.__v=2}return o}
-function pecaDe(el){const r=el.closest('[data-pid]');if(!r)return null;const id=r.dataset.pid;if(F&&id===F.id)return F;return id===P.id?P:pecas.find(p=>p.id===id)}
-/* v116: FICHA = mockup escolhido + REF, Nº do pedido e nome.
-   A lista "Mockups" ao lado da ficha mostra a peça aberta, as peças do pedido e as peças salvas. A ficha traz tudo do mockup
-   (modelo, tingimento, estampas, cores, lugares, tamanhos, notas de costura) e começa com REF, Nº do pedido, nome, grade e obs.
-   em branco. Peça do pedido já vem com os dados do pedido. Escrever na ficha não muda a peça nem o pedido.
-   Ao entrar na aba: vale o último que ele mexeu (o mockup que escolheu na lista ou a peça da aba Peça). */
-const FICHA_K=['ref','pedido','nome','obs','previsao','grade','ov','costura','colecao','modelo','tingTexto'];
-const semRefF=q=>{const c=chavePeca(q);return c.slice(c.indexOf('|'))};
-function fichaDe(q,t){const f=JSON.parse(JSON.stringify(q));delete f.rascunho;f.fonte=q.id;f.t=t||Date.now();
-  const ant=F&&F.fonte===q.id&&semRefF(F)===semRefF(q)?F:null;
-  if(ant){f.id=ant.id;for(const k of FICHA_K)if(ant[k]!==undefined)f[k]=JSON.parse(JSON.stringify(ant[k]));f.extras=[...(f.extras||[]).filter(x=>!x.daFicha),...(ant.extras||[]).filter(x=>x.daFicha)]}
-  else{f.id='fc'+Date.now();if(!ehDoPedido(q)){f.ref='';f.pedido='';f.nome='';f.obs='';f.previsao='';f.grade={};f.ov={}}}
-  return f}
-function fonteF(id){return id===P.id?P:pecas.find(p=>p.id===id)}
-function guardarF(){if(!F)return;registrarUndo('ficha');gravar('ficha',F)}
-function abrirFicha(){try{fecharMockups()}catch(e){}const tP=+ler('atualT',0)||0,escolhida=F&&F.fonte&&(+F.t||0)>=tP;let q=escolhida?fonteF(F.fonte):null;
-  F=q?fichaDe(q,F.t):fichaDe(P,tP);gravar('ficha',F);undoBase('ficha');
-  $('#ficha').innerHTML=fichaHTML(F);listarMockupsFicha();try{nomesAbertos()}catch(e){}}
-function fecharMockups(){}
-function escolherMockup(id){const q=fonteF(id);if(!q)return;fecharMockups();F=fichaDe(q,Date.now());gravar('ficha',F);
-  if(telaAtual==='ficha'){$('#ficha').innerHTML=fichaHTML(F);listarMockupsFicha();try{nomesAbertos()}catch(e){}encaixar()}}
-function listarMockupsFicha(){const box=$('#fc-mk-l');if(!box)return;const q=semAcento($('#fc-mk-b').value||'').trim(),vistos=new Set([P.id]);
-  const ok=p=>!q||semAcento([p.ref,p.nome,p.produto,descricaoPeca(p),(ART[p.artigo]||{}).nome].join(' ')).includes(q);
-  const item=(p,img)=>`<button type="button" class="mk-i${F&&F.fonte===p.id?' on':''}" data-fmk="${esc(p.id)}">${img}<span><b>${esc(descricaoPeca(p)||(ART[p.artigo]||{}).nome||'Peça')}</b>${p.ref?`<small>${esc(p.ref)}</small>`:''}</span></button>`;
-  let h='';
-  if(ok(P)){let src='';try{const b=IMG[`${P.artigo}-frente-peca`];src=desenhar(P,'frente',b&&b.width?Math.min(1,360/b.width):.3).toDataURL('image/png')}catch(e){}
-    h+=`<h4>Peça aberta</h4>`+item(P,`<img src="${src}" alt="">`)}
-  let pd=[];try{pd=pedido&&pedido.ids?pedido.ids.map(pecaPorId).filter(Boolean):[]}catch(e){}
-  pd=pd.filter(p=>!vistos.has(p.id)&&ok(p));pd.forEach(p=>vistos.add(p.id));
-  if(pd.length)h+=`<h4>Pedido${pedido.info&&pedido.info.pedido?' '+esc(pedido.info.pedido):''}</h4>`+pd.map(p=>item(p,`<img data-vis="${esc(p.id)}" alt="">`)).join('');
-  const sv=pecas.filter(p=>!p.rascunho&&!vistos.has(p.id)&&ok(p)).sort((a,b)=>dataPeca(b)-dataPeca(a)).slice(0,80);
-  h+=`<h4>Peças salvas</h4>`+(sv.length?sv.map(p=>item(p,`<img data-vis="${esc(p.id)}" alt="">`)).join(''):'<p class="aviso">Nenhuma peça salva encontrada.</p>');
-  box.innerHTML=h;vistasNaTela(box)}
-function abrirDoPedido(id){const q=pecaPorId(id);if(!q)return;if(!ehDoPedido(P))gravar('propria',P);
-  P=JSON.parse(JSON.stringify(q));gravar('atual',P);gravar('atualT',Date.now());desenharExtras();preencher();pintarEditor();ir('peca')}
-function guardarQ(q){if(q===F)guardarF();else if(q===P)guardarP();else gravar('pecas',pecas)}
+function pecaDe(el){const r=el.closest('[data-pid]');if(!r)return null;const id=r.dataset.pid;return id===P.id?P:pecas.find(p=>p.id===id)}
 function gravarEd(el){
   const q=pecaDe(el);if(!q)return false;const c=el.dataset.c;q.ov=q.ov||{};
   const multi=c==='obs'||c.endsWith('.loc')||c.endsWith('.tam');let v=el.innerText.replace(/\u00a0/g,' ').split('\n').map(t=>t.trim()).filter((t,i,a)=>multi?true:t).join(multi?'\n':' ').trim().toUpperCase();
@@ -1770,7 +1663,7 @@ function gravarEd(el){
 }
 function redesenharFichas(){try{nomesAbertos()}catch(e){}
   const a=document.activeElement,c=a&&a.dataset&&a.dataset.c,r=a&&a.closest&&a.closest('[data-pid]'),pid=r&&r.dataset.pid;
-  if($('#t-ficha').classList.contains('on')&&F)$('#ficha').innerHTML=fichaHTML(F);
+  if($('#t-ficha').classList.contains('on'))$('#ficha').innerHTML=fichaHTML(P);
   if($('#t-lote').classList.contains('on'))mostrarLote();
   encaixar();
   if(c&&pid){const el=document.querySelector(`[data-pid="${pid}"] [data-c="${CSS.escape(c)}"]`);if(el){el.focus();const s=getSelection(),rg=document.createRange();rg.selectNodeContents(el);rg.collapse(false);s.removeAllRanges();s.addRange(rg)}}
@@ -1784,38 +1677,38 @@ document.addEventListener('click',e=>{if(!e.target.closest||e.target.closest('.e
  document.addEventListener('pointermove',e=>{if(!dp)return;const nx=dp.l+(e.clientX-dp.x)/dp.s,ny=dp.t+(e.clientY-dp.y)/dp.s;dp.h.style.left=nx+'px';dp.h.style.top=ny+'px';
    dp.fa.querySelectorAll(`[data-l="${dp.k}"]`).forEach(el=>{if(el.tagName==='line'){el.setAttribute('x2',nx+13);el.setAttribute('y2',ny+13)}else{el.setAttribute('cx',nx+13);el.setAttribute('cy',ny+13)}})});
  const solta=()=>{if(!dp)return;const d=dp;dp=null;d.h.classList.remove('on');const q=pecaDe(d.h);if(!q)return;LIN[q.artigo]=linV2(LIN[q.artigo]);LIN[q.artigo][d.k]=[d.h.offsetLeft+13,d.h.offsetTop+13];if(q.pts)delete q.pts[d.k];gravar('linhas',LIN);
-   guardarQ(q)};
+   if(q===P)guardarP();else gravar('pecas',pecas)};
  document.addEventListener('pointerup',solta);document.addEventListener('pointercancel',solta);}
 {let dm=null; // arrastar um quadro inteiro (título, estampa, textos e medidas juntos)
  document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.fichaA .mv');if(!h)return;e.preventDefault();const bx=h.parentElement,fa=h.closest('.fichaA'),s=fa.getBoundingClientRect().width/1123;
    dm={h,bx,fa,s,x:e.clientX,y:e.clientY,l:bx.offsetLeft,t:bx.offsetTop,k:h.dataset.mv};bx.style.outline='2px dashed #e3b000';h.setPointerCapture(e.pointerId)});
  document.addEventListener('pointermove',e=>{if(!dm)return;dm.bx.style.left=Math.max(0,Math.min(1123-dm.bx.offsetWidth,dm.l+(e.clientX-dm.x)/dm.s))+'px';dm.bx.style.top=Math.max(0,Math.min(794-dm.bx.offsetHeight,dm.t+(e.clientY-dm.y)/dm.s))+'px'});
  const solta=()=>{if(!dm)return;const d=dm;dm=null;d.bx.style.outline='';const q=pecaDe(d.h);if(!q)return;LIN[q.artigo]=linV2(LIN[q.artigo]);LIN[q.artigo][d.k]=[d.bx.offsetLeft,d.bx.offsetTop];gravar('linhas',LIN);
-   if($('#t-ficha').classList.contains('on')&&F)$('#ficha').innerHTML=fichaHTML(F);if($('#t-lote').classList.contains('on'))mostrarLote();encaixar()};
+   if($('#t-ficha').classList.contains('on'))$('#ficha').innerHTML=fichaHTML(P);if($('#t-lote').classList.contains('on'))mostrarLote();encaixar()};
  document.addEventListener('pointerup',solta);document.addEventListener('pointercancel',solta);}
 
 let fichaPendente=false;
 function talvezRedesenhar(){setTimeout(()=>{const a=document.activeElement;if(a&&a.matches&&a.matches('.fichaA .ed'))return; // ainda escrevendo noutro campo: espera
   if(!fichaPendente)return;fichaPendente=false;redesenharFichas();desenharExtras();preencher();pintarEditor()},350)}
 document.addEventListener('focusout',e=>{const el=e.target;if(!(el.matches&&el.matches('.fichaA .ed')))return;
-  if(el.innerText!==el._antes){const q=pecaDe(el);if(q&&gravarEd(el)){guardarQ(q);fichaPendente=true}}
+  if(el.innerText!==el._antes){const q=pecaDe(el);if(q&&gravarEd(el)){if(q===P)guardarP();else gravar('pecas',pecas);fichaPendente=true}}
   talvezRedesenhar()});
 document.addEventListener('keydown',e=>{const el=e.target;if(e.key==='Enter'&&el.matches&&el.matches('.fichaA .ed')){const c=el.dataset.c;if(!(c==='obs'||c.endsWith('.loc')||c.endsWith('.tam'))){e.preventDefault();el.blur()}}});
 document.addEventListener('paste',e=>{const el=e.target.closest&&e.target.closest('.fichaA .ed');if(!el)return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'))});
 /* v101: apagar uma nota de costura pela bolinha × (antes só apagando todo o texto dela) */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.fichaA [data-rmnota]');if(!b)return;e.preventDefault();e.stopPropagation();const q=pecaDe(b);if(!q)return;
   const l=(q.costura||'').split('\n').filter(t=>t.trim());l.splice(+b.dataset.rmnota,1);q.costura=l.join('\n');
-  guardarQ(q);if(q===P)preencher();redesenharFichas();toast('Nota apagada')},true);
-$('#b-nota').onclick=()=>{if(!F)return;const l=(F.costura||'').split('\n').filter(t=>t.trim());l.push('NOVA NOTA');F.costura=l.join('\n');guardarF();$('#ficha').innerHTML=fichaHTML(F);encaixar();
+  if(q===P){guardarP();preencher()}else gravar('pecas',pecas);redesenharFichas();toast('Nota apagada')},true);
+$('#b-nota').onclick=()=>{const l=(P.costura||'').split('\n').filter(t=>t.trim());l.push('NOVA NOTA');P.costura=l.join('\n');guardarP();preencher();$('#ficha').innerHTML=fichaHTML(P);encaixar();
   const el=$(`#ficha [data-c="cost:${l.length-1}"]`);if(el){el.focus();const s=getSelection(),rg=document.createRange();rg.selectNodeContents(el);s.removeAllRanges();s.addRange(rg)}};
 // + Estampa direto na ficha (ex.: manga)
-function fxLugares(){const L=(ART[(F||P).artigo].lugares||{})[$('#fx-lado').value]||{};$('#fx-onde').innerHTML=Object.keys(L).map(k=>`<option>${esc(k)}</option>`).join('');if(/manga/i.test(Object.keys(L).join()))$('#fx-onde').value=Object.keys(L).find(k=>/manga/i.test(k))}
+function fxLugares(){const L=(ART[P.artigo].lugares||{})[$('#fx-lado').value]||{};$('#fx-onde').innerHTML=Object.keys(L).map(k=>`<option>${esc(k)}</option>`).join('');if(/manga/i.test(Object.keys(L).join()))$('#fx-onde').value=Object.keys(L).find(k=>/manga/i.test(k))}
 $('#b-fx').onclick=()=>{$('#fx-est').innerHTML=listaEst().filter(([k])=>!k.startsWith('__')).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');
-  $('#fx-cor').innerHTML=cores.pant.map(c=>`<option>${esc(c.n)}</option>`).join('');$('#fx-est').value='sereia';$('#fx-lado').value=ART[(F||P).artigo].fr?'frente':'costas';fxLugares();$('#fx-txt').value='';$('#fx-loc').value='';$('#dlg-fx').showModal()};
+  $('#fx-cor').innerHTML=cores.pant.map(c=>`<option>${esc(c.n)}</option>`).join('');$('#fx-est').value='sereia';$('#fx-lado').value=ART[P.artigo].fr?'frente':'costas';fxLugares();$('#fx-txt').value='';$('#fx-loc').value='';$('#dlg-fx').showModal()};
 $('#fx-lado').onchange=fxLugares;
 $('#dlg-fx').addEventListener('close',()=>{if($('#dlg-fx').returnValue!=='ok')return;const t=$('#fx-txt').value.trim();
-  if(!F)return;F.extras=F.extras||[];F.extras.push({lado:$('#fx-lado').value,onde:$('#fx-onde').value,est:t?'txt:'+t.toLowerCase():$('#fx-est').value,cor:$('#fx-cor').value,tipo:$('#fx-tipo').value,ordem:'depois',loc:$('#fx-loc').value.toUpperCase(),tam:'',daFicha:1});
-  guardarF();novaEstampaTalvez(F.extras[F.extras.length-1].est);$('#ficha').innerHTML=fichaHTML(F);encaixar();toast('Estampa colocada na ficha')});
+  P.extras=P.extras||[];P.extras.push({lado:$('#fx-lado').value,onde:$('#fx-onde').value,est:t?'txt:'+t.toLowerCase():$('#fx-est').value,cor:$('#fx-cor').value,tipo:$('#fx-tipo').value,ordem:'depois',loc:$('#fx-loc').value.toUpperCase(),tam:''});
+  guardarP();novaEstampaTalvez(P.extras[P.extras.length-1].est);desenharExtras();pintarEditor();$('#ficha').innerHTML=fichaHTML(P);encaixar();toast('Estampa colocada na ficha')});
 
 function estampasDe(p){p=semPos(p);const deg=p.deg&&p.deg.on?'DEGRADÊ '+degCores(p).map(c=>String(c).toUpperCase()).join(' > '):'';
   const um=(rot,k,c)=>{const cor=deg||String(c||'').toUpperCase();return rot+': '+nomeEst(k)+(cor?' · '+cor:'')};const r=[];
@@ -1862,7 +1755,7 @@ function usosEst(k){const r=[];for(const p of pecas){const ch=[p.fr&&p.fr.est,p.
 function todasEst(){return [...new Set([...PRONTOS.map(t=>'txt:'+t),...Object.keys(INFO).filter(k=>k.startsWith('txt:')&&txtSalvo(k)),...Object.keys(EST).filter(k=>!k.startsWith('txt:'))])].filter(k=>!(INFO[k]&&INFO[k].apagado))}
 function listarEst(){const q=semAcento($('#e-busca').value||'').trim();
   const h=ordenar(todasEst(),'e-ord',{az:k=>nomeEst(k),loc:k=>(INFO[k]||{}).loc,tipo:k=>(INFO[k]||{}).tipo}).map(k=>{garantirTexto(k);const I=INFO[k]||{},E=EST[k]||{},us=usosEst(k);
-    const tam=I.larg?`${String(I.larg).replace('.',',')} CM DE LARGURA`:(E.w?fmtCm([E.up?E.w:(Math.round(E.w*2)/2||E.w),E.h]):'');
+    const tam=I.larg?`${String(I.larg).replace('.',',')} CM DE LARGURA`:(E.w?fmtCm([E.w,E.h]):'');
     const busca=semAcento([nomeEst(k),I.loc,I.tipo,I.ref,I.cli,I.obs,I.cor,us.join(' ')].join(' '));if(q&&!busca.includes(q))return '';
     return `<button class="cest" data-est="${esc(k)}"><div class="im"><img loading="lazy" decoding="async" src="${imgEstURL(k)}" alt=""></div><b>${esc(nomeEst(k))}</b>
       <span>${esc([I.loc||(E.car?'CARIMBO INTERNO':''),tam,I.tipo,I.cor].filter(Boolean).join(' · ')||'Clique para preencher')}</span>
@@ -1967,7 +1860,7 @@ function diagrama(id,tipo,m){const A=ART[id],lado=tipo==='nuca'?'costas':'frente
 function figsMed(id,m){const A=ART[id];if(!A)return '';const dif=!!(ARTX[id]&&ARTX[id].dif),SEM=A.sem||[],v=x=>x===''||x==null?'—':String(x).replace('.',','),f=[],fig=(src,cap)=>src?`<figure><img src="${src}" alt=""><figcaption>${cap}</figcaption></figure>`:'';
   if((dif||m.fr!=null&&m.fr!=='')&&A.fr&&!SEM.includes('fr'))f.push(fig(diagrama(id,'fr',m),`ESTAMPA FRONTAL ${v(m.fr)}CM ${esc(m.ref)}, MEDINDO PELA PARTE BAIXA`));
   /* v110: infantil (medida por grupo de tamanhos): mesmo texto da ficha, "2 / 4 / 6 (ARTE 16CM): 4CM" */
-  else if(!dif&&(m.frG||[]).length&&A.fr&&!SEM.includes('fr'))f.push(fig(diagrama(id,'fr',{...m,fr:m.frG.map(r=>v(r[1])).join(' / ')}),`ESTAMPA FRONTAL ${m.frG.map(r=>{const g=rotG(r[0],m.arteG);return esc(g===semTr(r[0])&&!/\(ARTE /i.test(g)?g+' (ARTE ??CM)':g)+': '+v(r[1])+'CM'}).join(' · ')} ${esc(m.ref)}, MEDINDO PELA PARTE BAIXA`));
+  else if(!dif&&(m.frG||[]).length&&A.fr&&!SEM.includes('fr'))f.push(fig(diagrama(id,'fr',{...m,fr:m.frG.map(r=>v(r[1])).join(' / ')}),`ESTAMPA FRONTAL ${m.frG.map(r=>{const g=rotG(r[0],m.arteG);return esc(g===semTr(r[0])?g+' (ARTE ??CM)':g)+': '+v(r[1])+'CM'}).join(' · ')} ${esc(m.ref)}, MEDINDO PELA PARTE BAIXA`));
   if(dif){const L=m.locs||{},t=c=>esc(String(L[c]||'—').toUpperCase());f.length=0;
     if(A.fr&&!SEM.includes('fr'))f.push(fig(diagrama(id,'fr',m),'FRENTE: '+t('fr')));
     if(A.co&&!SEM.includes('nuca'))f.push(fig(diagrama(id,'nuca',m),'COSTAS: '+t('nuca')+(SEM.includes('car')?'':' · CARIMBO: '+t('car'))));
@@ -2594,9 +2487,7 @@ function desenharExtras(){
 }
 /* v99: só a LARGURA (a que ele cadastra); a altura nunca aparece na ficha nem na lista */
 function fmtCm(c){const f=v=>(Math.round(v*10)/10).toString().replace('.',',');return `${f(c[0])} CM`}
-/* v119: estampa com número digitado ao cadastrar (Biblioteca > Estampas ou "Largura real"): esse número é o TAMANHO da ficha, também no infantil; sem número cadastrado, o infantil segue a tabela de arte por tamanho */
-function cadNum(k){const I=INFO[k]||{},E=EST[k]||{};return +String(I.larg||'').replace(',','.')>0||!!E.up}
-function tamTxt(k){garantirTexto(k);const E=EST[k],IL=+String((INFO[k]||{}).larg||'').replace(',','.');if(IL>0)return fmtCm([IL]);return E?fmtCm([E.up?E.w:(Math.round(E.w*2)/2||E.w),E.h]):''} /* v117: a medida da tabela de Estampas manda (carimbo e onde mais usar) */
+function tamTxt(k){garantirTexto(k);const E=EST[k];return E?fmtCm([E.w,E.h]):''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-extra]');if(!b)return;const lado=b.dataset.extra,A=ART[P.artigo];P.extras=P.extras||[];
   P.extras.push({lado,onde:Object.keys(A.lugares[lado]||{})[lado==='frente'?1:0]||'',est:'sereia',cor:P.corTodas||'BRANCO',tipo:'ESTAMPA',ordem:'auto',loc:'',tam:''});
   painelSel='x'+(P.extras.length-1);guardarP();desenharExtras();mostrarPainel();pintarEditor()});
@@ -2775,37 +2666,17 @@ function mostrarPedido(){
      <div><b>${esc(p.produto||ART[p.artigo].nome)}</b> · <span class="aviso">${esc(Object.entries(p.grade).map(([g,v])=>g.split('|')[1]+' '+v).join(' · '))}</span>
      <div class="linha" style="margin-top:8px">
       <label>Ref.<input type="text" data-pp="ref" value="${esc(p.ref||'')}" style="max-width:130px"></label>
-      <label style="grid-column:span 2">Mockup<select data-pp="artigo" class="selart">${op(Object.entries(ART).map(([k,x])=>[k,x.nome]).sort((a,b)=>a[1].localeCompare(b[1],'pt')),p.artigo)}</select></label>
+      <label>Artigo<select data-pp="artigo" class="selart">${op(Object.entries(ART).map(([k,x])=>[k,x.nome]).sort((a,b)=>a[1].localeCompare(b[1],'pt')),p.artigo)}</select></label>
       <label>Tingimento<select data-pp="ting" class="selting">${op([[p.ting,p.ting],...listaCor('ting').filter(([k])=>k!==p.ting)],p.ting)}</select></label>
       <label>Estampa da frente<select data-pp="est" class="selest">${op([['','SEM ESTAMPA'],...(p.fr.est&&!listaEst().some(([k])=>k===p.fr.est)?[[p.fr.est,p.fr.est.startsWith('txt:')?p.fr.est.slice(4).toUpperCase()+' (ALFABETO)':p.fr.est]]:[]),...listaEst()],p.fr.est)}</select></label>
       <label>Ou escreva (só nesta peça)<input type="text" data-pp="txt" value="${esc(p.fr.est&&p.fr.est.startsWith('txt:')&&!txtSalvo(p.fr.est)?p.fr.est.slice(4).toUpperCase():'')}"></label>
       <label>Cor da estampa<select data-pp="cor" class="selpant">${op([[p.fr.cor,p.fr.cor],...listaCor('pant').filter(([k])=>k!==p.fr.cor)],p.fr.cor)}</select></label>
      </div>
      ${a.map(t=>`<div class="alerta">${esc(t)}</div>`).join('')}
-     <div class="botoes" style="margin-top:8px"><button class="btn claro" data-pe="${p.id}">Editar peça completa</button><button class="btn claro" data-pf="${p.id}">Ver ficha</button><button class="btn claro" data-px="${p.id}">Excluir do pedido</button></div></div></div>`}).join('')}</div>
+     <div class="botoes" style="margin-top:8px"><button class="btn claro" data-pe="${p.id}">Editar peça completa</button><button class="btn claro" data-pf="${p.id}">Ver ficha</button></div></div></div>`}).join('')}</div>
    <div class="botoes" style="margin-top:12px"><button class="btn" data-ir="lote">Ver todas as fichas</button><button class="btn claro" id="pd-mapa">Pôr todas no mapa</button></div>`;
-  $('#pl-limpa').textContent='Limpar pedido';
   ligarBuscas($('#pd-rev'));
 }
-/* v114: Limpar pedido (o botão Limpar vira "Limpar pedido" quando há um pedido). Tira o pedido da tela, as fichas do pedido e as peças dele que NÃO foram salvas (também do mapa).
-   Peças, fichas, mapas e mockups salvos na Biblioteca não são tocados. Se a peça aberta veio do pedido, abre uma peça nova, limpa. */
-function limparPedido(){if(!pedido)return;const ids=new Set(pedido.ids||[]),num=String((pedido.info||{}).pedido||'').toUpperCase().trim();
-  const soltas=pecas.filter(p=>ids.has(p.id)&&p.rascunho).length;
-  if(!confirm('Limpar este pedido?\n\n'+(soltas?soltas+' peça(s) do pedido que não foram salvas saem do sistema (e do mapa).\n':'')+'Peças, fichas e mockups salvos na Biblioteca continuam.'))return;
-  pecas=pecas.filter(p=>!(ids.has(p.id)&&p.rascunho));gravar('pecas',pecas);
-  const vivos=new Set(pecas.map(p=>p.id)),m0=mapa.itens.length;mapa.itens=mapa.itens.filter(id=>vivos.has(id));if(mapa.itens.length!==m0)gravar('mapa',mapa);
-  pedido=null;gravar('pedido',null);lote=[];gravar('lote',lote);
-  if(ids.has(P.id)||(num&&String(P.pedido||'').toUpperCase().trim()===num)){P=novaPeca();gravar('atual',P);desenharExtras();preencher();pintarEditor()}
-  $$('#pl input').forEach(i=>i.value='');['pl-cli','pl-num','pl-prev','pl-obs'].forEach(i=>$('#'+i).value='');
-  $('#pd-rev').innerHTML='';$('#b-volta-pedido').hidden=true;$('#pl-limpa').textContent='Limpar';toast('Pedido limpo')}
-/* v114: tira UMA peça do pedido (e das fichas do pedido). Se ela não foi salva, sai do sistema e do mapa; salva na Biblioteca continua lá. */
-function excluirDoPedido(id){const q=pecaPorId(id);if(!q||!pedido)return;
-  if(!confirm('Excluir '+(q.produto||(ART[q.artigo]||{}).nome||'esta peça')+(q.ref?' ('+q.ref+')':'')+' do pedido?'+(q.rascunho?'':'\nEla está salva na Biblioteca e continua lá.')))return;
-  pedido.ids=pedido.ids.filter(x=>x!==id);if(pedido.alertas)delete pedido.alertas[id];lote=lote.filter(x=>x!==id);gravar('lote',lote);
-  if(q.rascunho){pecas=pecas.filter(p=>p.id!==id);gravar('pecas',pecas);if(mapa.itens.includes(id)){mapa.itens=mapa.itens.filter(x=>x!==id);gravar('mapa',mapa)}
-    if(P.id===id){P=novaPeca();gravar('atual',P);desenharExtras();preencher();pintarEditor()}}
-  if(!pedido.ids.length){pedido=null;gravar('pedido',null);$('#pd-rev').innerHTML='';$('#pl-limpa').textContent='Limpar';toast('Pedido vazio');return}
-  salvarPedido();mostrarPedido();toast('Peça excluída do pedido')}
 function salvarPedido(){gravar('pedido',{info:pedido.info,obs:pedido.obs,ids:pedido.ids,alertas:pedido.alertas,carimbo:pedido.carimbo,carimboCor:pedido.carimboCor})}
 function emTodas(fn){pedido.ids.forEach(id=>{const q=pecaPorId(id);if(q)fn(q)});gravar('pecas',pecas)}
 $('#pd-rev').addEventListener('change',e=>{const t=e.target;if(!pedido||(t.value||'').startsWith('__'))return;
@@ -2824,9 +2695,8 @@ $('#pd-rev').addEventListener('change',e=>{const t=e.target;if(!pedido||(t.value
   gravar('pecas',pecas);salvarPedido();mostrarPedido()});
 $('#pd-rev').addEventListener('click',e=>{const t=e.target;
   const z=t.closest('[data-z1]');if(z){abrirZoom(z.dataset.z1,pecaPorId(z.closest('.pd-peca').dataset.id));return}
-  if(t.dataset.pe){abrirDoPedido(t.dataset.pe);return}
-  if(t.dataset.px){excluirDoPedido(t.dataset.px);return}
-  if(t.dataset.pf){escolherMockup(t.dataset.pf);ir('ficha');return}
+  if(t.dataset.pe){P=JSON.parse(JSON.stringify(pecaPorId(t.dataset.pe)));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca');return}
+  if(t.dataset.pf){P=JSON.parse(JSON.stringify(pecaPorId(t.dataset.pf)));gravar('atual',P);preencher();ir('ficha');return}
   if(t.id==='pd-mapa'){pedido.ids.forEach(id=>{if(!mapa.itens.includes(id))mapa.itens.push(id)});gravar('mapa',mapa);toast('Peças no mapa')}});
 $('#pd-arq').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';
   if(/\.xls$/i.test(f.name)){$('#pd-rev').innerHTML='<div class="vazio">Esse arquivo é do Excel antigo (.xls). Abra no Excel e salve como .xlsx, ou copie as células e cole na planilha abaixo.</div>';return}
@@ -2837,7 +2707,7 @@ function plMontar(n){const t=$('#pl');const antes=[...t.querySelectorAll('tr.d')
   t.innerHTML=`<tr>${PLC.map(c=>`<th>${c}</th>`).join('')}</tr>`+Array.from({length:n},(_,r)=>`<tr class="d">${PLC.map((c,k)=>`<td><input data-r="${r}" data-c="${k}" value="${esc((antes[r]||[])[k]||'')}"></td>`).join('')}</tr>`).join('')}
 plMontar(6);
 $('#pl-mais').onclick=()=>plMontar($$('#pl tr.d').length+1);
-$('#pl-limpa').onclick=()=>{if(pedido){limparPedido();return}$$('#pl input').forEach(i=>i.value='');['pl-cli','pl-num','pl-prev','pl-obs'].forEach(i=>$('#'+i).value='')};
+$('#pl-limpa').onclick=()=>{$$('#pl input').forEach(i=>i.value='');['pl-cli','pl-num','pl-prev','pl-obs'].forEach(i=>$('#'+i).value='')};
 $('#t-pedido').addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData).getData('text');if(!t||!/[\t\n]/.test(t.trim()))return;
   e.preventDefault();const G=lerColado(t.replace(/\n$/,''));
   if(G.some(r=>r.some(x=>N(x)==='PRODUTO'))){revisar(G);return} // colou a ficha inteira
@@ -2858,7 +2728,7 @@ $('#pd-ler').onclick=()=>{
 let lote=ler('lote',[]);
 function mostrarLote(){const ps=lote.map(id=>pecas.find(p=>p.id===id)).filter(Boolean);
   $('#lote').innerHTML=ps.length?ps.map(p=>`<div class="lote-f"><div class="botoes naoimprime" style="margin-bottom:6px"><button class="btn claro" data-abrirl="${p.id}">Editar esta peça</button><button class="btn claro" data-pngl="${p.id}">Salvar esta ficha</button></div><div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha">${fichaHTML(p)}</div></div></div></div>`).join(''):'<div class="vazio">Nenhum pedido lido ainda.</div>'}
-$('#lote').addEventListener('click',e=>{const b=e.target.closest('[data-abrirl]');if(!b)return;abrirDoPedido(b.dataset.abrirl)});
+$('#lote').addEventListener('click',e=>{const b=e.target.closest('[data-abrirl]');if(!b)return;P=JSON.parse(JSON.stringify(pecas.find(p=>p.id===b.dataset.abrirl)));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca')});
 $('#lote').addEventListener('click',e=>{const b=e.target.closest('[data-pngl]');if(b)saida('lote','salvar',b.dataset.pngl)});
 $('#b-lote-mapa').onclick=()=>{lote.forEach(id=>{if(!mapa.itens.includes(id))mapa.itens.push(id)});gravar('mapa',mapa);toast('Peças no mapa')};
 
@@ -2928,7 +2798,7 @@ function lateral(pn){const pai=pn.closest('#t-peca .painel');pn.classList.toggle
   const L=pn.closest('label')||(pn.parentElement&&pn.parentElement.parentElement);let t='';if(L)for(const n of L.childNodes){if(n.nodeType===3&&n.data.trim()){t=n.data.trim();break}}
   pn.dataset.tit=t}
 const semAcento=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-function miniDe(tipo,v){if(tipo==='art')return v&&ART[v]?(miniCache[v]?`<img class="mini" alt="" src="${miniCache[v]}">`:`<img class="mini" alt="" data-mkmini="${esc(v)}">`):'';if(!v)return '<i class="mini"></i>';
+function miniDe(tipo,v){if(tipo==='art')return '';if(!v)return '<i class="mini"></i>';
   if(v.startsWith('__'))return '<i class="mini" style="display:grid;place-items:center;font-size:18px">+</i>';
   if(tipo==='ting')return `<i class="mini bola" style="background:${esc(hexDe('ting',v))}"></i>`;
   if(tipo==='pant')return `<i class="mini bola" style="background:${esc(hexDe('pant',v))}"></i>`;
@@ -2938,12 +2808,12 @@ function buscavel(sel,tipo){
   const w=document.createElement('div');w.className='cbx';sel.after(w);sel.hidden=true;
   w.innerHTML=`<button type="button" class="cbx-b"></button><div class="cbx-p" hidden><input type="search" placeholder="Pesquisar…" autocomplete="off"><ul></ul></div>`;
   const b=w.querySelector('.cbx-b'),pn=w.querySelector('.cbx-p'),q=w.querySelector('input'),ul=w.querySelector('ul');if(sel.classList.contains('selest'))q.placeholder='Procure ou escreva…';
-  w.sync=()=>{const o=sel.selectedOptions[0];const h=miniDe(tipo,sel.value)+`<span>${esc(o?o.textContent:'')}</span>`;if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;if(tipo==='art')miniArt(b)}};
+  w.sync=()=>{const o=sel.selectedOptions[0];const h=miniDe(tipo,sel.value)+`<span>${esc(o?o.textContent:'')}</span>`;if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}};
   const podeCriar=tipo==='est'&&sel.classList.contains('selest');
   const lista=()=>{const t=semAcento(q.value),tt=q.value.trim();let extra='';
     if(podeCriar&&tt&&![...sel.options].some(o=>semAcento(o.textContent.replace(/\s*(\(ALFABETO\))?\s*(·.*)?$/,''))===semAcento(tt)))extra=`<li data-v="__txt:${esc(tt)}">${miniDe(tipo,'__')}<b>✎ ESCREVER “${esc(tt.toUpperCase())}”</b>&nbsp;<small style="color:#888">(só nesta peça, não salva)</small></li>`;
     ul.innerHTML=extra+[...sel.options].sort((a,b)=>(b.value.startsWith('__')?1:0)-(a.value.startsWith('__')?1:0)).filter(o=>o.value.startsWith('__')||semAcento(o.textContent+' '+o.value).includes(t))
-     .map(o=>`<li data-v="${esc(o.value)}" class="${o.value===sel.value?'on':''}">${miniDe(tipo,o.value)}${esc(o.textContent)}</li>`).join('')||'<li style="cursor:default;color:#888">Nada encontrado</li>';if(tipo==='art')miniArt(ul)};
+     .map(o=>`<li data-v="${esc(o.value)}" class="${o.value===sel.value?'on':''}">${miniDe(tipo,o.value)}${esc(o.textContent)}</li>`).join('')||'<li style="cursor:default;color:#888">Nada encontrado</li>'};
   const fechar=()=>{pn.hidden=true};
   b.onclick=()=>{const abrir=pn.hidden;$$('.cbx-p').forEach(x=>x.hidden=true);if(abrir){pn.hidden=false;lateral(pn);q.value='';lista();if(matchMedia('(pointer:fine)').matches)q.focus()}};
   q.oninput=lista;q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const li=ul.querySelector('li[data-v]:not([data-v="__up"]):not([data-v="__nova"])')||ul.querySelector('li[data-v]');if(li)li.click()}};
@@ -2955,8 +2825,6 @@ function buscavel(sel,tipo){
 }
 document.addEventListener('click',e=>{if(!e.target.closest('.cbx'))$$('.cbx-p').forEach(x=>x.hidden=true)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.cbx-p').forEach(x=>x.hidden=true)});
-/* v114: foto pequena de cada mockup na escolha do artigo (desenha aos poucos, sem travar a lista) */
-function miniArt(raiz){const L=[...raiz.querySelectorAll('img[data-mkmini]')];let i=0;const passo=()=>{const t=performance.now();while(i<L.length&&performance.now()-t<30){const im=L[i++];if(im.isConnected)miniDesenhar(im)}if(i<L.length)setTimeout(passo,0)};setTimeout(passo,0)}
 function ligarBuscas(raiz=document){
   $$('.cbx').forEach(c=>{if(raiz.contains(c))c.remove()});
   raiz.querySelectorAll('select.selest,select.selcar').forEach(s=>buscavel(s,'est'));
@@ -3030,23 +2898,15 @@ window.__t=()=>({ART,ARTX,IMG,P,pecas,IDB,LOC,mapa,gravar,gerarPDF,EST,INFO,MEDX
    - Antes do site abrir, pede o login. Só entra quem está liberado (lista em /acesso, cuidada pelo dono).
    - Puxa da nuvem: padrões de todos (/p) + o que é de cada um (/u/<uid>) e grava no aparelho (chaves al_*).
    - Depois abre o site normal. Cada vez que o site grava algo no aparelho, sobe para a nuvem.
-   - v123 (10/12/2026) BIBLIOTECA DA EQUIPE: tudo o que fica na Biblioteca é de todos (/p): estampas, mockups,
-     cores, medidas, setas/notas e lugares por artigo, peças salvas, fichas e mapas. Quem muda, muda para todos
-     (fica anotado quem e quando em /p/_quem). De cada um (/u/<uid>) só fica o trabalho em andamento: a peça
-     aberta, o pedido e as peças dele ainda não salvas (rascunho).
-   - Apagar: só o dono ou quem criou o item (/p/_autor). Apagado vira "lápide" {"__x":1,...,"v":<como era>}
-     (as regras da nuvem não deixam apagar; e dá para recuperar).
-   - Atualiza sozinho: cada envio muda /p/_rev/t; os outros computadores percebem e recarregam ao abrir a
-     Biblioteca ou ao voltar para a aba (aviso embaixo, clicável).
-   - Na primeira entrada de cada pessoa na v123, o que estava só na conta dela (u/<uid>/i, meus, fi, ma) é
-     juntado na Biblioteca da equipe (juntarEquipe). Os dados antigos continuam lá como cópia.
+   - Padrão (estampas, mockups, cores, medidas): item novo vai para todos; mudar um que já existe vale só
+     para quem mudou (fica em /u/<uid>/meus) e antes aparece um aviso.
 */
 (function(){
 const DONO='jottap1605@gmail.com';
 const FB={apiKey:"AIzaSyDyA5gp756quFg_8Bxa9YKtEob_rm1hqVU",authDomain:"jottas-aline.firebaseapp.com",databaseURL:"https://jottas-aline-default-rtdb.firebaseio.com",projectId:"jottas-aline",storageBucket:"jottas-aline.firebasestorage.app",messagingSenderId:"172618488125",appId:"1:172618488125:web:2feefd5f379f1bedd7cd54"};
 const CLD={nuvem:'wzjgmszm',preset:'jotta_site',pasta:'aline'};
 const PFX='al_';
-const COMP=['ups','estinfo','artx','medidas','cores2','pecas','linhas','padroes'];   /* de todos (Biblioteca da equipe) */
+const COMP=['ups','estinfo','artx','medidas','cores2'];          /* de todos */
 const ITENS={pecas:'id',ups:'k',linhas:'obj',padroes:'obj',artx:'obj',medidas:'obj',estinfo:'obj',cores2:'cores'};
 const NAO_SOBE=new Set(['x']);
 const enc=s=>encodeURIComponent(String(s)).replace(/\./g,'%2E'),dec=s=>decodeURIComponent(s);
@@ -3055,11 +2915,8 @@ const LS=Storage.prototype,setOrig=LS.setItem,remOrig=LS.removeItem;
 const lsSet=(k,v)=>setOrig.call(localStorage,k,v);
 const lsGet=k=>localStorage.getItem(k);
 const J=t=>{try{return JSON.parse(t)}catch(e){return null}};
-const lapide=s=>typeof s==='string'&&s.startsWith('{"__x":1');
-/* peça ainda não salva (rascunho do pedido) = de cada um */
-const pessoal=(k,s)=>k==='pecas'&&!!(J(s)||{}).rascunho;
 
-const N=window.NUVEM={padVal:{},autor:{},rev:0,novidade:false,on:false,uid:null,email:null,iniciando:true,migrando:false,pad:{},ok:new Set(),fila:Promise.resolve(),pendentes:0};
+const N=window.NUVEM={padVal:{},on:false,uid:null,email:null,iniciando:true,migrando:false,pad:{},ok:new Set(),fila:Promise.resolve(),pendentes:0};
 let db=null,auth=null;
 
 /* ---------- tela de entrada ---------- */
@@ -3070,7 +2927,6 @@ const css=document.createElement('style');css.textContent=`#nuvem-tela{position:
 #nuvem-tela p{font-size:16px;line-height:1.5;margin:0 0 16px;color:#d8d3c8}#nuvem-tela button{display:block;width:100%;min-height:48px;margin:8px 0;border-radius:999px;border:0;background:#f3f0ea;color:#17150f;font:600 16px Jost,system-ui,sans-serif;cursor:pointer}
 #nuvem-tela button.nv-claro{background:transparent;color:#f3f0ea;border:1px solid #6b665b}#nv-barra{height:8px;border-radius:4px;background:#3a362d;overflow:hidden;margin-top:12px}#nv-barra i{display:block;height:100%;width:0;background:#f3f0ea;transition:width .3s}
 #nuvem-tela [hidden]{display:none!important}
-@media print{#nv-aviso,#nuvem-tela{display:none!important}}
 #nv-aviso{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9998;background:#17150f;color:#f3f0ea;padding:8px 14px;border-radius:999px;font:500 13px Jost,system-ui,sans-serif;display:none;white-space:nowrap}`;
 document.head.appendChild(css);document.body.appendChild(tela);
 const $n=id=>document.getElementById(id);
@@ -3091,9 +2947,8 @@ function montar(k,m){const t=ITENS[k],vals=Object.entries(m);
   if(t==='cores'){const o={ting:[],pant:[]};for(const[id,s]of vals){const i=id.indexOf('~'),tipo=id.slice(0,i),x=J(s);if(x&&o[tipo])o[tipo].push(x)}
     for(const tipo in o)o[tipo].sort((a,b)=>String(a.n).localeCompare(String(b.n),'pt'));return o}
   return vals.map(([,s])=>J(s)).filter(Boolean).sort((a,b)=>String(a[t]).localeCompare(String(b[t]),'pt',{numeric:true}))}
-function podeApagar(k,id){return N.email===DONO||(N.autor[k]||{})[id]===N.email||!(N.pad[k]||new Set()).has(id)&&!((window.__base||{})[k]||[]).includes(id)}
 function ehPadrao(k,id){if((N.pad[k]||new Set()).has(id))return true;const b=(window.__base||{})[k];return !!(b&&b.includes(id))}
-const nomeItem=(k,id,s)=>{const x=J(s)||{};return String(x.nome||x.n||x.ref||id).toUpperCase()};
+const nomeItem=(k,id,s)=>{const x=J(s)||{};return String(x.nome||x.n||id).toUpperCase()};
 
 /* ---------- gravar no aparelho → marcar para subir (e avisar antes de mudar um padrão) ---------- */
 const sujo=()=>new Set(J(lsGet('al__sujo'))||[]);
@@ -3106,40 +2961,29 @@ LS.setItem=function(k,v){
     if(N.iniciando){ /* mudanças automáticas ao abrir: ficam só neste aparelho */
       setOrig.call(this,k,v);const b=itens(nome,J(lsGet('al__b_'+nome)));for(const id of mudou){if(depois[id]!==undefined)b[id]=depois[id];else delete b[id]}
       setOrig.call(this,'al__b_'+nome,JSON.stringify(montar(nome,b)));if(Object.keys(depois).some(id=>antes[id]!==depois[id]&&!ehPadrao(nome,id)))marcar(nome);return}
-    /* apagar algo da Biblioteca da equipe: só o dono ou quem criou */
-    if(!N.migrando){const tira=mudou.filter(id=>(depois[id]===undefined&&!pessoal(nome,antes[id]))||(nome==='estinfo'&&(J(depois[id])||{}).apagado&&!(J(antes[id])||{}).apagado));
-      const nao=tira.filter(id=>!podeApagar(nome,id));
-      if(nao.length){const nomes=nao.slice(0,3).map(id=>nomeItem(nome,id,antes[id])).join(', ');
-        window.alert('Só quem criou ou o administrador pode apagar da Biblioteca: '+nomes+(nao.length>3?'…':'')+'.\n\nNada foi apagado.');
-        setTimeout(()=>location.reload(),30);return}}}
+    const novos=mudou.filter(id=>!N.ok.has(nome+'|'+id));
+    if(novos.length&&!N.migrando){const nomes=novos.slice(0,3).map(id=>nomeItem(nome,id,depois[id]||antes[id])).join(', ');
+      const ok=window.confirm('Você está mudando um padrão do site ('+nomes+(novos.length>3?'…':'')+').\n\nA mudança vale só na sua conta: as outras pessoas continuam vendo o padrão.\n\nContinuar?');
+      if(!ok){setTimeout(()=>location.reload(),30);return}
+      novos.forEach(id=>N.ok.add(nome+'|'+id))}}
   setOrig.call(this,k,v);marcar(nome)};
 LS.removeItem=function(k){remOrig.call(this,k);if(this===localStorage&&N.on&&typeof k==='string'&&k.startsWith(PFX)&&!k.startsWith('al__'))marcar(k.slice(PFX.length))};
 
 /* ---------- subir ---------- */
 let tSubir=0;function agendar(){clearTimeout(tSubir);tSubir=setTimeout(()=>N.subir(),900)}
-const agora=()=>JSON.stringify({e:N.email,t:Date.now()});
 async function subirChave(k){
   const raw=lsGet(PFX+k),cur=J(raw),up={},u='u/'+N.uid;
   if(ITENS[k]){const a=itens(k,J(lsGet('al__b_'+k))),b=itens(k,cur);
-    for(const id of new Set([...Object.keys(a),...Object.keys(b)])){if(a[id]===b[id])continue;const av=a[id],bv=b[id],e=enc(id);
-      if(!COMP.includes(k)){up[`${u}/i/${k}/${e}`]=bv!==undefined?bv:null;continue}
-      /* rascunho (peça ainda não salva): fica só na conta da pessoa */
-      if(bv!==undefined&&pessoal(k,bv)){up[`${u}/i/${k}/${e}`]=bv;continue}
-      if(bv===undefined&&pessoal(k,av)){up[`${u}/i/${k}/${e}`]=null;continue}
-      if(pessoal(k,av))up[`${u}/i/${k}/${e}`]=null; /* rascunho que foi salvo: sai da conta e vai para a equipe */
-      if(N.migrando&&((N.padIni||{})[k]||new Set()).has(id))continue; /* levar dados do site antigo: o que já está na nuvem fica como está */
-      const novo=!(N.pad[k]||new Set()).has(id);
-      if(bv!==undefined){up[`p/${k}/${e}`]=bv;up[`p/_quem/${k}/${e}`]=agora();
-        if(novo&&!((window.__base||{})[k]||[]).includes(id)){up[`p/_autor/${k}/${e}`]=N.email;(N.autor[k]=N.autor[k]||{})[id]=N.email}
-        (N.pad[k]=N.pad[k]||new Set()).add(id);(N.padVal[k]=N.padVal[k]||{})[id]=bv}
-      else if(!novo||((window.__base||{})[k]||[]).includes(id)){up[`p/${k}/${e}`]=JSON.stringify({__x:1,e:N.email,t:Date.now(),v:av||null});up[`p/_quem/${k}/${e}`]=agora();
-        (N.pad[k]||new Set()).delete(id);delete (N.padVal[k]||{})[id]}}}
+    for(const id of new Set([...Object.keys(a),...Object.keys(b)])){if(a[id]===b[id])continue;
+      if(COMP.includes(k)){const semente=N.migrando&&!((N.padIni||{})[k]||new Set()).has(id);
+        if(!ehPadrao(k,id)||semente){if(b[id]!==undefined){up[`p/${k}/${enc(id)}`]=b[id];(N.pad[k]=N.pad[k]||new Set()).add(id);(N.padVal[k]=N.padVal[k]||{})[id]=b[id]}}
+        else if(N.migrando){/* já existe na nuvem: fica o da nuvem */}
+        else if(N.ok.has(k+'|'+id))up[`${u}/meus/${k}/${enc(id)}`]=b[id]===undefined?'{"__x":1}':((N.padVal[k]||{})[id]===b[id]?null:b[id]); /* igual ao padrão = sem cópia própria */
+        /* senão: mudança automática do site num padrão — fica só neste aparelho */}
+      else up[`${u}/i/${k}/${enc(id)}`]=b[id]!==undefined?b[id]:null}}
   else up[`${u}/ls/${enc(k)}`]=raw;
-  if(Object.keys(up).length){if(Object.keys(up).some(x=>x.startsWith('p/')))up['p/_rev/t']=revNova();await db.ref().update(up)}
+  if(Object.keys(up).length)await db.ref().update(up);
   if(ITENS[k])lsSet('al__b_'+k,raw===null?'null':raw)}
-/* marca de "a Biblioteca mudou": os outros computadores comparam com a que viram ao abrir */
-function dev(){let d=lsGet('al__dev');if(!d){d=Math.random().toString(36).slice(2,10);lsSet('al__dev',d)}return d} /* este computador */
-function revNova(){const r=JSON.stringify({t:Date.now(),u:dev()});N.rev=r;return r}
 N.subir=function(){N.fila=N.fila.then(async()=>{if(!N.on||!navigator.onLine)return;const s=sujo();if(!s.size)return;
   for(const k of[...s]){try{await subirChave(k);const s2=sujo();s2.delete(k);lsSet('al__sujo',JSON.stringify([...s2]))}catch(e){console.error('subir',k,e);window.avisoErro&&avisoErro('Não consegui mandar para a nuvem agora. Está guardado neste aparelho e eu tento de novo.')}}}).catch(e=>console.error(e));return N.fila};
 
@@ -3149,26 +2993,22 @@ function marcarIdb(st,id,op){const l=idbSujo().filter(x=>!(x.st===st&&x.id===id)
 let tIdb=0;function agendarIdb(){clearTimeout(tIdb);tIdb=setTimeout(()=>N.subirIdb(),600)}
 async function cloud(src,pasta){const f=new FormData();f.append('file',src);f.append('upload_preset',CLD.preset);f.append('folder',CLD.pasta+'/'+pasta);
   const r=await fetch(`https://api.cloudinary.com/v1_1/${CLD.nuvem}/image/upload`,{method:'POST',body:f});const j=await r.json();if(!j.secure_url)throw new Error('cloudinary '+JSON.stringify(j.error||j));return j.secure_url}
-N.subirIdb=function(){N.fila=N.fila.then(async()=>{if(!N.on||!navigator.onLine)return;const IDB=window.__IDB;
-  for(const x of idbSujo()){N.pendentes=idbSujo().length;try{const e=enc(x.id),up={};
-    if(x.st==='imgs'){if(x.op!=='del'){const v=await IDB.__get('imgs',x.id);if(v&&v.src){const url=v.src.startsWith('http')?v.src:await cloud(v.src,'imgs');
-        up[`p/imgs/${e}`]=url;(N.pad.imgs=N.pad.imgs||new Set()).add(x.id);
-        const m=J(lsGet('al__imgurl'))||{};m[x.id]=url;lsSet('al__imgurl',JSON.stringify(m))}}} /* imagem apagada: fica na nuvem (outra coisa pode usar) */
-    else if(x.st==='fichas'||x.st==='mapas'){const c=x.st==='fichas'?'fi':'ma',tem=(N.pad[c]=N.pad[c]||new Set());
-      if(x.op==='del'){if(tem.has(x.id)){up[`p/${c}/${e}`]=JSON.stringify({__x:1,e:N.email,t:Date.now()});if(c==='fi')up[`p/fh/${e}`]='-';tem.delete(x.id)}}
-      else{const v=await IDB.__get(x.st,x.id);if(v){if(c==='fi'){const {html,...meta}=v;up[`p/fi/${e}`]=JSON.stringify(meta);up[`p/fh/${e}`]=html||'-';const vi=J(lsGet('al__fiv'))||{};vi[x.id]=up[`p/fi/${e}`];lsSet('al__fiv',JSON.stringify(vi))}else up[`p/ma/${e}`]=JSON.stringify(v);
-        if(!tem.has(x.id)){up[`p/_autor/${c}/${e}`]=N.email;(N.autor[c]=N.autor[c]||{})[x.id]=N.email;tem.add(x.id)}}}
-      if(Object.keys(up).length)up[`p/_quem/${c}/${e}`]=agora()}
-    if(Object.keys(up).length){up['p/_rev/t']=revNova();await db.ref().update(up)}
+N.subirIdb=function(){N.fila=N.fila.then(async()=>{if(!N.on||!navigator.onLine)return;const IDB=window.__IDB,u='u/'+N.uid;
+  for(const x of idbSujo()){N.pendentes=idbSujo().length;try{
+    if(x.st==='imgs'){if(x.op==='del'){if(!ehPadrao('imgs',x.id))await db.ref(`${u}/meus/imgs/${enc(x.id)}`).remove()}
+      else{const v=await IDB.__get('imgs',x.id);if(v&&v.src){const url=v.src.startsWith('http')?v.src:await cloud(v.src,'imgs');
+        if(ehPadrao('imgs',x.id))await db.ref(`${u}/meus/imgs/${enc(x.id)}`).set(url);else{await db.ref(`p/imgs/${enc(x.id)}`).set(url);(N.pad.imgs=N.pad.imgs||new Set()).add(x.id)}
+        const m=J(lsGet('al__imgurl'))||{};m[x.id]=url;lsSet('al__imgurl',JSON.stringify(m))}}}
+    else if(x.st==='fichas'){if(x.op==='del')await db.ref().update({[`${u}/fi/${enc(x.id)}`]:null,[`${u}/fh/${enc(x.id)}`]:null});
+      else{const v=await IDB.__get('fichas',x.id);if(v){const {html,...meta}=v;await db.ref().update({[`${u}/fi/${enc(x.id)}`]:JSON.stringify(meta),[`${u}/fh/${enc(x.id)}`]:html||''})}}}
+    else if(x.st==='mapas'){if(x.op==='del')await db.ref(`${u}/ma/${enc(x.id)}`).remove();else{const v=await IDB.__get('mapas',x.id);if(v)await db.ref(`${u}/ma/${enc(x.id)}`).set(JSON.stringify(v))}}
     lsSet('al__sujoIdb',JSON.stringify(idbSujo().filter(y=>!(y.st===x.st&&y.id===x.id&&y.op===x.op))))
   }catch(e){console.error('subirIdb',x,e)}}N.pendentes=idbSujo().length}).catch(e=>console.error(e));return N.fila};
 N.esvaziar=async function(cb){for(let i=0;i<200;i++){await N.subir();await N.subirIdb();const n=idbSujo().length+sujo().size;if(cb)cb(n);if(!n)return true;if(!navigator.onLine)return false;await new Promise(r=>setTimeout(r,500))}return false};
 function ligarIdb(){const IDB=window.__IDB;if(!IDB||IDB.__ligado)return;IDB.__ligado=1;
   IDB.__put=IDB.put.bind(IDB);IDB.__del=IDB.del.bind(IDB);IDB.__get=IDB.get.bind(IDB);
   IDB.put=async function(st,v){const r=await IDB.__put(st,v);if(N.on&&v&&v.id!=null)marcarIdb(st,v.id,'put');return r};
-  IDB.del=async function(st,id){const c=st==='fichas'?'fi':st==='mapas'?'ma':null;
-    if(N.on&&c&&!podeApagar(c,id)){window.alert('Só quem criou ou o administrador pode apagar '+(c==='fi'?'esta ficha':'este mapa')+' da Biblioteca.\n\nNada foi apagado.');return}
-    const r=await IDB.__del(st,id);if(N.on)marcarIdb(st,id,'del');return r}}
+  IDB.del=async function(st,id){const r=await IDB.__del(st,id);if(N.on)marcarIdb(st,id,'del');return r}}
 
 /* ---------- puxar ---------- */
 function abrirIdb(){return new Promise((ok,er)=>{const r=indexedDB.open('jottas-aline',2);r.onupgradeneeded=()=>{const d=r.result;for(const n of['fichas','mapas','imgs'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error)})}
@@ -3176,102 +3016,39 @@ function idbOp(d,st,modo,fn){return new Promise((ok,er)=>{const t=d.transaction(
 const comTempo=(p,ms)=>Promise.race([p,new Promise((_,er)=>setTimeout(()=>er(new Error('tempo')),ms))]);
 /* este aparelho já tem os dados desta pessoa? (então dá para abrir sem internet) */
 function temLocal(){return lsGet('al__dono')===N.uid&&!!(lsGet('al__b_artx')||lsGet(PFX+'atual'))}
-const PCH=[...COMP,'imgs','fi','ma','_autor','_rev']; /* partes de /p que vêm ao abrir (o HTML das fichas, p/fh, só o que falta) */
-const val=async r=>(await r.once('value')).val();
-/* v123: na primeira entrada de cada pessoa, o que estava só na conta dela vai para a Biblioteca da equipe.
-   Do dono: vale o dele (inclusive as mudanças que ele fez nos padrões). Dos outros: só entra o que a equipe ainda não tem. */
-async function juntarEquipe(){
-  const u='u/'+N.uid;if(await val(db.ref(u+'/equipe')))return;
-  msg('Juntando a sua Biblioteca com a da equipe…');const dono=N.email===DONO;
-  const [i,meus,fi,ma]=await Promise.all(['i','meus','fi','ma'].map(c=>val(db.ref(u+'/'+c))));
-  const P={};await Promise.all([...COMP,'imgs','fi','ma'].map(async k=>{P[k]=await val(db.ref('p/'+k))||{}}));
-  const up={},quem=agora(),poe=(k,e,v,autor)=>{if(P[k][e]!==undefined&&!dono)return;if(P[k][e]===v)return;up[`p/${k}/${e}`]=v;up[`p/_quem/${k}/${e}`]=quem;if(autor&&P[k][e]===undefined)up[`p/_autor/${k}/${e}`]=N.email};
-  for(const k in(i||{}))if(COMP.includes(k))for(const e in i[k]){const v=i[k][e];if(!pessoal(k,v))poe(k,e,v,true)}
-  if(dono)for(const k in(meus||{}))if(COMP.includes(k)||k==='imgs')for(const e in meus[k]){const v=meus[k][e];
-    if(v==='{"__x":1}'){if(P[k][e]!==undefined&&!lapide(P[k][e])){up[`p/${k}/${e}`]=JSON.stringify({__x:1,e:N.email,t:Date.now(),v:P[k][e]});up[`p/_quem/${k}/${e}`]=quem}}
-    else poe(k,e,v,false)}
-  for(const e in(ma||{}))if(P.ma[e]===undefined)poe('ma',e,ma[e],true);
-  if(Object.keys(up).length){up['p/_rev/t']=revNova();await db.ref().update(up)}
-  const novas=Object.keys(fi||{}).filter(e=>P.fi[e]===undefined);let n=0;
-  for(const e of novas){msg('Juntando fichas… '+(++n)+' de '+novas.length);barra(n/novas.length);
-    const h=await val(db.ref(`${u}/fh/${e}`));await db.ref().update({[`p/fi/${e}`]:fi[e],[`p/fh/${e}`]:h||'-',[`p/_autor/fi/${e}`]:N.email,[`p/_quem/fi/${e}`]:quem,'p/_rev/t':revNova()})}
-  await db.ref(u+'/equipe').set(Date.now())}
 async function puxar(){
-  const u='u/'+N.uid;
-  await juntarEquipe();
-  msg('Trazendo a Biblioteca…');
-  const P={};const [ls,ii]=await comTempo(Promise.all([val(db.ref(u+'/ls')),val(db.ref(u+'/i')),...PCH.map(async k=>{P[k]=await val(db.ref('p/'+k))})]),temLocal()?30000:60000);
-  if(N.semNuvem)throw new Error('tarde'); /* chegou depois do tempo: o site já abriu com a cópia deste computador; não mexe mais */
-  const S={ls,i:ii};
-  N.rev=(P._rev||{}).t||'';N.autor={};for(const k in(P._autor||{})){N.autor[k]={};for(const e in P._autor[k])N.autor[k][dec(e)]=P._autor[k][e]}
-  const pendente=sujo();N.faltou=pendente.size>0||idbSujo().length>0;
-  /* Biblioteca da equipe (+ peças ainda não salvas desta pessoa) */
-  for(const k of COMP){const m={},pk=P[k]||{};N.pad[k]=new Set();N.padVal[k]={};
-    for(const e in pk){if(lapide(pk[e]))continue;const id=dec(e);m[id]=pk[e];N.pad[k].add(id);N.padVal[k][id]=pk[e]}
-    const meu=(S.i||{})[k]||{};for(const e in meu)if(pessoal(k,meu[e]))m[dec(e)]=meu[e];
+  const u='u/'+N.uid;msg('Trazendo os dados da nuvem…');
+  const [sp,su]=await comTempo(Promise.all([db.ref('p').once('value'),db.ref(u).child('ls').once('value').then(async ls=>({ls:ls.val(),i:(await db.ref(u+'/i').once('value')).val(),meus:(await db.ref(u+'/meus').once('value')).val(),fi:(await db.ref(u+'/fi').once('value')).val(),ma:(await db.ref(u+'/ma').once('value')).val(),mig:(await db.ref(u+'/migrou').once('value')).val()}))]),temLocal()?8000:25000);
+  const P=sp.val()||{},S=su;N.migrou=!!S.mig;
+  const pendente=sujo();
+  /* padrões de todos + o que a pessoa mudou */
+  for(const k of COMP){const m={},pk=P[k]||{};N.pad[k]=new Set(Object.keys(pk).map(dec));
+    N.padVal[k]={};for(const e in pk){m[dec(e)]=pk[e];N.padVal[k][dec(e)]=pk[e]}const meus=(S.meus||{})[k]||{};
+    for(const e in meus){const id=dec(e),v=meus[e];if(v==='{"__x":1}')delete m[id];else m[id]=v}
     lsSet('al__c_'+k,JSON.stringify(montar(k,m))); /* como está na nuvem */
     if(pendente.has(k))continue;
     if(Object.keys(m).length||lsGet(PFX+k)!==null){const val=JSON.stringify(montar(k,m));lsSet(PFX+k,val);lsSet('al__b_'+k,val)}}
   N.pad.imgs=new Set(Object.keys(P.imgs||{}).map(dec));
   /* o que é de cada um */
+  for(const k of Object.keys(ITENS).filter(k=>!COMP.includes(k))){if(pendente.has(k))continue;const it=(S.i||{})[k];if(!it&&lsGet(PFX+k)===null)continue;
+    const m={};for(const e in(it||{}))m[dec(e)]=it[e];const val=JSON.stringify(montar(k,m));lsSet(PFX+k,val);lsSet('al__b_'+k,val)}
   for(const e in(S.ls||{})){const k=dec(e);if(!pendente.has(k)&&S.ls[e]!=null)lsSet(PFX+k,S.ls[e])}
   /* imagens, fichas, mapas */
   const d=await abrirIdb(),urls=J(lsGet('al__imgurl'))||{},imgs={};for(const e in(P.imgs||{}))imgs[dec(e)]=P.imgs[e];
+  const mi=(S.meus||{}).imgs||{};for(const e in mi)imgs[dec(e)]=mi[e];
   const pendIdb=new Set(idbSujo().map(x=>x.st+'|'+x.id));
   const baixar=Object.entries(imgs).filter(([id,url])=>urls[id]!==url&&!pendIdb.has('imgs|'+id));
   let n=0;for(const[id,url]of baixar){msg('Trazendo imagens… '+(++n)+' de '+baixar.length);barra(n/baixar.length);
     try{const b=await (await fetch(url)).blob();const src=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
       await idbOp(d,'imgs','readwrite',s=>s.put({id,src}));urls[id]=url;lsSet('al__imgurl',JSON.stringify(urls))}catch(e){console.error('img',id,e)}}
-  const fi={};for(const e in(P.fi||{}))if(!lapide(P.fi[e]))fi[dec(e)]=P.fi[e];N.pad.fi=new Set(Object.keys(fi));
-  const ma={};for(const e in(P.ma||{}))if(!lapide(P.ma[e]))ma[dec(e)]=P.ma[e];N.pad.ma=new Set(Object.keys(ma));
-  const vistas=J(lsGet('al__fiv'))||{}; /* versão de cada ficha já trazida para este aparelho */
-  const locais=new Set(await idbOp(d,'fichas','readonly',s=>s.getAllKeys()));
-  const faltam=Object.keys(fi).filter(id=>(!locais.has(id)||vistas[id]!==fi[id])&&!pendIdb.has('fichas|'+id));n=0;
+  const fi=S.fi||{},locais=new Set(await idbOp(d,'fichas','readonly',s=>s.getAllKeys()));
+  const faltam=Object.keys(fi).map(dec).filter(id=>!locais.has(id));n=0;
   for(const id of faltam){msg('Trazendo fichas… '+(++n)+' de '+faltam.length);barra(n/faltam.length);
-    try{const h=await val(db.ref(`p/fh/${enc(id)}`));const meta=J(fi[id])||{};await idbOp(d,'fichas','readwrite',s=>s.put({...meta,id,html:h&&h!=='-'?h:''}));vistas[id]=fi[id]}catch(e){console.error('ficha',id,e)}}
-  lsSet('al__fiv',JSON.stringify(vistas));
-  if(N.semNuvem){d.close();return}
-  for(const id of locais)if(!fi[id]&&!pendIdb.has('fichas|'+id))await idbOp(d,'fichas','readwrite',s=>s.delete(id));
-  for(const id in ma){const v=J(ma[id]);if(v&&!pendIdb.has('mapas|'+id))await idbOp(d,'mapas','readwrite',s=>s.put(v))}
-  const mloc=await idbOp(d,'mapas','readonly',s=>s.getAllKeys());for(const id of mloc)if(!ma[id]&&!pendIdb.has('mapas|'+id))await idbOp(d,'mapas','readwrite',s=>s.delete(id));
+    try{const h=(await db.ref(`${u}/fh/${enc(id)}`).once('value')).val();const meta=J(fi[enc(id)])||{};await idbOp(d,'fichas','readwrite',s=>s.put({...meta,id,html:h||''}))}catch(e){console.error('ficha',id,e)}}
+  for(const id of locais)if(!(enc(id)in fi)&&!pendIdb.has('fichas|'+id))await idbOp(d,'fichas','readwrite',s=>s.delete(id));
+  const ma=S.ma||{};for(const e in ma){const v=J(ma[e]);if(v)await idbOp(d,'mapas','readwrite',s=>s.put(v))}
+  const mloc=await idbOp(d,'mapas','readonly',s=>s.getAllKeys());for(const id of mloc)if(!(enc(id)in ma)&&!pendIdb.has('mapas|'+id))await idbOp(d,'mapas','readwrite',s=>s.delete(id));
   d.close()}
-
-/* ---------- indicador no menu: a Biblioteca deste computador está em dia? ---------- */
-const hora=t=>{const d=new Date(+t);return (d.toDateString()===new Date().toDateString()?'':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' ')+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
-function estado(){let el=document.getElementById('nv-sync');const r=document.querySelector('.rodape-menu');if(!r)return;
-  if(!el){el=document.createElement('button');el.type='button';el.id='nv-sync';r.insertBefore(el,r.firstChild);el.onclick=()=>recarregar(location.hash.slice(1));
-    const c=document.createElement('style');c.textContent='#nv-sync{font-size:12.5px!important;line-height:1.3}#nv-sync i{width:9px;height:9px;border-radius:50%;flex:none;margin:0 5px}';document.head.appendChild(c)}
-  const pend=sujo().size+idbSujo().length,puxou=lsGet('al__puxou');let cor,t;
-  if(N.semNuvem){cor='#e0574f';t='Sem conexão com a nuvem · cópia deste computador'+(puxou?' de '+hora(puxou):'')+' · clique para tentar'}
-  else if(N.novidade){cor='#e3a33b';t='Biblioteca com novidades · clique para atualizar'}
-  else if(pend){cor='#e3a33b';t=navigator.onLine?'Enviando para a nuvem…':'Sem internet · guardado neste computador'}
-  else{cor='#5fb878';t='Biblioteca em dia'+(puxou?' · atualizada às '+hora(puxou):'')}
-  const h='<i style="background:'+cor+'"></i><span>'+t+'</span>';if(el.innerHTML!==h)el.innerHTML=h;el.title='Versão '+(window.VERSAO||'')+' · clique para buscar de novo na nuvem'}
-N.estado=estado;
-
-/* ---------- a Biblioteca mudou em outro computador ---------- */
-const BIB=['salvas','fichas','mapas','mockups','estampas','cores','medidas'];
-async function recarregar(t){avisar('Atualizando a Biblioteca…');try{await comTempo(N.esvaziar(),8000)}catch(e){}
-  if(t)history.replaceState(null,'','#'+t);location.reload()}
-function novidade(r){if(!r||r===N.rev)return;const x=J(r)||{};if(x.u===dev())return;N.rev=r;N.novidade=true;estado();
-  if(document.visibilityState==='hidden')return; /* recarrega quando voltar para a aba */
-  /* já está na Biblioteca e não está escrevendo nada: atualiza na hora */
-  const a=document.activeElement,escrevendo=a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)),janela=document.querySelector('dialog[open]');
-  if(BIB.includes(location.hash.slice(1))&&!escrevendo&&!janela){recarregar(location.hash.slice(1));return}
-  aviso.onclick=()=>recarregar(location.hash.slice(1));aviso.style.cursor='pointer';
-  avisar('A Biblioteca foi atualizada · clique para ver')}
-function vigiar(){
-  try{db.ref('p/_rev/t').on('value',s=>novidade(s.val()))}catch(e){}
-  /* a cada 30 s: confere se a Biblioteca mudou; se abriu sem a nuvem e ela voltou, atualiza */
-  setInterval(()=>{if(!navigator.onLine||N.novidade)return;comTempo(db.ref('p/_rev/t').once('value'),20000).then(s=>{
-    if(N.semNuvem){N.novidade=true;N.rev=s.val()||N.rev;estado();if(BIB.includes(location.hash.slice(1))||document.visibilityState==='hidden')recarregar(location.hash.slice(1));return}
-    novidade(s.val());if(!N.novidade){lsSet('al__puxou',String(Date.now()));estado()}}).catch(()=>{})
-    /* ao abrir, o que estava esperando para subir não foi trocado pela nuvem: depois que subir, busca de novo */
-    if(N.faltou&&!sujo().size&&!idbSujo().length){N.faltou=false;N.novidade=true;estado()}},30000);
-  window.addEventListener('online',()=>{if(N.semNuvem){N.novidade=true;estado()}});
-  setInterval(estado,5000);estado();
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&N.novidade)recarregar(location.hash.slice(1))});
-  N.antesDeIr=(t,voltando)=>{if(N.novidade&&BIB.includes(t)&&!voltando){recarregar(t);return true}return false}}
 
 /* ---------- levar os dados deste aparelho (site antigo: sc_* + banco estudio-santacosta) ---------- */
 function temDadosAntigos(){const n=k=>{const v=J(lsGet('sc_'+k));return v?(Array.isArray(v)?v.length:Object.keys(v).length):0};return n('pecas')+n('ups')+n('artx')+n('estinfo')+n('medidas')>0}
@@ -3289,8 +3066,7 @@ function abrirSite(){
   const n=document.createElement('script');n.textContent=s.textContent;document.body.appendChild(n);ligarIdb();
   if(!N.levarDepois)tela.style.display='none';else msg('Juntando os dados…');
   window.addEventListener('online',()=>{N.subir();N.subirIdb()});
-  vigiar();
-  setInterval(()=>{if(N.novidade&&!sujo().size&&!idbSujo().length)return;aviso.onclick=null;aviso.style.cursor='';if(sujo().size||idbSujo().length){avisar(navigator.onLine?'Salvando na nuvem…':'Sem internet · salvo no aparelho')}else if(!navigator.onLine)avisar('Sem internet');else aviso.style.display='none'},2000)}
+  setInterval(()=>{if(sujo().size||idbSujo().length){avisar(navigator.onLine?'Salvando na nuvem…':'Sem internet · salvo no aparelho')}else if(!navigator.onLine)avisar('Sem internet');else aviso.style.display='none'},2000)}
 
 async function entrou(user){
   N.uid=user.uid;N.email=String(user.email||'').toLowerCase();
@@ -3303,9 +3079,8 @@ async function entrou(user){
   if(lsGet('al__dono')&&lsGet('al__dono')!==N.uid){ /* outra pessoa neste aparelho: limpa o que era da anterior */
     for(const k of Object.keys(localStorage))if(k.startsWith(PFX))remOrig.call(localStorage,k);try{indexedDB.deleteDatabase('jottas-aline')}catch(e){}}
   lsSet('al__dono',N.uid);N.on=true;
-  if(!navigator.onLine&&temLocal()){N.semNuvem=true;abrirSite();return}
-  try{await comTempo(puxar(),temLocal()?90000:600000)}catch(e){console.error(e);N.semNuvem=true;if(!lsGet('al__b_artx')&&!lsGet(PFX+'atual')){msg('Não consegui falar com a nuvem. Confira a internet e tente de novo.');mostra('nv-sair');return}N.semNuvem=true}
-  if(!N.semNuvem)lsSet('al__puxou',String(Date.now()));
+  if(!navigator.onLine&&temLocal()){avisar('Sem internet: abrindo o que está neste aparelho',5000);abrirSite();return}
+  try{await puxar()}catch(e){console.error(e);if(!lsGet('al__b_artx')&&!lsGet(PFX+'atual')){msg('Não consegui falar com a nuvem. Confira a internet e tente de novo.');mostra('nv-sair');return}avisar('Sem internet: abrindo o que está neste aparelho',5000)}
   if(!lsGet('al__levou')&&temDadosAntigos()){ /* pergunta em cada aparelho que tem o site antigo */
     msg('Este computador tem peças, fichas, estampas e mockups da versão antiga. Levar tudo para a sua conta? Nada é apagado daqui.');mostra('nv-levar','nv-pular');
     $n('nv-levar').onclick=async()=>{mostra('nv-barra');msg('Juntando os dados…');N.levarDepois=await lerAntigos();abrirSite()};
