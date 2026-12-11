@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="130";</script>
+<script>var VERSAO="131";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -1246,7 +1246,9 @@ function fichaHTML0(p){
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding-left:7px;font-size:9px;white-space:nowrap;overflow:hidden"><div style="color:#2e3192"><b style="display:inline-block;width:9px;height:9px;background:#2e3192;margin-right:5px;vertical-align:-1px"></b>AZUL: INFORMAÇÃO DE COSTURA</div><div style="color:#e3201b"><b style="display:inline-block;width:9px;height:9px;background:#e3201b;margin-right:5px;vertical-align:-1px"></b>VERMELHO: INFORMAÇÃO DE ESTAMPA</div></div></div>`,'border-right:1px solid #111');
   h+=ab(286,12,348,34,'lbl',`<b>NOME:</b>${ed('nome',p.nome)}`,'border-right:1px solid #111;border-bottom:1px solid #111');
   h+=ab(286,46,348,34,'lbl',`<b>MODELO:</b>${ed('modelo',p.modelo||A.nome)}`,'border-right:1px solid #111;border-bottom:1px solid #111');
-  h+=ab(634,12,472,34,'lbl',`<b>TINGIMENTO:</b>${ed('tingTexto',(p.tingTexto||p.ting).toUpperCase())}`,'border-bottom:1px solid #111');
+  const tecV=p.tecido!=null&&p.tecido!==''?String(p.tecido):String((ARTX[p.artigo]||{}).tecido||'').toUpperCase();
+  h+=ab(634,12,244,34,'lbl',`<b>TINGIMENTO:</b>${ed('tingTexto',(p.tingTexto||p.ting).toUpperCase())}`,'border-right:1px solid #111;border-bottom:1px solid #111;font-size:11px');
+  h+=ab(878,12,228,34,'lbl',`<b>TECIDO:</b>${ed('tecido',tecV)}`,'border-bottom:1px solid #111;font-size:11px');
   /* v121: as Observações do mockup (Biblioteca > Mockups > medidas) aparecem na ficha quando a peça não tem observação própria */
   const obsV=p.obs||String((medDe(p.artigo)||{}).nota||'').toUpperCase();
   const obsCurta=obsV.length<=55&&!obsV.includes('\n');
@@ -1722,7 +1724,7 @@ function pecaDe(el){const r=el.closest('[data-pid]');if(!r)return null;const id=
    (modelo, tingimento, estampas, cores, lugares, tamanhos, notas de costura) e começa com REF, Nº do pedido, nome, grade e obs.
    em branco. Peça do pedido já vem com os dados do pedido. Escrever na ficha não muda a peça nem o pedido.
    Ao entrar na aba: vale o último que ele mexeu (o mockup que escolheu na lista ou a peça da aba Peça). */
-const FICHA_K=['ref','pedido','nome','obs','previsao','grade','ov','costura','colecao','modelo','tingTexto'];
+const FICHA_K=['ref','pedido','nome','obs','previsao','grade','ov','costura','colecao','modelo','tingTexto','tecido'];
 const semRefF=q=>{const c=chavePeca(q);return c.slice(c.indexOf('|'))};
 function fichaDe(q,t){const f=JSON.parse(JSON.stringify(q));delete f.rascunho;f.fonte=q.id;f.t=t||Date.now();
   const ant=F&&F.fonte===q.id&&semRefF(F)===semRefF(q)?F:null;
@@ -1766,6 +1768,7 @@ function gravarEd(el){
     if(v)q.ov[k]=v;else delete q.ov[k];return true}
   if(c==='modelo'&&v===ART[q.artigo].nome)v='';
   if(c==='tingTexto'&&v===String(q.ting).toUpperCase())v='';
+  if(c==='tecido'&&v===String((ARTX[q.artigo]||{}).tecido||'').toUpperCase())v='';
   q[c]=v;return true;
 }
 function redesenharFichas(){try{nomesAbertos()}catch(e){}
@@ -1980,18 +1983,40 @@ function figsMed(id,m){const A=ART[id];if(!A)return '';const dif=!!(ARTX[id]&&AR
   if(A.fr&&!SEM.includes('bar'))f.push(fig(diagrama(id,'barra',m),m.bar===''?'ESTAMPA BARRA: —CM DA COSTURA LATERAL, —CM DA COSTURA DA BARRA':'SEREIA BARRA: 3,5CM DA COSTURA LATERAL, 3,5CM DA COSTURA DA BARRA, LADO ESQUERDO DE QUEM VESTE'));
   return f.length?`<div class="md-figs">${f.join('')}</div>`:''}
 /* medidas de um artigo (antes ficavam na aba Medidas; agora ficam dentro do mockup) */
+/* v131: 'Seguir as medidas de outro mockup' vale para TODOS os produtos (normais e diferenciados), como origem e como destino */
+const ehDif=k=>!!(ARTX[k]&&ARTX[k].dif);
+const nomeMk=k=>(ARTX[k]&&ARTX[k].nome)||(ART[k]&&ART[k].nome)||k;
+function segueSel(id){return `<label class="md-seg" style="display:block;margin:0 0 10px">Seguir as medidas de outro mockup<select data-seguir="${id}" style="font-size:16px;min-height:44px;width:100%"><option value="">Escolher mockup…</option>${Object.keys(ART).filter(k=>k!==id).map(k=>`<option value="${esc(k)}">${esc(nomeMk(k))}${ehDif(k)?' (diferenciado)':''}</option>`).join('')}</select></label>`}
+function posDif(id){const A=ART[id]||{},SEM=A.sem||[],pos=[];
+  if(A.fr&&!SEM.includes('fr'))pos.push(['fr','FRENTE','EX.: 8CM ABAIXO DO CÓS, NO MEIO']);if(A.fr&&!SEM.includes('bar'))pos.push(['bar','BARRA','EX.: 3CM DA COSTURA DA BARRA, LADO ESQUERDO']);
+  if(A.co&&!SEM.includes('nuca'))pos.push(['nuca','COSTAS','EX.: 5CM ABAIXO DO CÓS']);if(!SEM.includes('car'))pos.push(['car','CARIMBO','EX.: 2CM ABAIXO DO CÓS, POR DENTRO']);
+  for(const v of A.novas||[])pos.push(['n:'+v.n,v.n,'EX.: 10CM ACIMA DA BARRA']);return pos}
+/* copia as medidas de src para id (uma vez; depois ele ajusta). Retorna aviso extra ou '' */
+function copiarMedidas(id,src){const a=medDe(id),s0=medDe(src),dD=ehDif(id),sD=ehDif(src);let o,aviso='';
+  const fm=t=>String(t).replace('.',',');
+  if(!dD&&!sD){o=JSON.parse(JSON.stringify(s0))}
+  else if(dD&&sD){o=JSON.parse(JSON.stringify(a));o.locs={};const L=s0.locs||{};for(const [c] of posDif(id))if(L[c])o.locs[c]=L[c]}
+  else if(dD){o=JSON.parse(JSON.stringify(a));o.locs={};const ref=String(s0.ref||'ABAIXO DA COSTURA DA GOLA').toUpperCase(),L={};
+    if(s0.frG&&s0.frG.length)L.fr=s0.frG.map(r=>`${r[0]}: ${fm(r[1])}CM`).join(' | ')+' '+ref;else if(s0.fr!=null&&s0.fr!=='')L.fr=`${fm(s0.fr)}CM ${ref}`;
+    if(s0.nuca!=null&&s0.nuca!=='')L.nuca=`${fm(s0.nuca)}CM ${ref}`;if(s0.car!=null&&s0.car!=='')L.car=`${fm(s0.car)}CM ${ref}`;if(s0.bar)L.bar=String(s0.bar).toUpperCase();
+    for(const [c] of posDif(id))if(L[c])o.locs[c]=L[c];aviso=' (textos montados a partir das medidas)'}
+  else{o=JSON.parse(JSON.stringify(a));const L=s0.locs||{},num=t=>{const m=String(t||'').match(/\d+(?:[.,]\d+)?/);return m?+m[0].replace(',','.'):null};
+    for(const [c,f] of [['fr','fr'],['nuca','nuca'],['car','car']]){const v=num(L[c]);if(v!=null)o[f]=v}aviso=' (só os números de frente, nuca e carimbo)'}
+  o.id=id;o.nome=a.nome;o.nota=a.nota||'';o.editado=1;MEDX[id]=o;gravar('medidas',MEDX);
+  const t=(ARTX[src]||{}).tecido;if(t){const x=ARTX[id]=ARTX[id]||{};x.tecido=t;salvarArtx()}
+  aplicarMed();return aviso}
 function mdCorpo(id){const m0=MED0.find(x=>x.id===id)||medDe(id),m=medDe(id);
   if(ARTX[id]&&ARTX[id].dif){const A=ART[id]||{},SEM=A.sem||[],L=m.locs||{},pos=[];
     if(A.fr&&!SEM.includes('fr'))pos.push(['fr','FRENTE','EX.: 8CM ABAIXO DO CÓS, NO MEIO']);if(A.fr&&!SEM.includes('bar'))pos.push(['bar','BARRA','EX.: 3CM DA COSTURA DA BARRA, LADO ESQUERDO']);
     if(A.co&&!SEM.includes('nuca'))pos.push(['nuca','COSTAS','EX.: 5CM ABAIXO DO CÓS']);if(!SEM.includes('car'))pos.push(['car','CARIMBO','EX.: 2CM ABAIXO DO CÓS, POR DENTRO']);
     for(const v of A.novas||[])pos.push(['n:'+v.n,v.n,'EX.: 10CM ACIMA DA BARRA']);
-    return `${figsMed(m0.id,m)}<div class="md-t">Onde fica cada estampa (vai assim para a ficha técnica)</div>
+    return `${segueSel(m0.id)}${figsMed(m0.id,m)}<div class="md-t">Onde fica cada estampa (vai assim para a ficha técnica)</div>
       ${pos.map(([c,n,ex])=>`<label class="md-loc">${esc(n)}<input type="text" data-md="${m0.id}|locs|${esc(c)}" value="${esc(L[c]||'')}" placeholder="${ex}"></label>`).join('')}
       <label style="margin-top:8px">Observações<textarea data-md="${m0.id}|nota" rows="2">${esc(m.nota)}</textarea></label>`}
   const num=v=>v==null?'':String(v).replace('.',',');
     const linhas=(campo,arr)=>arr.map((r,i)=>`<div class="md-l"><input type="text" data-md="${m0.id}|${campo}|${i}|0" value="${esc(r[0])}"><input type="text" inputmode="decimal" data-md="${m0.id}|${campo}|${i}|1" value="${num(r[1])}"></div>`).join('');
   const SEMm=(ART[m0.id]&&ART[m0.id].sem)||[];
-  const segue=`<label class="md-seg" style="display:block;margin:0 0 10px">Seguir as medidas de outro mockup<select data-seguir="${m0.id}" style="font-size:16px;min-height:44px;width:100%"><option value="">Escolher mockup…</option>${Object.keys(ART).filter(k=>k!==m0.id&&!(ARTX[k]&&ARTX[k].dif)).map(k=>`<option value="${esc(k)}">${esc((ARTX[k]&&ARTX[k].nome)||ART[k].nome||k)}</option>`).join('')}</select></label>`;
+  const segue=segueSel(m0.id);
   return `${segue}${figsMed(m0.id,m)}
       ${(m.fr!=null||m0.fr!=null)&&!SEMm.includes('fr')?`<div class="md-l"><span>Estampa frontal: cm ${esc(m.ref)}, medindo pela parte baixa</span><input type="text" inputmode="decimal" data-md="${m0.id}|fr" value="${num(m.fr)}"></div>`:''}
       ${m.frG&&m.frG.length?`<div class="md-t">Estampa frontal por tamanho (cm ${esc(m.ref)})</div>${linhas('frG',m.frG)}`:''}
@@ -2004,8 +2029,9 @@ function mdCorpo(id){const m0=MED0.find(x=>x.id===id)||medDe(id),m=medDe(id);
       <label style="margin-top:8px">Observações<textarea data-md="${m0.id}|nota" rows="2">${esc(m.nota)}</textarea></label>
 `}
 $('#mk-lista').addEventListener('change',e=>{const t=e.target;
-  if(t.dataset.seguir!==undefined){const id=t.dataset.seguir,src=t.value;if(!src||!ART[id])return;const o=JSON.parse(JSON.stringify(medDe(src))),a=medDe(id);
-    o.id=id;o.nome=a.nome;o.nota=a.nota||'';o.editado=1;MEDX[id]=o;gravar('medidas',MEDX);aplicarMed();toast('Medidas copiadas de '+((ARTX[src]&&ARTX[src].nome)||ART[src].nome||src)+' — pode ajustar');redesenharMed(id);return}
+  if(t.dataset.seguir!==undefined){const id=t.dataset.seguir,src=t.value;if(!src||!ART[id])return;const av=copiarMedidas(id,src);
+    toast('Medidas copiadas de '+nomeMk(src)+av+' — pode ajustar');redesenharMed(id);return}
+  if(t.dataset.mktec!==undefined){const k=t.dataset.mktec,x=ARTX[k]=ARTX[k]||{};x.tecido=t.value.trim().toUpperCase();t.value=x.tecido;if(!x.tecido)delete x.tecido;if(!salvarArtx())return;atualizarTudo();toast('Tecido guardado');return}
   if(!t.dataset.md)return;const[id,campo,i,j]=t.dataset.md.split('|');const m=JSON.parse(JSON.stringify(medDe(id)));
   const v=t.value.trim().toUpperCase(),n=v.replace(',','.');
   if(campo==='locs'){m.locs=m.locs||{};m.locs[i]=v}else if(i!=null){m[campo][+i][+j]=+j?(n===''?'':+n):v}else m[campo]=campo==='nota'?v:(n===''?null:+n);
@@ -2051,7 +2077,9 @@ function abrirMk(d){const k=d.dataset.k,c=d.querySelector('.mk-corpo');if(!c)ret
   const q={...novaPeca(),artigo:k,ting:'BRANCO',fr:{est:'',pos:'frontal',cor:'BRANCO',dist:a.frontal},co:{est:'',pos:'nuca',cor:'BRANCO',dist:a.nuca},barra:'',carimbo:''};
   const foto=l=>{const im=IMG[`${k}-${l}-peca`];if(!im)return '';const cv=desenhar(q,l,Math.min(1,400/(im.width||400)));return `<figure><img src="${cv.toDataURL()}" width="${cv.width}" height="${cv.height}" alt="">${l.toUpperCase()}</figure>`};
   const fotos=foto('frente')+foto('costas');
-  c.innerHTML=`<div class="mk-sec">FOTOS</div><div class="mk-fotos">${fotos||'<span class="aviso">Sem foto ainda</span>'}</div>
+  const tecs=[...new Set(Object.values(ARTX).map(x=>x&&x.tecido).filter(Boolean))].sort();
+  c.innerHTML=`<label class="md-tec" style="display:block;margin:0 0 10px">Tecido<input type="text" data-mktec="${esc(k)}" value="${esc((ARTX[k]&&ARTX[k].tecido)||'')}" list="mk-tecidos" placeholder="EX.: MALHA PENTEADA 30.1 · vai para a ficha" style="font-size:16px;min-height:44px;width:100%"><datalist id="mk-tecidos">${tecs.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></label>
+    <div class="mk-sec">FOTOS</div><div class="mk-fotos">${fotos||'<span class="aviso">Sem foto ainda</span>'}</div>
     <div class="botoes" style="margin-top:8px"><button type="button" class="btn claro" data-art="${esc(k)}">Trocar foto ou nome</button>${fotos?`<button type="button" class="btn claro" data-loc="${esc(k)}">Ajustar onde ficam as estampas</button>`:''}</div>
     <div class="mk-sec mk-sec-l"><span>NOTAS DE COSTURA <small class="mk-pad">(PADRÃO DA CAMISETA UNISSEX)</small></span><label class="check mk-usa"${k==='camiseta-unissex'?' title="As notas deste artigo são o padrão"':''}><input type="checkbox" data-mkcpad="${esc(k)}"${costPad||k==='camiseta-unissex'?' checked':''}${k==='camiseta-unissex'?' disabled':''}> Usar notas de costura padrão</label></div>${notasMk(k,a.costura||'',costPad)}
     ${dif?`<div class="mk-sec">MEDIDAS DE CADA ESTAMPA</div><p class="aviso" style="margin:0 0 6px">${Object.values(medDe(k).locs||{}).some(v=>v)?'Escreva onde fica cada estampa: o texto vai igual para a ficha técnica.':'Ainda em branco: preencha quando tiver as medidas deste produto.'}</p><div data-mkmedc="${esc(k)}">${mdCorpo(k)}</div>`:`<div class="mk-sec mk-sec-l"><span>MEDIDAS DE CADA ESTAMPA</span><label class="check mk-usa"><input type="checkbox" data-mkusa="${esc(k)}"${comMed?' checked':''}> Usar medidas padrão de estampa</label></div>
