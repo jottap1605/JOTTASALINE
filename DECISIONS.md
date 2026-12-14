@@ -4,6 +4,7 @@ Tudo aqui foi aprovado pelo João Pedro. **Nenhuma mudança pode desfazer uma de
 Antes de mexer no site: ler esta lista. Depois de ele aprovar algo visível: acrescentar a linha no topo, no mesmo commit.
 Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do projeto).
 
+- 2026-12-14 (v138): Adulto ou Infantil é escolhido no cadastro do mockup (Biblioteca > Mockups) e a ficha segue só essa escolha, nunca o nome. Mockup novo obriga a escolher; o site não copia medidas pelo nome (substitui a parte das medidas da v107/v108). Infantil: grupos de tamanhos com "+ Tamanho"; medida em branco sai "??" na ficha.
 - 2026-12-09: padronização de LUGAR é por artigo (vale para qualquer estampa); o tamanho continua de cada estampa (v113)
 - 2026-12-09 (v112b): recorte com IA usa o modelo "medium" (melhor, ~90 MB na 1ª vez) e mantém a borda meio transparente da IA, limpando a cor da parede (só computador; a v92 tinha cortado isso por causa do Safari no tablet).
 - 2026-12-09 (v112): mockup novo: foto que já vem recortada (PNG transparente) não passa pela IA; sem madeira de cabide, as linhas finas ficam na peça (alças a fio); fio claro em volta da peça é tirado.

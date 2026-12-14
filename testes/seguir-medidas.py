@@ -12,7 +12,7 @@ async def main():
     ctx,pg=await abrir(b,1440,900,erros,n404)
     E=lambda js:pg.evaluate("(()=>{"+T+js+"})()")
     await pg.evaluate("ir('mockups')");await pg.wait_for_timeout(3500)
-    await E("ART['inf-teste']={...ART['camiseta-unissex'],nome:'CAMISETA INFANTIL'};ARTX['inf-teste']={nome:'CAMISETA INFANTIL'};aplicarMed()")
+    await E("ART['inf-teste']={...ART['camiseta-unissex'],nome:'CAMISETA INFANTIL'};ARTX['inf-teste']={nome:'CAMISETA INFANTIL'};__t().MEDX['inf-teste']={id:'inf-teste',nome:'CAMISETA INFANTIL',g:'INFANTIL',fr:null,frG:[['1 / 2 / 4',5.5],['6 / 8',7]],arteG:[['1 / 2 / 4',19],['6 / 8',22]],mini:[],ass:[],nuca:2,car:2,nota:'',ref:'ABAIXO DA COSTURA DA GOLA',editado:1};aplicarMed()")
     await pg.evaluate('window.confirm=()=>true')
     inf=await E("return medDe('inf-teste').g==='INFANTIL'?'inf-teste':null")
     dest=await E("return Object.keys(ART).find(k=>medDe(k).g!=='INFANTIL'&&!(ARTX[k]&&ARTX[k].dif)&&(medDe(k).mini||[]).length)")

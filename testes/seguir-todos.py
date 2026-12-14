@@ -14,7 +14,7 @@ async def main():
     await E("""ART['inf-teste']={...ART['camiseta-unissex'],nome:'CAMISETA INFANTIL'};ARTX['inf-teste']={nome:'CAMISETA INFANTIL',tecido:'MALHA PENTEADA 30.1'};
       ART['dif-a']={...ART['camiseta-unissex'],nome:'KIT A'};ARTX['dif-a']={nome:'KIT A',dif:1,tecido:'MOLETOM FELPADO'};
       ART['dif-b']={...ART['camiseta-unissex'],nome:'KIT B'};ARTX['dif-b']={nome:'KIT B',dif:1};
-      aplicarMed();MEDX['dif-a']={...medDe('dif-a'),locs:{fr:'8CM ABAIXO DO CÓS, NO MEIO',nuca:'5CM ABAIXO DO CÓS',car:'2CM ABAIXO DO CÓS, POR DENTRO'},editado:1};gravar('medidas',MEDX);salvarArtx();""")
+      aplicarMed();MEDX['dif-a']={...medDe('dif-a'),locs:{fr:'8CM ABAIXO DO CÓS, NO MEIO',nuca:'5CM ABAIXO DO CÓS',car:'2CM ABAIXO DO CÓS, POR DENTRO'},editado:1};gravar('medidas',MEDX);MEDX['inf-teste']={id:'inf-teste',nome:'CAMISETA INFANTIL',g:'INFANTIL',fr:null,frG:[['1 / 2 / 4',5.5],['6 / 8',7]],arteG:[['1 / 2 / 4',19],['6 / 8',22]],mini:[],ass:[],nuca:2,car:2,nota:'',ref:'ABAIXO DA COSTURA DA GOLA',editado:1};aplicarMed();salvarArtx();""")
     await pg.evaluate('window.confirm=()=>true')
     nor=await E("return Object.keys(ART).find(k=>medDe(k).g!=='INFANTIL'&&!(ARTX[k]&&ARTX[k].dif)&&k!=='inf-teste'&&(medDe(k).mini||[]).length)")
     async def seguir(dest,src):
