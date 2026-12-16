@@ -81,6 +81,47 @@ async def escala_ao_abrir(pg,falhas):
   await pg.evaluate("delete __t().ARTX.artteste;salvarArtx()");await pg.wait_for_timeout(1500)
 async def troca(pg,id,v):
   await pg.evaluate(f"(()=>{{const s=document.getElementById('{id}');s.value='{v}';s.dispatchEvent(new Event('change',{{bubbles:true}}))}})()")
+
+async def novos_testes(b,erros,n404,falhas):
+  """v142: testes que antes eram só meus (agora rodam sempre)"""
+  ctx,pg=await abrir(b,1280,800,erros,n404)
+  dialogos=[];pg.on('dialog',lambda d:dialogos.append(d.message))
+  # 1) mudar um padrão do site: aviso com Desfazer, sem janela e sem recarregar sozinho
+  await pg.evaluate("window.__marca=1")
+  await pg.evaluate("""()=>{const a=JSON.parse(localStorage.getItem('al_artx')||'{}');a['camiseta-unissex']=Object.assign({},a['camiseta-unissex'],{teste:Date.now()});localStorage.setItem('al_artx',JSON.stringify(a))}""");await pg.wait_for_timeout(600)
+  if not await pg.evaluate("!document.querySelector('#nv-padrao').hidden"):falhas.append('mudar padrão: não apareceu o aviso com Desfazer')
+  if dialogos:falhas.append('mudar padrão: abriu janela do navegador')
+  if not await pg.evaluate("window.__marca===1"):falhas.append('mudar padrão: a página recarregou sozinha')
+  await pg.click('#nv-padrao button');await pg.wait_for_timeout(2500)
+  if not await pg.evaluate("!((JSON.parse(localStorage.getItem('al_artx')||'{}')['camiseta-unissex']||{}).teste)"):falhas.append('Desfazer não devolveu o valor anterior')
+  # 2) lista de Fichas: 60 fichas de 1 MB, buscar tem que ser rápido e a lista acompanha salvar/apagar
+  await pg.evaluate("""async()=>{const html='<div>'+'x'.repeat(1000000)+'</div>';for(let i=0;i<60;i++)await window.__IDB.put('fichas',{id:'f'+i,ref:'REF '+i,nome:'N'+i,artigo:'camiseta-unissex',data:Date.now()-i*1000,thumb:'data:image/gif;base64,R0lGODlhAQABAAAAACw=',html})}""")
+  r=await pg.evaluate("""async()=>{const q=document.querySelector('#fg-busca'),L=document.querySelector('#fg-lista');
+    const esp=()=>new Promise(ok=>{const mo=new MutationObserver(()=>{mo.disconnect();ok()});mo.observe(L,{childList:true,subtree:true});setTimeout(()=>{mo.disconnect();ok()},15000)});
+    const busca=async v=>{const t=performance.now();const w=esp();q.value=v;q.dispatchEvent(new Event('input'));await w;return performance.now()-t};
+    await busca('ref 1');const ts=[];for(const v of['ref 12','ref 2','ref 3','ref 4'])ts.push(await busca(v));
+    await window.__IDB.put('fichas',{id:'nova1',ref:'ZZNOVA',nome:'N',artigo:'x',data:Date.now(),thumb:'data:image/gif;base64,R0lGODlhAQABAAAAACw=',html:'<p>oi</p>'});await busca('zznova');const salvou=L.querySelectorAll('.cartao').length;
+    await window.__IDB.del('fichas','nova1');await busca('zznova2');const apagou=L.querySelectorAll('.cartao').length;
+    q.value='ref 1';q.dispatchEvent(new Event('input'));await new Promise(r=>setTimeout(r,300));const bt=L.querySelector('[data-fver]');bt.click();await new Promise(r=>setTimeout(r,800));
+    return {max:Math.max(...ts),salvou,apagou,abriu:document.querySelector('#fv').innerHTML.length>1000}}""")
+  if r['max']>150:falhas.append(f"lista de fichas lenta: {round(r['max'])} ms por busca")
+  if r['salvou']!=1:falhas.append('lista de fichas não mostrou a ficha nova')
+  if r['apagou']!=0:falhas.append('lista de fichas não tirou a ficha apagada')
+  if not r['abriu']:falhas.append('Ver ficha não abriu')
+  # 3) as 7 janelas têm nome para leitor de tela
+  sem=await pg.evaluate("[...document.querySelectorAll('dialog')].filter(d=>{const e=document.getElementById(d.getAttribute('aria-labelledby')||'');return !e||!e.textContent.trim()}).map(d=>d.id)")
+  if sem:falhas.append('janela sem nome: '+', '.join(sem))
+  # 4) + Novo mockup abre dentro da lista com as perguntas, e Cancelar fecha sem criar nada
+  await pg.evaluate("ir('mockups')");await pg.wait_for_timeout(500)
+  antes=await pg.evaluate("document.querySelectorAll('#mk-lista details.mk-art').length")
+  await pg.click('#mk-novo');await pg.wait_for_timeout(500)
+  for campo in['#da-pub','#da-dif','#da-tec']:
+    if not await pg.evaluate(f"!!document.querySelector('#mk-lista {campo}')"):falhas.append(f'Novo mockup: falta {campo} dentro da lista')
+  await pg.click('#mk-lista form.mk-form-dentro button[value=cancel]');await pg.wait_for_timeout(500)
+  depois=await pg.evaluate("document.querySelectorAll('#mk-lista details.mk-art').length")
+  if depois!=antes or await pg.evaluate("!!document.querySelector('#mk-lista .mk-rasc')"):falhas.append('Novo mockup: Cancelar deixou algo na lista')
+  await ctx.close()
+
 async def m():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None,args=['--no-sandbox'])
@@ -111,6 +152,7 @@ async def m():
           if FOTOS:await pg.screenshot(path=f'{FOTOS}/ficha-ampliada-{w}.png')
           await pg.click('#t-ficha .amplia');await pg.wait_for_timeout(200)
       await ctx.close()
+    await novos_testes(b,erros,n404,falhas)
     await b.close()
     n404=sorted(set(n404))
     print('artigos testados:',len(arts));print('FALHAS:',falhas[:10]);print('ERROS:',erros[:10]);print('404:',n404[:10])
