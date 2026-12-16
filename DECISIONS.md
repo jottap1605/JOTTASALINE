@@ -58,3 +58,4 @@ Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do 
 - Sempre: publicar só quando ele disser "pode publicar"; rodar `python3 testes/checkup.py` antes.
 - 2026-12-14: Mockups: a CAMISETA UNISSEX é o modelo padrão (branco, luz, sombra, textura, movimento) — olhar e se inspirar, não copiar as dobras. Cabide de madeira liso, sem logo e sem a bolinha do gancho. Gola V aprovada (frente nova e costas).
 - 2026-12-16: Mockups: UMA lista só (sem abas); produto diferenciado vira pergunta Sim/Não, separada de Adulto/Infantil. "+ Novo mockup" abre dentro da lista, no formato da tela de alterar (tecido, notas em caixas, medidas e lugares das estampas logo depois de guardar). v140.
+- 2026-12-16 (v141): Tirado o "Recortar com IA" (o recorte normal fica melhor) e a pasta arquivos/ia (147 MB). Lista de Fichas lê só o resumo (antes lia as 86 fichas inteiras, ~79 MB, a cada letra da busca). Removidas 6 funções e 4 valores sem uso.
