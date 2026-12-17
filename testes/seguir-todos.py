@@ -61,5 +61,5 @@ async def main():
     await ctx.close();await b.close()
   falhas+=erros
   if n404:falhas.append('404: '+str(set(n404)))
-  print('SEGUIR-TODOS OK' if not falhas else 'FALHOU: '+'\n'.join(falhas))
+  print('SEGUIR-TODOS OK' if not falhas else 'FALHOU: '+'\n'.join(falhas));sys.exit(1 if falhas else 0)
 asyncio.run(main())

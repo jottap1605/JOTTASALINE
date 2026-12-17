@@ -1,7 +1,7 @@
 import {initializeTestEnvironment,assertSucceeds,assertFails} from '@firebase/rules-unit-testing';
 import {ref,get,set,update,remove} from 'firebase/database';
 import fs from 'fs';
-const env=await initializeTestEnvironment({projectId:'jottas-aline-v149',database:{host:'127.0.0.1',port:9000,rules:fs.readFileSync('/home/user/JOTTASALINE/database.rules.json','utf8')}});
+const env=await initializeTestEnvironment({projectId:'jottas-aline-v149',database:{host:'127.0.0.1',port:9000,rules:fs.readFileSync(new URL('../database.rules.json',import.meta.url),'utf8')}});
 await env.withSecurityRulesDisabled(async c=>{await set(ref(c.database(),'/'),{
  acesso:{'maria,s@gmail,com':true,'edi@gmail,com':true,'velho@gmail,com':true},editores:{'edi@gmail,com':true},
  p:{artx:{camiseta:'"velho"'}},u:{maria:{fi:{f1:'x'}},dono:{ls:{a:'1'}},velho:{ls:{a:'1'}}}})});
@@ -11,10 +11,10 @@ const dono=U('dono','jottap1605@gmail.com'),maria=U('maria','Maria.S@gmail.com')
 let ok=0,falha=0;
 async function t(nome,esp,p){try{await (esp?assertSucceeds(p):assertFails(p));ok++;console.log('ok  ',nome)}catch(e){falha++;console.log('FALHA',nome,e.message)}}
 // migração feita pelo administrador (igual ao site)
-await t('admin lê /p, /acesso, /editores antigos',1,Promise.all([get(ref(dono,'p')),get(ref(dono,'acesso')),get(ref(dono,'editores'))]));
+await t('admin lê /p (por parte), /acesso, /editores antigos',1,Promise.all([get(ref(dono,'p/artx')),get(ref(dono,'acesso')),get(ref(dono,'editores'))]));
 await t('admin cria a Santacosta (tudo de uma vez)',1,update(ref(dono),{'alfabetos/santacosta':{nome:'A',json:'{}',png:'data:',empresa:'santacosta'},
   'empresas/santacosta/info':{nome:'SANTACOSTA'},'empresas/santacosta/membros/jottap1605@gmail,com':'dona','empresas/santacosta/membros/maria,s@gmail,com':'membro','empresas/santacosta/membros/edi@gmail,com':'editor',
-  'usuarios/jottap1605@gmail,com':'santacosta','usuarios/maria,s@gmail,com':'santacosta','usuarios/edi@gmail,com':'santacosta','empresas/santacosta/p':{artx:{camiseta:'"velho"'}},'empresasLista/santacosta':{nome:'SANTACOSTA'}}));
+  'usuarios/jottap1605@gmail,com':'santacosta','usuarios/maria,s@gmail,com':'santacosta','usuarios/edi@gmail,com':'santacosta','empresas/santacosta/p/artx/camiseta':'"velho"','empresasLista/santacosta':{nome:'SANTACOSTA'}}));
 await t('admin cria Marca com dona',1,update(ref(dono),{'empresas/marca/info':{nome:'MARCA'},'empresas/marca/membros/dona@marca,com':'dona','usuarios/dona@marca,com':'marca','empresasLista/marca':{nome:'MARCA',dona:'dona@marca,com'}}));
 await t('admin lê a lista de empresas',1,get(ref(dono,'empresasLista')));
 await t('admin lê outra empresa',1,get(ref(dono,'empresas/marca')));
