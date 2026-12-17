@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="148";</script>
+<script>var VERSAO="149";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -303,7 +303,7 @@ body{padding-left:212px}
 header nav{flex:1 1 auto}
 header .rodape-menu{order:4;display:flex;flex-direction:column;gap:4px;border-top:1px solid #ffffff22;padding-top:10px}
 header .rodape-menu button{display:flex;align-items:center;gap:12px;background:none;border:0;color:#ffffffc0;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer;text-align:left}
-header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-menu svg{width:20px;height:20px;flex:none}
+header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-menu .b-perfil{color:#fff;font-weight:500}header .rodape-menu .b-perfil .nv-av{width:28px;height:28px;border-radius:50%;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;background:#e9e3d6;color:#17150f;font-size:11px;font-weight:600}#b-perfil-av{display:inline-flex;flex:none}#b-perfil-nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header .rodape-menu svg{width:20px;height:20px;flex:none}
 #b-voltar{display:none!important}
 #bib-menu{position:fixed;top:var(--by,300px);left:214px;width:260px;z-index:60;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;box-shadow:0 12px 36px #0003}
 #bib-menu::before{content:'';position:absolute;left:-7px;top:calc(var(--bay,30px) - 7px);width:12px;height:12px;background:#fff;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
@@ -470,7 +470,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
     <button data-t="pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="16.5" rx="2"/><path d="M9 3h6v3H9z"/><path d="m8 11.2 1.3 1.3 2.4-2.5M14 11.5h2.5M8 16.2l1.3 1.3 2.4-2.5M14 16.5h2.5"/></svg><span>Pedido</span></button>
     <button type="button" data-bib data-bibmenu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 3.8 21 9"/><path d="M4 9h16M4.5 18.5h15M3 21h18"/><path d="M6.5 11.5v5M10 11.5v5M14 11.5v5M17.5 11.5v5"/></svg><span>Biblioteca</span></button>
   </nav>
-  <div class="rodape-menu"><div id="ver-menu" style="font-size:11px;color:#ffffff80;padding:0 12px 4px">Versão <span id="ver-n"></span></div><button type="button" data-nv="acesso" id="b-acesso" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M16 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.3a5.5 5.5 0 0 1 3 5.2"/></svg><span>Acesso</span></button><button type="button" data-nv="sair" id="b-sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5H6.5A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5H14"/><path d="M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/></svg><span>Sair</span></button></div>
+  <div class="rodape-menu"><div id="ver-menu" style="font-size:11px;color:#ffffff80;padding:0 12px 4px">Versão <span id="ver-n"></span></div><button type="button" data-nv="perfil" id="b-perfil" class="b-perfil" title="Meu perfil"><span id="b-perfil-av"></span><span id="b-perfil-nome">Meu perfil</span></button><button type="button" data-nv="empresa" id="b-empresa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-5h6v5M8 10h.01M12 10h.01M16 10h.01"/></svg><span>Empresa</span></button><button type="button" data-nv="pessoas" id="b-pessoas" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M16 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.3a5.5 5.5 0 0 1 3 5.2"/></svg><span>Pessoas</span></button><button type="button" data-nv="empresas" id="b-empresas" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="7" height="10"/><rect x="14" y="4" width="7" height="16"/><path d="M6 14h1M6 17h1M17 8h1M17 11h1M17 14h1"/></svg><span>Empresas</span></button><button type="button" data-nv="sair" id="b-sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5H6.5A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5H14"/><path d="M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/></svg><span>Sair</span></button></div>
 </header>
 <div id="bib-menu" class="naoimprime" hidden><b>Biblioteca</b><button type="button" data-t="salvas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V6.8a2 2 0 1 1 2-2"/><path d="M12 8 3.3 14.6a1 1 0 0 0 .6 1.8h16.2a1 1 0 0 0 .6-1.8z"/></svg><span>Peças salvas</span></button><button type="button" data-t="fichas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.8h9L19 7.3v13.9H5.5z"/><path d="M14.5 2.8v4.5H19"/><path d="M8.5 11h7M8.5 9.8v2.4M15.5 9.8v2.4M8.5 15h7M8.5 18h4.5"/></svg><span>Fichas</span></button><button type="button" data-t="mapas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg><span>Mapas</span></button><button type="button" data-t="mockups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 3 6.2l2.2 4.1 2.3-1.1V21h9V9.2l2.3 1.1L21 6.2 15.5 3a3.5 3.5 0 0 1-7 0z"/></svg><span>Mockups</span></button><button type="button" data-t="estampas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 11.5V8.3a2.5 2.5 0 1 1 5 0v3.2"/><path d="M4.5 11.5h15v4h-15z"/><path d="M6.5 15.5V18h11v-2.5"/><path d="M5 21h14"/></svg><span>Estampas</span></button><button type="button" data-t="cores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9v9.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V9"/><ellipse cx="12" cy="9" rx="7" ry="2.2"/><path d="M5.6 8.2C6.4 4.5 9 3 12 3s5.6 1.5 6.4 5.2"/><path d="M8.5 11.1v3.4a1 1 0 0 0 2 0v-3.2"/></svg><span>Cores</span></button></div>
 <main>
@@ -851,22 +851,27 @@ function aplicarArtx(){window.verDesenho=(window.verDesenho||0)+1;for(const k in
   /* "usar notas de costura padrão": o artigo segue as notas da CAMISETA UNISSEX */
   const pad=ART['camiseta-unissex']&&ART['camiseta-unissex'].costura;for(const k in ARTX){const x=ARTX[k],a=ART[k];if(!a||x.apagado||k==='camiseta-unissex')continue;if(x.costPad&&pad!=null)a.costura=pad;else if(x.costura==null||x.costura==='')a.costura=ART0[k]?ART0[k].costura:(a.costura||'')}}
 aplicarArtx();
-const EST={
- 'sereia-santacosta':{nome:'SEREIA + SANTACOSTA',w:8.1,h:2.1,vis:2.5,larg0:4.5},
- 'sereia':{nome:'SEREIA',w:3,h:3.77,vis:3,larg0:1}, /* v115: medida real da sereia = 3 cm (antes 1,59 saía na ficha como 1,6); o desenho não muda (larg0 x vis) */
- 'brava-carimbo':{nome:'CARIMBO BRAVA',w:10.01,h:8.43,car:1},
- 'guarda-carimbo':{nome:'CARIMBO GUARDA',w:7.02,h:11.48,car:1}
-};
-const PRONTOS=['brava','guarda','ilhadomel']; // escritas prontas com o alfabeto
+/* v149: SOFTWARE POR EMPRESA. Estampas, escritas prontas, lojas da grade, cartela de tingimento, logo e tipografia são da empresa e vêm da nuvem
+   (window.EMPRESA, montado pelo login). No código ficam só as medidas e os mockups de base. */
+const EMP=window.EMPRESA||{id:'',nome:'',lojas:[],prontos:[],ting:[],pad:{}};
+const PADE=EMP.pad||{};
+const EST={};
+/* lugar de referência (só para medir e posicionar quando a empresa ainda não tem estampa padrão): nunca aparece nas listas nem na ficha */
+const REF_EST={'_ref-fr':{nome:'ESTAMPA',w:9,h:2.2,ref:1},'_ref-co':{nome:'ESTAMPA',w:8.1,h:2.1,vis:2.5,larg0:4.5,ref:1},'_ref-bar':{nome:'ESTAMPA',w:3,h:3.77,vis:3,larg0:1,ref:1},'_ref-car':{nome:'CARIMBO',w:10.01,h:8.43,car:1,ref:1}};
+/* estampa padrão da empresa para cada lugar (frente, costas, barra, carimbo); sem padrão = vazio */
+const padEst=l=>String(PADE[l]||'');
+/* para medir/posicionar (Onde ficam as estampas): a padrão da empresa ou o lugar de referência */
+const refEst=l=>{const k=padEst(l);return k&&(EST[k]||k.startsWith('txt:'))?k:'_ref-'+(l==='barra'?'bar':l==='carimbo'?'car':l)};
+const PRONTOS=(EMP.prontos||[]).map(t=>String(t).toLowerCase()); // escritas prontas com o alfabeto (da empresa)
 let INFO=(()=>{try{return JSON.parse(localStorage.getItem('al_estinfo'))||{}}catch(e){return {}}})(); // dados de cada estampa: {nome,loc,tipo,larg,cor,ref,cli,obs}
 const nomeEst=k=>String((INFO[k]&&INFO[k].nome)||(k.startsWith('txt:')?k.slice(4):(EST[k]?EST[k].nome:k))).replace(/\s*\((?:ALFABETO|[\d,.\s×xX]+CM)\)\s*$/i,'').toUpperCase();
 const rotuloEst=k=>{const E=EST[k],I=INFO[k]||{};const t=I.larg?String(I.larg).replace('.',',')+' CM':(E?String(E.up?E.w:(Math.round(E.w*2)/2||E.w)).replace('.',',')+' CM':'');return nomeEst(k)+(k.startsWith('txt:')?' (ALFABETO)':'')+(t?' · '+t:'')};
-const GRADE=['PP','P','M','G','2G','3G','4G'], LOJAS=['BRAVA','E-COMM','GUARDA','ITAMIRIM'];
-const TING0=[["AVELÃ", "#c45226"], ["RAMI", "#c8b294"], ["AM AÇAFRÃO 1006P", "#e1be63"], ["AM MANTEIGA 10390", "#ebd394"], ["LJ LARANJA 1228P / 11315", "#ff6b05"], ["CL PÊSSEGO 1430P", "#f57278"], ["VM JELLY NEW", "#b03740"], ["VM RED BERRY", "#d1434a"], ["RS ROSE 10769", "#eb5282"], ["ROSA ARRANJO 11509", "#ffbcbf"], ["LS UNICÓRNIO", "#d4b6d2"], ["RX MÁGICO", "#85539d"], ["PRINCESS BLUE", "#5c3bab"], ["AZ ASTER 1007P / 1139P", "#2796d8"], ["AZ MIRAGE 11462", "#608a9f"], ["AZ ESTERLINO 10818", "#92a6af"], ["VD AZULADO 1439P", "#59b8b8"], ["VD LIMO 10718", "#8be1bd"], ["VD MILITAR 348P", "#365434"], ["VD ULTRAMARINE 1403P", "#188471"], ["VD ESMERALDA 1135P", "#30682b"], ["VD GRAVINHA 323P", "#868b6c"], ["VD LÍRIO 1425P / 10837", "#daffbe"], ["BRANCO", "#ffffff"], ["OFF WHITE 9780", "#ebe3d0"], ["BG NATURAL CLASSIC", "#d1c7aa"], ["CZ GELO 339P / 11711", "#bbb6b6"], ["CZ CHUMBO 1033P / 9669", "#4b4946"], ["PRETO", "#1c1c1c"], ["AZ MARINHO MARMORIZADO", "#1f2b44"], ["PRETO MARMORIZADO", "#2a2a2a"], ["RX VELUDO 507P / 10721", "#322e57"], ["RX GLIXONIA 344P", "#603f64"], ["RX PRISMA 10590", "#5c439b"], ["RX OPULÊNCIA 9732", "#5a4f94"], ["RX AMETISTA 1489P / 55076", "#5f3752"], ["LS MÍSTICO 1408P", "#575266"], ["LS RAPSÓDIA 11739", "#b093bb"], ["RX NEON 848P / 10510", "#c858c1"], ["BO AMORA 10949", "#703048"], ["RS ENCANTO 10647", "#9e5c6a"], ["RS SMOCKINS 10147", "#9f405e"], ["RS FÚCSIA GR-3181", "#630833"], ["RS PINK 10751", "#ff78d1"], ["CL SALMÃO 1073P", "#ff9f89"], ["CL MELÃO 898P / 10753", "#ed7a66"], ["LJ ROCHE 9107", "#904434"], ["LJ DAMASCO 8652", "#db8248"], ["LJ ARTESÃ 10897", "#e19944"], ["LJ MEL 1507P / 8790", "#eda24c"], ["VM CHILLI 10788", "#ab4032"], ["VM SHARON 10684", "#a83d37"], ["CL RECIFE 1117P / 11562", "#ffa979"], ["CL BEIJINHO 10778", "#ffc2b1"], ["CL ROSA-DO-DESERTO 10811", "#fe8a82"], ["VM AURORA 11170", "#db3333"], ["VM ROCOCÓ 1280P / 11166", "#a82b2b"], ["VM AZALÉIA 1294P / 10988", "#803244"], ["VM XAROPE 17839", "#bd2030"], ["BO CHOCOLATE 2768P / 8428", "#491a1a"], ["BO RUBI 10871", "#80233f"], ["RS CARMINE 10897", "#863c53"], ["RS GOIABA 549P / 10647", "#c4768e"], ["RS CAMELIA 10828", "#ff6f98"], ["RS FLORAL 1091P / 10482", "#e4c0ca"], ["RS IOGURTE 1073P", "#ff9a93"], ["AZ CÉU 1449P / 11068", "#3496df"], ["AZ PARAQUEDAS 1503P / 10986", "#065296"], ["AZ MARINHO 1407P / 10974", "#254f70"], ["AZ MASÓLICA 1011P", "#1a2f40"], ["AZ POÇA 325P / 11174", "#1b2934"], ["AZ ÍNDIGO 1174P", "#0d283d"], ["AZ PACÍFICO 1405P / 11407", "#264054"], ["AZ NÓRDICO 1413P / 10229", "#78acd1"], ["AZ DUSK 9480", "#8eadc4"], ["AZ BEBÊ 1509P / 11519", "#76c1d1"], ["AZ TOPÁZIO 1498P / 10143", "#4ca9bd"], ["AZ BÁLTICO 9888", "#4cbdb3"], ["CH GRAFITE 1184P / 11190", "#54565b"], ["CZ GRIFO 1427P", "#7f878c"], ["CH FUMAÇA 1033P", "#434447"], ["CQ TRIGO 10783", "#ad8f63"], ["CQ AREIA 10502", "#c4b591"], ["CQ LINHO 10973", "#b8af97"], ["MR TAUPE 1059P", "#59392a"], ["MR CÂNHAMO 1502P", "#9d7e55"], ["MR AMÊNDOA 10690", "#9b583b"], ["MR CASTANHO 8441P", "#9d4d2b"], ["AM CANÁRIO 987P / 9386", "#ffdf53"], ["AM CÍTRICO 10830", "#ffe881"], ["AM MOSTARDA 1292P", "#e8a251"], ["AM CARAMELO 11236", "#bb7c34"], ["VD BROTO 1511-P / 10671", "#5a8142"], ["VD LIMA 10674 / 1504-P", "#2e5320"], ["VD VERDE BRONZE 1497-P / 58072", "#3d4132"], ["VD CIPRESTE 11278 / 11356", "#4e5042"], ["VD SÁLVIA 10999", "#686a5d"], ["VD FLUORESCENTE 10741", "#a1d66c"], ["VD MENTA 10911", "#68ad6c"], ["VD TURQUESA 10910 / 1432-P", "#7db298"], ["VD JADE 1138-P", "#237161"], ["VD AQUARELA 1439-P", "#488b93"], ["VD PETRÓLEO 1183-P / 11281", "#0f5e6f"], ["VD EXCÊNTRICO 1403-P", "#3e753b"], ["VD 17173", "#a8bc49"], ["VD FRESH 17176", "#a8bc49"], ["VD CACTO 17180", "#394030"]]; // tons da cartela do Canva (Catálogo Projetos Santacosta)
+const GRADE=['PP','P','M','G','2G','3G','4G'], LOJAS=(EMP.lojas||[]).map(l=>String(l).toUpperCase()).filter(Boolean);
+const TING0=(EMP.ting||[]).filter(c=>c&&c[0]);if(!TING0.length)TING0.push(['BRANCO','#ffffff'],['PRETO','#1c1c1c']); // cartela de tingimento da empresa (ponto de partida; depois ele muda em Cores)
 const CAR_COR='GREY 3C'; /* carimbo interno: sempre GREY 3C, a não ser que ele mude na mão em "Cor só deste carimbo" (carimboCorMao) */
 const corCar=p=>p&&p.carimboCorMao&&p.carimboCor?p.carimboCor:CAR_COR;
 const PANT0=[['BRANCO','#ffffff'],['PRETO','#111111'],['OFF WHITE','#efe0c6'],['AZUL 631U','#2bb3d9'],['GREY 3C','#c8c9c7']];
-const CARTELA="OFF WHITE|AZUL ANIS|PRETO|Avelã|Rami|AM Açafrão 1006P|VM Jelly New|RS Rose 10769|Rosa Arranjo 11509|AM Manteiga 10390|VD Limo 10718|VD Militar 348P|VD Ultramarine 1403P|VD Esmeralda 1135P|VD Gravinha 323P|VD Lírio 1425P / 10837|Branco|Off White 9780|BG Natural Classic|CZ Gelo 339P / 11711|CZ Chumbo 1033P / 9669|AZ Marinho Marmorizado|Preto Marmorizado|LJ Laranja 1228P / 11315|CL Pêssego 1430P|VM Red Berry|LS Unicórnio|RX Mágico|Princess Blue|AZ Aster 1007P / 1139P|AZ Mirage 11462|AZ Esterlino 10818|VD Azulado 1439P|RX Veludo 507P / 10721|RX Glixonia 344P|RX Prisma 10590|RX Opulência 9732|RX Ametista 1489P / 55076|LS Místico 1408P|LS Rapsódia 11739|RX Neon 848P / 10510|BO Amora 10949|RS Encanto 10647|RS Smockins 10147|RS Fúcsia GR-3181|RS Pink 10751|CL Melão 898P / 10753|LJ Roche 9107|LJ Damasco 8652|LJ Artesã 10897|LJ Mel 1507P / 8790|VM Sharon 10684|CL Recife 1117P / 11562|CL Beijinho 10778|CL Rosa-Do-Deserto 10811|CL Salmão 1073P|VM Aurora 11170|VM Rococó 1280P / 11166|VM Azaléia 1294P / 10988|VM Chilli 10788|VM Xarope 17839|BO Chocolate 2768P / 8428|BO Rubi 10871|RS Carmine 10897|RS Goiaba 549P / 10647|AZ Masólica 1011P|AZ Marinho 1407P / 10974|AZ Paraquedas 1503P / 10986|AZ Céu 1449P / 11068|AZ Bebê 1509P / 11519|AZ Topázio 1498P / 10143|AZ Báltico 9888|AZ Poça 325P / 11174|AZ Inoigo 1174P|AZ Pacífico 1405P / 11407|AZ Nórdico 1413P / 10229|AZ Dusk 9480|RS Camelia 10828|RS Floral 1091P / 10482|RS Iogurte 1073P|CH Grafite 1184P / 11190|AM Canário 987P / 9386|AM Cítrico 10830|AM Mostarda 1292P|AM Caramelo 11236|MR Castanho 8441P|CZ Grifo 1427P|CH Fumaça 1033P|CQ Trigo 10783|CQ Areia 10502|CQ Linho 10973|MR Taupe 1059P|MR Cânhamo 1502P|MR Amêndoa 10690|VD Broto 1511-P / 10671|VD Lima 10674 / 1504-P|VD Verde bronze 1497-P / 58072|VD Cipreste 11278 / 11356|VD Sálvia 10999|VD Fluorescente 10741|VD Menta 10911|VD Turquesa 10910 / 1432-P|VD Jade 1138-P|VD Aquarela 1439-P|VD Petróleo 1183-P / 11281|VD Excêntrico 1403-P|VD 17173|VD Fresh 17176|VD Cacto 17180".split('|');
+const CARTELA=(EMP.cartela||[]).map(String); // nomes da cartela de cores da empresa (sugestões ao criar cor)
 
 // ---------- guardar no aparelho ----------
 const ler=(k,d)=>{try{const v=localStorage.getItem('al_'+k);return v?JSON.parse(v):d}catch(e){return d}};
@@ -937,15 +942,25 @@ async function carregarUPS(){
     }catch(e){if(u.src)u.semIdb=1}
   }
   if(migrou){try{guardarUPS()}catch(e){console.error(e);avisoErro('Não foi possível guardar a estampa neste aparelho.')}}
+  await semearEstampas();
 }
-UPS.forEach(u=>{EST[u.k]={...(EST[u.k]||{}),nome:u.nome,w:u.w,h:u.h,car:u.car,up:1,knock:u.knock}});
+/* v149: estampas de partida da empresa (só na criação da empresa na nuvem, ex.: Santacosta): entram como estampas da empresa,
+   com a mesma chave e o mesmo tamanho de antes (peças e fichas antigas continuam iguais). Depois disso ficam só na nuvem. */
+async function semearEstampas(){const S=EMP.semear;if(!S||!S.est)return;let n=0;
+  for(const k in S.est){if(UPS.some(u=>u.k===k))continue;const e=S.est[k];try{const r=await fetch(`arquivos/estampas/${k}.png?v=${VERSAO}`);if(!r.ok)continue;const b=await r.blob();
+    const src=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)});
+    const u={k,nome:e.nome,w:e.w,h:e.h,src,car:e.car?1:0,base:1};if(e.vis)u.vis=e.vis;if(e.larg0)u.larg0=e.larg0;UPS.push(u);await guardarUpImg(u);n++}catch(er){console.error('semear',k,er)}}
+  if(n){guardarUPS();mapearUPS()}}
+/* estampa da empresa (base:1) mantém o arredondamento e o tamanho de desenho de antes (vis, larg0); estampa que ele sobe (up) usa a medida exata */
+function mapearUPS(){UPS.forEach(u=>{EST[u.k]={...(EST[u.k]||{}),nome:u.nome,w:u.w,h:u.h,car:u.car,up:u.base?0:1,knock:u.knock,vis:u.vis,larg0:u.larg0}})}
+Object.assign(EST,REF_EST);mapearUPS();
 function carregar(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 async function preparar(){
   const lista=[];
   /* lado que o artigo não tem (fr/co = null): não busca arquivo que não existe */
   for(const a in ART)for(const s of['frente','costas'])for(const t of['peca','cabide']){if(ART[a].novo||(s==='frente'?ART[a].fr:ART[a].co)===null){IMG[`${a}-${s}-${t}`]=null;continue} /* mockup criado no site (novo): a foto vem do aparelho, não existe arquivo na pasta base (antes: 4 buscas com erro por mockup a cada abertura) */lista.push([`${a}-${s}-${t}`,`arquivos/base/${a}-${s}-${t}.png`])}
-  for(const e in EST)if(!EST[e].up)lista.push(['e-'+e,`arquivos/estampas/${e}.png`]);
   await carregarUPS();
+  for(const e in REF_EST)IMG['e-'+e]=quadroRef(EST[e]);
   for(const u of UPS)lista.push(['e-'+u.k,u.src||'data:,']);
   for(const k in ARTX)for(const l of['frente','costas']){const src=(ARTX[k].img||{})[l];if(src){lista.push([`${k}-${l}-peca`,src]);if(ARTX[k].semCabide||ART[k]&&ART[k].novo)IMG[`${k}-${l}-cabide`]=null}}
   await Promise.all(lista.map(async([k,src])=>IMG[k]=await carregar(src.startsWith('data:')?src:src+'?v='+VERSAO)));
@@ -958,7 +973,7 @@ async function preparar(){
   for(const k in ARTX){const z=ARTX[k].idb||{};for(const l of['frente','costas'])if(z[l]){try{const p=await IDB.get('imgs',`${k}-${l}-peca`);
       const c=z[l+'Cab']?await IDB.get('imgs',`${k}-${l}-cabide`):null;IMG[`${k}-${l}-cabide`]=c?await carregar(c.src):null;
       if(p){let im=await carregar(p.src);const cv=consertarFundo(im,IMG[`${k}-${l}-cabide`],k,l);if(cv){cv.c.fk=claridade(cv.c);im=cv.c;if(cv.cb)IMG[`${k}-${l}-cabide`]=cv.cb}IMG[`${k}-${l}-peca`]=im}}catch(e){console.error(e)}}}
-  try{ALF=await (await fetch('arquivos/alfabeto.json?v='+VERSAO)).json();ALF.img=await carregar('arquivos/alfabeto.png?v='+VERSAO)}catch(e){ALF=null}
+  ALF=await carregarAlfabeto();
   for(const k in IMG)if(k.endsWith('-peca')&&IMG[k])IMG[k].fk=claridade(IMG[k]);
 }
 
@@ -973,11 +988,14 @@ function claridade(img){ // quanto clarear a foto branca para a cor de tingiment
   const d=x.getImageData(0,0,w,h).data,L=[];for(let i=0;i<d.length;i+=4)if(d[i+3]>200)L.push((d[i]+d[i+1]+d[i+2])/3);
   if(!L.length)return 1;L.sort((a,b)=>a-b);const med=L[Math.floor(L.length*.6)];return Math.min(1.35,Math.max(1,250/med))}
 // ---------- estado da peça ----------
+/* tingimento da peça nova: o padrão da empresa (pelo nome ou pelo código, ex.: 1405P), senão o primeiro da cartela */
+function tingPadrao(){const L=typeof cores!=='undefined'?cores.ting:[],t=String(PADE.ting||''),cod=(t.match(/\d{3,}P?/)||[])[0];
+  return ((t&&L.find(c=>c.n===t))||(cod&&L.find(c=>c.n.includes(cod)))||{n:t||(L[0]||{}).n||'BRANCO'}).n}
 function novaPeca(){
-  const q={id:'p'+Date.now(),artigo:'camiseta-unissex',ting:((typeof cores!=='undefined'&&cores.ting.find(c=>/1405P/.test(c.n)))||{n:'AZ PACÍFICO 1405P / 11407'}).n,
-    fr:{est:'txt:brava',pos:'frontal',cor:'BRANCO',dist:ART['camiseta-unissex'].frontal},co:{est:'sereia-santacosta',pos:'nuca',cor:'BRANCO',dist:ART['camiseta-unissex'].nuca},
-    barra:'sereia',barraCor:'BRANCO',barraTipo:'ESTAMPA',carimbo:'brava-carimbo',carimboCor:'GREY 3C',extras:[],
-    ref:'',pedido:'',colecao:'VRA 2027',nome:'',obs:'',grade:{},costura:ART['camiseta-unissex'].costura};
+  const q={id:'p'+Date.now(),artigo:'camiseta-unissex',ting:tingPadrao(),
+    fr:{est:padEst('fr'),pos:'frontal',cor:'BRANCO',dist:ART['camiseta-unissex'].frontal},co:{est:padEst('co'),pos:'nuca',cor:'BRANCO',dist:ART['camiseta-unissex'].nuca},
+    barra:padEst('barra'),barraCor:'BRANCO',barraTipo:'ESTAMPA',carimbo:padEst('carimbo'),carimboCor:'GREY 3C',extras:[],
+    ref:'',pedido:'',colecao:PADE.colecao||'',nome:'',obs:'',grade:{},costura:ART['camiseta-unissex'].costura};
   aplicarPadroes(q,false);return q; /* v95: já nasce com o padrão do modelo + estampa */
 }
 let P=ler('atual',null)||novaPeca();
@@ -1050,10 +1068,25 @@ function tingir(img,hex,w,h,hex2,dir){
     L.forEach((c,i)=>g.addColorStop(PS&&PS[i]!=null?Math.min(1,Math.max(0,PS[i]/100)):(L.length>1?i/(L.length-1):0),c));x.fillStyle=g}else x.fillStyle=hex;
   x.fillRect(0,0,w,h);return c;
 }
-// ---------- alfabeto Santacosta: escrever estampas ----------
+// ---------- alfabeto da empresa: escrever estampas ----------
 let ALF=null;
+/* v149: a tipografia é da empresa. Alfabeto desenhado (imagem com as letras, ex.: Santacosta) vem da nuvem; ou uma fonte (Google Fonts).
+   Sem nuvem (primeira vez, sem internet), usa o alfabeto Santacosta guardado no site. */
+async function carregarAlfabeto(){const T=EMP.tipo||{};
+  if(T.fonte){try{const id='fonte-emp';if(!document.getElementById(id)){const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(T.fonte).replace(/%20/g,'+')+'&display=block';document.head.appendChild(l)}
+    await Promise.race([document.fonts.load(`300px "${T.fonte}"`),new Promise(r=>setTimeout(r,4000))])}catch(e){console.warn(e)}
+    return {fonte:T.fonte,alta:T.caixa==='alta',cmPorPx:0.0451304347826087,gap:0}}
+  try{if(EMP.alf&&EMP.alf.json&&EMP.alf.png){const A=typeof EMP.alf.json==='string'?JSON.parse(EMP.alf.json):EMP.alf.json;A.img=await carregar(EMP.alf.png);if(A.img)return A}}catch(e){console.error(e)}
+  try{const A=await (await fetch('arquivos/alfabeto.json?v='+VERSAO)).json();A.img=await carregar('arquivos/alfabeto.png?v='+VERSAO);return A.img?A:null}catch(e){return null}}
+/* quadro cinza do lugar de referência (só aparece no "Onde ficam as estampas" de empresa sem estampa padrão) */
+function quadroRef(E){const c=document.createElement('canvas'),k=40;c.width=Math.max(8,Math.round(E.w*k));c.height=Math.max(8,Math.round(E.h*k));const x=c.getContext('2d');x.fillStyle='#000';x.globalAlpha=.35;x.fillRect(0,0,c.width,c.height);return c}
+/* texto com uma fonte: mesma escala do alfabeto desenhado (letra alta ~ 230 pontos) */
+function escreverFonte(txt){const px=300,t=ALF.alta?String(txt).toUpperCase():String(txt),m=document.createElement('canvas').getContext('2d');m.font=`${px}px "${ALF.fonte}"`;
+  const me=m.measureText(t),W=Math.max(1,Math.ceil(me.actualBoundingBoxLeft+me.actualBoundingBoxRight)),a=Math.ceil(me.actualBoundingBoxAscent),d=Math.ceil(me.actualBoundingBoxDescent),H=Math.max(1,a+d);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.font=m.font;x.fillStyle='#000';x.fillText(t,me.actualBoundingBoxLeft,a);return {c,W,H,faltou:[]}}
 const ACENTO={'á':['a','´'],'é':['e','´'],'í':['ı','´'],'ó':['o','´'],'õ':['o','~'],'ñ':['n','~'],'à':['a'],'â':['a'],'ê':['e'],'ô':['o'],'ü':['u']};
 function escrever(txt){
+  if(ALF.fonte)return escreverFonte(txt);
   const G=ALF.glyphs,faltou=new Set(),partes=[];let x=0,topo=0,fundo=0;
   for(const ch of txt.toLowerCase()){
     if(ch===' '){x+=ALF.espaco;continue}
@@ -1067,7 +1100,7 @@ function escrever(txt){
   return {c,W,H,faltou:[...faltou]};
 }
 function garantirTexto(chave){
-  if(!chave||!chave.startsWith('txt:')||EST[chave]||!ALF||!ALF.img)return;
+  if(!chave||!chave.startsWith('txt:')||EST[chave]||!ALF||!(ALF.img||ALF.fonte))return;
   const t=chave.slice(4),r=escrever(t);let cm=ALF.cmPorPx;if(r.W*cm>28)cm=28/r.W;
   IMG['e-'+chave]=r.c;EST[chave]={nome:t.toUpperCase()+' (alfabeto)',w:r.W*cm,h:r.H*cm,faltou:r.faltou};
 }
@@ -1159,8 +1192,8 @@ function opcoes(sel,lista,vazio){sel.innerHTML=(vazio?`<option value="">${vazio}
 function listaEst(car){ // [valor, nome] para as caixas de estampa
   const vivo=k=>!(INFO[k]&&INFO[k].apagado);
   const txts=[...new Set([...PRONTOS.map(t=>'txt:'+t),...Object.keys(INFO).filter(k=>k.startsWith('txt:')&&txtSalvo(k))])].filter(vivo);
-  const l=car?Object.entries(EST).filter(([k,e])=>vivo(k)&&(e.car||e.up||(INFO[k]||{}).loc==='CARIMBO INTERNO')).map(([k,e])=>[k,rotuloEst(k)])
-    :[...txts.map(k=>[k,rotuloEst(k)]),...Object.entries(EST).filter(([k,e])=>vivo(k)&&!e.car&&!k.startsWith('txt:')).map(([k,e])=>[k,rotuloEst(k)])];
+  const l=car?Object.entries(EST).filter(([k,e])=>vivo(k)&&!e.ref&&(e.car||e.up||(INFO[k]||{}).loc==='CARIMBO INTERNO')).map(([k,e])=>[k,rotuloEst(k)])
+    :[...txts.map(k=>[k,rotuloEst(k)]),...Object.entries(EST).filter(([k,e])=>vivo(k)&&!e.car&&!e.ref&&!k.startsWith('txt:')).map(([k,e])=>[k,rotuloEst(k)])];
   return [['__up','+ SUBIR ARQUIVO…'],...l]}
 const listaCor=t=>[['__nova','+ NOVA COR…'],['SEM COR','SEM COR'],...cores[t].filter(c=>c.n!=='SEM COR').map(c=>[c.n,c.n])];
 function garantirOpcao(sel,v){if(v&&![...sel.options].some(o=>o.value===v)){garantirTexto(v);sel.add(new Option(v.startsWith('txt:')?v.slice(4).toUpperCase()+' (ALFABETO)':v,v),sel.options[1]||null)}}
@@ -1215,7 +1248,7 @@ function ler_form(e){
   if(id==='f-co-pos'||id==='f-artigo'){P.co.dx=0}
   if(id==='f-co-pos'||id==='f-artigo')P.co.dist=P.co.pos==='nuca'?A.nuca:A.costas;
   P.barra=$('#f-barra').value;P.barraCor=$('#f-barra-cor').value;P.barraTipo=$('#f-barra-tipo').value;{const lg=$('#f-barra-larg').value;P.barraLarg=lg}
-  if(id==='f-fr-pos'){const mi=String(P.fr.pos).startsWith('mini');if(mi&&P.barra)P.barra='';else if(!mi&&!P.barra)P.barra='sereia'}
+  if(id==='f-fr-pos'){const mi=String(P.fr.pos).startsWith('mini');if(mi&&P.barra)P.barra='';else if(!mi&&!P.barra)P.barra=padEst('barra')}
   P.carimbo=$('#f-carimbo').value;if(id==='f-carimbo-cor'){P.carimboCor=$('#f-carimbo-cor').value;P.carimboCorMao=P.carimboCor!==CAR_COR?1:0}P.carimboTipo=$('#f-carimbo-tipo').value;
   if(P.barra!==estAntes.barra&&INFO[P.barra]){const I=INFO[P.barra];if(I.cor)P.barraCor=I.cor;if(I.tipo)P.barraTipo=I.tipo}
   if(P.carimbo!==estAntes.car&&INFO[P.carimbo]){const I=INFO[P.carimbo];if(I.tipo)P.carimboTipo=I.tipo} /* a cor do carimbo é sempre GREY 3C: não vem da estampa */
@@ -1324,7 +1357,7 @@ function fichaHTML0(p){
   let h='';
   // cabeçalho
   h+=ab(14,12,1092,168,'bx','');
-  h+=ab(14,12,73,68,'cinza',`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-size:10px;gap:3px"><img src="arquivos/estampas/sereia.png" style="height:36px" alt="">SANTACOSTA</div>`,'border-right:1px solid #111;border-bottom:1px solid #111');
+  h+=ab(14,12,73,68,'cinza',`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-size:10px;gap:3px">${EMP.logo?`<img src="${esc(EMP.logo)}" style="height:36px;max-width:64mm;object-fit:contain" alt="">`:''}${esc(String(EMP.nome||'').toUpperCase())}</div>`,'border-right:1px solid #111;border-bottom:1px solid #111');
   h+=ab(14,80,73,32,'cinza lbl',`<span style="margin:auto">${ed('colecao',p.colecao)}</span>`,'border-right:1px solid #111;border-bottom:1px solid #111;font-size:11px');
   h+=ab(87,12,199,68,'',`<div style="font-size:10px;padding:2px 4px">REF.</div><div style="font-size:34px;line-height:1;padding-left:12px">${ed('ref',p.ref)}</div>`,'border-right:1px solid #111;border-bottom:1px solid #111');
   h+=ab(87,80,199,32,'',`<div style="font-size:10px;padding:2px 4px;position:absolute">Nº PEDIDO</div><div style="font-size:26px;line-height:32px;text-align:right;padding-right:22px">${ed('pedido',p.pedido)}</div>`,'border-right:1px solid #111;border-bottom:1px solid #111');
@@ -1434,7 +1467,7 @@ function mapaHTML(){
     const st=`left:${xr+(i%cols)*(cw+g)}px;top:${y0+r*(ch+g)}px;width:${cw}px;height:${ch}px`;
     if(v.e)return `<figure class="mfig mest" data-k="${esc(v.k)}" style="${st}"><img src="${v.u}" alt=""><button type="button" class="rm naoimprime" data-rm="${esc(v.e.id)}" aria-label="Tirar">×</button></figure>`;
     return `<figure class="mfig" data-k="${esc(v.k)}" style="${st}"><img src="${figMapa(v.p,v.l)}" alt=""><button type="button" class="rm naoimprime" data-mout="${esc(v.p.id)}" aria-label="Tirar do mapa">×</button></figure>`});
-  return `<div class="tit">SANTACOSTA<br><b>MAPA ${esc(String(mapa.nome||'').toUpperCase())}</b></div>${figs.join('')||'<p style="position:absolute;left:22px;top:70px;color:#888">Clique nos mockups da lista ao lado para pôr no mapa.</p>'}`;
+  return `<div class="tit">${esc(String(EMP.nome||'').toUpperCase())}<br><b>MAPA ${esc(String(mapa.nome||'').toUpperCase())}</b></div>${figs.join('')||'<p style="position:absolute;left:22px;top:70px;color:#888">Clique nos mockups da lista ao lado para pôr no mapa.</p>'}`;
 }
 $('#mapa').addEventListener('click',e=>{const b=e.target.closest('[data-mout]');if(!b)return;mapa.itens=mapa.itens.filter(i=>i!==b.dataset.mout);gravar('mapa',mapa);atualizarMapa()});
 
@@ -1670,7 +1703,12 @@ function encaixar(){ // folha A4 cabe na largura da tela
   $$('.folha-espaco').forEach(w=>{const f=w.firstElementChild;const fc=innerWidth>=1000&&w.closest('.fc-corpo.fc')&&!w.parentElement.classList.contains('cheia');if(fc){const c=w.closest('.fc-corpo.fc'),cw=c.clientWidth,top=c.getBoundingClientRect().top,alt=innerHeight-top-24,s=Math.max(.3,Math.min(alt/794,(cw-16-(c.classList.contains('mp')?400:280))/1123));f.style.margin='0';f.style.transform=`scale(${s})`;w.style.height=(794*s)+'px';w.style.width=(1123*s)+'px';w.style.margin='0';c.style.setProperty('--fh',(794*s)+'px');if(c.classList.contains('mp')){const H=Math.max(794*s,alt),pw=w.parentElement;c.style.setProperty('--fh',H+'px');pw.style.background='#fff';pw.style.borderRadius='14px';pw.style.height=H+'px';pw.style.boxSizing='border-box';pw.style.paddingTop='0'}return}const larg=w.parentElement.clientWidth-24;const pc=innerWidth>=1000&&w.closest('#t-ficha'),alt=pc?innerHeight-w.parentElement.getBoundingClientRect().top-scrollY-40:0,s=w.parentElement.classList.contains('cheia')?1:pc&&alt>300?Math.min(larg/1123,alt/794):Math.min(larg/1123,Math.max(1,(innerHeight-100)/794));
     f.style.margin='0';f.style.transform=`scale(${s})`;w.style.height=(794*s)+'px';w.style.width=(1123*s)+'px';w.style.margin='0 auto'});
 }
-function rodapeMenu(){const vn=document.getElementById('ver-n');if(vn)vn.textContent=VERSAO;const a=$('#b-acesso'),s=$('#b-sair');if(a)a.hidden=!(window.NUVEM&&NUVEM.email==='jottap1605@gmail.com');if(s)s.title=window.NUVEM&&NUVEM.email?'Sair ('+NUVEM.email+')':'Sair'}
+/* v149: rodapé do menu: foto e nome (Meu perfil), Empresa, Pessoas (responsável pela empresa) e Empresas (administrador geral) */
+function rodapeMenu(){const vn=document.getElementById('ver-n');if(vn)vn.textContent=VERSAO;const NV=window.NUVEM||{},s=$('#b-sair');
+  const pe=$('#b-pessoas'),es=$('#b-empresas');if(pe)pe.hidden=!(NV.super||NV.papel==='dona');if(es)es.hidden=!NV.super;
+  const m=NV.meu||{},av=$('#b-perfil-av'),nm=$('#b-perfil-nome');if(av&&NV.avatar)av.innerHTML=NV.avatar(m.foto,m.nome||NV.email,28);if(nm)nm.textContent=m.nome||'Meu perfil';
+  if(s)s.title=NV.email?'Sair ('+NV.email+')':'Sair'}
+window.rodapeMenu=rodapeMenu;
 document.addEventListener('click',e=>{const m=$('#bib-menu');if(!m)return;const b=e.target.closest('[data-bibmenu]');if(b){m.hidden=!m.hidden;if(!m.hidden){const r=b.getBoundingClientRect(),h=m.offsetHeight,y=Math.max(16,Math.min(r.top-12,innerHeight-16-h));m.style.setProperty('--by',y+'px');m.style.setProperty('--bay',Math.round(r.top+r.height/2-y)+'px')}return}if(!m.hidden&&!e.target.closest('#bib-menu'))m.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#bib-menu'))$('#bib-menu').hidden=true});
 addEventListener('scroll',()=>$$('.cbx-p.lado').forEach(p=>{if(!p.hidden)p.hidden=true}),{passive:true});
@@ -1946,7 +1984,7 @@ $('#b-nota').onclick=()=>{if(!F)return;const l=(F.costura||'').split('\n').filte
 // + Estampa direto na ficha (ex.: manga)
 function fxLugares(){const L=(ART[(F||P).artigo].lugares||{})[$('#fx-lado').value]||{};$('#fx-onde').innerHTML=Object.keys(L).map(k=>`<option>${esc(k)}</option>`).join('');if(/manga/i.test(Object.keys(L).join()))$('#fx-onde').value=Object.keys(L).find(k=>/manga/i.test(k))}
 $('#b-fx').onclick=()=>{$('#fx-est').innerHTML=listaEst().filter(([k])=>!k.startsWith('__')).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');
-  $('#fx-cor').innerHTML=cores.pant.map(c=>`<option>${esc(c.n)}</option>`).join('');$('#fx-est').value='sereia';$('#fx-lado').value=ART[(F||P).artigo].fr?'frente':'costas';fxLugares();$('#fx-txt').value='';$('#fx-loc').value='';$('#dlg-fx').showModal()};
+  $('#fx-cor').innerHTML=cores.pant.map(c=>`<option>${esc(c.n)}</option>`).join('');$('#fx-est').value=padEst('barra');$('#fx-lado').value=ART[(F||P).artigo].fr?'frente':'costas';fxLugares();$('#fx-txt').value='';$('#fx-loc').value='';$('#dlg-fx').showModal()};
 $('#fx-lado').onchange=fxLugares;
 $('#dlg-fx').addEventListener('close',()=>{if($('#dlg-fx').returnValue!=='ok')return;const t=$('#fx-txt').value.trim();
   if(!F)return;F.extras=F.extras||[];F.extras.push({lado:$('#fx-lado').value,onde:$('#fx-onde').value,est:t?'txt:'+t.toLowerCase():$('#fx-est').value,cor:$('#fx-cor').value,tipo:$('#fx-tipo').value,ordem:'depois',loc:$('#fx-loc').value.toUpperCase(),tam:'',daFicha:1});
@@ -1994,7 +2032,7 @@ $('#lista-salvas').addEventListener('click',e=>{const b=e.target.closest('button
 function novaEstampaTalvez(k){} // escrever na peça não salva estampa: só a Biblioteca > Estampas salva
 const txtSalvo=k=>{const I=INFO[k];return !!I&&!I.apagado&&!!(I.salva||I.ref||I.cli||I.larg||I.loc||I.nome)};
 function usosEst(k){const r=[];for(const p of pecas){const ch=[p.fr&&p.fr.est,p.co&&p.co.est,p.barra,p.carimbo,...(p.extras||[]).map(x=>x.est)];if(ch.includes(k))r.push(p.ref||p.nome||'SEM REF.')}return [...new Set(r)]}
-function todasEst(){return [...new Set([...PRONTOS.map(t=>'txt:'+t),...Object.keys(INFO).filter(k=>k.startsWith('txt:')&&txtSalvo(k)),...Object.keys(EST).filter(k=>!k.startsWith('txt:'))])].filter(k=>!(INFO[k]&&INFO[k].apagado))}
+function todasEst(){return [...new Set([...PRONTOS.map(t=>'txt:'+t),...Object.keys(INFO).filter(k=>k.startsWith('txt:')&&txtSalvo(k)),...Object.keys(EST).filter(k=>!k.startsWith('txt:')&&!EST[k].ref)])].filter(k=>!(INFO[k]&&INFO[k].apagado))}
 function listarEst(){const q=semAcento($('#e-busca').value||'').trim();
   const h=ordenar(todasEst(),'e-ord',{az:k=>nomeEst(k),loc:k=>(INFO[k]||{}).loc,tipo:k=>(INFO[k]||{}).tipo}).map(k=>{garantirTexto(k);const I=INFO[k]||{},E=EST[k]||{},us=usosEst(k);
     const tam=I.larg?`${String(I.larg).replace('.',',')} CM DE LARGURA`:(E.w?fmtCm([E.up?E.w:(Math.round(E.w*2)/2||E.w),E.h]):'');
@@ -2097,8 +2135,8 @@ function diagrama(id,tipo,m){const A=ART[id],lado=tipo==='nuca'?'costas':'frente
   const marca=(xx,yy)=>{if(DIF)return;x.save();x.strokeStyle=V;x.lineWidth=2;x.setLineDash([6,6]);x.beginPath();x.moveTo(xx-60,yy);x.lineTo(xx+60,yy);x.stroke();x.restore()};
   const cm=v=>(v===''||v==null?'— ':String(v).replace('.',','))+'CM';
   // mesmas posições que o site usa para desenhar as peças
-  const q={...novaPeca(),artigo:id,ting:'BRANCO',fr:{est:'txt:itapoá',pos:tipo==='fr'?'frontal':'mini',cor:'BRANCO',larg:tipo==='fr'?'':tipo==='ass'?5:8,dist:tipo==='fr'?(+m.fr||A.frontal):+((tipo==='ass'?m.ass:m.mini)[0]||[0,A.mini[0]])[1]},
-    co:{est:'sereia-santacosta',pos:'nuca',cor:'BRANCO',dist:+m.nuca},barra:'sereia',carimbo:'',extras:[]};
+  const q={...novaPeca(),artigo:id,ting:'BRANCO',fr:{est:ALF?'txt:itapoá':refEst('fr'),pos:tipo==='fr'?'frontal':'mini',cor:'BRANCO',larg:tipo==='fr'?'':tipo==='ass'?5:8,dist:tipo==='fr'?(+m.fr||A.frontal):+((tipo==='ass'?m.ass:m.mini)[0]||[0,A.mini[0]])[1]},
+    co:{est:refEst('co'),pos:'nuca',cor:'BRANCO',dist:+m.nuca},barra:refEst('barra'),carimbo:'',extras:[]};
   const pos=papel=>posicoes(q,lado).find(z=>z.papel===papel);
   if(tipo==='fr'){const z=pos('frente');if(z){caixa(z.x,z.y,z.w,z.h);marca(G.cx,G.gola);const sx=Math.min(W-30,z.x+z.w+28);seta(sx,G.gola,sx,z.y+z.h,cm(m.fr),Math.max(10,sx-190),(G.gola+z.y+z.h)/2)}}
   if(tipo==='mini'||tipo==='ass'){const g=(tipo==='mini'?m.mini:m.ass),z=pos('frente');if(z){let w=z.w,h=z.h;const cx=z.x+z.w/2,cy=z.y+z.h/2;caixa(cx-w/2,cy-h/2,w,h);marca(cx,G.ombro);
@@ -2342,8 +2380,8 @@ function marcosPeca(im){const W=im.naturalWidth||im.width,H=im.naturalHeight||im
 /* põe os quadros do "Onde ficam as estampas" (LOC) no lugar da cartela; devolve quantos quadros mudaram */
 function locCartela(nome){const C=CART_LOC[nome];if(!LOC||!C)return 0;const k=LOC.k,A=ART[k];if(!A)return 0;const ref={};
   const semAnt=A.sem,tamAnt=A.tam;A.sem=null;A.tam=null;
-  try{const q={...novaPeca(),artigo:k,ting:'BRANCO',fr:{est:'txt:brava',pos:'frontal',cor:'BRANCO',dist:A.frontal},co:{est:EST['sereia-santacosta']?'sereia-santacosta':'',pos:'nuca',cor:'BRANCO',dist:A.nuca},barra:'sereia',carimbo:'',extras:[]};
-    if(LOC.temF){for(const z of posicoes(q,'frente'))ref[z.papel]=z.w;const zm=posicoes({...q,fr:{est:'sereia',pos:'mini',cor:'BRANCO',dist:A.mini[0]}},'frente').find(z=>z.papel==='frente');if(zm)ref.mini=zm.w}
+  try{const q={...novaPeca(),artigo:k,ting:'BRANCO',fr:{est:refEst('fr'),pos:'frontal',cor:'BRANCO',dist:A.frontal},co:{est:refEst('co'),pos:'nuca',cor:'BRANCO',dist:A.nuca},barra:refEst('barra'),carimbo:'',extras:[]};
+    if(LOC.temF){for(const z of posicoes(q,'frente'))ref[z.papel]=z.w;const zm=posicoes({...q,fr:{est:refEst('barra'),pos:'mini',cor:'BRANCO',dist:A.mini[0]}},'frente').find(z=>z.papel==='frente');if(zm)ref.mini=zm.w}
     if(LOC.temC)for(const z of posicoes(q,'costas'))ref[z.papel]=z.w}finally{A.sem=semAnt;A.tam=tamAnt}
   const M={};for(const l of['frente','costas']){const im=IMG[`${k}-${l}-peca`];if(im&&(l==='frente'?LOC.temF:LOC.temC))M[l]=marcosPeca(im)}
   let n=0;const por=(nb,l,c,papel)=>{const b=LOC.b[nb],m=M[l];if(!b||!m||!c)return;const H=m.barra-m.top;if(!(H>10))return;
@@ -2380,7 +2418,7 @@ function golaPadrao(A,k){let g=A.fr.gola-A.fr.ombro;if(k&&!ART0[k]){const H=(A.f
 function locIni(k){const A=ART[k];if(!A)return null;const temF=!!(A.fr&&IMG[`${k}-frente-peca`]),temC=!!(A.co&&IMG[`${k}-costas-peca`]);if(!temF&&!temC)return null;
   const e=A.esc,aj=(A.ajY||0)*e,T=A.tam||{},S={k,esc:e,b:{},sem:new Set(A.sem||[]),rot:{...(A.rot||{})},topo:{},meio:{},largPx:0,sel:null,temF,temC};
   const semAnt=A.sem,tamAnt=A.tam;A.sem=null;A.tam=null;
-  try{const q={...novaPeca(),artigo:k,ting:'BRANCO',fr:{est:'',pos:'frontal',cor:'BRANCO',dist:A.frontal},co:{est:EST['sereia-santacosta']?'sereia-santacosta':'',pos:'nuca',cor:'BRANCO',dist:A.nuca},barra:'sereia',carimbo:EST['brava-carimbo']?'brava-carimbo':'',extras:[]};
+  try{const q={...novaPeca(),artigo:k,ting:'BRANCO',fr:{est:'',pos:'frontal',cor:'BRANCO',dist:A.frontal},co:{est:refEst('co'),pos:'nuca',cor:'BRANCO',dist:A.nuca},barra:refEst('barra'),carimbo:refEst('carimbo'),extras:[]};
     if(temF){S.b.fr={l:'frente',x:A.fr.cx,y:A.fr.gola+A.frontal*e+aj,w:LOC_FR,h:12,a:'topo'};
       S.b.mini={l:'frente',x:A.fr.cx+(A.miniDx!=null?A.miniDx:miniLado(A)*e),y:A.fr.ombro+A.mini[0]*e+aj,w:8,h:8,a:'centro'};
       const fe=posicoes(q,'frente'),c=fe.find(z=>z.papel==='carimbo'),b=fe.find(z=>z.papel==='barra');
@@ -2389,11 +2427,11 @@ function locIni(k){const A=ART[k];if(!A)return null;const temF=!!(A.fr&&IMG[`${k
     if(temF&&usaGola(k)){const G=A.golaM||golaPadrao(A,k);S.b.gola={l:'frente',x:G.cx,y:G.cy,w:2*G.rx/e,h:Math.max(.5,G.ry/e),a:'topo',livre:1,mascara:1}}
     if(temC){const z=posicoes(q,'costas').find(z=>z.papel==='costas');S.b.nuca={l:'costas',x:z?z.x+z.w/2:A.co.cx,y:z?z.y:A.co.gola+A.nuca*e,w:z?z.w/e:8,h:z?z.h/e:2,a:'topo'}}
     /* v87: no Ajustar aparece a estampa de verdade, no tamanho da peça aberta (se for deste artigo) ou no padrão; não muda nada guardado */
-    try{const P0=(typeof P!=='undefined'&&P&&P.artigo===k)?P:null,qr=P0?{...P0,extras:[]}:{...q,fr:{...q.fr,est:'txt:brava'}};
+    try{const P0=(typeof P!=='undefined'&&P&&P.artigo===k)?P:null,qr=P0?{...P0,extras:[]}:{...q,fr:{...q.fr,est:refEst('fr')}};
       const ach=(qq,l,pp)=>posicoes(qq,l).find(z=>z.papel===pp),pr=(n,z)=>{if(z&&S.b[n]){S.b[n].rw=z.w;S.b[n].rh=z.h;S.b[n].chave=z.chave}};
       if(temF){const ehMini=String(qr.fr.pos).startsWith('mini')&&qr.fr.est; /* a estampa da peça aberta vai no lugar dela; o outro lugar mostra a estampa padrão (frente: BRAVA; mini: sereia) */
-        pr('fr',ach({...qr,fr:{...qr.fr,est:!ehMini&&qr.fr.est||'txt:brava',pos:'frontal'}},'frente','frente'));pr('mini',ach({...qr,fr:{...qr.fr,est:ehMini?qr.fr.est:(EST.sereia?'sereia':'txt:brava'),pos:'mini',larg:ehMini?qr.fr.larg:'',vz:ehMini?qr.fr.vz:1}},'frente','frente'));
-        pr('bar',ach({...qr,barra:qr.barra||'sereia'},'frente','barra'));pr('car',ach({...qr,carimbo:qr.carimbo||q.carimbo},'frente','carimbo'))}
+        pr('fr',ach({...qr,fr:{...qr.fr,est:!ehMini&&qr.fr.est||refEst('fr'),pos:'frontal'}},'frente','frente'));pr('mini',ach({...qr,fr:{...qr.fr,est:ehMini?qr.fr.est:(padEst('barra')||refEst('fr')),pos:'mini',larg:ehMini?qr.fr.larg:'',vz:ehMini?qr.fr.vz:1}},'frente','frente'));
+        pr('bar',ach({...qr,barra:qr.barra||refEst('barra')},'frente','barra'));pr('car',ach({...qr,carimbo:qr.carimbo||q.carimbo},'frente','carimbo'))}
       if(temC)pr('nuca',ach({...qr,co:{...qr.co,est:qr.co.est||q.co.est,pos:'nuca'}},'costas','costas'))}catch(e){console.error(e)}
   }finally{A.sem=semAnt;A.tam=tamAnt}
   for(const n in S.b){const b=S.b[n],f=T[n]||1;b.w0=b.w;b.h0=b.h;b.w*=f;b.h*=f}
@@ -2852,7 +2890,7 @@ function fmtCm(c){const f=v=>(Math.round(v*10)/10).toString().replace('.',',');r
 /* v119: estampa com número digitado ao cadastrar (Biblioteca > Estampas ou "Largura real"): esse número é o TAMANHO da ficha, também no infantil; sem número cadastrado, o infantil segue a tabela de arte por tamanho */
 function tamTxt(k){garantirTexto(k);const E=EST[k],IL=+String((INFO[k]||{}).larg||'').replace(',','.');if(IL>0)return fmtCm([IL]);return E?fmtCm([E.up?E.w:(Math.round(E.w*2)/2||E.w),E.h]):''} /* v117: a medida da tabela de Estampas manda (carimbo e onde mais usar) */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-extra]');if(!b)return;const lado=b.dataset.extra,A=ART[P.artigo];P.extras=P.extras||[];
-  P.extras.push({lado,onde:Object.keys(A.lugares[lado]||{})[lado==='frente'?1:0]||'',est:'sereia',cor:P.corTodas||'BRANCO',tipo:'ESTAMPA',ordem:'auto',loc:'',tam:''});
+  P.extras.push({lado,onde:Object.keys(A.lugares[lado]||{})[lado==='frente'?1:0]||'',est:padEst('barra'),cor:P.corTodas||'BRANCO',tipo:'ESTAMPA',ordem:'auto',loc:'',tam:''});
   painelSel='x'+(P.extras.length-1);guardarP();desenharExtras();mostrarPainel();pintarEditor()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-npos]');if(!b)return;const v=(ART[P.artigo].novas||[])[+b.dataset.npos];if(!v)return;P.extras=P.extras||[];
   P.extras.push({lado:v.lado,onde:v.n,est:'',cor:P.corTodas||'BRANCO',tipo:'ESTAMPA',ordem:'auto',loc:'',tam:''});painelSel='x'+(P.extras.length-1);guardarP();desenharExtras();mostrarPainel();pintarEditor()});
@@ -2982,7 +3020,7 @@ function acharCor(tipo,t){
   for(const c of cs){const pc=palavras(c.n+' '+(c.al||''));const v=ps.filter(w=>pc.some(q=>perto(w,q))).length;if(v>pts){pts=v;melhor=c}}
   if(melhor&&pts>=1&&!(ps.length===1&&/^(AZUL|VERDE|ROSA|VERMELHO|LARANJA|AMARELO|CINZA|ROXO|BEGE|MARROM)$/.test(ps[0])))return {n:melhor.n,certo:false};
   return null}
-function acharEstampa(t){const x=N(t);if(!x)return null;return Object.keys(EST).find(k=>N(EST[k].nome).split(' (')[0]===x||N(k).replace(/-/g,' ')===x)||null}
+function acharEstampa(t){const x=N(t);if(!x)return null;return Object.keys(EST).find(k=>!EST[k].ref&&N(EST[k].nome).split(' (')[0]===x||N(k).replace(/-/g,' ')===x)||null}
 let pedido=ler('pedido',null);
 function revisar(G){try{revisar0(G)}catch(err){$('#pd-rev').innerHTML=`<div class="vazio">Não foi possível montar as peças (${esc(err.message||err)}). Envie uma captura de tela desta mensagem.</div>`;$('#pd-rev').scrollIntoView({behavior:'smooth'})}}
 function revisar0(G){
@@ -3009,8 +3047,8 @@ function pecaDoPedido(l,i){
     colecao:'PROJETO',ref:(l.ref||'').toUpperCase(),rascunho:1,costura:A.costura,grade:{},produto:l.produto,notas:l.notas,
     obs:[...l.notas,...pedido.obs].join('\n').toUpperCase()});
   q.fr={est:A.fr?(l.est||''):'',pos:'frontal',cor:l.cp,dist:A.frontal,tipo:'ESTAMPA'};
-  q.co={est:A.co?'sereia-santacosta':'',pos:'nuca',cor:l.cp,dist:A.nuca,tipo:'ESTAMPA'};
-  q.barra=A.fr?'sereia':'';q.barraCor=l.cp;q.barraTipo='ESTAMPA';q.carimbo=pedido.carimbo||'';q.carimboCor=pedido.carimboCor||'GREY 3C';q.carimboCorMao=q.carimboCor!==CAR_COR?1:0;q.extras=[];
+  q.co={est:A.co?padEst('co'):'',pos:'nuca',cor:l.cp,dist:A.nuca,tipo:'ESTAMPA'};
+  q.barra=A.fr?padEst('barra'):'';q.barraCor=l.cp;q.barraTipo='ESTAMPA';q.carimbo=pedido.carimbo||'';q.carimboCor=pedido.carimboCor||'GREY 3C';q.carimboCorMao=q.carimboCor!==CAR_COR?1:0;q.extras=[];
   for(const g in l.grade)q.grade['PROJETO|'+g]=String(l.grade[g]);
   aplicarPadroes(q,false);
   return q;
@@ -3250,7 +3288,7 @@ for(const q of[...pecas,P])if(q&&q.pts&&Object.keys(q.pts).length){LIN[q.artigo]
 gravar('linhas',LIN);gravar('atual',P);gravar('pecas',pecas);
 montarForm();desenharExtras();preencher();
 preparar().then(()=>{try{const U=ART['camiseta-unissex'].costura;const fix=q=>{if(q&&q.artigo&&q.artigo!=='camiseta-unissex'&&ART[q.artigo]&&q.costura===U&&ART[q.artigo].costura!==U){q.costura=ART[q.artigo].costura||'';return 1}};let n=0;pecas.forEach(q=>{n+=fix(q)||0});if(n)gravar('pecas',pecas);if(fix(P))gravar('atual',P)}catch(e){console.warn(e)}if(!ler('miniPadrao',null))guardarMiniPadrao();preencher();pintarEditor();ir(location.hash.slice(1)||'peca');window.__pronto&&window.__pronto();try{const m=sessionStorage.getItem('al_msg');if(m){sessionStorage.removeItem('al_msg');ir('salvas');toast(m);clearTimeout(toast.t);toast.t=setTimeout(()=>{$('#toast').style.opacity=0},8000)}}catch(e){console.warn(e)}});
-window.__base={artx:Object.keys(ART0),medidas:MED0.map(m=>m.id),estinfo:Object.keys(EST),cores2:[...TING0.map(c=>'ting~'+c[0]),...PANT0.map(c=>'pant~'+c[0])]};
+window.__base={artx:Object.keys(ART0),medidas:MED0.map(m=>m.id),estinfo:Object.keys(EST).filter(k=>!EST[k].ref),cores2:[...TING0.map(c=>'ting~'+c[0]),...PANT0.map(c=>'pant~'+c[0])]};
 window.__t=()=>({tirarFundo,limparRecorte,processarArquivo,locSeguir,locIni,locGuardar,ART,ARTX,IMG,P,F,dockId,pecas,IDB,LOC,mapa,gravar,gerarPDF,EST,INFO,MEDX,medDe,mdCorpo,aplicarMed,novaPeca,posicoes}); /* só para o check-up (testes/checkup.py) ler o estado do site */
 }
 </script>
@@ -3300,7 +3338,9 @@ const barra=f=>{$n('nv-barra').hidden=false;$n('nv-barra').firstChild.style.widt
 const aviso=document.createElement('div');aviso.id='nv-aviso';document.body.appendChild(aviso);
 /* v142: mudar um padrão do site não abre mais uma janela (cancelar recarregava a página e perdia o trabalho). A mudança é salva e aparece este aviso com o botão Desfazer */
 const barraPadrao=document.createElement('div');barraPadrao.id='nv-padrao';barraPadrao.setAttribute('role','status');barraPadrao.hidden=true;barraPadrao.innerHTML='<span></span><button type="button" class="nv-todos" hidden>Tornar padrão para todos</button><button type="button" class="nv-desf">Desfazer</button>';document.body.appendChild(barraPadrao);
-async function souEditor(){if(N.email===DONO)return true;if(N.editor!==undefined)return N.editor;try{N.editor=(await db.ref('editores/'+emailKey(N.email)).once('value')).val()===true}catch(e){N.editor=false}return N.editor}
+/* v149: pode tornar padrão para todos da empresa: dona, quem "pode mudar os padrões" (editor) e o administrador geral */
+async function souEditor(){return !!(N.super||N.papel==='dona'||N.papel==='editor')}
+const PP=()=>'empresas/'+N.eid+'/p'; /* padrões da empresa (antes /p, de todos) */
 function avisoPadrao(nomes,desfazer,tornar){const sp=barraPadrao.querySelector('span'),bt=barraPadrao.querySelector('.nv-todos'),bd=barraPadrao.querySelector('.nv-desf');
   sp.textContent='Você alterou um padrão do site ('+nomes+'). Por ora, a alteração vale apenas para a sua conta; as demais pessoas continuam vendo o padrão original.';bt.hidden=true;barraPadrao.hidden=false;
   bd.onclick=()=>{barraPadrao.hidden=true;desfazer()};clearTimeout(avisoPadrao.t);avisoPadrao.t=setTimeout(()=>{barraPadrao.hidden=true},tornar?25000:15000);
@@ -3336,7 +3376,7 @@ LS.setItem=function(k,v){
     if(novos.length&&!N.migrando){const nomes=novos.slice(0,3).map(id=>nomeItem(nome,id,depois[id]||antes[id])).join(', ')+(novos.length>3?'…':''),antesRaw=lsGet(k);
       novos.forEach(id=>N.ok.add(nome+'|'+id));
       setOrig.call(this,k,v);marcar(nome);
-      const tornar=novos.every(id=>depois[id]!==undefined)?async()=>{const up={};for(const id of novos){up[`p/${nome}/${enc(id)}`]=depois[id];up[`u/${N.uid}/meus/${nome}/${enc(id)}`]=null}
+      const tornar=novos.every(id=>depois[id]!==undefined)?async()=>{const up={};for(const id of novos){up[`${PP()}/${nome}/${enc(id)}`]=depois[id];up[`u/${N.uid}/meus/${nome}/${enc(id)}`]=null}
         await db.ref().update(up);for(const id of novos){(N.pad[nome]=N.pad[nome]||new Set()).add(id);(N.padVal[nome]=N.padVal[nome]||{})[id]=depois[id]}}:null;
       avisoPadrao(nomes,()=>{if(antesRaw===null)remOrig.call(localStorage,k);else setOrig.call(localStorage,k,antesRaw);novos.forEach(id=>N.ok.delete(nome+'|'+id));marcar(nome);setTimeout(()=>location.reload(),50)},tornar);
       return}}
@@ -3350,7 +3390,7 @@ async function subirChave(k){
   if(ITENS[k]){const a=itens(k,J(lsGet('al__b_'+k))),b=itens(k,cur);
     for(const id of new Set([...Object.keys(a),...Object.keys(b)])){if(a[id]===b[id])continue;
       if(COMP.includes(k)){const semente=N.migrando&&!((N.padIni||{})[k]||new Set()).has(id);
-        if(!ehPadrao(k,id)||semente){if(b[id]!==undefined){up[`p/${k}/${enc(id)}`]=b[id];(N.pad[k]=N.pad[k]||new Set()).add(id);(N.padVal[k]=N.padVal[k]||{})[id]=b[id]}}
+        if(!ehPadrao(k,id)||semente){if(b[id]!==undefined){up[`${PP()}/${k}/${enc(id)}`]=b[id];(N.pad[k]=N.pad[k]||new Set()).add(id);(N.padVal[k]=N.padVal[k]||{})[id]=b[id]}}
         else if(N.migrando){/* já existe na nuvem: fica o da nuvem */}
         else if(N.ok.has(k+'|'+id))up[`${u}/meus/${k}/${enc(id)}`]=b[id]===undefined?'{"__x":1}':((N.padVal[k]||{})[id]===b[id]?null:b[id]); /* igual ao padrão = sem cópia própria */
         /* senão: mudança automática do site num padrão — fica só neste aparelho */}
@@ -3361,7 +3401,7 @@ async function subirChave(k){
 function fiConhecida(id,ms){const c=J(lsGet('al__fiMeta'))||{};if(ms==null)delete c[id];else c[id]=ms;lsSet('al__fiMeta',JSON.stringify(c))}
 /* v148: envia as mudanças. O que é de todos (p/...) vai item por item: se outra pessoa criou o mesmo item antes (a regra só deixa
    dona e editores mudarem um item que já existe), este item vira um padrão e a versão desta pessoa fica como cópia própria (meus), sem travar o resto. */
-async function enviarPartes(k,up){const meu={},pad=[];for(const c in up){if(c.startsWith('p/'))pad.push(c);else meu[c]=up[c]}
+async function enviarPartes(k,up){const meu={},pad=[];for(const c in up){if(c.startsWith(PP()+'/'))pad.push(c);else meu[c]=up[c]}
   if(Object.keys(meu).length)await db.ref().update(meu);
   for(const c of pad){try{await db.ref(c).set(up[c])}catch(e){if(!/permission/i.test(String(e&&(e.code||e.message))))throw e;
     const id=dec(c.split('/').pop()),nuvem=(await db.ref(c).once('value')).val();(N.pad[k]=N.pad[k]||new Set()).add(id);(N.padVal[k]=N.padVal[k]||{})[id]=nuvem;
@@ -3387,7 +3427,7 @@ N.subirIdb=function(){N.fila=N.fila.then(async()=>{if(!N.on||!navigator.onLine)r
   for(const x of idbSujo()){N.pendentes=idbSujo().length;try{
     if(x.st==='imgs'){if(x.op==='del'){await db.ref(`${u}/meus/imgs/${enc(x.id)}`).remove();const m=J(lsGet('al__imgurl'))||{};delete m[x.id];lsSet('al__imgurl',JSON.stringify(m))} /* v148: apaga a cópia própria (antes a condição estava invertida e nada era apagado). A imagem de todos (p/imgs) fica, como os outros padrões */
       else{const v=await IDB.__get('imgs',x.id);if(v&&v.src){const url=v.src.startsWith('http')?v.src:await cloud(v.src,'imgs');
-        if(ehPadrao('imgs',x.id))await db.ref(`${u}/meus/imgs/${enc(x.id)}`).set(url);else{try{await db.ref(`p/imgs/${enc(x.id)}`).set(url)}catch(e){if(!/permission/i.test(String(e&&(e.code||e.message))))throw e;await db.ref(`${u}/meus/imgs/${enc(x.id)}`).set(url)}(N.pad.imgs=N.pad.imgs||new Set()).add(x.id)} /* v148: se outra pessoa já criou esta imagem, fica como cópia própria */
+        if(ehPadrao('imgs',x.id))await db.ref(`${u}/meus/imgs/${enc(x.id)}`).set(url);else{try{await db.ref(`${PP()}/imgs/${enc(x.id)}`).set(url)}catch(e){if(!/permission/i.test(String(e&&(e.code||e.message))))throw e;await db.ref(`${u}/meus/imgs/${enc(x.id)}`).set(url)}(N.pad.imgs=N.pad.imgs||new Set()).add(x.id)} /* v148: se outra pessoa já criou esta imagem, fica como cópia própria */
         const m=J(lsGet('al__imgurl'))||{};m[x.id]=url;lsSet('al__imgurl',JSON.stringify(m))}}}
     else if(x.st==='fichas'){if(x.op==='del'){await db.ref().update({[`${u}/fi/${enc(x.id)}`]:null,[`${u}/fh/${enc(x.id)}`]:null});fiConhecida(x.id,null)}
       else{const v=await IDB.__get('fichas',x.id);if(v){const {html,...meta}=v,ms=JSON.stringify(meta);await db.ref().update({[`${u}/fi/${enc(x.id)}`]:ms,[`${u}/fh/${enc(x.id)}`]:html||''});fiConhecida(x.id,ms)}}}
@@ -3410,7 +3450,7 @@ const comTempo=(p,ms)=>Promise.race([p,new Promise((_,er)=>setTimeout(()=>er(new
 function temLocal(){return lsGet('al__dono')===N.uid&&!!(lsGet('al__b_artx')||lsGet(PFX+'atual'))}
 async function puxar(){
   const u='u/'+N.uid;msg('Carregando os dados da nuvem…');
-  const [sp,su]=await comTempo(Promise.all([db.ref('p').once('value'),db.ref(u).child('ls').once('value').then(async ls=>({ls:ls.val(),i:(await db.ref(u+'/i').once('value')).val(),meus:(await db.ref(u+'/meus').once('value')).val(),fi:(await db.ref(u+'/fi').once('value')).val(),ma:(await db.ref(u+'/ma').once('value')).val(),mig:(await db.ref(u+'/migrou').once('value')).val()}))]),temLocal()?8000:25000);
+  const [sp,su]=await comTempo(Promise.all([db.ref(PP()).once('value'),db.ref(u).child('ls').once('value').then(async ls=>({ls:ls.val(),i:(await db.ref(u+'/i').once('value')).val(),meus:(await db.ref(u+'/meus').once('value')).val(),fi:(await db.ref(u+'/fi').once('value')).val(),ma:(await db.ref(u+'/ma').once('value')).val(),mig:(await db.ref(u+'/migrou').once('value')).val()}))]),temLocal()?8000:25000);
   const P=sp.val()||{},S=su;N.migrou=!!S.mig;
   const pendente=sujo();
   /* padrões de todos + o que a pessoa mudou */
@@ -3464,17 +3504,64 @@ function abrirSite(){
   window.addEventListener('online',()=>{N.subir();N.subirIdb()});
   setInterval(()=>{if(sujo().size||idbSujo().length){avisar(navigator.onLine?'Salvando na nuvem…':'Sem conexão · salvo no aparelho')}else if(!navigator.onLine)avisar('Sem conexão');else aviso.style.display='none'},2000)}
 
+/* ---------- v149: empresa ----------
+   Cada pessoa faz parte de uma empresa (usuarios/<e-mail> = id da empresa). A empresa guarda o cadastro, o logo, as lojas da grade,
+   a cartela, as estampas e a tipografia (empresas/<id>/info), quem faz parte (membros), o perfil de cada um (perfis) e os padrões (p).
+   O que é de cada pessoa (peças, fichas, mapas) continua em u/<uid>. O administrador geral (super) cria empresas. */
+const ek=()=>emailKey(N.email);
+const lerNv=async(c,ms)=>(await comTempo(db.ref(c).once('value'),ms||15000)).val();
+const slug=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
+async function paraDataUrl(url){const r=await fetch(url);if(!r.ok)throw new Error('arquivo '+r.status);const b=await r.blob();return await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})}
+/* foto/logo: reduz no aparelho antes de guardar (perfil 160 px, logo 480 px), para caber leve na nuvem */
+function reduzirFoto(file,max,tipo){return new Promise((ok,er)=>{const fr=new FileReader();fr.onerror=()=>er(fr.error);fr.onload=()=>{const im=new Image();im.onerror=()=>er(new Error('imagem'));im.onload=()=>{
+  const e=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*e));c.height=Math.max(1,Math.round(im.height*e));
+  const x=c.getContext('2d');if(tipo==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL(tipo,.85))};im.src=fr.result};fr.readAsDataURL(file)})}
+/* primeira vez do administrador com a v149: cria a Santacosta na nuvem com tudo o que já existe (nada é apagado: /p, /acesso e /editores ficam como cópia) */
+async function criarSantacosta(){const E='santacosta';
+  if(await lerNv('empresas/'+E+'/info/nome')){await db.ref('usuarios/'+ek()).set(E);return E}
+  msg('Organizando a Santacosta como empresa na nuvem…');
+  const sd=await (await fetch('arquivos/semente-santacosta.json?v='+VERSAO)).json();
+  const [p,ac,ed]=await Promise.all(['p','acesso','editores'].map(k=>lerNv(k,30000).catch(()=>null)));
+  let logo='';try{logo=await paraDataUrl(sd.logo+'?v='+VERSAO)}catch(e){console.error(e)}
+  const alf=await (await fetch('arquivos/alfabeto.json?v='+VERSAO)).json(),png=await paraDataUrl('arquivos/alfabeto.png?v='+VERSAO);
+  const up={};
+  up['alfabetos/santacosta']={nome:'Alfabeto Santacosta',json:JSON.stringify(alf),png};up['alfabetosNomes/santacosta']='Alfabeto Santacosta';
+  up['empresas/'+E+'/info']={nome:sd.nome,razao:'',cnpj:'',ie:'',tel:'',email:'',site:'',insta:'',resp:'',end:{cep:'',rua:'',num:'',comp:'',bairro:'',cidade:'',uf:''},
+    logo,lojas:sd.lojas,prontos:sd.prontos,ting:sd.ting,cartela:sd.cartela,pad:sd.pad,tipo:{alf:'santacosta'},semear:{est:sd.est},criada:Date.now()};
+  const membros={};for(const k in(ac||{}))if(ac[k]===true)membros[k]='membro';for(const k in(ed||{}))if(ed[k]===true)membros[k]='editor';membros[emailKey(DONO)]='dona';
+  for(const k in membros){up['empresas/'+E+'/membros/'+k]=membros[k];up['usuarios/'+k]=E}
+  if(p)up['empresas/'+E+'/p']=p;
+  up['empresasLista/'+E]={nome:sd.nome,criada:Date.now()};
+  await db.ref().update(up);return E}
+/* monta window.EMPRESA (lido pelo site ao abrir) e guarda uma cópia para abrir sem internet */
+async function carregarEmpresa(){const info=await lerNv('empresas/'+N.eid+'/info')||{};
+  const per=await lerNv('empresas/'+N.eid+'/perfis/'+ek()).catch(()=>null);
+  let alf=null;const T=info.tipo||{alf:'santacosta'};
+  if(T.alf){const c=J(lsGet('al__alf'));if(c&&c.id===T.alf&&c.json)alf=c;else{try{const a=await lerNv('alfabetos/'+T.alf,30000);if(a){alf={id:T.alf,json:a.json,png:a.png};try{lsSet('al__alf',JSON.stringify(alf))}catch(e){console.warn(e)}}}catch(e){console.error(e)}}}
+  const emp={id:N.eid,papel:N.papel,super:N.super,email:N.email,info,perfil:per||{}};lsSet('al__emp',JSON.stringify(emp));return {emp,alf}}
+function usarEmpresa(emp,alf){N.eid=emp.id;N.papel=emp.papel;N.super=!!emp.super;N.info=emp.info||{};N.meu=emp.perfil||{};const i=N.info;
+  window.EMPRESA={id:emp.id,nome:i.nome||'',logo:i.logo||'',lojas:i.lojas||[],prontos:i.prontos||[],ting:i.ting||[],cartela:i.cartela||[],pad:i.pad||{},tipo:i.tipo||{alf:'santacosta'},alf:alf&&alf.id===((i.tipo||{}).alf)?alf:null,semear:i.semear||null}}
+
 async function entrou(user){
   N.uid=user.uid;N.email=String(user.email||'').toLowerCase();
   msg('Conferindo o acesso…');
-  let liberado=N.email===DONO;
-  if(!liberado&&!navigator.onLine&&lsGet('al__lib')===N.email)liberado=true; /* sem internet: vale o que já foi conferido neste aparelho */
-  if(!liberado){try{liberado=(await comTempo(db.ref('acesso/'+emailKey(N.email)).once('value'),temLocal()?6000:15000)).val()===true}catch(e){liberado=lsGet('al__lib')===N.email}}
-  if(!liberado){msg('O e-mail '+N.email+' ainda não foi liberado. Peça ao João Pedro para liberar e entre de novo.');mostra('nv-sair');return}
-  lsSet('al__lib',N.email);
-  if(lsGet('al__dono')&&lsGet('al__dono')!==N.uid){ /* outra pessoa neste aparelho: limpa o que era da anterior */
-    for(const k of Object.keys(localStorage))if(k.startsWith(PFX))remOrig.call(localStorage,k);try{indexedDB.deleteDatabase('jottas-aline')}catch(e){}}
-  lsSet('al__dono',N.uid);N.on=true;
+  const cache=J(lsGet('al__emp'));const temCache=cache&&cache.email===N.email&&cache.id;
+  let alf=null;
+  if(!navigator.onLine&&temCache&&temLocal()){usarEmpresa(cache,J(lsGet('al__alf')))} /* sem internet: vale o que já foi conferido neste aparelho */
+  else{try{
+      N.super=N.email===DONO||await lerNv('super/'+ek(),temLocal()?6000:15000).catch(()=>false)===true;
+      let eid=await lerNv('usuarios/'+ek(),temLocal()?6000:15000);
+      if(!eid&&N.email===DONO)eid=await criarSantacosta();
+      if(!eid){msg('O e-mail '+N.email+' ainda não faz parte de nenhuma empresa. Peça à pessoa responsável pela sua empresa para incluir você e entre de novo.');mostra('nv-sair');return}
+      N.eid=eid;N.papel=await lerNv('empresas/'+eid+'/membros/'+ek())||'';
+      if(!N.papel&&!N.super){msg('O e-mail '+N.email+' não faz mais parte da empresa. Fale com a pessoa responsável.');mostra('nv-sair');return}
+      msg('Carregando a empresa…');const r=await carregarEmpresa();usarEmpresa(r.emp,r.alf)}
+    catch(e){console.error(e);if(temCache&&temLocal()){usarEmpresa(cache,J(lsGet('al__alf')));avisar('Sem conexão: abrindo o conteúdo guardado neste aparelho',5000)}
+      else{msg('Não foi possível conectar à nuvem. Verifique a conexão com a internet e tente novamente.');mostra('nv-sair');return}}}
+  if(lsGet('al__dono')&&lsGet('al__dono')!==N.uid||lsGet('al__eid')&&lsGet('al__eid')!==N.eid){ /* outra pessoa (ou outra empresa) neste aparelho: limpa o que era da anterior */
+    const emp=lsGet('al__emp'),al=lsGet('al__alf');for(const k of Object.keys(localStorage))if(k.startsWith(PFX))remOrig.call(localStorage,k);try{indexedDB.deleteDatabase('jottas-aline')}catch(e){}
+    if(emp)lsSet('al__emp',emp);if(al)lsSet('al__alf',al)}
+  lsSet('al__dono',N.uid);lsSet('al__eid',N.eid);N.on=true;
   if(!navigator.onLine&&temLocal()){avisar('Sem conexão: abrindo o conteúdo guardado neste aparelho',5000);abrirSite();return}
   try{await puxar()}catch(e){console.error(e);if(!lsGet('al__b_artx')&&!lsGet(PFX+'atual')){msg('Não foi possível conectar à nuvem. Verifique a conexão com a internet e tente novamente.');mostra('nv-sair');return}avisar('Sem conexão: abrindo o conteúdo guardado neste aparelho',5000)}
   if(!lsGet('al__levou')&&temDadosAntigos()){ /* pergunta em cada aparelho que tem o site antigo */
@@ -3491,20 +3578,120 @@ N.depoisDeImportar=async function(migracao){tela.style.display='flex';mostra('nv
 
 N.sair=async function(){if((sujo().size||idbSujo().length)&&!confirm('Ainda há dados sendo enviados para a nuvem. Deseja sair mesmo assim?'))return;await auth.signOut();location.reload()};
 
-/* lista de e-mails liberados (só o dono) */
-N.acesso=async function(){if(N.email!==DONO)return;const dl=document.createElement('dialog');dl.id='nv-acesso';
-  const desenhar=async()=>{const v=(await db.ref('acesso').once('value')).val()||{},ed=(await db.ref('editores').once('value')).val()||{};const l=Object.keys(v).filter(k=>v[k]===true).map(k=>k.replace(/,/g,'.')).sort(),h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'); /* v148: e-mail nunca vira código */
-    dl.innerHTML=`<h3>Quem pode entrar</h3><p class="aviso">Você mantém acesso permanente e pode sempre alterar os padrões. Informe o e-mail Google de cada pessoa autorizada. Quem estiver marcado em "pode mudar os padrões" pode transformar uma alteração em padrão para todos.</p>
-      <div>${l.map(e=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><span style="flex:1;word-break:break-all">${h(e)}</span><label style="display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap"><input type="checkbox" data-ed="${h(e)}"${ed[emailKey(e)]===true?' checked':''}>pode mudar os padrões</label><button class="btn perigo" data-tira="${h(e)}">Tirar</button></div>`).join('')||'<p class="aviso">Ninguém além de você, por enquanto.</p>'}</div>
-      <label style="margin-top:12px">E-mail<input type="email" id="nv-novo" placeholder="nome@gmail.com" autocomplete="off"></label>
-      <div class="botoes" style="margin-top:10px"><button class="btn" id="nv-add">Liberar</button><button class="btn claro" id="nv-fechar">Fechar</button></div>`;
-    dl.querySelector('#nv-add').onclick=async()=>{const e=dl.querySelector('#nv-novo').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){dl.querySelector('#nv-novo').focus();return}await db.ref('acesso/'+emailKey(e)).set(true);desenhar()};
-    dl.querySelector('#nv-fechar').onclick=()=>{dl.close();dl.remove()};
-    dl.querySelectorAll('[data-tira]').forEach(b=>b.onclick=async()=>{await db.ref('acesso/'+emailKey(b.dataset.tira)).remove();await db.ref('editores/'+emailKey(b.dataset.tira)).remove();desenhar()});
-    dl.querySelectorAll('[data-ed]').forEach(c=>c.onchange=async()=>{const k=emailKey(c.dataset.ed);if(c.checked)await db.ref('editores/'+k).set(true);else await db.ref('editores/'+k).remove()})};
-  document.body.appendChild(dl);await desenhar();dl.showModal()};
+/* ---------- v149: janelas Perfil, Empresa, Pessoas e Empresas ---------- */
+const hh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'); /* texto digitado nunca vira código */
+const FONTES=['Archivo Black','Bebas Neue','DM Serif Display','Pacifico','Space Mono','Playfair Display','Anton','Righteous'];
+const PAPEIS={dona:'Responsável',editor:'Muda os padrões',membro:'Usa o sistema'};
+const podeEmpresa=()=>N.super||N.papel==='dona';
+function janela(id,html){let dl=document.getElementById(id);if(dl)dl.remove();dl=document.createElement('dialog');dl.id=id;dl.className='nv-dlg';dl.innerHTML=html;document.body.appendChild(dl);
+  dl.addEventListener('close',()=>dl.remove());dl.querySelectorAll('[data-fechar]').forEach(b=>b.onclick=()=>dl.close());dl.showModal();return dl}
+const iniciais=t=>String(t||'?').trim().split(/[\s@.]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'?';
+N.avatar=(foto,nome,tam)=>foto?`<img class="nv-av" src="${hh(foto)}" alt="" style="width:${tam}px;height:${tam}px">`:`<span class="nv-av" aria-hidden="true" style="width:${tam}px;height:${tam}px;font-size:${Math.round(tam*.4)}px">${hh(iniciais(nome))}</span>`;
+const avisoDlg=(dl,t,ruim)=>{const a=dl.querySelector('.nv-msg');if(a){a.textContent=t;a.classList.toggle('ruim',!!ruim)}};
 
-document.addEventListener('click',e=>{const b=e.target.closest('[data-nv]');if(!b)return;if(b.dataset.nv==='sair')N.sair();if(b.dataset.nv==='acesso')N.acesso()});
+N.perfil=function(){let foto=(N.meu||{}).foto||'';const nome=(N.meu||{}).nome||'';
+  const dl=janela('nv-perfil',`<h3>Meu perfil</h3>
+    <div class="nv-linha"><span id="pf-av">${N.avatar(foto,nome||N.email,72)}</span><div class="botoes"><label class="btn claro" style="cursor:pointer">Trocar foto<input type="file" id="pf-foto" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn claro" id="pf-tira" type="button"${foto?'':' hidden'}>Tirar foto</button></div></div>
+    <label>Nome<input type="text" id="pf-nome" value="${hh(nome)}" autocomplete="name" maxlength="60"></label>
+    <p class="aviso">${hh(N.email)} · ${hh((N.info||{}).nome||'')} · ${hh(N.super&&!N.papel?'Administrador geral':PAPEIS[N.papel]||'')}</p>
+    <p class="nv-msg" role="status"></p>
+    <div class="botoes"><button class="btn" id="pf-ok" type="button">Salvar</button><button class="btn claro" type="button" data-fechar>Cancelar</button></div>`);
+  const pinta=()=>{dl.querySelector('#pf-av').innerHTML=N.avatar(foto,dl.querySelector('#pf-nome').value||N.email,72);dl.querySelector('#pf-tira').hidden=!foto};
+  dl.querySelector('#pf-foto').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){avisoDlg(dl,'Use uma foto PNG, JPG ou WEBP.',1);return}
+    try{foto=await reduzirFoto(f,160,'image/jpeg');pinta();avisoDlg(dl,'')}catch(er){avisoDlg(dl,'Não foi possível ler esta foto.',1)}};
+  dl.querySelector('#pf-tira').onclick=()=>{foto='';pinta()};dl.querySelector('#pf-nome').oninput=pinta;
+  dl.querySelector('#pf-ok').onclick=async()=>{const b=dl.querySelector('#pf-ok');b.disabled=true;const v={nome:dl.querySelector('#pf-nome').value.trim(),foto};
+    try{await db.ref('empresas/'+N.eid+'/perfis/'+ek()).set(v);N.meu=v;const c=J(lsGet('al__emp'));if(c){c.perfil=v;lsSet('al__emp',JSON.stringify(c))}window.rodapeMenu&&rodapeMenu();dl.close()}
+    catch(er){console.error(er);b.disabled=false;avisoDlg(dl,'Não foi possível salvar agora. Confira a internet e tente de novo.',1)}}};
+
+N.empresa=async function(){const pode=podeEmpresa(),i=JSON.parse(JSON.stringify(N.info||{})),e=i.end||{},T=i.tipo||{alf:'santacosta'};let logo=i.logo||'';
+  let alfs={};try{alfs=await lerNv('alfabetosNomes')||{}}catch(er){console.error(er)}
+  const campo=(id,rot,v,x)=>`<label>${rot}<input type="text" id="em-${id}" value="${hh(v)}"${pode?'':' disabled'}${x||''}></label>`;
+  const tipoAtual=T.fonte?'f:'+T.fonte:'a:'+(T.alf||'santacosta');
+  const dl=janela('nv-empresa',`<h3>Empresa</h3>${pode?'':'<p class="aviso">Só a pessoa responsável pela empresa pode mudar estes dados.</p>'}
+    <div class="nv-sec">Na ficha e no mapa</div>
+    <div class="nv-linha"><div id="em-logo-v" class="nv-logo">${logo?`<img src="${hh(logo)}" alt="Logo atual">`:'<span>Sem logo</span>'}</div>${pode?`<div class="botoes"><label class="btn claro" style="cursor:pointer">Trocar logo<input type="file" id="em-logo" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn claro" id="em-logo-x" type="button"${logo?'':' hidden'}>Tirar logo</button></div>`:''}</div>
+    ${campo('nome','Nome da empresa (aparece na ficha e no mapa)',i.nome,' maxlength="40"')}
+    <div class="nv-sec">Cadastro</div>
+    <div class="nv-g2">${campo('razao','Razão social',i.razao)}${campo('cnpj','CNPJ',i.cnpj,' inputmode="numeric"')}${campo('ie','Inscrição estadual',i.ie)}${campo('resp','Responsável',i.resp)}${campo('tel','Telefone',i.tel,' inputmode="tel"')}${campo('email','E-mail',i.email,' inputmode="email"')}${campo('site','Site',i.site)}${campo('insta','Instagram',i.insta)}</div>
+    <div class="nv-sec">Endereço</div>
+    <div class="nv-g2">${campo('cep','CEP',e.cep,' inputmode="numeric"')}${campo('rua','Rua',e.rua)}${campo('num','Número',e.num)}${campo('comp','Complemento',e.comp)}${campo('bairro','Bairro',e.bairro)}${campo('cidade','Cidade',e.cidade)}${campo('uf','Estado (UF)',e.uf,' maxlength="2"')}</div>
+    <div class="nv-sec">Pedidos e estampas</div>
+    <label>Lojas da grade (uma por linha)<textarea id="em-lojas" rows="4"${pode?'':' disabled'}>${hh((i.lojas||[]).join('\n'))}</textarea></label>
+    <label>Escritas prontas com o alfabeto (uma por linha)<textarea id="em-prontos" rows="3"${pode?'':' disabled'}>${hh((i.prontos||[]).join('\n'))}</textarea></label>
+    ${campo('colecao','Coleção que já vem na peça nova',(i.pad||{}).colecao)}
+    <div class="nv-sec">Tipografia das escritas</div>
+    <div class="nv-g2"><label>Letras<select id="em-tipo"${pode?'':' disabled'}>${Object.entries(alfs).map(([k,n])=>`<option value="a:${hh(k)}">${hh(n)}</option>`).join('')}${FONTES.map(f=>`<option value="f:${hh(f)}">Fonte ${hh(f)}</option>`).join('')}</select></label>
+      <label>Maiúsculas ou minúsculas<select id="em-caixa"${pode?'':' disabled'}><option value="">Como foi escrito (minúsculas)</option><option value="alta">Tudo em maiúsculas</option></select></label></div>
+    <p class="aviso">O alfabeto desenhado só tem minúsculas. As fontes valem para as escritas novas e para as que já existem.</p>
+    <p class="nv-msg" role="status"></p>
+    <div class="botoes">${pode?'<button class="btn" id="em-ok" type="button">Salvar</button>':''}<button class="btn claro" type="button" data-fechar>${pode?'Cancelar':'Fechar'}</button></div>`);
+  dl.querySelector('#em-tipo').value=tipoAtual;if(!dl.querySelector('#em-tipo').value)dl.querySelector('#em-tipo').selectedIndex=0;dl.querySelector('#em-caixa').value=T.caixa||'';
+  if(!pode)return;
+  const pintaLogo=()=>{dl.querySelector('#em-logo-v').innerHTML=logo?`<img src="${hh(logo)}" alt="Logo novo">`:'<span>Sem logo</span>';dl.querySelector('#em-logo-x').hidden=!logo};
+  dl.querySelector('#em-logo').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){avisoDlg(dl,'Use um logo PNG, JPG ou WEBP.',1);return}
+    try{logo=await reduzirFoto(f,480,'image/png');pintaLogo();avisoDlg(dl,'')}catch(er){avisoDlg(dl,'Não foi possível ler este arquivo.',1)}};
+  dl.querySelector('#em-logo-x').onclick=()=>{logo='';pintaLogo()};
+  dl.querySelector('#em-ok').onclick=async()=>{const v=id=>dl.querySelector('#em-'+id).value.trim(),lista=id=>v(id).split('\n').map(x=>x.trim()).filter(Boolean);
+    if(!v('nome')){avisoDlg(dl,'Escreva o nome da empresa.',1);dl.querySelector('#em-nome').focus();return}
+    const tp=v('tipo'),tipo=tp.startsWith('f:')?{fonte:tp.slice(2)}:{alf:tp.slice(2)};if(v('caixa'))tipo.caixa=v('caixa');
+    const novo={nome:v('nome'),razao:v('razao'),cnpj:v('cnpj'),ie:v('ie'),resp:v('resp'),tel:v('tel'),email:v('email'),site:v('site'),insta:v('insta'),
+      end:{cep:v('cep'),rua:v('rua'),num:v('num'),comp:v('comp'),bairro:v('bairro'),cidade:v('cidade'),uf:v('uf').toUpperCase()},
+      logo,lojas:lista('lojas').map(x=>x.toUpperCase()),prontos:lista('prontos').map(x=>x.toLowerCase()),pad:{...(i.pad||{}),colecao:v('colecao').toUpperCase()},tipo};
+    const b=dl.querySelector('#em-ok');b.disabled=true;avisoDlg(dl,'Salvando…');
+    try{await db.ref('empresas/'+N.eid+'/info').update(novo);await db.ref('empresasLista/'+N.eid+'/nome').set(novo.nome).catch(()=>{});
+      if(tipo.alf&&tipo.alf!==(J(lsGet('al__alf'))||{}).id)remOrig.call(localStorage,'al__alf');
+      const c=J(lsGet('al__emp'));if(c){c.info={...c.info,...novo};lsSet('al__emp',JSON.stringify(c))}
+      avisoDlg(dl,'Salvo. A página vai recarregar para mostrar as mudanças.');await N.esvaziar();setTimeout(()=>location.reload(),700)}
+    catch(er){console.error(er);b.disabled=false;avisoDlg(dl,'Não foi possível salvar agora. Confira a internet e tente de novo.',1)}}};
+
+N.pessoas=async function(){if(!podeEmpresa())return;const E='empresas/'+N.eid;
+  const dl=janela('nv-pessoas',`<h3>Pessoas da empresa</h3><p class="aviso">Cada pessoa entra com a própria conta Google. Informe o e-mail Google e o que ela pode fazer.</p><div id="ps-lista"><p class="aviso">Carregando…</p></div>
+    <div class="nv-g2" style="margin-top:12px"><label>E-mail<input type="email" id="ps-novo" placeholder="nome@gmail.com" autocomplete="off"></label><label>Pode<select id="ps-papel"><option value="membro">${PAPEIS.membro}</option><option value="editor">${PAPEIS.editor}</option><option value="dona">${PAPEIS.dona}</option></select></label></div>
+    <p class="nv-msg" role="status"></p>
+    <div class="botoes"><button class="btn" id="ps-add" type="button">Incluir</button><button class="btn claro" type="button" data-fechar>Fechar</button></div>`);
+  const desenhar=async()=>{let m={},pf={};try{[m,pf]=await Promise.all([lerNv(E+'/membros'),lerNv(E+'/perfis')]);m=m||{};pf=pf||{}}catch(er){avisoDlg(dl,'Não foi possível carregar a lista.',1);return}
+    const l=Object.keys(m).sort((a,b)=>(m[a]==='dona'?0:1)-(m[b]==='dona'?0:1)||a.localeCompare(b));
+    dl.querySelector('#ps-lista').innerHTML=l.map(k=>{const em=k.replace(/,/g,'.'),p=pf[k]||{},eu=k===ek();return `<div class="nv-pessoa">${N.avatar(p.foto,p.nome||em,40)}<div class="nv-pn"><b>${hh(p.nome||em)}</b>${p.nome?`<small>${hh(em)}</small>`:''}</div>
+      <select data-pp="${hh(k)}" aria-label="O que ${hh(p.nome||em)} pode fazer"${eu?' disabled':''}>${Object.entries(PAPEIS).map(([v,t])=>`<option value="${v}"${m[k]===v?' selected':''}>${t}</option>`).join('')}</select>
+      ${eu?'<span class="nv-eu">Você</span>':`<button class="btn perigo" type="button" data-tira="${hh(k)}">Tirar</button>`}</div>`}).join('')||'<p class="aviso">Ninguém ainda.</p>';
+    dl.querySelectorAll('[data-pp]').forEach(sl=>sl.onchange=async()=>{try{await db.ref(E+'/membros/'+sl.dataset.pp).set(sl.value);avisoDlg(dl,'Alterado.')}catch(er){avisoDlg(dl,'Não foi possível alterar agora.',1);desenhar()}});
+    dl.querySelectorAll('[data-tira]').forEach(b=>b.onclick=async()=>{const k=b.dataset.tira;try{await db.ref().update({[E+'/membros/'+k]:null,['usuarios/'+k]:null});avisoDlg(dl,'A pessoa não entra mais nesta empresa.');desenhar()}catch(er){avisoDlg(dl,'Não foi possível tirar agora.',1)}})};
+  dl.querySelector('#ps-add').onclick=async()=>{const e=dl.querySelector('#ps-novo').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){avisoDlg(dl,'Escreva um e-mail válido.',1);dl.querySelector('#ps-novo').focus();return}
+    const k=emailKey(e);try{const ja=await lerNv('usuarios/'+k).catch(()=>null);if(ja&&ja!==N.eid){avisoDlg(dl,'Este e-mail já faz parte de outra empresa.',1);return}
+      await db.ref().update({['usuarios/'+k]:N.eid,[E+'/membros/'+k]:dl.querySelector('#ps-papel').value});dl.querySelector('#ps-novo').value='';avisoDlg(dl,'Incluído. A pessoa já pode entrar com esse e-mail.');desenhar()}
+    catch(er){console.error(er);avisoDlg(dl,/permission/i.test(String(er&&(er.code||er.message)))?'Este e-mail já faz parte de outra empresa.':'Não foi possível incluir agora.',1)}};
+  desenhar()};
+
+N.empresas=async function(){if(!N.super)return;
+  const dl=janela('nv-empresas',`<h3>Empresas</h3><p class="aviso">Cada empresa tem os próprios dados, estampas, mockups e pessoas. Ao criar, informe o e-mail Google da pessoa responsável: ela entra e completa o cadastro.</p><div id="es-lista"><p class="aviso">Carregando…</p></div>
+    <div class="nv-g2" style="margin-top:12px"><label>Nome da empresa nova<input type="text" id="es-nome" maxlength="40" autocomplete="off"></label><label>E-mail da responsável<input type="email" id="es-email" placeholder="nome@gmail.com" autocomplete="off"></label></div>
+    <p class="nv-msg" role="status"></p>
+    <div class="botoes"><button class="btn" id="es-add" type="button">Criar empresa</button><button class="btn claro" type="button" data-fechar>Fechar</button></div>`);
+  const desenhar=async()=>{let l={};try{l=await lerNv('empresasLista')||{}}catch(er){avisoDlg(dl,'Não foi possível carregar a lista.',1);return}
+    dl.querySelector('#es-lista').innerHTML=Object.entries(l).sort((a,b)=>String(a[1].nome).localeCompare(String(b[1].nome))).map(([k,v])=>`<div class="nv-pessoa"><span class="nv-av" aria-hidden="true" style="width:40px;height:40px;font-size:16px">${hh(iniciais(v.nome))}</span><div class="nv-pn"><b>${hh(v.nome)}</b><small>${hh(v.dona?v.dona.replace(/,/g,'.'):'')}${k===N.eid?' · você está nesta':''}</small></div></div>`).join('')||'<p class="aviso">Nenhuma empresa ainda.</p>'};
+  dl.querySelector('#es-add').onclick=async()=>{const nome=dl.querySelector('#es-nome').value.trim(),e=dl.querySelector('#es-email').value.trim().toLowerCase();
+    if(!nome){avisoDlg(dl,'Escreva o nome da empresa.',1);dl.querySelector('#es-nome').focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){avisoDlg(dl,'Escreva o e-mail da responsável.',1);dl.querySelector('#es-email').focus();return}
+    let id=slug(nome)||'empresa';const k=emailKey(e);
+    try{if(await lerNv('usuarios/'+k)){avisoDlg(dl,'Este e-mail já faz parte de outra empresa.',1);return}
+      for(let n=2;await lerNv('empresasLista/'+id);n++)id=slug(nome)+'-'+n;
+      await db.ref().update({['empresas/'+id+'/info']:{nome:nome.toUpperCase(),lojas:[],prontos:[],ting:[],pad:{},tipo:{alf:'santacosta'},criada:Date.now()},['empresas/'+id+'/membros/'+k]:'dona',['usuarios/'+k]:id,['empresasLista/'+id]:{nome:nome.toUpperCase(),dona:k,criada:Date.now()}});
+      dl.querySelector('#es-nome').value='';dl.querySelector('#es-email').value='';avisoDlg(dl,'Empresa criada. A responsável já pode entrar com esse e-mail.');desenhar()}
+    catch(er){console.error(er);avisoDlg(dl,'Não foi possível criar agora.',1)}};
+  desenhar()};
+
+const cssDlg=document.createElement('style');cssDlg.textContent=`.nv-dlg{width:min(640px,94vw);max-height:90vh;overflow:auto}.nv-dlg h3{margin-top:0}
+.nv-sec{font:600 12px Jost,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b665b;margin:18px 0 6px;border-top:1px solid #0001;padding-top:12px}
+.nv-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.nv-g2 label{margin:0}@media(max-width:560px){.nv-g2{grid-template-columns:1fr}}
+.nv-linha{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}.nv-linha .botoes{margin:0}
+.nv-logo{width:160px;height:80px;border:1px dashed #0004;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}.nv-logo img{max-width:100%;max-height:100%;object-fit:contain}.nv-logo span{color:#6b665b;font-size:13px}
+.nv-av{border-radius:50%;object-fit:cover;flex:none;display:inline-flex;align-items:center;justify-content:center;background:#e9e3d6;color:#17150f;font-weight:600;font-family:Jost,system-ui,sans-serif}
+.nv-pessoa{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #0001}.nv-pn{flex:1;min-width:0;display:flex;flex-direction:column}.nv-pn b,.nv-pn small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nv-pn small{color:#6b665b}
+.nv-pessoa select{max-width:200px}.nv-eu{font-size:13px;color:#6b665b;padding:0 8px}
+.nv-msg{min-height:1.3em;margin:10px 0 0;font-size:14px;color:#2b6b3a}.nv-msg.ruim{color:#b3261e}`;document.head.appendChild(cssDlg);
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nv]');if(!b)return;const a=b.dataset.nv;if(a==='sair')N.sair();else if(a==='perfil')N.perfil();else if(a==='empresa')N.empresa();else if(a==='pessoas')N.pessoas();else if(a==='empresas')N.empresas()});
 /* ---------- começar ---------- */
 try{firebase.initializeApp(FB);auth=firebase.auth();db=firebase.database()}catch(e){msg(navigator.onLine?'Não foi possível carregar o login. Verifique a conexão com a internet e recarregue a página.':'Sem conexão. Abra o sistema uma vez com internet neste computador para usar sem internet depois.');return}
 $n('nv-entrar').onclick=()=>{msg('Abrindo o Google…');auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{msg(e&&e.code==='auth/popup-blocked'?'O navegador bloqueou a janela do Google. Clique de novo em Entrar.':'Não deu para entrar ('+(e&&e.code||'erro')+'). Tente de novo.');mostra('nv-entrar')})};

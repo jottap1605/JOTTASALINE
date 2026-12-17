@@ -10,6 +10,8 @@ function ref(p){const ps=partes(p);return{child:c=>ref(ps.concat(partes(c)).join
   set:async v=>{const o=ler();if(!ps.length)return;poe(o,ps,v);gravar(o)},
   update:async m=>{const o=ler();for(const k in m)poe(o,ps.concat(partes(k)),m[k]);gravar(o)},
   remove:async()=>{const o=ler();poe(o,ps,null);gravar(o)}}}
-const A={onAuthStateChanged(cb){setTimeout(()=>cb({uid:'checkup',email:'jottap1605@gmail.com'}),50)},signInWithPopup:async()=>{},signOut:async()=>{}};
+/* outra conta no teste: localStorage __conta_teste = {uid,email} */
+const conta=(()=>{try{return JSON.parse(localStorage.getItem('__conta_teste'))}catch(e){return null}})()||{uid:'checkup',email:'jottap1605@gmail.com'};
+const A={onAuthStateChanged(cb){setTimeout(()=>cb(conta),50)},signInWithPopup:async()=>{},signOut:async()=>{}};
 const auth=()=>A;auth.GoogleAuthProvider=function(){};
 window.firebase={initializeApp(){},auth,database:()=>({ref})};})();
