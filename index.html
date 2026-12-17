@@ -2858,8 +2858,7 @@ function lerPedido(G){
     if(/MOCKUPS? APROVADOS|DADOS PARA FATURAMENTO|^OBSERVA|^FORMA DE ENVIO|^CHECK LIST|^CONDICOES/.test(N(pr)))break;
     if(!pr){if(++vazias>3)break;continue}vazias=0;
     const grade={};for(const c in tam){const v=parseInt(cel(r,c));if(v)grade[tam[c]]=v}
-    const notas=[];const et=String(cel(r,cEt)).trim();
-    if(et){const n=+et.replace(',','.');notas.push('PREÇO ETIQUETA: '+(isNaN(n)?et:'R$ '+n.toFixed(2).replace('.',',')))}
+    const notas=[];/* v146: a coluna PREÇO ETIQUETA é lida só para ser ignorada; preço não vai para a ficha (ele pediu) */
     (G[r]||[]).forEach((x,c)=>{if(conhecidas.has(c)||!String(x).trim())return;if(col[c]&&ignorar.includes(col[c]))return;if(!col[c]&&/^[\d.,]+$/.test(String(x).trim()))return;notas.push(String(x).trim())});
     linhas.push({ref:isNaN(cRef)?'':String(cel(r,cRef)).trim(),produto:pr,cor:String(cel(r,cCor)).trim(),estampa:String(cel(r,cEst)).trim(),corEst:String(cel(r,cCE)).trim(),grade,notas})}
   // anotações soltas perto da tabela (ex.: VAI TAG), antes de MOCKUPS / FATURAMENTO
