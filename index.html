@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="142";</script>
+<script>var VERSAO="143";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -410,6 +410,7 @@ header nav button.on{border-color:#fff;background:var(--amar-p);color:var(--ink)
 header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 .bloco:not(:has(>h3:first-child)){padding-top:14px}
 .painel>.bloco:nth-child(-n+2){--mute:#57524a}
+
 .barra-peca,.fc-lista,.mk-art{background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);corner-shape:squircle}
 .mk-art{overflow:hidden}.mk-art+.mk-art{margin-top:10px}
 .barra-peca .btn,.barra-peca button{font-family:var(--mono)}
@@ -1467,13 +1468,33 @@ async function salvarFichaPNG(raiz,destino){if(!raiz)return;if(pecaDe(raiz)===P)
 
 
 // ---------- biblioteca de fichas e mapas (guardadas no aparelho, com espaço grande) ----------
-window.__IDB=null;const IDB={p:null,abrir(){return this.p||(this.p=new Promise((ok,er)=>{const r=indexedDB.open('jottas-aline',2);r.onupgradeneeded=()=>{const d=r.result;for(const n of['fichas','mapas','imgs'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})};r.onsuccess=()=>{const d=r.result;d.onclose=()=>{this.p=null};d.onversionchange=()=>{d.close();this.p=null};ok(d)};r.onerror=()=>{this.p=null;er(r.error)}}))},
+window.__IDB=null;const IDB={p:null,abrir(){return this.p||(this.p=new Promise((ok,er)=>{const r=indexedDB.open('jottas-aline',3);r.onupgradeneeded=()=>{const d=r.result;for(const n of['fichas','mapas','imgs','fimgs'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})};r.onsuccess=()=>{const d=r.result;d.onclose=()=>{this.p=null};d.onversionchange=()=>{d.close();this.p=null};ok(d)};r.onerror=()=>{this.p=null;er(r.error)}}))},
   /* iPad/Safari às vezes fecha o banco quando o app fica em segundo plano: abre de novo e tenta mais uma vez */
   async op(st,modo,fn,deNovo){const d=await this.abrir();try{return await new Promise((ok,er)=>{const t=d.transaction(st,modo),r=fn(t.objectStore(st));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>er(t.error);t.onabort=()=>er(t.error||new Error('cancelado'))})}catch(e){if(!deNovo&&e&&e.name==='InvalidStateError'){this.p=null;return this.op(st,modo,fn,1)}throw e}},
-  v:0,put(st,v){this.v++;return this.op(st,'readwrite',s=>s.put(v))},get(st,id){return this.op(st,'readonly',s=>s.get(id))},del(st,id){this.v++;return this.op(st,'readwrite',s=>s.delete(id))},todos(st){return this.op(st,'readonly',s=>s.getAll())},
+  /* v143: as fotos de dentro de cada ficha ficam guardadas UMA vez só (store 'fimgs') e a ficha guarda só um atalho. O texto da foto é o mesmo, letra por letra: ao abrir, volta idêntico. */
+  v:0,pf:0,async fiHash(t){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,40)},
+  async fichaLeve(v){if(!v||typeof v.html!=='string'||!(window.crypto&&crypto.subtle))return v;const us=[...new Set(v.html.match(/data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+\/=]+/g)||[])].filter(u=>u.length>2000);if(!us.length)return v;let h=v.html;
+    for(const u of us){const id=await this.fiHash(u);if(await this.op('fimgs','readonly',s=>s.getKey(id))===undefined)await this.op('fimgs','readwrite',s=>s.put({id,src:u}));h=h.split(u).join('idb-img:'+id)}return{...v,html:h}},
+  async fichaCheia(v){if(!v||typeof v.html!=='string'||v.html.indexOf('idb-img:')<0)return v;let h=v.html;const ids=[...new Set([...h.matchAll(/idb-img:([0-9a-f]{40})/g)].map(m=>m[1]))];
+    for(const id of ids){const f=await this.op('fimgs','readonly',s=>s.get(id));if(!f)throw new Error('foto da ficha não encontrada '+id);h=h.split('idb-img:'+id).join(f.src)}return{...v,html:h}},
+  async put(st,v){this.v++;if(st!=='fichas')return this.op(st,'readwrite',s=>s.put(v));this.pf++;try{const w=await this.fichaLeve(v);return await this.op(st,'readwrite',s=>s.put(w))}finally{this.pf--}},
+  async get(st,id){const x=await this.op(st,'readonly',s=>s.get(id));return st==='fichas'?this.fichaCheia(x):x},
+  async del(st,id){this.v++;const r=await this.op(st,'readwrite',s=>s.delete(id));if(st==='fichas')setTimeout(()=>this.limparFotos().catch(console.warn),1500);return r},
+  async todos(st,leve){const l=await this.op(st,'readonly',s=>s.getAll());if(st!=='fichas'||leve)return l;const o=[];for(const x of l)o.push(await this.fichaCheia(x));return o},
+  /* apaga foto de ficha que nenhuma ficha usa mais */
+  async limparFotos(){if(this.pf||this.migrando)return;const fs=await this.op('fichas','readonly',s=>s.getAll()),usadas=new Set();for(const f of fs)for(const m of String(f.html||'').matchAll(/idb-img:([0-9a-f]{40})/g))usadas.add(m[1]);
+    if(this.pf)return;for(const id of await this.op('fimgs','readonly',s=>s.getAllKeys()))if(!usadas.has(id))await this.op('fimgs','readwrite',s=>s.delete(id))},
+  /* ficha antiga: troca as fotos de dentro por atalhos; só vale depois de abrir de volta e conferir que ficou idêntica (senão devolve a original) */
+  async migrarFichas(){if(this.migrando||!(window.crypto&&crypto.subtle))return;this.migrando=1;const r={feitas:0,iguais:0,falhas:0};try{for(const id of await this.op('fichas','readonly',s=>s.getAllKeys())){
+      const o=await this.op('fichas','readonly',s=>s.get(id));if(!o||typeof o.html!=='string'||!/data:image\/[a-z0-9.+-]+;base64,/.test(o.html))continue;
+      try{const w=await this.fichaLeve(o);if(w===o)continue;await this.op('fichas','readwrite',s=>s.put(w));const volta=await this.get('fichas',id);
+        if(volta&&volta.html===o.html)r.iguais++;else{await this.op('fichas','readwrite',s=>s.put(o));r.falhas++;console.error('ficha '+id+' ficou diferente: devolvida a original')}r.feitas++}
+      catch(e){r.falhas++;console.error('ficha '+id,e);try{await this.op('fichas','readwrite',s=>s.put(o))}catch(e2){console.error(e2)}}}}finally{this.migrando=0}
+    window.__fichasMig=r;this.v++;try{await this.limparFotos()}catch(e){console.warn(e)}return r},
   /* foto de mockup: se o aparelho não conseguir guardar, avisa (antes falhava calado e a foto sumia ao abrir de novo) */
   salvarImg(v){return this.put('imgs',v).catch(e=>{console.error('foto',v.id,e);toast('Não consegui guardar a foto neste aparelho. Tente de novo.')})}};
 window.__IDB=IDB;
+addEventListener('load',()=>setTimeout(()=>IDB.migrarFichas().catch(e=>console.warn(e)),5000));
 const dataBR=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
 /* peça do pedido que virou salva: se já existe a mesma peça (mesma REF + descrição), atualiza aquela; senão vira peça nova */
 function fixarRascunho(q){delete q.rascunho;const ch=chavePeca(q);const o=pecas.find(p=>p!==q&&!p.rascunho&&chavePeca(p)===ch);
@@ -1525,7 +1546,7 @@ $('#b-saida-fv').onclick=()=>saida('fichaver');$('#b-imp-fv').onclick=()=>saida(
 let fichaAberta=null;
 /* v141: a lista de fichas lia as fichas INTEIRAS (uns 1 MB cada) a cada letra digitada na busca. Agora lê uma vez, guarda só o resumo (nome, miniatura) e só lê de novo se alguma ficha mudar */
 let fichasResumo=null;
-async function fichasLeves(){if(fichasResumo&&fichasResumo.v===IDB.v)return fichasResumo.l;const v=IDB.v,todas=await IDB.todos('fichas');const l=todas.map(({html,...m})=>m);fichasResumo={v,l};return l}
+async function fichasLeves(){if(fichasResumo&&fichasResumo.v===IDB.v)return fichasResumo.l;const v=IDB.v,todas=await IDB.todos('fichas',1);const l=todas.map(({html,...m})=>m);fichasResumo={v,l};return l}
 async function listarFichas(){const q=semAcento($('#fg-busca').value||'').trim();let fs=[];try{fs=[...await fichasLeves()]}catch(e){console.error(e);avisoErro('Não consegui abrir as fichas guardadas. Recarregue a página.')}
   fs=fs.filter(f=>!q||semAcento([f.ref,f.nome,f.artigo].join(' ')).includes(q));fs=ordenar(fs,'fg-ord',{az:f=>f.ref||f.nome,novo:f=>+f.data||0,art:f=>f.artigo});
   $('#fg-lista').innerHTML=fs.length?fs.map(f=>`<div class="cartao"><img loading="lazy" decoding="async" src="${f.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc(f.ref||f.nome||'SEM REF.')}</b><span>${esc([f.nome,f.artigo].filter(Boolean).join(' · '))}<br>Guardada em ${dataBR(f.data)}</span>
@@ -3261,7 +3282,7 @@ function ligarIdb(){const IDB=window.__IDB;if(!IDB||IDB.__ligado)return;IDB.__li
   IDB.del=async function(st,id){const r=await IDB.__del(st,id);if(N.on)marcarIdb(st,id,'del');return r}}
 
 /* ---------- puxar ---------- */
-function abrirIdb(){return new Promise((ok,er)=>{const r=indexedDB.open('jottas-aline',2);r.onupgradeneeded=()=>{const d=r.result;for(const n of['fichas','mapas','imgs'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error)})}
+function abrirIdb(){return new Promise((ok,er)=>{const r=indexedDB.open('jottas-aline',3);r.onupgradeneeded=()=>{const d=r.result;for(const n of['fichas','mapas','imgs','fimgs'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error)})}
 function idbOp(d,st,modo,fn){return new Promise((ok,er)=>{const t=d.transaction(st,modo),r=fn(t.objectStore(st));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>er(t.error)})}
 const comTempo=(p,ms)=>Promise.race([p,new Promise((_,er)=>setTimeout(()=>er(new Error('tempo')),ms))]);
 /* este aparelho já tem os dados desta pessoa? (então dá para abrir sem internet) */
