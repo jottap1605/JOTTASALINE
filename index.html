@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="145";</script>
+<script>var VERSAO="146";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -721,6 +721,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
     <label id="da-pub-l" style="margin-top:10px">Este mockup é<select id="da-pub"><option value="">Escolher…</option><option value="ADULTO">Adulto</option><option value="INFANTIL">Infantil</option></select></label>
     <label id="da-dif-l" style="margin-top:10px">É um produto diferenciado?<select id="da-dif"><option value="">Escolher…</option><option value="N">Não</option><option value="S">Sim</option></select></label>
     <p class="aviso" id="da-av-dif" style="margin:4px 0 0">Um produto diferenciado não utiliza as medidas nem as notas padrão: contém apenas o que for registrado nele.</p>
+    <label id="da-gola-l" style="margin-top:10px;display:none">Usa a máscara da gola (carimbo interno)?<select id="da-gola"><option value="N">Não</option><option value="S">Sim</option></select></label>
     <label id="da-tec-l" style="margin-top:10px">Tecido<input type="text" id="da-tec" list="mk-tecidos" placeholder="EX.: MALHA PENTEADA 30.1 · vai para a ficha"></label>
     <p class="aviso" id="da-av-med" style="margin:6px 0 0">As medidas de cada estampa são preenchidas logo após guardar, dentro do mockup.</p>
     <label class="check" style="margin-top:10px;flex-direction:row;align-items:center;gap:8px;display:flex" id="da-cpad-l"><input type="checkbox" id="da-cpad" style="width:22px;height:22px;flex:none"> Usar notas de costura padrão (as mesmas da CAMISETA UNISSEX)</label>
@@ -1053,7 +1054,7 @@ function posicoes(p,lado){ // onde cada estampa cai, em pixels da foto da peça
       else por(f.est,f.cor,A.fr.cx,A.fr.gola+(+f.dist||0)*A.esc+aj,'topo','frente',1,f.larg,f.vz)}
     const bar=p.barra===undefined?(p.sereia===false?'':'sereia'):p.barra;
     if(bar&&!SEM.includes('bar'))por(bar,p.barraCor||p.sereiaCor||'BRANCO',(A.fr.ladoB||A.fr.lado)-3.5*A.esc,(A.fr.barraB||A.fr.barra)-3.5*A.esc+(+p.barraDy||0)*A.esc,'barra','barra',0,p.barraLarg,p.barraVz);
-    if(p.carimbo&&EST[p.carimbo]&&!SEM.includes('car')){const g=A.fr.gola-A.fr.ombro,costura=A.carCos!=null?A.carCos:A.fr.ombro+g*.35,topo=costura+(CAR.dist===''||CAR.dist==null?2:+CAR.dist)*A.esc;por(p.carimbo,corCar(p),A.carX!=null?A.carX:A.fr.cx,topo,'topo','carimbo',0,CAR.larg);const e=out[out.length-1];if(e&&e.papel==='carimbo'&&!(ARTX[p.artigo]&&ARTX[p.artigo].dif)){e.clip=A.fr.gola-1*A.esc;e.gola=A.golaM?{...A.golaM}:golaPadrao(A,p.artigo)}}
+    if(p.carimbo&&EST[p.carimbo]&&!SEM.includes('car')){const g=A.fr.gola-A.fr.ombro,costura=A.carCos!=null?A.carCos:A.fr.ombro+g*.35,topo=costura+(CAR.dist===''||CAR.dist==null?2:+CAR.dist)*A.esc;por(p.carimbo,corCar(p),A.carX!=null?A.carX:A.fr.cx,topo,'topo','carimbo',0,CAR.larg);const e=out[out.length-1];if(e&&e.papel==='carimbo'&&usaGola(p.artigo)){e.clip=A.fr.gola-1*A.esc;e.gola=A.golaM?{...A.golaM}:golaPadrao(A,p.artigo)}}
   }else{const f=p.co;if(f.est&&!SEM.includes('nuca'))por(f.est,f.cor,A.co.cx,A.co.gola+(+f.dist||0)*A.esc,'topo','costas',1,f.larg,f.vz)}
   (p.extras||[]).forEach((x,i)=>{if(x.lado!==lado||!x.est)return;
     const nv=(A.novas||[]).find(v=>v.n===x.onde&&v.lado===lado);if(nv){por(x.est,x.cor,nv.x+(+x.dx||0)*A.esc,nv.y+(+x.dy||0)*A.esc,'centro','extra'+i,0,x.larg||nv.w,x.vz);const e=out[out.length-1];if(e&&e.papel==='extra'+i){const tw=(+String(x.larg||'').replace(',','.')||nv.w)*A.esc*(+x.vz||1),f=tw/e.w;if(f>0&&isFinite(f)){const w=e.w*f,h=e.h*f;e.x+=(e.w-w)/2;e.y+=(e.h-h)/2;e.w=w;e.h=h}if(nv.rot)e.rot=nv.rot}return}
@@ -2053,6 +2054,8 @@ function figsMed(id,m){const A=ART[id];if(!A)return '';const dif=!!(ARTX[id]&&AR
 /* medidas de um artigo (antes ficavam na aba Medidas; agora ficam dentro do mockup) */
 /* v131: 'Seguir as medidas de outro mockup' vale para TODOS os produtos (normais e diferenciados), como origem e como destino */
 const ehDif=k=>!!(ARTX[k]&&ARTX[k].dif);
+/* v146: máscara da gola em todo mockup; no produto diferenciado só se ele marcar Sim em "Usa a máscara da gola" */
+function usaGola(k){const x=ARTX[k];return !(x&&x.dif)||!!x.golaDif}
 const nomeMk=k=>(ARTX[k]&&ARTX[k].nome)||(ART[k]&&ART[k].nome)||k;
 function segueSel(id){return `<label class="md-seg" style="display:block;margin:0 0 10px">Seguir as medidas de outro mockup<select data-seguir="${id}" style="font-size:16px;min-height:44px;width:100%"><option value="">Escolher mockup…</option>${[...Object.keys(ART),...MED0.map(m=>m.id).filter(k=>!ART[k])].filter(k=>k!==id).map(k=>`<option value="${esc(k)}">${esc(nomeMk(k))}${ehDif(k)?' (diferenciado)':''}</option>`).join('')}</select></label>`}
 function posDif(id){const A=ART[id]||{},SEM=A.sem||[],pos=[];
@@ -2312,7 +2315,7 @@ function locIni(k){const A=ART[k];if(!A)return null;const temF=!!(A.fr&&IMG[`${k
       const fe=posicoes(q,'frente'),c=fe.find(z=>z.papel==='carimbo'),b=fe.find(z=>z.papel==='barra');
       if(c)S.b.car={l:'frente',x:c.x+c.w/2,y:c.y,w:c.w/e,h:c.h/e,a:'topo'};
       if(b)S.b.bar={l:'frente',x:b.x+b.w,y:b.y+b.h,w:Math.max(2,b.w/e),h:Math.max(2,b.h/e),a:'barra'}}
-    if(temF&&!(ARTX[k]&&ARTX[k].dif)){const G=A.golaM||golaPadrao(A,k);S.b.gola={l:'frente',x:G.cx,y:G.cy,w:2*G.rx/e,h:Math.max(.5,G.ry/e),a:'topo',livre:1,mascara:1}}
+    if(temF&&usaGola(k)){const G=A.golaM||golaPadrao(A,k);S.b.gola={l:'frente',x:G.cx,y:G.cy,w:2*G.rx/e,h:Math.max(.5,G.ry/e),a:'topo',livre:1,mascara:1}}
     if(temC){const z=posicoes(q,'costas').find(z=>z.papel==='costas');S.b.nuca={l:'costas',x:z?z.x+z.w/2:A.co.cx,y:z?z.y:A.co.gola+A.nuca*e,w:z?z.w/e:8,h:z?z.h/e:2,a:'topo'}}
     /* v87: no Ajustar aparece a estampa de verdade, no tamanho da peça aberta (se for deste artigo) ou no padrão; não muda nada guardado */
     try{const P0=(typeof P!=='undefined'&&P&&P.artigo===k)?P:null,qr=P0?{...P0,extras:[]}:{...q,fr:{...q.fr,est:'txt:brava'}};
@@ -2482,10 +2485,10 @@ $('#da-notas').addEventListener('input',e=>{if(e.target.matches('[data-danota]')
 function difDlg(){const dif=$('#da-dif').value==='S',novo=!!$('#dlg-art').dataset.novo;if(!novo)return;$('#dlg-art').dataset.dif=dif?1:'';
   $('#da-med').parentElement.style.display=dif?'none':'';$('#da-av-med').style.display=dif?'none':'';$('#da-med').checked=!dif;
   $('#da-cpad-l').style.display=dif?'none':'flex';if(dif){$('#da-cpad').checked=false;$('#da-cost-t').textContent='Notas de costura só deste produto';notasDlg(notasDlgTexto(),false)}else $('#da-cost-t').textContent='Notas de costura';
-  $('#da-tit').textContent=dif?'Novo produto diferenciado':'Novo mockup'}
+  $('#da-tit').textContent=dif?'Novo produto diferenciado':'Novo mockup';$('#da-gola-l').style.display=dif?'':'none'}
 $('#da-dif').onchange=difDlg;
 function abrirArt(k,dentro){const novo=!k;if(novo)k='art'+Date.now();artAberto=k;artImgs={};const a=ART[k]||{nome:'',frontal:9,nuca:2,costura:''};
-  const dif=novo?false:!!(ARTX[k]&&ARTX[k].dif);$('#dlg-art').dataset.dif=dif?1:'';$('#da-dif').value=novo?'':(dif?'S':'N');$('#da-dif').disabled=!novo;$('#da-tec').value=(ARTX[k]&&ARTX[k].tecido)||'';$('#da-med').parentElement.style.display=dif?'none':'';$('#da-av-med').style.display=dif?'none':'';$('#da-cost-t').textContent=dif?'Notas de costura só deste produto (uma por linha)':'Notas de costura padrão (uma por linha)';$('#da-med').checked=dif?false:(novo?true:!(ARTX[k]&&ARTX[k].semMed));$('#da-tit').textContent=dif?(novo?'Novo produto diferenciado':'Produto diferenciado'):(novo?'Novo mockup':'Mockup');$('#da-nome').value=a.nome||'';$('#da-frontal').value=a.frontal??'';$('#da-nuca').value=a.nuca??'';$('#da-larg').value=a.largMax||'';$('#da-cost').value=a.costura||'';
+  const dif=novo?false:!!(ARTX[k]&&ARTX[k].dif);$('#dlg-art').dataset.dif=dif?1:'';$('#da-gola-l').style.display=dif?'':'none';$('#da-gola').value=dif&&ARTX[k].golaDif?'S':'N';$('#da-dif').value=novo?'':(dif?'S':'N');$('#da-dif').disabled=!novo;$('#da-tec').value=(ARTX[k]&&ARTX[k].tecido)||'';$('#da-med').parentElement.style.display=dif?'none':'';$('#da-av-med').style.display=dif?'none':'';$('#da-cost-t').textContent=dif?'Notas de costura só deste produto (uma por linha)':'Notas de costura padrão (uma por linha)';$('#da-med').checked=dif?false:(novo?true:!(ARTX[k]&&ARTX[k].semMed));$('#da-tit').textContent=dif?(novo?'Novo produto diferenciado':'Produto diferenciado'):(novo?'Novo mockup':'Mockup');$('#da-nome').value=a.nome||'';$('#da-frontal').value=a.frontal??'';$('#da-nuca').value=a.nuca??'';$('#da-larg').value=a.largMax||'';$('#da-cost').value=a.costura||'';
   $('#da-peito').value=a.fr&&a.esc?Math.round(2*(a.fr.lado-a.fr.cx)/a.esc*2)/2:50;$('#da-del').style.display=novo?'none':'';$('#dlg-art').dataset.novo=novo?1:'';$('#da-cpad').checked=false;$('#da-cost').disabled=false;$('#da-pub').value='';$('#da-pub').required=novo;$('#da-pub-l').style.display=novo?'':'none';$('#da-dif').required=novo;$('#da-dif-l').style.display=novo?'':'none';$('#da-tec-l').style.display=novo?'':'none';$('#da-cpad-l').style.display=novo?'flex':'none';if(!novo){$('#da-med').parentElement.style.display='none';$('#da-av-med').style.display='none';$('#da-cost-w').style.display='none';$('#da-av-dif').style.display='none'}else{$('#da-cost-w').style.display='';$('#da-av-dif').style.display='';notasDlg(a.costura||'',false);difDlg()}prevArt();if(dentro)artDentro();else $('#dlg-art').showModal();try{linPrep()}catch(e){console.error(e);$('#da-lin').hidden=true}}
 $('#mk-lista').addEventListener('click',e=>{const b=e.target.closest('[data-art]');if(b)abrirArt(b.dataset.art)});
 $('#mk-novo').onclick=()=>{if(rascCard){rascCard.scrollIntoView({block:'start',behavior:'smooth'});return}abrirArt(null,true)};
@@ -2628,7 +2631,7 @@ function fecharArt(v){const k=artAberto;artAberto=null;if(!k)return;
   else if(!ART0[k]&&!x.rep80&&geoRuim(x))consertarGeo(x,artImgs.frente||IMG[`${k}-frente-peca`],artImgs.costas||IMG[`${k}-costas-peca`]);
   if(!salvarArtx())return;
   aplicarArtx();if(usouLin){for(const k2 in miniCache)delete miniCache[k2];vistaCache.clear()}for(const l of['frente','costas'])if(artImgs[l]){const im=artImgs[l];im.fk=claridade(im);IMG[`${k}-${l}-peca`]=im;IMG[`${k}-${l}-cabide`]=artImgs[l+'Cab']||null}
-  if($('#dlg-art').dataset.dif)x.dif=1;const comMed=$('#dlg-art').dataset.dif?false:(novo?$('#da-med').checked:!x.semMed);if(comMed)delete x.semMed;else x.semMed=1;salvarArtx();
+  if($('#dlg-art').dataset.dif){x.dif=1;if($('#da-gola').value==='S')x.golaDif=1;else delete x.golaDif}const comMed=$('#dlg-art').dataset.dif?false:(novo?$('#da-med').checked:!x.semMed);if(comMed)delete x.semMed;else x.semMed=1;salvarArtx();
   const novoMed=novo&&!$('#dlg-art').dataset.dif;if(novoMed){MEDX[k]=medNovo(k,$('#da-pub').value||'ADULTO',x.nome);gravar('medidas',MEDX);aplicarMed()}else if(comMed&&!MEDX[k]){MEDX[k]={...medDe(k),nome:x.nome};gravar('medidas',MEDX);aplicarMed()}
   if(MEDX[k]&&MEDX[k].nome!==x.nome){MEDX[k].nome=x.nome;gravar('medidas',MEDX)}
   listarMockups();atualizarTudo();if(!novo)toast('Mockup guardado');
