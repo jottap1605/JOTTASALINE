@@ -12,7 +12,7 @@ async def main():
     print(('ok    ' if c else 'FALHA ')+t)
     if not c:falhas.append(t)
   async with async_playwright() as p:
-    b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
+    b=await p.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None,args=['--no-sandbox'])
     ctx,pg=await abrir(b,1440,900,erros,n404)
     await ctx.add_init_script('window.confirm=()=>true')  # aceita o aviso "você está mudando um padrão do site"
     await pg.evaluate('window.confirm=()=>true')

@@ -221,32 +221,12 @@ function abrirSite(){
 const ek=()=>emailKey(N.email);
 const lerNv=async(c,ms)=>(await comTempo(db.ref(c).once('value'),ms||15000)).val();
 const slug=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
-async function paraDataUrl(url){const r=await fetch(url);if(!r.ok)throw new Error('arquivo '+r.status);const b=await r.blob();return await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})}
 /* foto/logo: reduz no aparelho antes de guardar (perfil 160 px, logo 480 px), para caber leve na nuvem */
 function reduzirFoto(file,max,tipo){return new Promise((ok,er)=>{const fr=new FileReader();fr.onerror=()=>er(fr.error);fr.onload=()=>{const im=new Image();im.onerror=()=>er(new Error('imagem'));im.onload=()=>{
   const e=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*e));c.height=Math.max(1,Math.round(im.height*e));
   const x=c.getContext('2d');if(tipo==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL(tipo,.85))};im.src=fr.result};fr.readAsDataURL(file)})}
-/* primeira vez do administrador com a v149: cria a Santacosta na nuvem com tudo o que já existe (nada é apagado: /p, /acesso e /editores ficam como cópia) */
-async function criarSantacosta(){const E='santacosta';
-  if(await lerNv('empresas/'+E+'/info/nome')){await db.ref('usuarios/'+ek()).set(E);return E}
-  msg('Organizando a Santacosta como empresa na nuvem…');
-  const sd=await (await fetch('arquivos/semente-santacosta.json?v='+VERSAO)).json();
-  /* v150: copia só o que o site usa hoje, uma parte de cada vez (o /p antigo tem 60 MB de fichas velhas, que ficam lá como cópia) */
-  const [ac,ed]=await Promise.all(['acesso','editores'].map(k=>lerNv(k,30000).catch(()=>null)));
-  const p={};for(const k of[...COMP,'imgs']){const v=await lerNv('p/'+k,60000);if(v)p[k]=v}
-  let logo='';try{logo=await paraDataUrl(sd.logo+'?v='+VERSAO)}catch(e){console.error(e)}
-  const alf=await (await fetch('arquivos/alfabeto.json?v='+VERSAO)).json(),png=await paraDataUrl('arquivos/alfabeto.png?v='+VERSAO);
-  const up={};
-  up['alfabetos/santacosta']={nome:'Alfabeto Santacosta',json:JSON.stringify(alf),png,empresa:E}; /* o alfabeto é da Santacosta: só ela vê */
-  up['empresas/'+E+'/info']={nome:sd.nome,razao:'',cnpj:'',ie:'',tel:'',email:'',site:'',insta:'',resp:'',end:{cep:'',rua:'',num:'',comp:'',bairro:'',cidade:'',uf:''},
-    logo,lojas:sd.lojas,prontos:sd.prontos,ting:sd.ting,cartela:sd.cartela,pad:sd.pad,tipo:{alf:'santacosta'},alfabetos:{santacosta:'Alfabeto Santacosta'},semear:{est:sd.est},criada:Date.now()};
-  const membros={};for(const k in(ac||{}))if(ac[k]===true)membros[k]='membro';for(const k in(ed||{}))if(ed[k]===true)membros[k]='editor';membros[emailKey(DONO)]='dona';
-  for(const k in membros){up['empresas/'+E+'/membros/'+k]=membros[k];up['usuarios/'+k]=E}
-  /* item por item e só o que a empresa ainda não tem: rodar duas vezes não apaga nem volta nada atrás */
-  for(const k in p){const ja=await lerNv('empresas/'+E+'/p/'+k,30000).catch(()=>null)||{};for(const id in p[k])if(ja[id]===undefined)up['empresas/'+E+'/p/'+k+'/'+id]=p[k][id]}
-  up['empresasLista/'+E]={nome:sd.nome,criada:Date.now()};
-  if(await lerNv('empresas/'+E+'/info/nome')){await db.ref('usuarios/'+ek()).set(E);return E} /* outra aba terminou antes */
-  await db.ref().update(up);return E}
+/* v151: a Santacosta já está na nuvem (criada na v150; nada dela fica mais no código). Se o administrador ficar sem empresa, volta a ligar ele à Santacosta. */
+async function religarSantacosta(){const E='santacosta';if(!await lerNv('empresas/'+E+'/info/nome'))return null;await db.ref('usuarios/'+ek()).set(E);return E}
 /* monta window.EMPRESA (lido pelo site ao abrir) e guarda uma cópia para abrir sem internet */
 async function carregarEmpresa(){const info=await lerNv('empresas/'+N.eid+'/info')||{};
   const per=await lerNv('empresas/'+N.eid+'/perfis/'+ek()).catch(()=>null);
@@ -265,7 +245,7 @@ async function entrou(user){
   else{try{
       N.super=N.email===DONO||await lerNv('super/'+ek(),temLocal()?6000:15000).catch(()=>false)===true;
       let eid=await lerNv('usuarios/'+ek(),temLocal()?6000:15000);
-      if(!eid&&N.email===DONO)eid=await criarSantacosta();
+      if(!eid&&N.email===DONO)eid=await religarSantacosta();
       if(!eid){msg('O e-mail '+N.email+' ainda não faz parte de nenhuma empresa. Peça à pessoa responsável pela sua empresa para incluir você e entre de novo.');mostra('nv-sair');return}
       N.eid=eid;N.papel=await lerNv('empresas/'+eid+'/membros/'+ek())||'';
       if(!N.papel&&!N.super){msg('O e-mail '+N.email+' não faz mais parte da empresa. Fale com a pessoa responsável.');mostra('nv-sair');return}

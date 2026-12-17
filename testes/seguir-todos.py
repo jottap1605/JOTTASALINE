@@ -7,7 +7,7 @@ T="const {ART,ARTX,P,medDe,mdCorpo,aplicarMed,gerarPDF,MEDX,gravar}=__t();const 
 async def main():
   falhas=[];erros=[];n404=[]
   async with async_playwright() as p:
-    b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
+    b=await p.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None,args=['--no-sandbox'])
     ctx,pg=await abrir(b,1440,900,erros,n404)
     E=lambda js:pg.evaluate("(()=>{"+T+js+"})()")
     await pg.evaluate("ir('mockups')");await pg.wait_for_timeout(3500)
@@ -61,5 +61,5 @@ async def main():
     await ctx.close();await b.close()
   falhas+=erros
   if n404:falhas.append('404: '+str(set(n404)))
-  print('SEGUIR-TODOS OK' if not falhas else 'FALHOU: '+'\n'.join(falhas))
+  print('SEGUIR-TODOS OK' if not falhas else 'FALHOU: '+'\n'.join(falhas));sys.exit(1 if falhas else 0)
 asyncio.run(main())

@@ -1,0 +1,47 @@
+# Teste automático: roda os testes do site e das regras do Firebase a cada mudança.
+# Não publica nada e não usa a nuvem de verdade (tudo é simulado).
+name: Testes
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar navegador de teste
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Testes do site
+        run: |
+          set -e
+          for t in checkup pedido empresa seguir-todos seguir-medidas seguir-posicoes tipo-mockup; do
+            echo "::group::$t"
+            python testes/$t.py
+            echo "::endgroup::"
+          done
+  regras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Testes das regras do Firebase (simulador)
+        run: |
+          npm i --no-save --no-package-lock firebase-tools@14 @firebase/rules-unit-testing@5 firebase@12
+          echo '{"database":{"rules":"database.rules.json"},"emulators":{"database":{"port":9000}}}' > firebase.json
+          npx firebase emulators:exec --only database --project demo-testes "node testes/regras-empresa.mjs" | tee saida.txt
+          grep -q " 0 falhas" saida.txt

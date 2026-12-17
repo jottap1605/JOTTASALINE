@@ -138,13 +138,15 @@ async function carregarUPS(){
   if(migrou){try{guardarUPS()}catch(e){console.error(e);avisoErro('Não foi possível guardar a estampa neste aparelho.')}}
   await semearEstampas();
 }
-/* v149: estampas de partida da empresa (só na criação da empresa na nuvem, ex.: Santacosta): entram como estampas da empresa,
+/* v149: estampas de partida da empresa (v151: a imagem vem do endereço src guardado na nuvem, nada no código): entram como estampas da empresa,
    com a mesma chave e o mesmo tamanho de antes (peças e fichas antigas continuam iguais). Depois disso ficam só na nuvem. */
 async function semearEstampas(){const S=EMP.semear;if(!S||!S.est)return;let n=0;
-  for(const k in S.est){if(UPS.some(u=>u.k===k))continue;const e=S.est[k];try{const r=await fetch(`arquivos/estampas/${k}.png?v=${VERSAO}`);if(!r.ok)continue;const b=await r.blob();
+  for(const k in S.est){if(UPS.some(u=>u.k===k))continue;const e=S.est[k];if(!e.src)continue;try{const r=await fetch(e.src);if(!r.ok)continue;const b=await r.blob();
     const src=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)});
     const u={k,nome:e.nome,w:e.w,h:e.h,src,car:e.car?1:0,base:1};if(e.vis)u.vis=e.vis;if(e.larg0)u.larg0=e.larg0;UPS.push(u);await guardarUpImg(u);n++}catch(er){console.error('semear',k,er)}}
   if(n){guardarUPS();mapearUPS();semearEstampas.n=n}}
+/* v151: fichas antigas mostravam o logo da Santacosta de um arquivo do site; agora o logo vem da empresa (a ficha guardada não muda) */
+function logoAntigo(h){return EMP.logo?String(h).replace(/arquivos\/estampas\/sereia\.png(\?v=\d+)?/g,EMP.logo):h}
 /* estampa da empresa (base:1) mantém o arredondamento e o tamanho de desenho de antes (vis, larg0); estampa que ele sobe (up) usa a medida exata */
 function mapearUPS(){UPS.forEach(u=>{EST[u.k]={...(EST[u.k]||{}),nome:u.nome,w:u.w,h:u.h,car:u.car,up:u.base?0:1,knock:u.knock,vis:u.vis,larg0:u.larg0}})}
 Object.assign(EST,REF_EST);mapearUPS();
@@ -272,7 +274,6 @@ async function carregarAlfabeto(){const T=EMP.tipo||{};
     await Promise.race([document.fonts.load(`300px "${T.fonte}"`,'VERÃOverão'),new Promise(r=>setTimeout(r,4000))])}catch(e){console.warn(e)}
     return {fonte:T.fonte,alta:T.caixa==='alta',cmPorPx:0.0451304347826087,gap:0}}
   try{if(EMP.alf&&EMP.alf.json&&EMP.alf.png){const A=typeof EMP.alf.json==='string'?JSON.parse(EMP.alf.json):EMP.alf.json;A.img=await carregar(EMP.alf.png);if(A.img)return A}}catch(e){console.error(e)}
-  if(T.alf==='santacosta'){try{const A=await (await fetch('arquivos/alfabeto.json?v='+VERSAO)).json();A.img=await carregar('arquivos/alfabeto.png?v='+VERSAO);if(A.img)return A}catch(e){console.warn(e)}} /* só a Santacosta usa o alfabeto guardado no site, se a nuvem falhar */
   return {fonte:'Jost',cmPorPx:0.0451304347826087,gap:0}}
 /* quadro cinza do lugar de referência (só aparece no "Onde ficam as estampas" de empresa sem estampa padrão) */
 function quadroRef(E){const c=document.createElement('canvas'),k=40;c.width=Math.max(8,Math.round(E.w*k));c.height=Math.max(8,Math.round(E.h*k));const x=c.getContext('2d');x.fillStyle='#000';x.globalAlpha=.35;x.fillRect(0,0,c.width,c.height);return c}
@@ -831,7 +832,7 @@ $('#fc-mk-l').addEventListener('click',e=>{const b=e.target.closest('[data-fmk]'
 {let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
 {let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
 $('#fg-lista').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.fver){const f=await IDB.get('fichas',b.dataset.fver);if(!f)return;fichaAberta=f;$('#fv').innerHTML=f.html;ir('fichaver');encaixar()}
+  if(b.dataset.fver){const f=await IDB.get('fichas',b.dataset.fver);if(!f)return;fichaAberta=f;$('#fv').innerHTML=logoAntigo(f.html);ir('fichaver');encaixar()}
   if(b.dataset.fdel){if(!confirm('Excluir esta ficha guardada? A peça permanecerá salva.'))return;await IDB.del('fichas',b.dataset.fdel);listarFichas()}});
 $('#b-fv-peca').onclick=()=>{const f=fichaAberta;let q=f&&pecas.find(p=>p.id===f.pid&&!p.rascunho);if(!q&&f&&f.dados){q={...f.dados,id:idNovoPeca()};delete q.fonte;delete q.t}if(!q){toast('A peça desta ficha não consta mais em Peças salvas');return}P=JSON.parse(JSON.stringify(q));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca')};
 function estavel(o){return JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,c)=>{r[c]=v[c];return r},{}):v)}
@@ -2399,7 +2400,7 @@ function miniDe(tipo,v){if(tipo==='art')return '';if(!v)return '<i class="mini">
   if(tipo==='ting')return `<i class="mini bola" style="background:${esc(hexDe('ting',v))}"></i>`;
   if(tipo==='pant')return `<i class="mini bola" style="background:${esc(hexDe('pant',v))}"></i>`;
   if(v.startsWith('txt:'))return '<i class="mini" style="display:grid;place-items:center;font-size:11px;font-weight:600">Aa</i>';
-  const u=UPS.find(x=>x.k===v);return `<i class="mini" style="background-image:url('${u?u.src:`arquivos/estampas/${esc(v)}.png`}')"></i>`}
+  const u=UPS.find(x=>x.k===v);return `<i class="mini" style="background-image:url('${u?u.src:''}')"></i>`}
 function buscavel(sel,tipo){
   const w=document.createElement('div');w.className='cbx';sel.after(w);sel.hidden=true;
   w.innerHTML=`<button type="button" class="cbx-b"></button><div class="cbx-p" hidden><input type="search" placeholder="Pesquisar…" autocomplete="off"><ul></ul></div>`;
