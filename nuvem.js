@@ -231,7 +231,9 @@ async function criarSantacosta(){const E='santacosta';
   if(await lerNv('empresas/'+E+'/info/nome')){await db.ref('usuarios/'+ek()).set(E);return E}
   msg('Organizando a Santacosta como empresa na nuvem…');
   const sd=await (await fetch('arquivos/semente-santacosta.json?v='+VERSAO)).json();
-  const [p,ac,ed]=await Promise.all(['p','acesso','editores'].map(k=>lerNv(k,30000).catch(()=>null)));
+  /* v150: copia só o que o site usa hoje, uma parte de cada vez (o /p antigo tem 60 MB de fichas velhas, que ficam lá como cópia) */
+  const [ac,ed]=await Promise.all(['acesso','editores'].map(k=>lerNv(k,30000).catch(()=>null)));
+  const p={};for(const k of[...COMP,'imgs']){const v=await lerNv('p/'+k,60000);if(v)p[k]=v}
   let logo='';try{logo=await paraDataUrl(sd.logo+'?v='+VERSAO)}catch(e){console.error(e)}
   const alf=await (await fetch('arquivos/alfabeto.json?v='+VERSAO)).json(),png=await paraDataUrl('arquivos/alfabeto.png?v='+VERSAO);
   const up={};
@@ -240,8 +242,10 @@ async function criarSantacosta(){const E='santacosta';
     logo,lojas:sd.lojas,prontos:sd.prontos,ting:sd.ting,cartela:sd.cartela,pad:sd.pad,tipo:{alf:'santacosta'},alfabetos:{santacosta:'Alfabeto Santacosta'},semear:{est:sd.est},criada:Date.now()};
   const membros={};for(const k in(ac||{}))if(ac[k]===true)membros[k]='membro';for(const k in(ed||{}))if(ed[k]===true)membros[k]='editor';membros[emailKey(DONO)]='dona';
   for(const k in membros){up['empresas/'+E+'/membros/'+k]=membros[k];up['usuarios/'+k]=E}
-  if(p)up['empresas/'+E+'/p']=p;
+  /* item por item e só o que a empresa ainda não tem: rodar duas vezes não apaga nem volta nada atrás */
+  for(const k in p){const ja=await lerNv('empresas/'+E+'/p/'+k,30000).catch(()=>null)||{};for(const id in p[k])if(ja[id]===undefined)up['empresas/'+E+'/p/'+k+'/'+id]=p[k][id]}
   up['empresasLista/'+E]={nome:sd.nome,criada:Date.now()};
+  if(await lerNv('empresas/'+E+'/info/nome')){await db.ref('usuarios/'+ek()).set(E);return E} /* outra aba terminou antes */
   await db.ref().update(up);return E}
 /* monta window.EMPRESA (lido pelo site ao abrir) e guarda uma cópia para abrir sem internet */
 async function carregarEmpresa(){const info=await lerNv('empresas/'+N.eid+'/info')||{};
