@@ -1,5 +1,5 @@
 """Teste do software por empresa (v149). Uso: python3 testes/empresa.py [pasta-para-prints]   (computador, 1440 px)
-1) Primeira abertura do administrador com dados antigos na nuvem (/p, /acesso, /editores): cria a Santacosta sem perder nada.
+1) Administrador abre com a Santacosta já na nuvem (v151: nada dela fica no código) e com o /p antigo guardado: liga à empresa e não mexe no /p antigo.
 2) Santacosta: estampas, lojas, cartela, logo e nome na ficha e no mapa vêm da empresa; janelas Perfil, Empresa, Pessoas e Empresas.
 3) Empresa nova (outra conta): abre vazia, sem nada da Santacosta, e tudo funciona (Peça, Ficha, Onde ficam as estampas).
 4) Tipografia com fonte em vez do alfabeto desenhado."""
@@ -34,22 +34,23 @@ async def m():
     await pg.route('**/*',rota)
     pg.on('pageerror',lambda e:erros.append(str(e)))
     pg.on('dialog',lambda d:asyncio.ensure_future(d.accept()))
-    # nuvem de antes da v149: padrões em /p, pessoas em /acesso e /editores
-    await pg.goto(URL.replace('index.html','arquivos/alfabeto.json'))
-    await pg.evaluate("""()=>{localStorage.clear();localStorage.setItem('__nuvem_teste',JSON.stringify({p:{artx:{'mock-velho':JSON.stringify({nome:'MOCKUP ANTIGO',esc:10})},estinfo:{'sereia':JSON.stringify({nome:'SEREIA',larg:'3'})},fh:{'ficha-velha':'<div>FICHA ANTIGA</div>'},pecas:{'p1':'{}'}},
-      acesso:{'maria@gmail,com':true,'ana@gmail,com':true},editores:{'ana@gmail,com':true}}))}""")
+    # nuvem como está hoje: /p antigo guardado como cópia + Santacosta já criada (o resto da Santacosta vem do login-falso.js)
+    await pg.goto(URL.replace('index.html','testes/nuvem-teste/empresa.json'))
+    await pg.evaluate("""()=>{localStorage.clear();localStorage.setItem('__nuvem_teste',JSON.stringify({p:{artx:{'mock-velho':JSON.stringify({nome:'MOCKUP ANTIGO',esc:10})},fh:{'ficha-velha':'<div>FICHA ANTIGA</div>'}},
+      acesso:{'maria@gmail,com':true,'ana@gmail,com':true},editores:{'ana@gmail,com':true},
+      empresas:{santacosta:{p:{artx:{'mock-velho':JSON.stringify({nome:'MOCKUP ANTIGO',esc:10})}},membros:{'maria@gmail,com':'membro','ana@gmail,com':'editor'}}},
+      usuarios:{'maria@gmail,com':'santacosta','ana@gmail,com':'santacosta'}}))}""")
     await pg.goto(URL+'#peca');await pg.wait_for_timeout(6000)
     n=await pg.evaluate(NUVEM)
     S=((n.get('empresas') or {}).get('santacosta') or {})
-    F(S.get('info',{}).get('nome')=='SANTACOSTA','Santacosta não foi criada na nuvem')
-    F((S.get('p') or {}).get('artx',{}).get('mock-velho'),'mockups antigos (/p) não foram para a Santacosta')
-    F(n.get('p',{}).get('artx',{}).get('mock-velho'),'/p antigo foi apagado (devia ficar como cópia)')
-    F(not (S.get('p') or {}).get('fh') and not (S.get('p') or {}).get('pecas'),'v150: fichas velhas do /p não deviam ser copiadas (60 MB travavam)')
-    F(n.get('p',{}).get('fh',{}).get('ficha-velha'),'fichas velhas do /p foram apagadas (deviam ficar como cópia)')
-    F(S.get('membros')=={'jottap1605@gmail,com':'dona','maria@gmail,com':'membro','ana@gmail,com':'editor'},'pessoas não foram copiadas certo: '+json.dumps(S.get('membros')))
-    F(n.get('usuarios',{}).get('maria@gmail,com')=='santacosta','usuarios não preenchido')
-    F(n.get('alfabetos',{}).get('santacosta',{}).get('png','').startswith('data:image/png'),'alfabeto não foi para a nuvem')
-    F(len(S.get('info',{}).get('lojas',[]))==4 and len(S.get('info',{}).get('ting',[]))>100,'lojas/cartela não foram para a empresa')
+    F(S.get('info',{}).get('nome')=='SANTACOSTA','Santacosta não está na nuvem de teste')
+    F(await pg.evaluate("Object.keys(__t().ARTX).includes('mock-velho')"),'mockups da Santacosta (nuvem) não abriram')
+    F(n.get('p',{}).get('artx',{}).get('mock-velho') and n.get('p',{}).get('fh',{}).get('ficha-velha'),'/p antigo foi mexido (devia ficar como cópia)')
+    F(S.get('membros')=={'jottap1605@gmail,com':'dona','maria@gmail,com':'membro','ana@gmail,com':'editor'},'pessoas erradas: '+json.dumps(S.get('membros')))
+    F(n.get('usuarios',{}).get('jottap1605@gmail,com')=='santacosta','administrador não ficou ligado à Santacosta')
+    F(n.get('alfabetos',{}).get('santacosta',{}).get('png'),'alfabeto não está na nuvem')
+    F(len(S.get('info',{}).get('lojas',[]))==4 and len(S.get('info',{}).get('ting',[]))>100,'lojas/cartela não estão na empresa')
+    F(await pg.evaluate("fetch('arquivos/alfabeto.json').then(r=>r.status)")==404 and await pg.evaluate("fetch('arquivos/estampas/sereia.png').then(r=>r.status)")==404,'v151: arquivos da Santacosta ainda estão no código')
     ups=await pg.evaluate("JSON.parse(localStorage.getItem('al_ups')||'[]').map(u=>u.k).sort()")
     F(ups==['brava-carimbo','guarda-carimbo','sereia','sereia-santacosta'],'estampas da Santacosta não entraram: '+str(ups))
     await pg.wait_for_timeout(2500)
@@ -62,6 +63,7 @@ async def m():
     grade=await pg.evaluate("[...document.querySelectorAll('#f-grade th')].map(x=>x.textContent).join('|')")
     F('BRAVA' in grade and 'ITAMIRIM' in grade,'grade sem as lojas da empresa')
     await shot(pg,'01-ficha-santacosta','#ficha')
+    F(await pg.evaluate("logoAntigo('<img src=\"arquivos/estampas/sereia.png?v=140\">').includes('data:image')"),'ficha antiga sem o logo da empresa')
     # janelas
     await pg.evaluate("ir('peca')");await pg.wait_for_timeout(500)
     F(await pg.evaluate("!document.getElementById('b-pessoas').hidden&&!document.getElementById('b-empresas').hidden"),'administrador não vê Pessoas/Empresas')
