@@ -29,7 +29,7 @@ async def m():
     async def rota(r):
       u=r.request.url
       if 'gstatic.com/firebasejs' in u:return await r.fulfill(body=FALSO if 'app-compat' in u else '',content_type='text/javascript')
-      if u.startswith(URL.split('/index')[0]):return await r.continue_()
+      if u.startswith(URL.split('/index')[0]) or 'fonts.googleapis.com' in u or 'fonts.gstatic.com' in u:return await r.continue_()
       return await r.abort()
     await pg.route('**/*',rota)
     pg.on('pageerror',lambda e:erros.append(str(e)))
@@ -109,6 +109,7 @@ async def m():
     await pg.reload();await pg.wait_for_timeout(5000)
     r=await pg.evaluate("(()=>{const {EST}=__t();garantirTexto('txt:verão');const e=EST['txt:verão'];return e?[e.w>1,e.h>0.5,(e.faltou||[]).length]:null})()")
     F(r==[True,True,0],'escrita com fonte não funcionou: '+str(r))
+    await pg.evaluate("(()=>{const {P}=__t();P.fr.est='txt:verão';P.ting='PRETO';ir('peca');preencher();pintarEditor()})()");await pg.wait_for_timeout(800);await shot(pg,'10-fonte')
     # volta para o administrador: os dados da Santacosta continuam
     await pg.evaluate("localStorage.removeItem('__conta_teste')");await pg.reload();await pg.wait_for_timeout(6000)
     ups=await pg.evaluate("JSON.parse(localStorage.getItem('al_ups')||'[]').map(u=>u.k).sort()")
