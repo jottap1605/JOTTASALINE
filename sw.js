@@ -6,7 +6,7 @@
    - Arquivos (arquivos/..., Firebase, fontes): usa a cópia guardada; se não tiver, busca e guarda.
    - Nuvem (banco do Firebase, login, Cloudinary): não passa por aqui; o site cuida disso.
    Os dados (peças, fichas, mapas) já ficam no aparelho pelo próprio site. */
-const CACHE='aline-v12'; /* v141: apaga do aparelho a cópia do recorte com IA (60 MB);  v93: nome novo apaga a cópia antiga presa (a v72 guardada como './') */
+const CACHE='aline-v13'; /* v141: apaga do aparelho a cópia do recorte com IA (60 MB);  v93: nome novo apaga a cópia antiga presa (a v72 guardada como './') */
 const BASE=['./','index.html','manifest.webmanifest','arquivos/logo-clara.png','arquivos/alfabeto.json','arquivos/alfabeto.png',
   'arquivos/icones/icone-192.png','arquivos/icones/icone-512.png','arquivos/icones/apple-icone-180.png',
   'arquivos/pdfjs/pdf.min.mjs','arquivos/pdfjs/pdf.worker.min.mjs','arquivos/jspdf/jspdf.umd.min.js',
@@ -33,7 +33,9 @@ async function pagina(req){
      achava a cópia da instalação ('./', v72) e mostrava o site antigo, sem fotos, quando a internet demorava */
   const pag=new URL('index.html',self.registration.scope).href,raiz=self.registration.scope;
   const guardada=await c.match(pag)||await c.match(req,{ignoreSearch:true})||await c.match(raiz);
-  const rede=fetch(req).then(async r=>{if(r.ok){await c.put(pag,r.clone());await c.put(raiz,r.clone())}return r});
+  /* v148: só a página do site (raiz ou index.html) vira a cópia guardada; outra página (ex.: teste.html) nunca toma o lugar dela */
+  const ehApp=[pag,raiz].includes(semBusca(req.url));
+  const rede=fetch(req).then(async r=>{if(r.ok&&ehApp){await c.put(pag,r.clone());await c.put(raiz,r.clone())}return r});
   if(!guardada)return rede;
   const tempo=new Promise(ok=>setTimeout(()=>ok(null),4000));
   try{const r=await Promise.race([rede,tempo]);if(r&&r.ok)return r}catch(e){}
