@@ -2,6 +2,63 @@
   "rules": {
     ".read": false,
     ".write": false,
+    "super": {
+      "$ek": {
+        ".read": "auth != null && auth.token.email_verified === true && $ek === auth.token.email.toLowerCase().replace('.', ',')",
+        ".write": false
+      }
+    },
+    "usuarios": {
+      ".read": "(auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))",
+      "$ek": {
+        ".read": "(auth != null && auth.token.email_verified === true && $ek === auth.token.email.toLowerCase().replace('.', ',')) || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))",
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)) || (newData.exists() && newData.isString() && (auth != null && auth.token.email_verified === true && root.child('empresas').child(newData.val()).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'dona') && (!data.exists() || data.val() === newData.val())) || (!newData.exists() && data.exists() && (auth != null && auth.token.email_verified === true && root.child('empresas').child(data.val()).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'dona'))",
+        ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+      }
+    },
+    "empresasLista": {
+      ".read": "(auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))",
+      ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))",
+      "$eid": {
+        "nome": {
+          ".write": "(auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'dona')"
+        }
+      }
+    },
+    "alfabetos": {
+      ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))",
+      "$id": {
+        ".read": "(auth != null && auth.token.email_verified === true && root.child('empresas').child(data.child('empresa').val() + '').child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists()) || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))"
+      }
+    },
+    "empresas": {
+      "$eid": {
+        ".read": "(auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists()) || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))",
+        "info": {
+          ".write": "(auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'dona') || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))"
+        },
+        "membros": {
+          ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))",
+          "$ek": {
+            ".write": "(auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'dona') && $ek !== auth.token.email.toLowerCase().replace('.', ',')",
+            ".validate": "newData.val() === 'dona' || newData.val() === 'editor' || newData.val() === 'membro'"
+          }
+        },
+        "perfis": {
+          "$ek": {
+            ".write": "((auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists()) && $ek === auth.token.email.toLowerCase().replace('.', ',')) || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))"
+          }
+        },
+        "p": {
+          ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))",
+          "$chave": {
+            "$item": {
+              ".write": "((auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists()) && ((auth != null && auth.token.email_verified === true && (root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'dona' || root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'editor')) || !data.exists())) || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))"
+            }
+          }
+        }
+      }
+    },
     "acesso": {
       ".read": "auth != null && auth.token.email_verified === true && auth.token.email.toLowerCase() === 'jottap1605@gmail.com'",
       ".write": "auth != null && auth.token.email_verified === true && auth.token.email.toLowerCase() === 'jottap1605@gmail.com'",
@@ -28,8 +85,8 @@
     },
     "u": {
       "$uid": {
-        ".read": "auth != null && auth.uid === $uid && auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
-        ".write": "auth != null && auth.uid === $uid && auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)"
+        ".read": "auth != null && auth.uid === $uid && auth != null && auth.token.email_verified === true && (root.child('usuarios').child(auth.token.email.toLowerCase().replace('.', ',')).exists() || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)) || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
+        ".write": "auth != null && auth.uid === $uid && auth != null && auth.token.email_verified === true && (root.child('usuarios').child(auth.token.email.toLowerCase().replace('.', ',')).exists() || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)) || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)"
       }
     }
   }
