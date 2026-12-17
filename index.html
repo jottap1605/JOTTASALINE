@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="147";</script>
+<script>var VERSAO="148";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -3356,14 +3356,24 @@ async function subirChave(k){
         /* senão: mudança automática do site num padrão — fica só neste aparelho */}
       else up[`${u}/i/${k}/${enc(id)}`]=b[id]!==undefined?b[id]:null}}
   else up[`${u}/ls/${enc(k)}`]=raw;
-  if(Object.keys(up).length)await db.ref().update(up);
-  if(ITENS[k])lsSet('al__b_'+k,raw===null?'null':raw)}
+  await enviarPartes(k,up);
+  if(ITENS[k])lsSet('al__b_'+k,raw===null?'null':raw);return raw}
+function fiConhecida(id,ms){const c=J(lsGet('al__fiMeta'))||{};if(ms==null)delete c[id];else c[id]=ms;lsSet('al__fiMeta',JSON.stringify(c))}
+/* v148: envia as mudanças. O que é de todos (p/...) vai item por item: se outra pessoa criou o mesmo item antes (a regra só deixa
+   dona e editores mudarem um item que já existe), este item vira um padrão e a versão desta pessoa fica como cópia própria (meus), sem travar o resto. */
+async function enviarPartes(k,up){const meu={},pad=[];for(const c in up){if(c.startsWith('p/'))pad.push(c);else meu[c]=up[c]}
+  if(Object.keys(meu).length)await db.ref().update(meu);
+  for(const c of pad){try{await db.ref(c).set(up[c])}catch(e){if(!/permission/i.test(String(e&&(e.code||e.message))))throw e;
+    const id=dec(c.split('/').pop()),nuvem=(await db.ref(c).once('value')).val();(N.pad[k]=N.pad[k]||new Set()).add(id);(N.padVal[k]=N.padVal[k]||{})[id]=nuvem;
+    if(nuvem!==up[c])await db.ref(`u/${N.uid}/meus/${k}/${c.split('/').pop()}`).set(up[c])}}}
 N.subir=function(){N.fila=N.fila.then(async()=>{if(!N.on||!navigator.onLine)return;const s=sujo();if(!s.size)return;
-  for(const k of[...s]){try{await subirChave(k);const s2=sujo();s2.delete(k);lsSet('al__sujo',JSON.stringify([...s2]))}catch(e){console.error('subir',k,e);window.avisoErro&&avisoErro('Não foi possível enviar para a nuvem neste momento. Os dados estão guardados neste aparelho e o envio será tentado novamente.')}}}).catch(e=>console.error(e));return N.fila};
+  for(const k of[...s]){try{const raw=await subirChave(k);const s2=sujo();if(lsGet(PFX+k)===raw)s2.delete(k); /* v148: mudou durante o envio = continua na fila */lsSet('al__sujo',JSON.stringify([...s2]))}catch(e){console.error('subir',k,e);window.avisoErro&&avisoErro('Não foi possível enviar para a nuvem neste momento. Os dados estão guardados neste aparelho e o envio será tentado novamente.')}}}).catch(e=>console.error(e));return N.fila};
 
 /* imagens, fichas e mapas (IndexedDB) */
 const idbSujo=()=>J(lsGet('al__sujoIdb'))||[];
-function marcarIdb(st,id,op){const l=idbSujo().filter(x=>!(x.st===st&&x.id===id));l.push({st,id,op});lsSet('al__sujoIdb',JSON.stringify(l));agendarIdb()}
+/* v148: cada pedido de envio ganha um número (n). Depois de enviar, sai da fila só o pedido que foi enviado; uma mudança feita durante o envio continua na fila */
+let seqIdb=0;
+function marcarIdb(st,id,op){const l=idbSujo().filter(x=>!(x.st===st&&x.id===id));l.push({st,id,op,n:Date.now()*1000+(seqIdb++%1000)});lsSet('al__sujoIdb',JSON.stringify(l));agendarIdb()}
 let tIdb=0;function agendarIdb(){clearTimeout(tIdb);tIdb=setTimeout(()=>N.subirIdb(),600)}
 /* v147: antes de enviar ao Cloudinary confere se é imagem (PNG/JPG/WEBP) e o tamanho (até 10 MB, limite do Cloudinary); se recusar ou falhar, avisa e a imagem continua guardada no computador */
 const CLD_MAX=10*1024*1024;
@@ -3375,15 +3385,17 @@ async function cloud(src,pasta){const bad=cldConferir(src);if(bad){cldAvisar('Im
   const r=await fetch(`https://api.cloudinary.com/v1_1/${CLD.nuvem}/image/upload`,{method:'POST',body:f});const j=await r.json();if(!j.secure_url)throw new Error('cloudinary '+JSON.stringify(j.error||j));return j.secure_url}
 N.subirIdb=function(){N.fila=N.fila.then(async()=>{if(!N.on||!navigator.onLine)return;const IDB=window.__IDB,u='u/'+N.uid;
   for(const x of idbSujo()){N.pendentes=idbSujo().length;try{
-    if(x.st==='imgs'){if(x.op==='del'){if(!ehPadrao('imgs',x.id))await db.ref(`${u}/meus/imgs/${enc(x.id)}`).remove()}
+    if(x.st==='imgs'){if(x.op==='del'){await db.ref(`${u}/meus/imgs/${enc(x.id)}`).remove();const m=J(lsGet('al__imgurl'))||{};delete m[x.id];lsSet('al__imgurl',JSON.stringify(m))} /* v148: apaga a cópia própria (antes a condição estava invertida e nada era apagado). A imagem de todos (p/imgs) fica, como os outros padrões */
       else{const v=await IDB.__get('imgs',x.id);if(v&&v.src){const url=v.src.startsWith('http')?v.src:await cloud(v.src,'imgs');
-        if(ehPadrao('imgs',x.id))await db.ref(`${u}/meus/imgs/${enc(x.id)}`).set(url);else{await db.ref(`p/imgs/${enc(x.id)}`).set(url);(N.pad.imgs=N.pad.imgs||new Set()).add(x.id)}
+        if(ehPadrao('imgs',x.id))await db.ref(`${u}/meus/imgs/${enc(x.id)}`).set(url);else{try{await db.ref(`p/imgs/${enc(x.id)}`).set(url)}catch(e){if(!/permission/i.test(String(e&&(e.code||e.message))))throw e;await db.ref(`${u}/meus/imgs/${enc(x.id)}`).set(url)}(N.pad.imgs=N.pad.imgs||new Set()).add(x.id)} /* v148: se outra pessoa já criou esta imagem, fica como cópia própria */
         const m=J(lsGet('al__imgurl'))||{};m[x.id]=url;lsSet('al__imgurl',JSON.stringify(m))}}}
-    else if(x.st==='fichas'){if(x.op==='del')await db.ref().update({[`${u}/fi/${enc(x.id)}`]:null,[`${u}/fh/${enc(x.id)}`]:null});
-      else{const v=await IDB.__get('fichas',x.id);if(v){const {html,...meta}=v;await db.ref().update({[`${u}/fi/${enc(x.id)}`]:JSON.stringify(meta),[`${u}/fh/${enc(x.id)}`]:html||''})}}}
+    else if(x.st==='fichas'){if(x.op==='del'){await db.ref().update({[`${u}/fi/${enc(x.id)}`]:null,[`${u}/fh/${enc(x.id)}`]:null});fiConhecida(x.id,null)}
+      else{const v=await IDB.__get('fichas',x.id);if(v){const {html,...meta}=v,ms=JSON.stringify(meta);await db.ref().update({[`${u}/fi/${enc(x.id)}`]:ms,[`${u}/fh/${enc(x.id)}`]:html||''});fiConhecida(x.id,ms)}}}
     else if(x.st==='mapas'){if(x.op==='del')await db.ref(`${u}/ma/${enc(x.id)}`).remove();else{const v=await IDB.__get('mapas',x.id);if(v)await db.ref(`${u}/ma/${enc(x.id)}`).set(JSON.stringify(v))}}
-    lsSet('al__sujoIdb',JSON.stringify(idbSujo().filter(y=>!(y.st===x.st&&y.id===x.id&&y.op===x.op))))
-  }catch(e){console.error('subirIdb',x,e);if(x.st==='imgs'&&x.op!=='del'&&!/imagem recusada/.test(e&&e.message||''))cldAvisar('Não foi possível guardar a imagem na nuvem. Ela continua salva neste computador e será enviada de novo.')}}N.pendentes=idbSujo().length}).catch(e=>console.error(e));return N.fila};
+    lsSet('al__sujoIdb',JSON.stringify(idbSujo().filter(y=>!(y.st===x.st&&y.id===x.id&&y.op===x.op&&y.n===x.n))))
+  }catch(e){console.error('subirIdb',x,e);/* v148: imagem recusada (tipo/tamanho) sai da fila de envio: tentar de novo nunca daria certo. Ela continua guardada neste computador. */
+    if(/imagem recusada/.test(e&&e.message||'')){lsSet('al__sujoIdb',JSON.stringify(idbSujo().filter(y=>!(y.st===x.st&&y.id===x.id&&y.op===x.op&&y.n===x.n))));continue}
+    if(x.st==='imgs'&&x.op!=='del')cldAvisar('Não foi possível guardar a imagem na nuvem. Ela continua salva neste computador e será enviada de novo.')}}N.pendentes=idbSujo().length}).catch(e=>console.error(e));return N.fila};
 N.esvaziar=async function(cb){for(let i=0;i<200;i++){await N.subir();await N.subirIdb();const n=idbSujo().length+sujo().size;if(cb)cb(n);if(!n)return true;if(!navigator.onLine)return false;await new Promise(r=>setTimeout(r,500))}return false};
 function ligarIdb(){const IDB=window.__IDB;if(!IDB||IDB.__ligado)return;IDB.__ligado=1;
   IDB.__put=IDB.put.bind(IDB);IDB.__del=IDB.del.bind(IDB);IDB.__get=IDB.get.bind(IDB);
@@ -3419,14 +3431,18 @@ async function puxar(){
   const pendIdb=new Set(idbSujo().map(x=>x.st+'|'+x.id));
   const baixar=Object.entries(imgs).filter(([id,url])=>urls[id]!==url&&!pendIdb.has('imgs|'+id));
   let n=0;for(const[id,url]of baixar){msg('Carregando imagens… '+(++n)+' de '+baixar.length);barra(n/baixar.length);
-    try{const b=await (await fetch(url)).blob();const src=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
+    try{const rsp=await fetch(url);if(!rsp.ok)throw new Error('download '+rsp.status);const b=await rsp.blob();if(!/^image\//.test(b.type))throw new Error('não é imagem: '+b.type); /* v148: página de erro não é guardada como imagem */const src=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
       await idbOp(d,'imgs','readwrite',s=>s.put({id,src}));urls[id]=url;lsSet('al__imgurl',JSON.stringify(urls))}catch(e){console.error('img',id,e)}}
   const fi=S.fi||{},locais=new Set(await idbOp(d,'fichas','readonly',s=>s.getAllKeys()));
-  const faltam=Object.keys(fi).map(dec).filter(id=>!locais.has(id));n=0;
+  /* v148: além das fichas que faltam, baixa as que mudaram em outro computador (o resumo na nuvem é diferente do último que este aparelho conhece) e não têm mudança pendente aqui.
+     Primeira vez com esta versão: considera iguais as que já estão no aparelho (não baixa tudo de novo). */
+  let conh=J(lsGet('al__fiMeta'));if(!conh){conh={};for(const e in fi){const id=dec(e);if(locais.has(id))conh[id]=fi[e]}}
+  const faltam=Object.keys(fi).map(dec).filter(id=>!pendIdb.has('fichas|'+id)&&(!locais.has(id)||conh[id]!==fi[enc(id)]));n=0;
   for(const id of faltam){msg('Carregando fichas… '+(++n)+' de '+faltam.length);barra(n/faltam.length);
-    try{const h=(await db.ref(`${u}/fh/${enc(id)}`).once('value')).val();const meta=J(fi[enc(id)])||{};await idbOp(d,'fichas','readwrite',s=>s.put({...meta,id,html:h||''}))}catch(e){console.error('ficha',id,e)}}
+    try{const h=(await db.ref(`${u}/fh/${enc(id)}`).once('value')).val();const meta=J(fi[enc(id)])||{};await idbOp(d,'fichas','readwrite',s=>s.put({...meta,id,html:h||''}));conh[id]=fi[enc(id)]}catch(e){console.error('ficha',id,e)}}
+  for(const id in conh)if(!(enc(id)in fi))delete conh[id];lsSet('al__fiMeta',JSON.stringify(conh));
   for(const id of locais)if(!(enc(id)in fi)&&!pendIdb.has('fichas|'+id))await idbOp(d,'fichas','readwrite',s=>s.delete(id));
-  const ma=S.ma||{};for(const e in ma){const v=J(ma[e]);if(v)await idbOp(d,'mapas','readwrite',s=>s.put(v))}
+  const ma=S.ma||{};for(const e in ma){const v=J(ma[e]);if(v&&!pendIdb.has('mapas|'+v.id))await idbOp(d,'mapas','readwrite',s=>s.put(v))}
   const mloc=await idbOp(d,'mapas','readonly',s=>s.getAllKeys());for(const id of mloc)if(!(enc(id)in ma)&&!pendIdb.has('mapas|'+id))await idbOp(d,'mapas','readwrite',s=>s.delete(id));
   d.close()}
 
@@ -3477,9 +3493,9 @@ N.sair=async function(){if((sujo().size||idbSujo().length)&&!confirm('Ainda há 
 
 /* lista de e-mails liberados (só o dono) */
 N.acesso=async function(){if(N.email!==DONO)return;const dl=document.createElement('dialog');dl.id='nv-acesso';
-  const desenhar=async()=>{const v=(await db.ref('acesso').once('value')).val()||{},ed=(await db.ref('editores').once('value')).val()||{};const l=Object.keys(v).filter(k=>v[k]===true).map(k=>k.replace(/,/g,'.')).sort();
+  const desenhar=async()=>{const v=(await db.ref('acesso').once('value')).val()||{},ed=(await db.ref('editores').once('value')).val()||{};const l=Object.keys(v).filter(k=>v[k]===true).map(k=>k.replace(/,/g,'.')).sort(),h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'); /* v148: e-mail nunca vira código */
     dl.innerHTML=`<h3>Quem pode entrar</h3><p class="aviso">Você mantém acesso permanente e pode sempre alterar os padrões. Informe o e-mail Google de cada pessoa autorizada. Quem estiver marcado em "pode mudar os padrões" pode transformar uma alteração em padrão para todos.</p>
-      <div>${l.map(e=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><span style="flex:1;word-break:break-all">${e}</span><label style="display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap"><input type="checkbox" data-ed="${e}"${ed[emailKey(e)]===true?' checked':''}>pode mudar os padrões</label><button class="btn perigo" data-tira="${e}">Tirar</button></div>`).join('')||'<p class="aviso">Ninguém além de você, por enquanto.</p>'}</div>
+      <div>${l.map(e=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><span style="flex:1;word-break:break-all">${h(e)}</span><label style="display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap"><input type="checkbox" data-ed="${h(e)}"${ed[emailKey(e)]===true?' checked':''}>pode mudar os padrões</label><button class="btn perigo" data-tira="${h(e)}">Tirar</button></div>`).join('')||'<p class="aviso">Ninguém além de você, por enquanto.</p>'}</div>
       <label style="margin-top:12px">E-mail<input type="email" id="nv-novo" placeholder="nome@gmail.com" autocomplete="off"></label>
       <div class="botoes" style="margin-top:10px"><button class="btn" id="nv-add">Liberar</button><button class="btn claro" id="nv-fechar">Fechar</button></div>`;
     dl.querySelector('#nv-add').onclick=async()=>{const e=dl.querySelector('#nv-novo').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){dl.querySelector('#nv-novo').focus();return}await db.ref('acesso/'+emailKey(e)).set(true);desenhar()};
