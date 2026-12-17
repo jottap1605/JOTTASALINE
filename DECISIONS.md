@@ -4,6 +4,7 @@ Tudo aqui foi aprovado pelo João Pedro. **Nenhuma mudança pode desfazer uma de
 Antes de mexer no site: ler esta lista. Depois de ele aprovar algo visível: acrescentar a linha no topo, no mesmo commit.
 Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do projeto).
 
+- 2026-12-17 (v146): Pedido com a lista de Mockups embaixo do formulário; a peça escolhida abre ali numa barra reduzida (Arquivo, Ver ficha, Painel grande, Fechar). Na barra reduzida as estampas ficam compactas (quadradinhos + estampa + cor) e as três caixas (artigo, estampas, desenho) na mesma altura, alinhadas. Ficha ganhou "Padronizar modelo". (trazido da v129, aguardando aprovação pelo print)
 - 2026-12-17 (v146): máscara da gola (carimbo interno) vale para todos os mockups; mockup criado com foto do lado de dentro da gola usa a proporção das camisetas de base. Produto diferenciado tem a pergunta "Usa a máscara da gola (carimbo interno)?" Sim/Não (padrão Não; com Sim aparece no Ajustar e vale na ficha).
 - 2026-12-17 (v146): fichas montadas pelo Pedido não mostram mais o PREÇO ETIQUETA da planilha (nenhum preço vai para a ficha). Fichas já salvas não mudam.
 - 2026-12-14 (v139): medidas dentro do mockup em um quadro por estampa (frente, mini, bordado, costas, carimbo, barra), com "Este mockup usa" e "A medida muda conforme o tamanho da peça?"; grupos clicando nos tamanhos; largura da estampa opcional por grupo (vazia = cadastro da estampa). Aprovado por ele pelo desenho.
