@@ -3166,6 +3166,7 @@ const css=document.createElement('style');css.textContent=`#nuvem-tela{position:
 #nuvem-tela button.nv-claro{background:transparent;color:#f3f0ea;border:1px solid #6b665b}#nv-barra{height:8px;border-radius:4px;background:#3a362d;overflow:hidden;margin-top:12px}#nv-barra i{display:block;height:100%;width:0;background:#f3f0ea;transition:width .3s}
 #nuvem-tela [hidden]{display:none!important}
 #nv-padrao{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:9998;max-width:min(560px,92vw);background:#17150f;color:#f3f0ea;padding:10px 12px 10px 16px;border-radius:14px;font:500 14px/1.35 Jost,system-ui,sans-serif;display:flex;gap:12px;align-items:center;box-shadow:0 4px 18px rgba(0,0,0,.3)}#nv-padrao[hidden]{display:none}#nv-padrao button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #6b665b;background:transparent;color:#f3f0ea;font:600 14px Jost,system-ui,sans-serif;cursor:pointer}
+#nv-padrao .nv-todos{background:#e3201b;border-color:#e3201b;color:#fff}#nv-padrao button[hidden]{display:none}
 #nv-aviso{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9998;background:#17150f;color:#f3f0ea;padding:8px 14px;border-radius:999px;font:500 13px Jost,system-ui,sans-serif;display:none;white-space:nowrap}`;
 document.head.appendChild(css);document.body.appendChild(tela);
 const $n=id=>document.getElementById(id);
@@ -3174,9 +3175,12 @@ const mostra=(...ids)=>{for(const id of['nv-entrar','nv-sair','nv-levar','nv-pul
 const barra=f=>{$n('nv-barra').hidden=false;$n('nv-barra').firstChild.style.width=Math.round(f*100)+'%'};
 const aviso=document.createElement('div');aviso.id='nv-aviso';document.body.appendChild(aviso);
 /* v142: mudar um padrão do site não abre mais uma janela (cancelar recarregava a página e perdia o trabalho). A mudança é salva e aparece este aviso com o botão Desfazer */
-const barraPadrao=document.createElement('div');barraPadrao.id='nv-padrao';barraPadrao.setAttribute('role','status');barraPadrao.hidden=true;barraPadrao.innerHTML='<span></span><button type="button">Desfazer</button>';document.body.appendChild(barraPadrao);
-function avisoPadrao(nomes,desfazer){barraPadrao.firstChild.textContent='Você mudou um padrão do site ('+nomes+'). Vale só na sua conta: as outras pessoas continuam vendo o padrão.';barraPadrao.hidden=false;
-  barraPadrao.lastChild.onclick=()=>{barraPadrao.hidden=true;desfazer()};clearTimeout(avisoPadrao.t);avisoPadrao.t=setTimeout(()=>{barraPadrao.hidden=true},15000)}
+const barraPadrao=document.createElement('div');barraPadrao.id='nv-padrao';barraPadrao.setAttribute('role','status');barraPadrao.hidden=true;barraPadrao.innerHTML='<span></span><button type="button" class="nv-todos" hidden>Tornar padrão para todos</button><button type="button" class="nv-desf">Desfazer</button>';document.body.appendChild(barraPadrao);
+async function souEditor(){if(N.email===DONO)return true;if(N.editor!==undefined)return N.editor;try{N.editor=(await db.ref('editores/'+emailKey(N.email)).once('value')).val()===true}catch(e){N.editor=false}return N.editor}
+function avisoPadrao(nomes,desfazer,tornar){const sp=barraPadrao.querySelector('span'),bt=barraPadrao.querySelector('.nv-todos'),bd=barraPadrao.querySelector('.nv-desf');
+  sp.textContent='Você mudou um padrão do site ('+nomes+'). Por enquanto vale só na sua conta: as outras pessoas continuam vendo o padrão.';bt.hidden=true;barraPadrao.hidden=false;
+  bd.onclick=()=>{barraPadrao.hidden=true;desfazer()};clearTimeout(avisoPadrao.t);avisoPadrao.t=setTimeout(()=>{barraPadrao.hidden=true},tornar?25000:15000);
+  if(tornar)souEditor().then(ok=>{if(!ok||barraPadrao.hidden)return;bt.hidden=false;bt.onclick=async()=>{bt.disabled=true;try{await tornar();sp.textContent='Pronto: agora vale para todo mundo.';bt.hidden=true;bd.hidden=true;clearTimeout(avisoPadrao.t);avisoPadrao.t=setTimeout(()=>{barraPadrao.hidden=true;bd.hidden=false},4000)}catch(e){console.error(e);bt.disabled=false;sp.textContent='Não consegui tornar padrão agora. A mudança continua só na sua conta.'}}})}
 function avisar(t,ms){aviso.textContent=t;aviso.style.display='block';clearTimeout(avisar.t);if(ms)avisar.t=setTimeout(()=>{aviso.style.display='none'},ms)}
 
 /* ---------- itens: transforma cada chave em lista de itens com id ---------- */
@@ -3208,7 +3212,9 @@ LS.setItem=function(k,v){
     if(novos.length&&!N.migrando){const nomes=novos.slice(0,3).map(id=>nomeItem(nome,id,depois[id]||antes[id])).join(', ')+(novos.length>3?'…':''),antesRaw=lsGet(k);
       novos.forEach(id=>N.ok.add(nome+'|'+id));
       setOrig.call(this,k,v);marcar(nome);
-      avisoPadrao(nomes,()=>{if(antesRaw===null)remOrig.call(localStorage,k);else setOrig.call(localStorage,k,antesRaw);novos.forEach(id=>N.ok.delete(nome+'|'+id));marcar(nome);setTimeout(()=>location.reload(),50)});
+      const tornar=novos.every(id=>depois[id]!==undefined)?async()=>{const up={};for(const id of novos){up[`p/${nome}/${enc(id)}`]=depois[id];up[`u/${N.uid}/meus/${nome}/${enc(id)}`]=null}
+        await db.ref().update(up);for(const id of novos){(N.pad[nome]=N.pad[nome]||new Set()).add(id);(N.padVal[nome]=N.padVal[nome]||{})[id]=depois[id]}}:null;
+      avisoPadrao(nomes,()=>{if(antesRaw===null)remOrig.call(localStorage,k);else setOrig.call(localStorage,k,antesRaw);novos.forEach(id=>N.ok.delete(nome+'|'+id));marcar(nome);setTimeout(()=>location.reload(),50)},tornar);
       return}}
   setOrig.call(this,k,v);marcar(nome)};
 LS.removeItem=function(k){remOrig.call(this,k);if(this===localStorage&&N.on&&typeof k==='string'&&k.startsWith(PFX)&&!k.startsWith('al__'))marcar(k.slice(PFX.length))};
@@ -3341,14 +3347,15 @@ N.sair=async function(){if((sujo().size||idbSujo().length)&&!confirm('Ainda tem 
 
 /* lista de e-mails liberados (só o dono) */
 N.acesso=async function(){if(N.email!==DONO)return;const dl=document.createElement('dialog');dl.id='nv-acesso';
-  const desenhar=async()=>{const v=(await db.ref('acesso').once('value')).val()||{};const l=Object.keys(v).filter(k=>v[k]===true).map(k=>k.replace(/,/g,'.')).sort();
-    dl.innerHTML=`<h3>Quem pode entrar</h3><p class="aviso">Você sempre entra. Adicione o e-mail Google de cada pessoa.</p>
-      <div>${l.map(e=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><span style="flex:1;word-break:break-all">${e}</span><button class="btn perigo" data-tira="${e}">Tirar</button></div>`).join('')||'<p class="aviso">Ninguém além de você ainda.</p>'}</div>
+  const desenhar=async()=>{const v=(await db.ref('acesso').once('value')).val()||{},ed=(await db.ref('editores').once('value')).val()||{};const l=Object.keys(v).filter(k=>v[k]===true).map(k=>k.replace(/,/g,'.')).sort();
+    dl.innerHTML=`<h3>Quem pode entrar</h3><p class="aviso">Você sempre entra e sempre pode mudar os padrões. Adicione o e-mail Google de cada pessoa. Quem estiver marcado em "pode mudar os padrões" consegue transformar uma mudança em padrão para todos.</p>
+      <div>${l.map(e=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><span style="flex:1;word-break:break-all">${e}</span><label style="display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap"><input type="checkbox" data-ed="${e}"${ed[emailKey(e)]===true?' checked':''}>pode mudar os padrões</label><button class="btn perigo" data-tira="${e}">Tirar</button></div>`).join('')||'<p class="aviso">Ninguém além de você ainda.</p>'}</div>
       <label style="margin-top:12px">E-mail<input type="email" id="nv-novo" placeholder="nome@gmail.com" autocomplete="off"></label>
       <div class="botoes" style="margin-top:10px"><button class="btn" id="nv-add">Liberar</button><button class="btn claro" id="nv-fechar">Fechar</button></div>`;
     dl.querySelector('#nv-add').onclick=async()=>{const e=dl.querySelector('#nv-novo').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){dl.querySelector('#nv-novo').focus();return}await db.ref('acesso/'+emailKey(e)).set(true);desenhar()};
     dl.querySelector('#nv-fechar').onclick=()=>{dl.close();dl.remove()};
-    dl.querySelectorAll('[data-tira]').forEach(b=>b.onclick=async()=>{await db.ref('acesso/'+emailKey(b.dataset.tira)).remove();desenhar()})};
+    dl.querySelectorAll('[data-tira]').forEach(b=>b.onclick=async()=>{await db.ref('acesso/'+emailKey(b.dataset.tira)).remove();await db.ref('editores/'+emailKey(b.dataset.tira)).remove();desenhar()});
+    dl.querySelectorAll('[data-ed]').forEach(c=>c.onchange=async()=>{const k=emailKey(c.dataset.ed);if(c.checked)await db.ref('editores/'+k).set(true);else await db.ref('editores/'+k).remove()})};
   document.body.appendChild(dl);await desenhar();dl.showModal()};
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nv]');if(!b)return;if(b.dataset.nv==='sair')N.sair();if(b.dataset.nv==='acesso')N.acesso()});

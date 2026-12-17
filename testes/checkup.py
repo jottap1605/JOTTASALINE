@@ -92,8 +92,16 @@ async def novos_testes(b,erros,n404,falhas):
   if not await pg.evaluate("!document.querySelector('#nv-padrao').hidden"):falhas.append('mudar padrão: não apareceu o aviso com Desfazer')
   if dialogos:falhas.append('mudar padrão: abriu janela do navegador')
   if not await pg.evaluate("window.__marca===1"):falhas.append('mudar padrão: a página recarregou sozinha')
-  await pg.click('#nv-padrao button');await pg.wait_for_timeout(2500)
+  await pg.click('#nv-padrao .nv-desf');await pg.wait_for_timeout(2500)
   if not await pg.evaluate("!((JSON.parse(localStorage.getItem('al_artx')||'{}')['camiseta-unissex']||{}).teste)"):falhas.append('Desfazer não devolveu o valor anterior')
+  # 1b) dona vê "Tornar padrão para todos": grava na parte de todos (p/) e tira a cópia própria
+  await pg.evaluate("""()=>{const a=JSON.parse(localStorage.getItem('al_artx')||'{}');a['camiseta-unissex']=Object.assign({},a['camiseta-unissex'],{teste2:7});localStorage.setItem('al_artx',JSON.stringify(a))}""");await pg.wait_for_timeout(1500)
+  if not await pg.evaluate("!document.querySelector('#nv-padrao .nv-todos').hidden"):falhas.append('Tornar padrão: botão não apareceu para a dona')
+  else:
+    await pg.click('#nv-padrao .nv-todos');await pg.wait_for_timeout(1500)
+    n=await pg.evaluate("(()=>{const o=JSON.parse(localStorage.getItem('__nuvem_teste')||'{}');return JSON.stringify((o.p||{}).artx||{}).includes('teste2')})()")
+    if not n:falhas.append('Tornar padrão: não gravou na parte de todos')
+  await pg.evaluate("(()=>{const a=JSON.parse(localStorage.getItem('al_artx')||'{}');if(a['camiseta-unissex'])delete a['camiseta-unissex'].teste2;localStorage.setItem('al_artx',JSON.stringify(a))})()");await pg.wait_for_timeout(800)
   # 2) lista de Fichas: 60 fichas de 1 MB, buscar tem que ser rápido e a lista acompanha salvar/apagar
   await pg.evaluate("""async()=>{const html='<div>'+'x'.repeat(1000000)+'</div>';for(let i=0;i<60;i++)await window.__IDB.put('fichas',{id:'f'+i,ref:'REF '+i,nome:'N'+i,artigo:'camiseta-unissex',data:Date.now()-i*1000,thumb:'data:image/gif;base64,R0lGODlhAQABAAAAACw=',html})}""")
   r=await pg.evaluate("""async()=>{const q=document.querySelector('#fg-busca'),L=document.querySelector('#fg-lista');
