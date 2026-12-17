@@ -16,14 +16,14 @@ E-mail nas chaves: minúsculo, com `,` no lugar de `.`. "Admin" = jottap1605@gma
 | `empresas/<id>/membros/<email>` | pessoas e o que podem (dona, editor, membro) | quem é da empresa; admin | responsável (não muda a si mesma); admin |
 | `empresas/<id>/perfis/<email>` | nome e foto de cada pessoa | quem é da empresa; admin | a própria pessoa; admin |
 | `empresas/<id>/p/<chave>/<item>` | padrões da empresa: mockups, estampas, cores, medidas, imagens | quem é da empresa; admin | **criar item novo**: quem é da empresa. **Mudar ou apagar item que já existe**: responsável, editores e admin |
-| `alfabetos/<id>`, `alfabetosNomes` | alfabetos desenhados (imagem das letras) | quem está numa empresa | admin |
+| `alfabetos/<id>` | alfabeto desenhado (imagem das letras) de uma empresa | só quem é da empresa dona do alfabeto; admin | admin |
 | `u/<uid>/...` | dados de cada pessoa: peças, fichas, mapas, cópias próprias | só a própria pessoa | só a própria pessoa |
 | `acesso`, `editores`, `p` | jeito antigo (antes da v149), fica como cópia de segurança | como antes | como antes |
 
 Tudo fora desta tabela fica fechado. Sem login, ou com e-mail não verificado, não se lê nada.
 Uma empresa nunca lê nem grava nada de outra.
 
-Testado num Firebase de mentira (emulador local, `testes/regras-empresa.mjs`): 52 casos, todos como esperado.
+Testado num Firebase de mentira (emulador local, `testes/regras-empresa.mjs`): 53 casos, todos como esperado.
 
 ## Ordem para colocar no ar
 

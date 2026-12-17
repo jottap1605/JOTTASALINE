@@ -235,9 +235,9 @@ async function criarSantacosta(){const E='santacosta';
   let logo='';try{logo=await paraDataUrl(sd.logo+'?v='+VERSAO)}catch(e){console.error(e)}
   const alf=await (await fetch('arquivos/alfabeto.json?v='+VERSAO)).json(),png=await paraDataUrl('arquivos/alfabeto.png?v='+VERSAO);
   const up={};
-  up['alfabetos/santacosta']={nome:'Alfabeto Santacosta',json:JSON.stringify(alf),png};up['alfabetosNomes/santacosta']='Alfabeto Santacosta';
+  up['alfabetos/santacosta']={nome:'Alfabeto Santacosta',json:JSON.stringify(alf),png,empresa:E}; /* o alfabeto é da Santacosta: só ela vê */
   up['empresas/'+E+'/info']={nome:sd.nome,razao:'',cnpj:'',ie:'',tel:'',email:'',site:'',insta:'',resp:'',end:{cep:'',rua:'',num:'',comp:'',bairro:'',cidade:'',uf:''},
-    logo,lojas:sd.lojas,prontos:sd.prontos,ting:sd.ting,cartela:sd.cartela,pad:sd.pad,tipo:{alf:'santacosta'},semear:{est:sd.est},criada:Date.now()};
+    logo,lojas:sd.lojas,prontos:sd.prontos,ting:sd.ting,cartela:sd.cartela,pad:sd.pad,tipo:{alf:'santacosta'},alfabetos:{santacosta:'Alfabeto Santacosta'},semear:{est:sd.est},criada:Date.now()};
   const membros={};for(const k in(ac||{}))if(ac[k]===true)membros[k]='membro';for(const k in(ed||{}))if(ed[k]===true)membros[k]='editor';membros[emailKey(DONO)]='dona';
   for(const k in membros){up['empresas/'+E+'/membros/'+k]=membros[k];up['usuarios/'+k]=E}
   if(p)up['empresas/'+E+'/p']=p;
@@ -246,11 +246,11 @@ async function criarSantacosta(){const E='santacosta';
 /* monta window.EMPRESA (lido pelo site ao abrir) e guarda uma cópia para abrir sem internet */
 async function carregarEmpresa(){const info=await lerNv('empresas/'+N.eid+'/info')||{};
   const per=await lerNv('empresas/'+N.eid+'/perfis/'+ek()).catch(()=>null);
-  let alf=null;const T=info.tipo||{alf:'santacosta'};
+  let alf=null;const T=info.tipo||{};
   if(T.alf){const c=J(lsGet('al__alf'));if(c&&c.id===T.alf&&c.json)alf=c;else{try{const a=await lerNv('alfabetos/'+T.alf,30000);if(a){alf={id:T.alf,json:a.json,png:a.png};try{lsSet('al__alf',JSON.stringify(alf))}catch(e){console.warn(e)}}}catch(e){console.error(e)}}}
   const emp={id:N.eid,papel:N.papel,super:N.super,email:N.email,info,perfil:per||{}};lsSet('al__emp',JSON.stringify(emp));return {emp,alf}}
 function usarEmpresa(emp,alf){N.eid=emp.id;N.papel=emp.papel;N.super=!!emp.super;N.info=emp.info||{};N.meu=emp.perfil||{};const i=N.info;
-  window.EMPRESA={id:emp.id,nome:i.nome||'',logo:i.logo||'',lojas:i.lojas||[],prontos:i.prontos||[],ting:i.ting||[],cartela:i.cartela||[],pad:i.pad||{},tipo:i.tipo||{alf:'santacosta'},alf:alf&&alf.id===((i.tipo||{}).alf)?alf:null,semear:i.semear||null}}
+  window.EMPRESA={id:emp.id,nome:i.nome||'',logo:i.logo||'',lojas:i.lojas||[],prontos:i.prontos||[],ting:i.ting||[],cartela:i.cartela||[],pad:i.pad||{},tipo:i.tipo||{},alf:alf&&alf.id===((i.tipo||{}).alf)?alf:null,semear:i.semear||null}}
 
 async function entrou(user){
   N.uid=user.uid;N.email=String(user.email||'').toLowerCase();
@@ -290,7 +290,7 @@ N.sair=async function(){if((sujo().size||idbSujo().length)&&!confirm('Ainda há 
 
 /* ---------- v149: janelas Perfil, Empresa, Pessoas e Empresas ---------- */
 const hh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'); /* texto digitado nunca vira código */
-const FONTES=['Archivo Black','Bebas Neue','DM Serif Display','Pacifico','Space Mono','Playfair Display','Anton','Righteous'];
+const FONTES=['Jost','Archivo Black','Bebas Neue','DM Serif Display','Pacifico','Space Mono','Playfair Display','Anton','Righteous'];
 const PAPEIS={dona:'Responsável',editor:'Muda os padrões',membro:'Usa o sistema'};
 const podeEmpresa=()=>N.super||N.papel==='dona';
 function janela(id,html){let dl=document.getElementById(id);if(dl)dl.remove();dl=document.createElement('dialog');dl.id=id;dl.className='nv-dlg';dl.innerHTML=html;document.body.appendChild(dl);
@@ -314,10 +314,8 @@ N.perfil=function(){let foto=(N.meu||{}).foto||'';const nome=(N.meu||{}).nome||'
     try{await db.ref('empresas/'+N.eid+'/perfis/'+ek()).set(v);N.meu=v;const c=J(lsGet('al__emp'));if(c){c.perfil=v;lsSet('al__emp',JSON.stringify(c))}window.rodapeMenu&&rodapeMenu();dl.close()}
     catch(er){console.error(er);b.disabled=false;avisoDlg(dl,'Não foi possível salvar agora. Confira a internet e tente de novo.',1)}}};
 
-N.empresa=async function(){const pode=podeEmpresa(),i=JSON.parse(JSON.stringify(N.info||{})),e=i.end||{},T=i.tipo||{alf:'santacosta'};let logo=i.logo||'';
-  let alfs={};try{alfs=await lerNv('alfabetosNomes')||{}}catch(er){console.error(er)}
+N.empresa=async function(){const pode=podeEmpresa(),i=JSON.parse(JSON.stringify(N.info||{})),e=i.end||{};let logo=i.logo||'';
   const campo=(id,rot,v,x)=>`<label>${rot}<input type="text" id="em-${id}" value="${hh(v)}"${pode?'':' disabled'}${x||''}></label>`;
-  const tipoAtual=T.fonte?'f:'+T.fonte:'a:'+(T.alf||'santacosta');
   const dl=janela('nv-empresa',`<h3>Empresa</h3>${pode?'':'<p class="aviso">Só a pessoa responsável pela empresa pode mudar estes dados.</p>'}
     <div class="nv-sec">Na ficha e no mapa</div>
     <div class="nv-linha"><div id="em-logo-v" class="nv-logo">${logo?`<img src="${hh(logo)}" alt="Logo atual">`:'<span>Sem logo</span>'}</div>${pode?`<div class="botoes"><label class="btn claro" style="cursor:pointer">Trocar logo<input type="file" id="em-logo" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn claro" id="em-logo-x" type="button"${logo?'':' hidden'}>Tirar logo</button></div>`:''}</div>
@@ -326,17 +324,8 @@ N.empresa=async function(){const pode=podeEmpresa(),i=JSON.parse(JSON.stringify(
     <div class="nv-g2">${campo('razao','Razão social',i.razao)}${campo('cnpj','CNPJ',i.cnpj,' inputmode="numeric"')}${campo('ie','Inscrição estadual',i.ie)}${campo('resp','Responsável',i.resp)}${campo('tel','Telefone',i.tel,' inputmode="tel"')}${campo('email','E-mail',i.email,' inputmode="email"')}${campo('site','Site',i.site)}${campo('insta','Instagram',i.insta)}</div>
     <div class="nv-sec">Endereço</div>
     <div class="nv-g2">${campo('cep','CEP',e.cep,' inputmode="numeric"')}${campo('rua','Rua',e.rua)}${campo('num','Número',e.num)}${campo('comp','Complemento',e.comp)}${campo('bairro','Bairro',e.bairro)}${campo('cidade','Cidade',e.cidade)}${campo('uf','Estado (UF)',e.uf,' maxlength="2"')}</div>
-    <div class="nv-sec">Pedidos e estampas</div>
-    <label>Lojas da grade (uma por linha)<textarea id="em-lojas" rows="4"${pode?'':' disabled'}>${hh((i.lojas||[]).join('\n'))}</textarea></label>
-    <label>Escritas prontas com o alfabeto (uma por linha)<textarea id="em-prontos" rows="3"${pode?'':' disabled'}>${hh((i.prontos||[]).join('\n'))}</textarea></label>
-    ${campo('colecao','Coleção que já vem na peça nova',(i.pad||{}).colecao)}
-    <div class="nv-sec">Tipografia das escritas</div>
-    <div class="nv-g2"><label>Letras<select id="em-tipo"${pode?'':' disabled'}>${Object.entries(alfs).map(([k,n])=>`<option value="a:${hh(k)}">${hh(n)}</option>`).join('')}${FONTES.map(f=>`<option value="f:${hh(f)}">Fonte ${hh(f)}</option>`).join('')}</select></label>
-      <label>Maiúsculas ou minúsculas<select id="em-caixa"${pode?'':' disabled'}><option value="">Como foi escrito (minúsculas)</option><option value="alta">Tudo em maiúsculas</option></select></label></div>
-    <p class="aviso">O alfabeto desenhado só tem minúsculas. As fontes valem para as escritas novas e para as que já existem.</p>
     <p class="nv-msg" role="status"></p>
     <div class="botoes">${pode?'<button class="btn" id="em-ok" type="button">Salvar</button>':''}<button class="btn claro" type="button" data-fechar>${pode?'Cancelar':'Fechar'}</button></div>`);
-  dl.querySelector('#em-tipo').value=tipoAtual;if(!dl.querySelector('#em-tipo').value)dl.querySelector('#em-tipo').selectedIndex=0;dl.querySelector('#em-caixa').value=T.caixa||'';
   if(!pode)return;
   const pintaLogo=()=>{dl.querySelector('#em-logo-v').innerHTML=logo?`<img src="${hh(logo)}" alt="Logo novo">`:'<span>Sem logo</span>';dl.querySelector('#em-logo-x').hidden=!logo};
   dl.querySelector('#em-logo').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){avisoDlg(dl,'Use um logo PNG, JPG ou WEBP.',1);return}
@@ -344,16 +333,37 @@ N.empresa=async function(){const pode=podeEmpresa(),i=JSON.parse(JSON.stringify(
   dl.querySelector('#em-logo-x').onclick=()=>{logo='';pintaLogo()};
   dl.querySelector('#em-ok').onclick=async()=>{const v=id=>dl.querySelector('#em-'+id).value.trim(),lista=id=>v(id).split('\n').map(x=>x.trim()).filter(Boolean);
     if(!v('nome')){avisoDlg(dl,'Escreva o nome da empresa.',1);dl.querySelector('#em-nome').focus();return}
-    const tp=v('tipo'),tipo=tp.startsWith('f:')?{fonte:tp.slice(2)}:{alf:tp.slice(2)};if(v('caixa'))tipo.caixa=v('caixa');
     const novo={nome:v('nome'),razao:v('razao'),cnpj:v('cnpj'),ie:v('ie'),resp:v('resp'),tel:v('tel'),email:v('email'),site:v('site'),insta:v('insta'),
       end:{cep:v('cep'),rua:v('rua'),num:v('num'),comp:v('comp'),bairro:v('bairro'),cidade:v('cidade'),uf:v('uf').toUpperCase()},
-      logo,lojas:lista('lojas').map(x=>x.toUpperCase()),prontos:lista('prontos').map(x=>x.toLowerCase()),pad:{...(i.pad||{}),colecao:v('colecao').toUpperCase()},tipo};
-    const b=dl.querySelector('#em-ok');b.disabled=true;avisoDlg(dl,'Salvando…');
-    try{await db.ref('empresas/'+N.eid+'/info').update(novo);await db.ref('empresasLista/'+N.eid+'/nome').set(novo.nome).catch(()=>{});
-      if(tipo.alf&&tipo.alf!==(J(lsGet('al__alf'))||{}).id)remOrig.call(localStorage,'al__alf');
-      const c=J(lsGet('al__emp'));if(c){c.info={...c.info,...novo};lsSet('al__emp',JSON.stringify(c))}
-      avisoDlg(dl,'Salvo. A página vai recarregar para mostrar as mudanças.');await N.esvaziar();setTimeout(()=>location.reload(),700)}
-    catch(er){console.error(er);b.disabled=false;avisoDlg(dl,'Não foi possível salvar agora. Confira a internet e tente de novo.',1)}}};
+      logo};
+    const b=dl.querySelector('#em-ok');b.disabled=true;await salvarInfo(dl,novo,b,true)}};
+
+/* grava o cadastro da empresa e recarrega a página (o site lê a empresa ao abrir) */
+async function salvarInfo(dl,novo,b,nome){avisoDlg(dl,'Salvando…');
+  try{await db.ref('empresas/'+N.eid+'/info').update(novo);if(nome)await db.ref('empresasLista/'+N.eid+'/nome').set(novo.nome).catch(()=>{});
+    if(novo.tipo&&novo.tipo.alf!==(J(lsGet('al__alf'))||{}).id)remOrig.call(localStorage,'al__alf');
+    const c=J(lsGet('al__emp'));if(c){c.info={...c.info,...novo};lsSet('al__emp',JSON.stringify(c))}
+    avisoDlg(dl,'Salvo. A página vai recarregar para mostrar as mudanças.');await N.esvaziar();setTimeout(()=>location.reload(),700)}
+  catch(er){console.error(er);b.disabled=false;avisoDlg(dl,'Não foi possível salvar agora. Confira a internet e tente de novo.',1)}}
+
+/* v149: ajustes das fichas (fica em Biblioteca > Fichas): lojas da grade, escritas prontas, coleção da peça nova e as letras das escritas.
+   O alfabeto desenhado de uma empresa (ex.: Santacosta) só aparece para ela; as outras escolhem uma fonte. */
+N.ajustesFichas=function(){const pode=podeEmpresa(),i=N.info||{},T=i.tipo||{},meus=i.alfabetos||{};
+  const dis=pode?'':' disabled',atual=T.fonte?'f:'+T.fonte:T.alf?'a:'+T.alf:'f:'+FONTES[0];
+  const dl=janela('nv-ajfichas',`<h3>Ajustes das fichas</h3>${pode?'':'<p class="aviso">Só a pessoa responsável pela empresa pode mudar estes ajustes.</p>'}
+    <label>Lojas da grade (uma por linha)<textarea id="af-lojas" rows="4"${dis}>${hh((i.lojas||[]).join('\n'))}</textarea></label>
+    <label>Escritas prontas (uma por linha)<textarea id="af-prontos" rows="3"${dis}>${hh((i.prontos||[]).join('\n'))}</textarea></label>
+    <label>Coleção que já vem na peça nova<input type="text" id="af-colecao" value="${hh((i.pad||{}).colecao)}"${dis}></label>
+    <div class="nv-g2"><label>Letras das escritas<select id="af-tipo"${dis}>${Object.entries(meus).map(([k,n])=>`<option value="a:${hh(k)}">${hh(n)}</option>`).join('')}${FONTES.map(f=>`<option value="f:${hh(f)}">Fonte ${hh(f)}</option>`).join('')}</select></label>
+      <label>Maiúsculas ou minúsculas<select id="af-caixa"${dis}><option value="">Como foi escrito</option><option value="alta">Tudo em maiúsculas</option></select></label></div>
+    <p class="nv-msg" role="status"></p>
+    <div class="botoes">${pode?'<button class="btn" id="af-ok" type="button">Salvar</button>':''}<button class="btn claro" type="button" data-fechar>${pode?'Cancelar':'Fechar'}</button></div>`);
+  const sl=dl.querySelector('#af-tipo');sl.value=atual;if(!sl.value)sl.selectedIndex=0;dl.querySelector('#af-caixa').value=T.caixa||'';
+  if(!pode)return;
+  dl.querySelector('#af-ok').onclick=async()=>{const v=id=>dl.querySelector('#af-'+id).value.trim(),lista=id=>v(id).split('\n').map(x=>x.trim()).filter(Boolean);
+    const tp=v('tipo'),tipo=tp.startsWith('f:')?{fonte:tp.slice(2)}:{alf:tp.slice(2)};if(v('caixa'))tipo.caixa=v('caixa');
+    const b=dl.querySelector('#af-ok');b.disabled=true;
+    await salvarInfo(dl,{lojas:lista('lojas').map(x=>x.toUpperCase()),prontos:lista('prontos').map(x=>x.toLowerCase()),pad:{...(i.pad||{}),colecao:v('colecao').toUpperCase()},tipo},b)}};
 
 N.pessoas=async function(){if(!podeEmpresa())return;const E='empresas/'+N.eid;
   const dl=janela('nv-pessoas',`<h3>Pessoas da empresa</h3><p class="aviso">Cada pessoa entra com a própria conta Google. Informe o e-mail Google e o que ela pode fazer.</p><div id="ps-lista"><p class="aviso">Carregando…</p></div>
@@ -374,19 +384,24 @@ N.pessoas=async function(){if(!podeEmpresa())return;const E='empresas/'+N.eid;
   desenhar()};
 
 N.empresas=async function(){if(!N.super)return;
-  const dl=janela('nv-empresas',`<h3>Empresas</h3><p class="aviso">Cada empresa tem os próprios dados, estampas, mockups e pessoas. Ao criar, informe o e-mail Google da pessoa responsável: ela entra e completa o cadastro.</p><div id="es-lista"><p class="aviso">Carregando…</p></div>
+  const dl=janela('nv-empresas',`<h3>Empresas</h3><p class="aviso">Toque numa empresa para ver quem faz parte dela. Cada empresa tem os próprios dados, estampas, mockups e pessoas. Ao criar, informe o e-mail Google da pessoa responsável: ela entra e completa o cadastro.</p><div id="es-lista"><p class="aviso">Carregando…</p></div>
     <div class="nv-g2" style="margin-top:12px"><label>Nome da empresa nova<input type="text" id="es-nome" maxlength="40" autocomplete="off"></label><label>E-mail da responsável<input type="email" id="es-email" placeholder="nome@gmail.com" autocomplete="off"></label></div>
     <p class="nv-msg" role="status"></p>
     <div class="botoes"><button class="btn" id="es-add" type="button">Criar empresa</button><button class="btn claro" type="button" data-fechar>Fechar</button></div>`);
   const desenhar=async()=>{let l={};try{l=await lerNv('empresasLista')||{}}catch(er){avisoDlg(dl,'Não foi possível carregar a lista.',1);return}
-    dl.querySelector('#es-lista').innerHTML=Object.entries(l).sort((a,b)=>String(a[1].nome).localeCompare(String(b[1].nome))).map(([k,v])=>`<div class="nv-pessoa"><span class="nv-av" aria-hidden="true" style="width:40px;height:40px;font-size:16px">${hh(iniciais(v.nome))}</span><div class="nv-pn"><b>${hh(v.nome)}</b><small>${hh(v.dona?v.dona.replace(/,/g,'.'):'')}${k===N.eid?' · você está nesta':''}</small></div></div>`).join('')||'<p class="aviso">Nenhuma empresa ainda.</p>'};
+    /* v149: quem é de cada empresa (nome, e-mail e o que pode) */
+    const ids=Object.keys(l).sort((a,b)=>String(l[a].nome).localeCompare(String(l[b].nome)));
+    const gente=await Promise.all(ids.map(k=>Promise.all([lerNv('empresas/'+k+'/membros').catch(()=>null),lerNv('empresas/'+k+'/perfis').catch(()=>null)])));
+    dl.querySelector('#es-lista').innerHTML=ids.map((k,n)=>{const v=l[k],[m,pf]=gente[n],ms=Object.keys(m||{}).sort((a,b)=>(m[a]==='dona'?0:1)-(m[b]==='dona'?0:1)||a.localeCompare(b));
+      return `<details class="nv-emp"${k===N.eid?' open':''}><summary><span class="nv-av" aria-hidden="true" style="width:40px;height:40px;font-size:16px">${hh(iniciais(v.nome))}</span><span class="nv-pn"><b>${hh(v.nome)}</b><small>${ms.length} ${ms.length===1?'pessoa':'pessoas'}${k===N.eid?' · você está nesta':''}</small></span></summary>
+        ${ms.map(e=>{const em=e.replace(/,/g,'.'),p=(pf||{})[e]||{};return `<div class="nv-pessoa">${N.avatar(p.foto,p.nome||em,32)}<div class="nv-pn"><b>${hh(p.nome||em)}</b>${p.nome?`<small>${hh(em)}</small>`:''}</div><span class="nv-eu">${hh(PAPEIS[m[e]]||'')}</span></div>`}).join('')||'<p class="aviso">Ninguém ainda.</p>'}</details>`}).join('')||'<p class="aviso">Nenhuma empresa ainda.</p>'};
   dl.querySelector('#es-add').onclick=async()=>{const nome=dl.querySelector('#es-nome').value.trim(),e=dl.querySelector('#es-email').value.trim().toLowerCase();
     if(!nome){avisoDlg(dl,'Escreva o nome da empresa.',1);dl.querySelector('#es-nome').focus();return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){avisoDlg(dl,'Escreva o e-mail da responsável.',1);dl.querySelector('#es-email').focus();return}
     let id=slug(nome)||'empresa';const k=emailKey(e);
     try{if(await lerNv('usuarios/'+k)){avisoDlg(dl,'Este e-mail já faz parte de outra empresa.',1);return}
       for(let n=2;await lerNv('empresasLista/'+id);n++)id=slug(nome)+'-'+n;
-      await db.ref().update({['empresas/'+id+'/info']:{nome:nome.toUpperCase(),lojas:[],prontos:[],ting:[],pad:{},tipo:{alf:'santacosta'},criada:Date.now()},['empresas/'+id+'/membros/'+k]:'dona',['usuarios/'+k]:id,['empresasLista/'+id]:{nome:nome.toUpperCase(),dona:k,criada:Date.now()}});
+      await db.ref().update({['empresas/'+id+'/info']:{nome:nome.toUpperCase(),lojas:[],prontos:[],ting:[],pad:{},tipo:{fonte:'Jost'},criada:Date.now()},['empresas/'+id+'/membros/'+k]:'dona',['usuarios/'+k]:id,['empresasLista/'+id]:{nome:nome.toUpperCase(),dona:k,criada:Date.now()}});
       dl.querySelector('#es-nome').value='';dl.querySelector('#es-email').value='';avisoDlg(dl,'Empresa criada. A responsável já pode entrar com esse e-mail.');desenhar()}
     catch(er){console.error(er);avisoDlg(dl,'Não foi possível criar agora.',1)}};
   desenhar()};
@@ -399,9 +414,10 @@ const cssDlg=document.createElement('style');cssDlg.textContent=`.nv-dlg{width:m
 .nv-av{border-radius:50%;object-fit:cover;flex:none;display:inline-flex;align-items:center;justify-content:center;background:#e9e3d6;color:#17150f;font-weight:600;font-family:Jost,system-ui,sans-serif}
 .nv-pessoa{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #0001}.nv-pn{flex:1;min-width:0;display:flex;flex-direction:column}.nv-pn b,.nv-pn small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nv-pn small{color:#6b665b}
 .nv-pessoa select{max-width:200px}.nv-eu{font-size:13px;color:#6b665b;padding:0 8px}
+.nv-emp{border-bottom:1px solid #0001;padding:6px 0}.nv-emp summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none;padding:4px 0}.nv-emp summary::-webkit-details-marker{display:none}.nv-emp .nv-pessoa{padding-left:50px;border:0}
 .nv-msg{min-height:1.3em;margin:10px 0 0;font-size:14px;color:#2b6b3a}.nv-msg.ruim{color:#b3261e}`;document.head.appendChild(cssDlg);
 
-document.addEventListener('click',e=>{const b=e.target.closest('[data-nv]');if(!b)return;const a=b.dataset.nv;if(a==='sair')N.sair();else if(a==='perfil')N.perfil();else if(a==='empresa')N.empresa();else if(a==='pessoas')N.pessoas();else if(a==='empresas')N.empresas()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nv]');if(!b)return;const a=b.dataset.nv;if(a==='sair')N.sair();else if(a==='perfil')N.perfil();else if(a==='empresa')N.empresa();else if(a==='pessoas')N.pessoas();else if(a==='empresas')N.empresas();else if(a==='ajfichas')N.ajustesFichas()});
 /* ---------- começar ---------- */
 try{firebase.initializeApp(FB);auth=firebase.auth();db=firebase.database()}catch(e){msg(navigator.onLine?'Não foi possível carregar o login. Verifique a conexão com a internet e recarregue a página.':'Sem conexão. Abra o sistema uma vez com internet neste computador para usar sem internet depois.');return}
 $n('nv-entrar').onclick=()=>{msg('Abrindo o Google…');auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{msg(e&&e.code==='auth/popup-blocked'?'O navegador bloqueou a janela do Google. Clique de novo em Entrar.':'Não deu para entrar ('+(e&&e.code||'erro')+'). Tente de novo.');mostra('nv-entrar')})};

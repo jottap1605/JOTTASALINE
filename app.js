@@ -272,7 +272,8 @@ async function carregarAlfabeto(){const T=EMP.tipo||{};
     await Promise.race([document.fonts.load(`300px "${T.fonte}"`,'VERÃOverão'),new Promise(r=>setTimeout(r,4000))])}catch(e){console.warn(e)}
     return {fonte:T.fonte,alta:T.caixa==='alta',cmPorPx:0.0451304347826087,gap:0}}
   try{if(EMP.alf&&EMP.alf.json&&EMP.alf.png){const A=typeof EMP.alf.json==='string'?JSON.parse(EMP.alf.json):EMP.alf.json;A.img=await carregar(EMP.alf.png);if(A.img)return A}}catch(e){console.error(e)}
-  try{const A=await (await fetch('arquivos/alfabeto.json?v='+VERSAO)).json();A.img=await carregar('arquivos/alfabeto.png?v='+VERSAO);return A.img?A:null}catch(e){return null}}
+  if(T.alf==='santacosta'){try{const A=await (await fetch('arquivos/alfabeto.json?v='+VERSAO)).json();A.img=await carregar('arquivos/alfabeto.png?v='+VERSAO);if(A.img)return A}catch(e){console.warn(e)}} /* só a Santacosta usa o alfabeto guardado no site, se a nuvem falhar */
+  return {fonte:'Jost',cmPorPx:0.0451304347826087,gap:0}}
 /* quadro cinza do lugar de referência (só aparece no "Onde ficam as estampas" de empresa sem estampa padrão) */
 function quadroRef(E){const c=document.createElement('canvas'),k=40;c.width=Math.max(8,Math.round(E.w*k));c.height=Math.max(8,Math.round(E.h*k));const x=c.getContext('2d');x.fillStyle='#000';x.globalAlpha=.35;x.fillRect(0,0,c.width,c.height);return c}
 /* texto com uma fonte: mesma escala do alfabeto desenhado (letra alta ~ 230 pontos) */

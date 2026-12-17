@@ -97,7 +97,7 @@ main{padding:16px max(16px,env(safe-area-inset-left)) 40px;max-width:min(2200px,
 .pest .linha{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.pest .linha{grid-template-columns:minmax(0,1fr)}}
 label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
 input[type=text],input[type=search],textarea,.cbx-b span,.cbx-p li,.cor,.grade th,.rev .peca b,#pd-rev h3{text-transform:uppercase}
-select,input[type=text],input[type=number],input[type=search],textarea{font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+select,input[type=text],input[type=email],input[type=number],input[type=search],textarea{font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
 textarea{min-height:90px;resize:vertical}
 .check{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px}
 .mk-notas{display:flex;flex-direction:column;gap:6px}.mk-nota{display:flex;gap:6px;align-items:center}.mk-nota input{flex:1}.mk-nota .btn{min-width:44px;padding:0 12px}.mk-notas>.btn{align-self:flex-start}
@@ -116,6 +116,7 @@ nav::-webkit-scrollbar,.subnav::-webkit-scrollbar,.botoes::-webkit-scrollbar{dis
 nav>*,.subnav>*,.botoes>*{flex-shrink:0;white-space:nowrap}
 /* caixas de Peças salvas, Fichas e Mapas: botões quebram linha embaixo (o Apagar sempre à vista); a linha que desliza é só para menu e barras (03/12) */
 .botoes.caixa-bt{flex-wrap:wrap!important;overflow:visible}
+.botoes,.subnav{padding:0 4px 4px 0} /* v149: a sombra dos botões não fica cortada pela faixa que rola para o lado */
 .btn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
 .btn.claro{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.perigo{background:#fff;color:#b3261e;border:1px solid #e6b8b4}
@@ -421,7 +422,7 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 /* v142: visual novo — janelinhas de computador antigo, cantos suaves (curva do iPhone), azul = peça/costura e vermelho = estampas em tons pastel, cores cheias só nos pontos principais. A ficha impressa não muda. */
 @media screen{
 @media screen{:root{--fundo:#ebe7de}}
-:root{--azul-p:#fff;--verm-p:#fff;--amar-p:#ebe7de;--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace}
+:root{--azul-p:#fff;--verm-p:#fff;--amar-p:#ebe7de;--mono:Jost,Futura,"Century Gothic",system-ui,sans-serif} /* v149: uma fonte só no site todo (antes os botões e títulos usavam letra de máquina) */
 body{background-color:var(--fundo);background-image:radial-gradient(#d6d0c3 1px,transparent 1px);background-size:14px 14px}
 /* todos os avisos na mesma cor (amarelo suave); a seleção usa a cor do fundo */
 .padrao,.rev .alerta{background:#fffbe8;border:1px solid #f0d98a;color:var(--ink);border-radius:12px}
@@ -434,7 +435,7 @@ body{background-color:var(--fundo);background-image:radial-gradient(#d6d0c3 1px,
 .painel>.bloco:nth-child(1){background:var(--azul-p)}.painel>.bloco:nth-child(1)>h3{background:var(--azul)}
 .painel>.bloco:nth-child(2){background:var(--verm-p)}.painel>.bloco:nth-child(2)>h3{background:var(--verm)}
 .palco{background:#fbf9f4}
-.btn,.subnav button,.acoes button{font-family:var(--mono);font-size:13px;letter-spacing:.02em;border:2px solid var(--ink);border-radius:14px;box-shadow:2px 2px 0 var(--ink)}
+.btn,.subnav button,.acoes button{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.01em;border:2px solid var(--ink);border-radius:14px;box-shadow:2px 2px 0 var(--ink)}
 .btn:active,.subnav button:active{transform:translate(2px,2px);box-shadow:none}
 .btn:not(.claro):not(.perigo){background:var(--verm);color:#fff}
 .btn.perigo{background:#fff;color:#b3261e}
@@ -632,7 +633,8 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 <!-- ================= FICHAS GUARDADAS ================= -->
 <section class="tela" id="t-fichas">
   <div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Procurar ficha<input type="search" id="fg-busca" placeholder="REFERÊNCIA, NOME, CLIENTE…"></label><label>Ordenar<select id="fg-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigas</option><option value="art">Artigo (A–Z)</option></select></label></div>
-  <p class="aviso" style="margin-bottom:0">Cada ficha é preservada exatamente como estava no momento em que foi salva. Alterações posteriores na peça não modificam a ficha arquivada.</p></div>
+  <p class="aviso" style="margin-bottom:0">Cada ficha é preservada exatamente como estava no momento em que foi salva. Alterações posteriores na peça não modificam a ficha arquivada.</p>
+  <div class="botoes" style="margin-top:10px"><button type="button" class="btn claro" data-nv="ajfichas">Ajustes das fichas (lojas, escritas, letras)</button></div></div>
   <div class="lista" id="fg-lista"></div>
 </section>
 <section class="tela" id="t-fichaver">

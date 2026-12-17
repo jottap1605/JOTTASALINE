@@ -28,12 +28,8 @@
     "alfabetos": {
       ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))",
       "$id": {
-        ".read": "auth != null && auth.token.email_verified === true && (root.child('usuarios').child(auth.token.email.toLowerCase().replace('.', ',')).exists() || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)))"
+        ".read": "(auth != null && auth.token.email_verified === true && root.child('empresas').child(data.child('empresa').val() + '').child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists()) || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))"
       }
-    },
-    "alfabetosNomes": {
-      ".read": "auth != null && auth.token.email_verified === true && (root.child('usuarios').child(auth.token.email.toLowerCase().replace('.', ',')).exists() || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)))",
-      ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))"
     },
     "empresas": {
       "$eid": {

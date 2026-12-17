@@ -12,7 +12,7 @@ let ok=0,falha=0;
 async function t(nome,esp,p){try{await (esp?assertSucceeds(p):assertFails(p));ok++;console.log('ok  ',nome)}catch(e){falha++;console.log('FALHA',nome,e.message)}}
 // migração feita pelo administrador (igual ao site)
 await t('admin lê /p, /acesso, /editores antigos',1,Promise.all([get(ref(dono,'p')),get(ref(dono,'acesso')),get(ref(dono,'editores'))]));
-await t('admin cria a Santacosta (tudo de uma vez)',1,update(ref(dono),{'alfabetos/santacosta':{nome:'A',json:'{}',png:'data:'},'alfabetosNomes/santacosta':'A',
+await t('admin cria a Santacosta (tudo de uma vez)',1,update(ref(dono),{'alfabetos/santacosta':{nome:'A',json:'{}',png:'data:',empresa:'santacosta'},
   'empresas/santacosta/info':{nome:'SANTACOSTA'},'empresas/santacosta/membros/jottap1605@gmail,com':'dona','empresas/santacosta/membros/maria,s@gmail,com':'membro','empresas/santacosta/membros/edi@gmail,com':'editor',
   'usuarios/jottap1605@gmail,com':'santacosta','usuarios/maria,s@gmail,com':'santacosta','usuarios/edi@gmail,com':'santacosta','empresas/santacosta/p':{artx:{camiseta:'"velho"'}},'empresasLista/santacosta':{nome:'SANTACOSTA'}}));
 await t('admin cria Marca com dona',1,update(ref(dono),{'empresas/marca/info':{nome:'MARCA'},'empresas/marca/membros/dona@marca,com':'dona','usuarios/dona@marca,com':'marca','empresasLista/marca':{nome:'MARCA',dona:'dona@marca,com'}}));
@@ -43,6 +43,7 @@ await t('maria lê a própria linha de super',1,get(ref(maria,'super/maria,s@gma
 await t('editor muda padrão existente',1,update(ref(edi),{'empresas/santacosta/p/artx/camiseta':'"e"','u/edi/meus/artx/camiseta':null}));
 await t('editor NÃO muda o cadastro',0,set(ref(edi,'empresas/santacosta/info/nome'),'X'));
 // dona de outra empresa
+await t('dona2 NÃO lê o alfabeto da Santacosta',0,get(ref(dona2,'alfabetos/santacosta')));
 await t('dona2 lê a Marca',1,get(ref(dona2,'empresas/marca/info')));
 await t('dona2 muda o cadastro da Marca',1,update(ref(dona2,'empresas/marca/info'),{nome:'MARCA X',lojas:['A']}));
 await t('dona2 muda o nome na lista',1,set(ref(dona2,'empresasLista/marca/nome'),'MARCA X'));
