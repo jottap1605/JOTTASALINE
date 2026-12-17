@@ -162,7 +162,7 @@ async def m():
           await troca(pg,'f-co-pos',co);await pg.wait_for_timeout(80)
           await pg.click('nav button[data-t=ficha]');await pg.wait_for_timeout(220)
           t=await pg.inner_text('#ficha')
-          if 'Não consegui montar' in t or len(t)<80:falhas.append(f'ficha {a} {pos} {co}')
+          if 'Não foi possível montar' in t or len(t)<80:falhas.append(f'ficha {a} {pos} {co}')
           await pg.click('nav button[data-t=peca]');await pg.wait_for_timeout(80)
     await ctx.close()
     for w,h in [(390,844),(820,1180),(1440,900)]:

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="144";</script>
+<script>var VERSAO="145";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -382,8 +382,12 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* v142: visual novo — janelinhas de computador antigo, cantos suaves (curva do iPhone), azul = peça/costura e vermelho = estampas em tons pastel, cores cheias só nos pontos principais. A ficha impressa não muda. */
 @media screen{
-:root{--azul-p:#e3e8f7;--verm-p:#fae3e0;--amar-p:#fbf0cc;--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace}
-body{background-color:#ebe7de;background-image:radial-gradient(#d6d0c3 1px,transparent 1px);background-size:14px 14px}
+@media screen{:root{--fundo:#ebe7de}}
+:root{--azul-p:#fff;--verm-p:#fff;--amar-p:#ebe7de;--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace}
+body{background-color:var(--fundo);background-image:radial-gradient(#d6d0c3 1px,transparent 1px);background-size:14px 14px}
+/* todos os avisos na mesma cor (amarelo suave); a seleção usa a cor do fundo */
+.padrao,.rev .alerta{background:#fffbe8;border:1px solid #f0d98a;color:var(--ink);border-radius:12px}
+.mk-i.on,#fc-mk-l .mk-i.on,#m-lista .mk-i.on{background:var(--fundo)}
 :where(.bloco,.palco,.btn,button,select,input,textarea,dialog,.tile,.cartao,.mk-sec):not(#ficha *,.folha *){corner-shape:squircle}
 .bloco,.palco,.cartao{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
 .bloco{padding:0 14px 14px}
@@ -406,10 +410,9 @@ dialog{border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(-
 header .marca{align-items:center;justify-content:center;text-align:center;width:100%}
 header .marca img.logo{margin:0 auto}
 header nav button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;border:2px solid transparent;box-shadow:none}
-header nav button.on{border-color:#fff;background:var(--amar-p);color:var(--ink)}
+header nav button.on{border-color:var(--fundo);background:var(--fundo);color:var(--ink)}
 header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 .bloco:not(:has(>h3:first-child)){padding-top:14px}
-.painel>.bloco:nth-child(-n+2){--mute:#57524a}
 
 .barra-peca,.fc-lista,.mk-art{background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);corner-shape:squircle}
 .mk-art{overflow:hidden}.mk-art+.mk-art{margin-top:10px}
@@ -437,11 +440,11 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 <section class="tela" id="t-pedido">
   <div class="bloco" style="margin-bottom:12px">
     <h3>Pedido</h3>
-    <p class="aviso" style="margin-top:0">Abra a planilha do pedido (.xlsx) ou cole as células abaixo. O sistema monta uma ficha para cada peça.</p>
+    <p class="aviso" style="margin-top:0">Abra a planilha do pedido (.xlsx) ou cole as células abaixo. O sistema monta automaticamente uma ficha técnica para cada peça.</p>
     <div class="botoes" style="margin-bottom:10px">
       <label class="btn claro" style="flex-direction:row;font-size:16px;align-items:center">Abrir planilha (.xlsx)<input type="file" id="pd-arq" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label>
     </div>
-    <p class="aviso" style="margin:14px 0 6px">Ou preencha aqui (dá para colar várias células de uma vez):</p>
+    <p class="aviso" style="margin:14px 0 6px">Ou preencha manualmente. É possível colar várias células de uma só vez:</p>
     <div class="linha"><label>Cliente<input type="text" id="pl-cli"></label><label>Nº do pedido<input type="text" id="pl-num"></label><input type="hidden" id="pl-prev"></div>
     <div class="scroll" style="margin-top:10px"><table class="grade planilha" id="pl"></table></div>
     <label style="margin-top:10px">Observações<textarea id="pl-obs" placeholder="EX.: VAI TAG"></textarea></label>
@@ -481,7 +484,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
       <div class="pest" data-p="fr">
        <div class="linha">
         <label>Estampa da frente<select id="f-fr-est" class="selest"></select></label>
-        <label>Ou escreva (só nesta peça)<input type="text" id="f-fr-txt" placeholder="EX.: ITAPOÁ"></label>
+        <label>Ou digite um texto (vale apenas para esta peça)<input type="text" id="f-fr-txt" placeholder="EX.: ITAPOÁ"></label>
         <label>Onde<select id="f-fr-pos"><option value="frontal">Frontal (peito)</option><option value="mini">Mini — lado esquerdo de quem veste</option><option value="mini-d">Mini — lado direito de quem veste</option></select></label>
         <label id="l-fr-dist" style="display:none">Distância da gola (cm)<input type="number" step="0.5" id="f-fr-dist"></label>
         <label>Tipo<select id="f-fr-tipo"><option value="ESTAMPA">Estampa</option><option value="BORDADO">Bordado</option></select></label>
@@ -500,7 +503,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
       <div class="pest" data-p="co">
        <div class="linha">
         <label>Estampa das costas<select id="f-co-est" class="selest"></select></label>
-        <label style="display:none">Ou escreva (só nesta peça)<input type="text" id="f-co-txt" placeholder="EX.: GAROPABA"></label>
+        <label style="display:none">Ou digite um texto (vale apenas para esta peça)<input type="text" id="f-co-txt" placeholder="EX.: GAROPABA"></label>
         <label>Onde<select id="f-co-pos"><option value="nuca">Nuca</option><option value="costas">Costas (grande)</option></select></label>
         <label style="display:none">Distância da gola (cm)<input type="number" step="0.5" id="f-co-dist"></label>
         <label>Tipo<select id="f-co-tipo"><option value="ESTAMPA">Estampa</option><option value="BORDADO">Bordado</option></select></label>
@@ -519,7 +522,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
         <label style="display:none">Distância da costura da gola (cm)<input type="number" step="0.5" min="0" id="f-car-dist"></label>
         <label class="faixa-l" style="flex:1 1 100%"><input type="number" step="0.1" min="0.1" id="f-car-larg"></label>
        </div>
-       <p class="aviso" style="margin:6px 0 0">No desenho, o carimbo aparece por dentro da gola. Na ficha vale a medida real.</p>
+       <p class="aviso" style="margin:6px 0 0">No desenho, o carimbo aparece por dentro da gola. Na ficha técnica, prevalece a medida real.</p>
       </div>
       <div class="pest" data-p="x"><div id="extras-todas"></div></div>
       <h4 class="sub">Cor de todas as estampas</h4>
@@ -529,7 +532,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
       </div>
     </div>
     <details class="bloco" style="display:none">
-      <summary><h3 style="display:inline">Dados da ficha</h3> <span class="aviso">(também dá para escrever direto na ficha)</span></summary>
+      <summary><h3 style="display:inline">Dados da ficha</h3> <span class="aviso">(também é possível editar diretamente na ficha)</span></summary>
       <div class="linha">
         <label>Referência<input type="text" id="f-ref" placeholder="TZL2709"></label>
         <label>Nº do pedido<input type="text" id="f-pedido"></label>
@@ -543,10 +546,10 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
         <label>Tingimento<input type="text" id="f-tingTexto"></label>
         <label>Obs.<input type="text" id="f-obs"></label>
       </div>
-      <p class="aviso" style="margin:6px 0 0">Modelo e tingimento já vêm da escolha lá em cima. Só escreva se quiser outro texto na ficha.</p>
-      <p class="aviso" style="margin:12px 0 6px">Grade adulto (o total soma sozinho). Pedido de cliente: use a linha PROJETO — na ficha sai só no GRADE TOTAL.</p>
+      <p class="aviso" style="margin:6px 0 0">Modelo e tingimento são preenchidos a partir das escolhas acima. Preencha apenas se desejar um texto diferente na ficha.</p>
+      <p class="aviso" style="margin:12px 0 6px">Grade adulto (o total é somado automaticamente). Em pedidos de cliente, utilize a linha PROJETO: na ficha, ela aparece apenas no GRADE TOTAL.</p>
       <div class="scroll" id="f-grade"></div>
-      <label style="margin-top:12px">Informações de costura (azul) — uma por linha
+      <label style="margin-top:12px">Informações de costura (azul): uma por linha
         <textarea id="f-costura"></textarea></label>
     </details>
   </div>
@@ -565,7 +568,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
       <div id="m-estbox"><label class="mp-l">Estampa<select id="m-est" class="selest"></select></label><label class="mp-l">Carimbo<select id="m-car" class="selcar"></select></label><label class="mp-l">Cor<select id="m-est-cor" class="selpant"></select></label></div>
       <div class="mlista" id="m-est-lista"></div></div></div></div>
     <input type="text" id="m-nome" class="mp-nome" placeholder="NOME DO MAPA (CLIENTE)" autocomplete="off" aria-label="Nome do mapa">
-    <select id="m-lado" class="mp-lado" aria-label="Mostrar"><option value="frente">Só a frente</option><option value="costas">Só as costas</option><option value="ambos">Frente e costas</option><option value="um">Frente e costas de um por modelo</option><option value="escolher">Eu escolho quais mostram frente e costas</option></select>
+    <select id="m-lado" class="mp-lado" aria-label="Mostrar"><option value="frente">Só a frente</option><option value="costas">Só as costas</option><option value="ambos">Frente e costas</option><option value="um">Frente e costas de um exemplar por modelo</option><option value="escolher">Escolher manualmente quais exibem frente e costas</option></select>
     <div class="botoes"></div></div>
   <div class="fc-corpo fc mp"><aside class="fc-lista naoimprime"><div class="mk-topo"><b>Mockups</b><input type="search" id="m-busca" placeholder="Procurar"></div>
     <div id="m-lista"></div>
@@ -576,18 +579,18 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 <section class="tela" id="t-salvas"><div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Procurar peça<input type="search" id="s-busca" placeholder="REFERÊNCIA, NOME, CLIENTE, PEDIDO, COR…"></label><label>Ordenar<select id="s-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigas</option><option value="art">Artigo (A–Z)</option></select></label></div></div><div id="lista-salvas"></div></section>
 <!-- ================= MOCKUPS ================= -->
 <section class="tela" id="t-mockups">
-  <div class="padrao naoimprime" id="mk-padrao"><b>Medidas padrão de localização.</b> O que você muda em um modelo vale para as próximas peças dele. Sereia da barra: 3,5 cm da costura lateral e 3,5 cm da barra, do lado esquerdo de quem veste.</div>
+  <div class="padrao naoimprime" id="mk-padrao"><b>Medidas padrão de localização.</b> As alterações feitas em um modelo valem para as próximas peças desse mesmo modelo. Sereia da barra: 3,5 cm da costura lateral e 3,5 cm da barra, do lado esquerdo de quem veste.</div>
   <div class="bloco" style="margin-bottom:12px">
     <div class="mk-linha"><label>Procurar artigo<input type="search" id="mk-busca" placeholder="EX.: CROPPED, REGATA, INFANTIL"></label><label>Ordenar<select id="mk-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigos</option></select></label>
     <div class="botoes"><button class="btn" id="mk-novo">+ Novo mockup</button></div></div>
-        <p class="aviso" id="mk-aviso-n" style="margin-bottom:0">Clique em um modelo para ver fotos, notas de costura e medidas. Os marcados como <b>DIFERENCIADO</b> não usam as medidas nem as notas padrão: cada um tem só o que você escrever nele.</p>
+        <p class="aviso" id="mk-aviso-n" style="margin-bottom:0">Selecione um modelo para consultar fotos, notas de costura e medidas. Os modelos marcados como <b>DIFERENCIADO</b> não utilizam as medidas nem as notas padrão: cada um contém apenas o que for registrado nele.</p>
   </div>
   <div id="mk-lista"></div>
 </section>
 <!-- ================= FICHAS GUARDADAS ================= -->
 <section class="tela" id="t-fichas">
   <div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Procurar ficha<input type="search" id="fg-busca" placeholder="REFERÊNCIA, NOME, CLIENTE…"></label><label>Ordenar<select id="fg-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigas</option><option value="art">Artigo (A–Z)</option></select></label></div>
-  <p class="aviso" style="margin-bottom:0">Cada ficha fica como estava ao salvar. Mudanças depois na peça não alteram a ficha guardada.</p></div>
+  <p class="aviso" style="margin-bottom:0">Cada ficha é preservada exatamente como estava no momento em que foi salva. Alterações posteriores na peça não modificam a ficha arquivada.</p></div>
   <div class="lista" id="fg-lista"></div>
 </section>
 <section class="tela" id="t-fichaver">
@@ -597,16 +600,16 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 <!-- ================= MAPAS GUARDADOS ================= -->
 <section class="tela" id="t-mapas">
   <div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Procurar mapa<input type="search" id="mg-busca" placeholder="NOME DO MAPA"></label><label>Ordenar<select id="mg-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigas</option></select></label></div>
-  <p class="aviso" style="margin-bottom:0">Os mapas aparecem aqui quando você clica em Salvar ou Imprimir na tela Mapa.</p></div>
+  <p class="aviso" style="margin-bottom:0">Os mapas são arquivados aqui quando você seleciona Salvar ou Imprimir na tela Mapa.</p></div>
   <div class="lista" id="mg-lista"></div>
 </section>
 <!-- ================= ESTAMPAS ================= -->
 <section class="tela" id="t-estampas">
-  <div class="padrao naoimprime"><b>Nomes:</b> só o nome da estampa, em caixa alta. Tamanho e cor ficam nos dados de cada estampa.</div>
+  <div class="padrao naoimprime"><b>Nomes:</b> apenas o nome da estampa, em letras maiúsculas. Tamanho e cor são registrados nos dados de cada estampa.</div>
   <div class="bloco" style="margin-bottom:12px">
     <div class="procura"><label>Procurar estampa<input type="search" id="e-busca" placeholder="NOME, LOCAL, REFERÊNCIA, CLIENTE…"></label><label>Ordenar<select id="e-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="loc">Local (A–Z)</option><option value="tipo">Tipo (A–Z)</option></select></label></div>
     <div class="botoes" style="margin-top:10px"><button class="btn" id="e-subir">+ Subir estampa</button><button class="btn claro" id="e-escrever">+ Escrever com o alfabeto</button></div>
-    <p class="aviso" style="margin-bottom:0">Clique em uma estampa para editar. A largura real vai para a ficha; cor e tipo viram o padrão quando a estampa é usada numa peça.</p>
+    <p class="aviso" style="margin-bottom:0">Selecione uma estampa para editá-la. A largura real é enviada à ficha técnica; cor e tipo tornam-se o padrão quando a estampa é utilizada em uma peça.</p>
   </div>
   <div class="lista" id="e-lista"></div>
 </section>
@@ -623,7 +626,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
     <h3>Cores de estamparia (Pantone)</h3>
     <div class="cores" id="c-pant"></div>
     <div class="botoes" style="margin-top:10px"><button class="btn claro" data-nova="pant">+ Nova cor Pantone</button></div>
-    <p class="aviso">Clique em uma cor para editar ou apagar. Os tons na tela são aproximados.</p>
+    <p class="aviso">Selecione uma cor para editá-la ou excluí-la. Os tons exibidos na tela são aproximados.</p>
   </div>
 </section>
 </main>
@@ -641,7 +644,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
       <label id="dc-cod-l">Código da lavanderia Rudimar<input type="text" id="dc-cod" placeholder="EX.: 11068"></label>
     </div>
     <input type="hidden" id="dc-obs">
-    <p class="aviso" style="margin:6px 0 0">Nome que vai ficar: <b id="dc-final"></b></p>
+    <p class="aviso" style="margin:6px 0 0">Nome resultante: <b id="dc-final"></b></p>
     <p class="aviso" id="dc-dica" style="margin:6px 0"></p>
     <div class="seletor">
       <canvas id="dc-sv" width="300" height="180"></canvas>
@@ -685,14 +688,14 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
     <div class="linha" style="margin-top:10px"><label>Lado<select id="fx-lado"><option value="frente">Frente</option><option value="costas">Costas</option></select></label><label>Onde<select id="fx-onde"></select></label></div>
     <div class="linha" style="margin-top:10px"><label>Cor (Pantone)<select id="fx-cor"></select></label><label>Tipo<select id="fx-tipo"><option>ESTAMPA</option><option>BORDADO</option></select></label></div>
     <label style="margin-top:10px">Localização (texto vermelho da ficha)<input type="text" id="fx-loc" placeholder="EX.: 5CM ABAIXO DA COSTURA DO OMBRO, CENTRALIZADA NA MANGA"></label>
-    <p class="aviso">Depois dá para arrastar a estampa no desenho e a ponta da linha na ficha.</p>
+    <p class="aviso">Em seguida, é possível arrastar a estampa no desenho e a ponta da linha na ficha.</p>
     <div class="botoes" style="margin-top:10px"><button class="btn" value="ok">Colocar</button><button class="btn claro" value="cancel" formnovalidate>Cancelar</button></div>
   </form>
 </dialog>
 <dialog id="dlg-loc" aria-labelledby="dl-tit">
   <form method="dialog">
     <h3 style="margin-top:0" id="dl-tit">Onde ficam as estampas</h3>
-    <p class="aviso" style="margin:0 0 8px">Arraste cada estampa pela bolinha vermelha até o lugar certo. Aqui muda só o lugar (o tamanho muda na aba Peça). Abaixo dá para tirar ou incluir estampas, criar posições e girar. Vale para todas as peças deste modelo.</p>
+    <p class="aviso" style="margin:0 0 8px">Arraste cada estampa pela marcação vermelha até a posição correta. Nesta tela altera-se apenas a posição; o tamanho é definido na aba Peça. Abaixo é possível remover ou incluir estampas, criar posições e girar. As alterações valem para todas as peças deste modelo.</p>
     <div class="loc-wrap"><figure id="dl-ffr"><canvas id="dl-frente"></canvas><figcaption>FRENTE</figcaption></figure><figure id="dl-fco"><canvas id="dl-costas"></canvas><figcaption>COSTAS</figcaption></figure></div>
     <div id="dl-painel"></div>
     <div class="botoes" style="margin-top:12px"><button class="btn" value="ok">Guardar</button><button class="btn claro" value="cancel" formnovalidate>Cancelar</button></div>
@@ -703,23 +706,23 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
     <h3 style="margin-top:0" id="da-tit">Mockup</h3>
     <label>Nome (PEÇA + MODELAGEM/DETALHE)<input type="text" id="da-nome" placeholder="EX.: CROPPED REGATA A FIO"></label>
     <label class="btn claro" style="flex-direction:row;justify-content:center;color:var(--ink);margin-top:10px">Foto da peça (frente e costas lado a lado)<input type="file" id="da-foto" accept="image/png,image/*" hidden></label>
-    <p class="aviso" style="margin:4px 0 0">Uma foto com a frente à esquerda e as costas à direita: o sistema separa as duas. Se não der certo, envie uma de cada lado:</p>
+    <p class="aviso" style="margin:4px 0 0">Envie uma única foto com a frente à esquerda e as costas à direita: o sistema separa as duas vistas. Caso a separação não funcione, envie uma foto de cada lado:</p>
     <div class="botoes" style="margin-top:6px"><label class="btn claro" style="flex:1;justify-content:center;color:var(--ink)">Só a frente<input type="file" id="da-foto-fr" accept="image/png,image/*" hidden></label><label class="btn claro" style="flex:1;justify-content:center;color:var(--ink)">Só as costas<input type="file" id="da-foto-co" accept="image/png,image/*" hidden></label></div>
     <div id="da-prev" style="display:flex;gap:8px;justify-content:center;margin:10px 0;min-height:90px;background:#faf8f5;border-radius:10px;padding:6px"></div>
     <div id="da-lin" hidden>
       <div class="mk-sec" style="margin-top:6px">CONFIRA AS LINHAS</div>
-      <p class="aviso" style="margin:0 0 8px">Confira as linhas e arraste a que estiver fora do lugar. <b style="color:#1f6fd1">OMBRO</b>: ponto mais alto do ombro. <b style="color:#d12f2f">GOLA</b>: costura da gola, no meio. <b style="color:#1f9d55">PEITO</b>: lateral do corpo, logo abaixo da manga. <b style="color:#d17a00">BARRA</b>: fim da peça.</p>
+      <p class="aviso" style="margin:0 0 8px">Confira as linhas e arraste aquela que estiver fora da posição correta. <b style="color:#1f6fd1">OMBRO</b>: ponto mais alto do ombro. <b style="color:#d12f2f">GOLA</b>: costura da gola, no meio. <b style="color:#1f9d55">PEITO</b>: lateral do corpo, logo abaixo da manga. <b style="color:#d17a00">BARRA</b>: fim da peça.</p>
       <div class="lin-wrap"><figure><canvas id="da-lin-frente"></canvas><figcaption>FRENTE</figcaption></figure><figure id="da-lin-fco"><canvas id="da-lin-costas"></canvas><figcaption>COSTAS</figcaption></figure></div>
       <label style="margin-top:10px">Peito da peça, de lado a lado (cm)<input type="text" inputmode="decimal" id="da-peito-cm" placeholder="EX.: 50"></label>
-      <p class="aviso" style="margin:4px 0 0">Largura da peça na linha verde. Define o tamanho das estampas no desenho.</p>
+      <p class="aviso" style="margin:4px 0 0">Largura da peça medida na linha verde. Essa medida define o tamanho das estampas no desenho.</p>
     </div>
-    <p class="aviso" id="da-av-loc" style="margin:6px 0 0">Depois de guardar, o mockup abre sozinho na lista: confira onde ficam as estampas em <b>Ajustar onde ficam as estampas</b> e preencha as medidas de cada uma.</p>
+    <p class="aviso" id="da-av-loc" style="margin:6px 0 0">Após guardar, o mockup é aberto automaticamente na lista. Confira a posição das estampas em <b>Ajustar onde ficam as estampas</b> e preencha as medidas de cada uma.</p>
     <input type="hidden" id="da-peito"><input type="hidden" id="da-frontal"><input type="hidden" id="da-nuca"><input type="hidden" id="da-larg">
     <label id="da-pub-l" style="margin-top:10px">Este mockup é<select id="da-pub"><option value="">Escolher…</option><option value="ADULTO">Adulto</option><option value="INFANTIL">Infantil</option></select></label>
     <label id="da-dif-l" style="margin-top:10px">É um produto diferenciado?<select id="da-dif"><option value="">Escolher…</option><option value="N">Não</option><option value="S">Sim</option></select></label>
-    <p class="aviso" id="da-av-dif" style="margin:4px 0 0">Produto diferenciado não usa as medidas nem as notas padrão: tem só o que você escrever nele.</p>
+    <p class="aviso" id="da-av-dif" style="margin:4px 0 0">Um produto diferenciado não utiliza as medidas nem as notas padrão: contém apenas o que for registrado nele.</p>
     <label id="da-tec-l" style="margin-top:10px">Tecido<input type="text" id="da-tec" list="mk-tecidos" placeholder="EX.: MALHA PENTEADA 30.1 · vai para a ficha"></label>
-    <p class="aviso" id="da-av-med" style="margin:6px 0 0">As medidas de cada estampa você preenche logo depois de guardar, dentro do mockup.</p>
+    <p class="aviso" id="da-av-med" style="margin:6px 0 0">As medidas de cada estampa são preenchidas logo após guardar, dentro do mockup.</p>
     <label class="check" style="margin-top:10px;flex-direction:row;align-items:center;gap:8px;display:flex" id="da-cpad-l"><input type="checkbox" id="da-cpad" style="width:22px;height:22px;flex:none"> Usar notas de costura padrão (as mesmas da CAMISETA UNISSEX)</label>
     <div style="margin-top:10px" id="da-cost-w"><span id="da-cost-t" style="display:block;font-size:14px;margin-bottom:6px">Notas de costura</span><div class="mk-notas" id="da-notas"></div><textarea id="da-cost" hidden></textarea></div>
     <label style="margin-top:10px;flex-direction:row;align-items:center;gap:8px;display:flex"><input type="checkbox" id="da-med" style="width:22px;height:22px;flex:none"> Usar medidas padrão de estampa (frontal, mini, nuca)</label>
@@ -731,7 +734,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
     <h3 id="dlg-est-tit" style="margin-top:0">Dados da estampa</h3>
     <div id="de-prev" style="height:110px;display:grid;place-items:center;background:#faf8f5;border-radius:10px;margin-bottom:10px"></div>
     <label>Nome (o que é)<input type="text" id="de-nome"></label>
-    <p class="aviso" style="margin:4px 0 0">Só o nome, em caixa alta (ex.: SEREIA). Tamanho, cor e local vão nos campos abaixo.</p>
+    <p class="aviso" style="margin:4px 0 0">Apenas o nome, em letras maiúsculas (ex.: SEREIA). Tamanho, cor e local são informados nos campos abaixo.</p>
     <div class="linha" style="margin-top:10px">
       <label>Onde fica<select id="de-loc"><option value="">—</option><option>FRONTAL (PEITO)</option><option>MINI (LADO DO PEITO)</option><option>NUCA</option><option>COSTAS (GRANDE)</option><option>BARRA</option><option>MANGA</option><option>CARIMBO INTERNO</option><option>OUTRO</option></select></label>
       <label>Tipo<select id="de-tipo"><option value="">—</option><option>ESTAMPA</option><option>BORDADO</option></select></label>
@@ -824,11 +827,11 @@ const CARTELA="OFF WHITE|AZUL ANIS|PRETO|Avelã|Rami|AM Açafrão 1006P|VM Jelly
 
 // ---------- guardar no aparelho ----------
 const ler=(k,d)=>{try{const v=localStorage.getItem('al_'+k);return v?JSON.parse(v):d}catch(e){return d}};
-const gravar=(k,v)=>{try{localStorage.setItem('al_'+k,JSON.stringify(v));try{undoHook(k)}catch(e){console.warn(e)}const s=document.getElementById('salvo');if(s){s.classList.add('on');clearTimeout(gravar.t);gravar.t=setTimeout(()=>s.classList.remove('on'),1600)}}catch(e){toast('Não consegui guardar neste aparelho')}};
+const gravar=(k,v)=>{try{localStorage.setItem('al_'+k,JSON.stringify(v));try{undoHook(k)}catch(e){console.warn(e)}const s=document.getElementById('salvo');if(s){s.classList.add('on');clearTimeout(gravar.t);gravar.t=setTimeout(()=>s.classList.remove('on'),1600)}}catch(e){toast('Não foi possível guardar neste aparelho')}};
 let cores=ler('cores2',null);
 if(!cores){const velhas=ler('cores',null);cores={ting:TING0.map(([n,h])=>({n,h})),pant:PANT0.map(([n,h])=>({n,h}))};
   if(velhas){for(const c of velhas.pant||[]){const n=c.n.toUpperCase();if(!cores.pant.some(x=>x.n===n))cores.pant.push({n,h:c.h})}}
-  try{localStorage.setItem('al_cores2',JSON.stringify(cores))}catch(e){console.error(e);avisoErro('Não consegui guardar as cores neste aparelho.')}}
+  try{localStorage.setItem('al_cores2',JSON.stringify(cores))}catch(e){console.error(e);avisoErro('Não foi possível guardar as cores neste aparelho.')}}
 let LIN=ler('linhas',{});if(!ler('linMig2',0)){for(const a in LIN){const o=LIN[a];for(const k in o){const v=o[k];if(/^b/.test(k)&&Array.isArray(v)&&v[0]>=790&&v[0]<=1040&&v[1]>=255&&v[1]<=600)o[k]=[v[0]+60,v[1]+13]}}gravar('linhas',LIN);gravar('linMig2',1)}
 let CAR=ler('carPadrao',{dist:2,larg:''}); // pontas das linhas da ficha por artigo
 /* v95: PADRÃO POR MODELO + ESTAMPA. Cada modelo de peça guarda o lugar e o tamanho de cada estampa (frente, costas, barra,
@@ -876,7 +879,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTim
 // ---------- imagens ----------
 const IMG={};
 let UPS=ler('ups',[]); /* estampas e carimbos que ele sobe: {k,nome,w,h,src,car}. Só os dados pequenos ficam no espaço pequeno; a imagem (src) fica no espaço grande (imgs) */
-function guardarUPS(){try{localStorage.setItem('al_ups',JSON.stringify(UPS.map(u=>{const {src,semIdb,...r}=u;if(semIdb)return {...r,src};r.idb=1;return r})));return true}catch(e){console.error(e);avisoErro('Não consegui guardar a estampa neste aparelho (sem espaço). Ela pode sumir ao recarregar.');return false}}
+function guardarUPS(){try{localStorage.setItem('al_ups',JSON.stringify(UPS.map(u=>{const {src,semIdb,...r}=u;if(semIdb)return {...r,src};r.idb=1;return r})));return true}catch(e){console.error(e);avisoErro('Não foi possível guardar a estampa neste aparelho por falta de espaço. Ela pode desaparecer ao recarregar a página.');return false}}
 function guardarUpImg(u){return IDB.put('imgs',{id:'estampa-'+u.k,src:u.src})}
 async function carregarUPS(){
   let migrou=false;
@@ -890,7 +893,7 @@ async function carregarUPS(){
       }else u.src=(j&&j.src)||''
     }catch(e){if(u.src)u.semIdb=1}
   }
-  if(migrou){try{guardarUPS()}catch(e){console.error(e);avisoErro('Não consegui guardar a estampa neste aparelho.')}}
+  if(migrou){try{guardarUPS()}catch(e){console.error(e);avisoErro('Não foi possível guardar a estampa neste aparelho.')}}
 }
 UPS.forEach(u=>{EST[u.k]={...(EST[u.k]||{}),nome:u.nome,w:u.w,h:u.h,car:u.car,up:1,knock:u.knock}});
 function carregar(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
@@ -1256,7 +1259,7 @@ function nLinhas(t,larg,fonte){medCtx.font=fonte;let n=0;for(const par of String
 /* estampa tirada do artigo (Onde ficam as estampas) não vai para a ficha nem para as listas */
 function semPos(p){const A=p&&ART[p.artigo];if(!A||!A.sem||!A.sem.length)return p;const S=A.sem,q={...p};
   if(S.includes(String(p.fr.pos).startsWith('mini')?'mini':'fr'))q.fr={...p.fr,est:''};if(S.includes('nuca'))q.co={...p.co,est:''};if(S.includes('bar'))q.barra='';if(S.includes('car'))q.carimbo='';return q}
-function fichaHTML(p){try{return fichaHTML0(semPos(p))}catch(err){console.error(err);return `<div class="vazio" style="padding:30px;text-align:center">Não consegui montar esta ficha (erro: ${esc(String(err&&err.message||err))}).<br>As suas fichas guardadas continuam em Biblioteca → Fichas. Mande um print desta mensagem.</div>`}}
+function fichaHTML(p){try{return fichaHTML0(semPos(p))}catch(err){console.error(err);return `<div class="vazio" style="padding:30px;text-align:center">Não foi possível montar esta ficha (erro: ${esc(String(err&&err.message||err))}).<br>As suas fichas guardadas continuam em Biblioteca → Fichas. Mande um print desta mensagem.</div>`}}
 function fichaHTML0(p){
   trocaLoja(p);sincCost(p);const A=ART[p.artigo],n=k=>+p.grade[k]||0, num=v=>String(v).replace('.',',');
   const ed=(c,v)=>`<span class="ed" contenteditable="true" data-c="${c}">${esc(v==null?'':String(v))}</span>`;
@@ -1445,7 +1448,7 @@ const nomeFicha=raiz=>{if(raiz&&raiz.id==='mapa')return (/^\s*mapa\b/i.test(mapa
 let jsPDFp=null;
 function carregarJsPDF(){return jsPDFp||(jsPDFp=new Promise((ok,erro)=>{if(window.jspdf)return ok(window.jspdf.jsPDF);const sc=document.createElement('script');sc.src='arquivos/jspdf/jspdf.umd.min.js';sc.onload=()=>window.jspdf?ok(window.jspdf.jsPDF):erro(new Error('jsPDF'));sc.onerror=()=>{jsPDFp=null;erro(new Error('jsPDF'))};document.head.append(sc)}))}
 async function salvarArquivo(blob,nome,destino,tipo){
-  if(destino){try{const fh=destino.kind==='directory'?await destino.getFileHandle(nome,{create:true}):destino;const w=await fh.createWritable();await w.write(blob);await w.close();toast('Salvo: '+nome);return true}catch(e){toast('Não consegui salvar nessa pasta');return false}}
+  if(destino){try{const fh=destino.kind==='directory'?await destino.getFileHandle(nome,{create:true}):destino;const w=await fh.createWritable();await w.write(blob);await w.close();toast('Salvo: '+nome);return true}catch(e){toast('Não foi possível salvar nessa pasta');return false}}
   const file=new File([blob],nome,{type:tipo});
   if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[file],title:nome});return true}catch(e){if(e.name==='AbortError')return false}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);toast('Salvo: '+nome);return true}
@@ -1459,11 +1462,11 @@ async function gerarPDF(raizes){const J=await carregarJsPDF();const cf=ler('impr
 async function salvarPDF(raizes,pre){if(!raizes||!raizes.length)return;document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
   const nome=raizes.length>1?('FICHAS - '+dataBR(Date.now()).replace(/[\/:]/g,'-')+'.pdf'):nomeFicha(raizes[0]).replace(/\.png$/i,'.pdf');
   let destino=pre||null;try{if(!pre&&window.showSaveFilePicker)destino=await showSaveFilePicker({suggestedName:nome,types:[{description:'Arquivo PDF',accept:{'application/pdf':['.pdf']}}]})}catch(e){if(e.name==='AbortError')return}
-  toast('Gerando o PDF…');let blob;try{blob=await gerarPDF(raizes)}catch(e){console.error(e);avisoErro('Não consegui gerar o PDF ('+(e&&e.message||e)+'). Tente salvar em PNG ou Imprimir.');return}
+  toast('Gerando o PDF…');let blob;try{blob=await gerarPDF(raizes)}catch(e){console.error(e);avisoErro('Não foi possível gerar o PDF ('+(e&&e.message||e)+'). Tente salvar em PNG ou Imprimir.');return}
   await salvarArquivo(blob,nome,destino,'application/pdf')}
 async function salvarFichaPNG(raiz,destino){if(!raiz)return;if(pecaDe(raiz)===P)salvar(true);document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
   const q=pecaDe(raiz)||P,nome=nomeFicha(raiz);
-  const c=fichaPNG(raiz);const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob){toast('Não consegui gerar a imagem');return}
+  const c=fichaPNG(raiz);const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob){toast('Não foi possível gerar a imagem');return}
   await salvarArquivo(blob,nome,destino,'image/png')}
 
 
@@ -1492,7 +1495,7 @@ window.__IDB=null;const IDB={p:null,abrir(){return this.p||(this.p=new Promise((
       catch(e){r.falhas++;console.error('ficha '+id,e);try{await this.op('fichas','readwrite',s=>s.put(o))}catch(e2){console.error(e2)}}}}finally{this.migrando=0}
     window.__fichasMig=r;this.v++;try{await this.limparFotos()}catch(e){console.warn(e)}return r},
   /* foto de mockup: se o aparelho não conseguir guardar, avisa (antes falhava calado e a foto sumia ao abrir de novo) */
-  salvarImg(v){return this.put('imgs',v).catch(e=>{console.error('foto',v.id,e);toast('Não consegui guardar a foto neste aparelho. Tente de novo.')})}};
+  salvarImg(v){return this.put('imgs',v).catch(e=>{console.error('foto',v.id,e);toast('Não foi possível guardar a foto neste aparelho. Tente novamente.')})}};
 window.__IDB=IDB;
 setTimeout(()=>IDB.migrarFichas().catch(e=>console.warn(e)),5000); /* o site principal carrega depois do 'load', então não dá para esperar por ele */
 const dataBR=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
@@ -1502,7 +1505,7 @@ function fixarRascunho(q){delete q.rascunho;const ch=chavePeca(q);const o=pecas.
   gravar('pecas',pecas);return q}
 function fixarDaFicha(r){const q=pecaDe(r);if(q&&q===F)return F;if(q===P){salvar(true);return P}if(q&&q.rascunho)return fixarRascunho(q);return q}
 async function guardarFicha(raiz,q0){const q=q0||pecaDe(raiz)||P;if(!q)return;try{const clone=raiz.cloneNode(true);clone.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
-  await IDB.put('fichas',{id:'f'+q.id,pid:q.fonte||q.id,dados:q===F?JSON.parse(JSON.stringify(F)):undefined,ref:q.ref||'',nome:descricaoPeca(q),artigo:ART[q.artigo]?ART[q.artigo].nome:'',data:Date.now(),html:clone.outerHTML,thumb:fichaPNG(raiz,.4).toDataURL('image/jpeg',.75)})}catch(e){toast('Não consegui guardar a ficha na biblioteca')}}
+  await IDB.put('fichas',{id:'f'+q.id,pid:q.fonte||q.id,dados:q===F?JSON.parse(JSON.stringify(F)):undefined,ref:q.ref||'',nome:descricaoPeca(q),artigo:ART[q.artigo]?ART[q.artigo].nome:'',data:Date.now(),html:clone.outerHTML,thumb:fichaPNG(raiz,.4).toDataURL('image/jpeg',.75)})}catch(e){toast('Não foi possível guardar a ficha na Biblioteca')}}
 let saidaAlvo=null;
 /* v100: SALVAR UNIFICADO + PEÇA QUE SUMIA DA FICHA.
    Erro antigo: o botão guardava a folha que estava na tela quando ele foi clicado. Se a ficha fosse redesenhada antes de salvar
@@ -1535,7 +1538,7 @@ async function executarSaida(a,modo,fmt){
     try{pre=await showSaveFilePicker({suggestedName:nomeFicha(r0),types:[{description:'Imagem PNG',accept:{'image/png':['.png']}},{description:'Arquivo PDF',accept:{'application/pdf':['.pdf']}}]})}catch(e){if(e.name==='AbortError')return;pre=null}
     if(pre)v=/\.pdf$/i.test(pre.name)?'pdf':'png'}
   if(modo==='salvar'&&emLote(a)&&v==='png'&&window.showDirectoryPicker){try{pasta=await showDirectoryPicker({mode:'readwrite'})}catch(e){if(e.name==='AbortError')return}}
-  const rs=await folhasProntas(a);if(!rs.length){toast('Não achei a folha. Abra a tela de novo e salve.');return}
+  const rs=await folhasProntas(a);if(!rs.length){toast('A folha não foi encontrada. Abra a tela novamente e salve.');return}
   if(a.tela==='mapa')await guardarMapa();else if(a.guardar)for(const r of rs)await guardarFicha(r,fixarDaFicha(r));
   if(modo==='print'){imprimir(a.tela);return}
   if(v==='pdf'){await salvarPDF(rs,pre);return}
@@ -1547,7 +1550,7 @@ let fichaAberta=null;
 /* v141: a lista de fichas lia as fichas INTEIRAS (uns 1 MB cada) a cada letra digitada na busca. Agora lê uma vez, guarda só o resumo (nome, miniatura) e só lê de novo se alguma ficha mudar */
 let fichasResumo=null;
 async function fichasLeves(){if(fichasResumo&&fichasResumo.v===IDB.v)return fichasResumo.l;const v=IDB.v,todas=await IDB.todos('fichas',1);const l=todas.map(({html,...m})=>m);fichasResumo={v,l};return l}
-async function listarFichas(){const q=semAcento($('#fg-busca').value||'').trim();let fs=[];try{fs=[...await fichasLeves()]}catch(e){console.error(e);avisoErro('Não consegui abrir as fichas guardadas. Recarregue a página.')}
+async function listarFichas(){const q=semAcento($('#fg-busca').value||'').trim();let fs=[];try{fs=[...await fichasLeves()]}catch(e){console.error(e);avisoErro('Não foi possível abrir as fichas guardadas. Recarregue a página.')}
   fs=fs.filter(f=>!q||semAcento([f.ref,f.nome,f.artigo].join(' ')).includes(q));fs=ordenar(fs,'fg-ord',{az:f=>f.ref||f.nome,novo:f=>+f.data||0,art:f=>f.artigo});
   $('#fg-lista').innerHTML=fs.length?fs.map(f=>`<div class="cartao"><img loading="lazy" decoding="async" src="${f.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc(f.ref||f.nome||'SEM REF.')}</b><span>${esc([f.nome,f.artigo].filter(Boolean).join(' · '))}<br>Guardada em ${dataBR(f.data)}</span>
     <div class="botoes caixa-bt"><button class="btn" data-fver="${f.id}">Ver</button><button class="btn perigo" data-fdel="${f.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhuma ficha guardada ainda. Ela entra aqui quando você clica em Salvar ou Imprimir na ficha.</div>'}
@@ -1557,15 +1560,15 @@ $('#fc-mk-l').addEventListener('click',e=>{const b=e.target.closest('[data-fmk]'
 {let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
 $('#fg-lista').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.fver){const f=await IDB.get('fichas',b.dataset.fver);if(!f)return;fichaAberta=f;$('#fv').innerHTML=f.html;ir('fichaver');encaixar()}
-  if(b.dataset.fdel){if(!confirm('Apagar esta ficha guardada? (a peça continua salva)'))return;await IDB.del('fichas',b.dataset.fdel);listarFichas()}});
-$('#b-fv-peca').onclick=()=>{const f=fichaAberta;let q=f&&pecas.find(p=>p.id===f.pid&&!p.rascunho);if(!q&&f&&f.dados){q={...f.dados,id:idNovoPeca()};delete q.fonte;delete q.t}if(!q){toast('A peça desta ficha não está mais nas Peças salvas');return}P=JSON.parse(JSON.stringify(q));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca')};
+  if(b.dataset.fdel){if(!confirm('Excluir esta ficha guardada? A peça permanecerá salva.'))return;await IDB.del('fichas',b.dataset.fdel);listarFichas()}});
+$('#b-fv-peca').onclick=()=>{const f=fichaAberta;let q=f&&pecas.find(p=>p.id===f.pid&&!p.rascunho);if(!q&&f&&f.dados){q={...f.dados,id:idNovoPeca()};delete q.fonte;delete q.t}if(!q){toast('A peça desta ficha não consta mais em Peças salvas');return}P=JSON.parse(JSON.stringify(q));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca')};
 function estavel(o){return JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,c)=>{r[c]=v[c];return r},{}):v)}
 async function guardarMapa(avisar){try{const nome=(mapa.nome||'MAPA').toUpperCase();const conteudo=JSON.parse(JSON.stringify(mapa));
   /* mesmo nome + mesmo conteúdo = o mesmo mapa (atualiza); outro nome ou outro conteúdo = mapa novo */
   const ch=estavel([nome,conteudo]);let id=null;
   for(const m of await IDB.todos('mapas')){if(estavel([String(m.nome||'').toUpperCase(),m.mapa])===ch){id=m.id;break}}
   if(!id)id='m'+semAcento(nome).replace(/[^a-z0-9]+/g,'-')+'-'+Date.now().toString(36);
-  await IDB.put('mapas',{id,nome,data:Date.now(),mapa:conteudo,thumb:fichaPNG($('#mapa'),.4).toDataURL('image/jpeg',.75)});if(avisar)toast('Mapa guardado na Biblioteca → Mapas')}catch(e){toast('Não consegui guardar o mapa')}}
+  await IDB.put('mapas',{id,nome,data:Date.now(),mapa:conteudo,thumb:fichaPNG($('#mapa'),.4).toDataURL('image/jpeg',.75)});if(avisar)toast('Mapa guardado na Biblioteca → Mapas')}catch(e){toast('Não foi possível guardar o mapa')}}
 /* ---------- juntar dados (usado ao levar os dados do site antigo para a nuvem; Exportar/Importar saíram na v76) ---------- */
 function mesclarDados(a,b){
   if(a===undefined||a===null)return b;
@@ -1599,27 +1602,27 @@ async function importarDados(d,migracao){
         if(!x||x.id===undefined)continue;const c=cont(x);if(jaTem.has(c))continue;
         if(porId.has(x.id)){if(st==='imgs')continue;x.id=x.id+'-i'+Date.now().toString(36)+Math.floor(Math.random()*1000)}
         await IDB.put(st,x);porId.add(x.id);jaTem.add(c);if(st==='fichas')r.fichas++;else if(st==='mapas')r.mapas++;else r.imagens++}}
-  }catch(e){toast('Não consegui importar tudo. O que já estava salvo continua aqui.');return}
+  }catch(e){toast('Não foi possível importar todo o conteúdo. O que já estava salvo foi mantido.');return}
   try{sessionStorage.setItem('al_msg','Importado: '+r.pecas+' peça(s), '+r.fichas+' ficha(s), '+r.mapas+' mapa(s). O que já existia foi mantido.')}catch(e){console.warn(e)}
   if(window.NUVEM&&NUVEM.on)await NUVEM.depoisDeImportar(migracao);
   location.reload()}
 window.__importarDados=importarDados;
 
-async function listarMapas(){const q=semAcento($('#mg-busca').value||'').trim();let ms=[];try{ms=await IDB.todos('mapas')}catch(e){console.error(e);avisoErro('Não consegui abrir os mapas guardados. Recarregue a página.')}
+async function listarMapas(){const q=semAcento($('#mg-busca').value||'').trim();let ms=[];try{ms=await IDB.todos('mapas')}catch(e){console.error(e);avisoErro('Não foi possível abrir os mapas guardados. Recarregue a página.')}
   ms=ms.filter(m=>!q||semAcento(m.nome).includes(q));ms=ordenar(ms,'mg-ord',{az:m=>m.nome,novo:m=>+m.data||0});
   $('#mg-lista').innerHTML=ms.length?ms.map(m=>`<div class="cartao"><img loading="lazy" decoding="async" src="${m.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc(m.nome)}</b><span>${m.mapa.itens.length} peça(s) · guardado em ${dataBR(m.data)}</span>
     <div class="botoes caixa-bt"><button class="btn" data-mabrir="${m.id}">Abrir</button><button class="btn perigo" data-mdel="${m.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhum mapa guardado ainda.</div>'}
 $('#mg-busca').addEventListener('input',listarMapas);
 $('#mg-lista').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const ms=await IDB.todos('mapas');
   if(b.dataset.mabrir){const m=ms.find(x=>x.id===b.dataset.mabrir);if(!m)return;mapa=JSON.parse(JSON.stringify(m.mapa));mapa.itens=mapa.itens.filter(id=>pecas.some(p=>p.id===id));gravar('mapa',mapa);ir('mapa')}
-  if(b.dataset.mdel){if(!confirm('Apagar este mapa guardado?'))return;await IDB.del('mapas',b.dataset.mdel);listarMapas()}});
+  if(b.dataset.mdel){if(!confirm('Excluir este mapa guardado?'))return;await IDB.del('mapas',b.dataset.mdel);listarMapas()}});
 
 // ---------- telas ----------
 document.addEventListener('click',e=>{const b=e.target.closest('.amplia');if(!b)return;const w=b.parentElement,on=!w.classList.contains('cheia');w.classList.toggle('cheia',on);b.textContent=on?'Fechar':'Ampliar';document.documentElement.style.overflow=on?'hidden':'';encaixar()});
 /* erros que antes ficavam escondidos: mostrar um aviso curto (no máximo 1 a cada 20 s) */
 function avisoErro(m){const t=Date.now();if(t-(avisoErro.t||0)<20000)return;avisoErro.t=t;try{toast(m)}catch(e){console.warn(e)}}
-addEventListener('error',e=>{if(e.message&&!/ResizeObserver|Script error/i.test(e.message))avisoErro('Algo deu errado. Se não salvou, clique em Salvar de novo.')});
-addEventListener('unhandledrejection',()=>avisoErro('Algo deu errado. Se não salvou, clique em Salvar de novo.'));
+addEventListener('error',e=>{if(e.message&&!/ResizeObserver|Script error/i.test(e.message))avisoErro('Ocorreu um erro inesperado. Caso a alteração não tenha sido salva, selecione Salvar novamente.')});
+addEventListener('unhandledrejection',()=>avisoErro('Ocorreu um erro inesperado. Caso a alteração não tenha sido salva, selecione Salvar novamente.'));
 function encaixar(){ // folha A4 cabe na largura da tela
   $$('.folha-espaco').forEach(w=>{const f=w.firstElementChild;const fc=innerWidth>=1000&&w.closest('.fc-corpo.fc')&&!w.parentElement.classList.contains('cheia');if(fc){const c=w.closest('.fc-corpo.fc'),cw=c.clientWidth,top=c.getBoundingClientRect().top,alt=innerHeight-top-24,s=Math.max(.3,Math.min(alt/794,(cw-16-(c.classList.contains('mp')?400:280))/1123));f.style.margin='0';f.style.transform=`scale(${s})`;w.style.height=(794*s)+'px';w.style.width=(1123*s)+'px';w.style.margin='0';c.style.setProperty('--fh',(794*s)+'px');if(c.classList.contains('mp')){const H=Math.max(794*s,alt),pw=w.parentElement;c.style.setProperty('--fh',H+'px');pw.style.background='#fff';pw.style.borderRadius='14px';pw.style.height=H+'px';pw.style.boxSizing='border-box';pw.style.paddingTop='0'}return}const larg=w.parentElement.clientWidth-24;const pc=innerWidth>=1000&&w.closest('#t-ficha'),alt=pc?innerHeight-w.parentElement.getBoundingClientRect().top-scrollY-40:0,s=w.parentElement.classList.contains('cheia')?1:pc&&alt>300?Math.min(larg/1123,alt/794):Math.min(larg/1123,Math.max(1,(innerHeight-100)/794));
     f.style.margin='0';f.style.transform=`scale(${s})`;w.style.height=(794*s)+'px';w.style.width=(1123*s)+'px';w.style.margin='0 auto'});
@@ -1697,11 +1700,11 @@ function mockupPNG(q){const a=desenhar(q,'frente'),b=desenhar(q,'costas'),c=docu
 async function salvarPeca(){const nome=nomeMockup(P);let pre=null;
   if(window.showSaveFilePicker){try{pre=await showSaveFilePicker({suggestedName:nome,types:[{description:'Imagem PNG',accept:{'image/png':['.png']}}]})}catch(e){if(e.name==='AbortError'){salvar(true);guardarP();toast('Peça salva (arquivo não baixado)');return}pre=null}}
   salvar(true);guardarP();
-  const blob=await new Promise(r=>mockupPNG(P).toBlob(r,'image/png'));if(!blob){toast('Peça salva, mas não consegui gerar a imagem');return}
+  const blob=await new Promise(r=>mockupPNG(P).toBlob(r,'image/png'));if(!blob){toast('Peça salva, mas não foi possível gerar a imagem');return}
   if(await salvarArquivo(blob,nome,pre,'image/png'))toast('Peça salva e baixada')}
 $('#b-salvar').onclick=salvarPeca;
 $('#b-mapa').onclick=()=>{salvar(true);if(!mapa.itens.includes(P.id))mapa.itens.push(P.id);gravar('mapa',mapa);toast('Peça no mapa ('+mapa.itens.length+')')};
-function padronizarAgora(){const A=ART[P.artigo],K=padChaves(P);if(!Object.keys(K).length&&!(P.extras||[]).length){toast('Escolha uma estampa primeiro');return}
+function padronizarAgora(){const A=ART[P.artigo],K=padChaves(P);if(!Object.keys(K).length&&!(P.extras||[]).length){toast('Selecione uma estampa antes');return}
   const chaves=new Set(Object.values(K));for(const x of P.extras||[]){const k=padX(P,x);if(k)chaves.add(k)}
   const afet=pecasAfetadas(P,chaves),jaTem=[...chaves].some(k=>PAD[k]);
   const txt='Padronizar '+A.nome+' com esta peça?'+(jaTem?'\nIsso troca o padrão que já existia.':'')+(afet.length?'\n\n'+afet.length+' peça(s) salva(s) deste modelo com as mesmas estampas vão acompanhar o novo padrão ('+afet.slice(0,4).map(q=>q.ref||q.nome||'SEM REF.').join(', ')+(afet.length>4?'…':'')+'). As fichas já guardadas na Biblioteca não mudam.':'');
@@ -1711,11 +1714,11 @@ function padronizarAgora(){const A=ART[P.artigo],K=padChaves(P);if(!Object.keys(
   toast('Padrão de '+A.nome+' guardado ('+r.join(', ')+')'+(n?' e '+n+' peça(s) salva(s) atualizada(s)':''));preencher();if(typeof atualizarMapa==='function')try{atualizarMapa()}catch(e){console.warn(e)}}
 $('#b-padronizar').onclick=padronizarAgora;
 
-if($('#b-dup-atual'))$('#b-dup-atual').onclick=()=>{const c=JSON.parse(JSON.stringify(P));c.id='p'+Date.now();c.ref=(P.ref?P.ref+' ':'')+'(CÓPIA)';delete c.rascunho;P=c;gravar('atual',P);desenharExtras();preencher();pintarEditor();guardarP();toast('Cópia aberta. Clique em Salvar para guardar.')};
+if($('#b-dup-atual'))$('#b-dup-atual').onclick=()=>{const c=JSON.parse(JSON.stringify(P));c.id='p'+Date.now();c.ref=(P.ref?P.ref+' ':'')+'(CÓPIA)';delete c.rascunho;P=c;gravar('atual',P);desenharExtras();preencher();pintarEditor();guardarP();toast('Cópia aberta. Selecione Salvar para guardá-la.')};
 if($('#b-nova'))$('#b-nova').onclick=()=>{let msg='Nova peça';
   /* peça não salva: OK = salva e começa outra; Cancelar = pergunta de novo antes de perder o que foi feito (antes ela sumia e o aviso dizia "foi salva") */
-  if(!pecas.some(q=>q.id===P.id&&!q.rascunho)){if(confirm('Esta peça ainda não foi salva na Biblioteca. Salvar antes de começar outra?')){salvar(true);msg='Nova peça (a anterior foi salva)'}
-    else if(confirm('Começar outra peça SEM salvar esta? O que você fez nela vai se perder.'))msg='Nova peça (a anterior não foi salva)';else return}
+  if(!pecas.some(q=>q.id===P.id&&!q.rascunho)){if(confirm('Esta peça ainda não foi salva na Biblioteca. Deseja salvá-la antes de iniciar outra?')){salvar(true);msg='Nova peça (a anterior foi salva)'}
+    else if(confirm('Iniciar outra peça SEM salvar esta? As alterações feitas nela serão perdidas.'))msg='Nova peça (a anterior não foi salva)';else return}
   P=novaPeca();guardarP();desenharExtras();preencher();pintarEditor();toast(msg)};
 function imprimir(tela){const cf=ler('impressao',{papel:'A4',margem:'5'}),P0={A4:[297,210],A3:[420,297],Letter:[279.4,215.9]}[cf.papel]||[297,210],m=+cf.margem||0;
   const aw=P0[0]-2*m,ah=P0[1]-2*m,s=Math.min(aw/297,ah/210),fw=297*s,fh=210*s;let st=$('#css-impressao');if(!st){st=document.createElement('style');st.id='css-impressao';document.head.append(st)}
@@ -1731,7 +1734,7 @@ function imprimir(tela){const cf=ler('impressao',{papel:'A4',margem:'5'}),P0={A4
 /* v115: nenhum aviso flutuante ("Salvando na nuvem…", "Salvo", qualquer outro que vier) sai no papel, venha a impressão do botão ou do Ctrl+P */
 window.addEventListener('beforeprint',()=>{for(const el of document.body.children){try{if(getComputedStyle(el).position==='fixed'&&!el.querySelector('.folha'))el.classList.add('fixo-oculto')}catch(e){console.warn(e)}}});
 window.addEventListener('afterprint',()=>{document.querySelectorAll('.fixo-oculto').forEach(el=>el.classList.remove('fixo-oculto'))});
-function mapaComNome(){if((mapa.nome||'').trim())return true;const i=$('#m-nome');toast('Dê um nome ao mapa antes (ex.: MAPA TRIBOS)');if(i){i.focus();i.classList.add('falta');setTimeout(()=>i.classList.remove('falta'),2500)}return false}
+function mapaComNome(){if((mapa.nome||'').trim())return true;const i=$('#m-nome');toast('Informe um nome para o mapa antes de continuar (ex.: MAPA TRIBOS)');if(i){i.focus();i.classList.add('falta');setTimeout(()=>i.classList.remove('falta'),2500)}return false}
 $('#b-pdf-mapa').onclick=()=>{if(mapaComNome())saida('mapa')};$('#b-imp-mapa').onclick=()=>{if(mapaComNome())saida('mapa','print')};
 $('#b-mp-est').addEventListener('click',e=>{e.stopPropagation();$('#mp-pop').hidden=!$('#mp-pop').hidden});
 document.addEventListener('click',e=>{const p=$('#mp-pop');if(p&&!p.hidden&&!e.target.closest('.mp-estw')&&!e.target.closest('.cbx-p'))p.hidden=true});
@@ -1762,7 +1765,7 @@ function listarMapa(){const L=$('#m-lista');if(!L)return;const q=semAcento(($('#
   let pd=[];try{pd=pedido&&pedido.ids?pedido.ids.map(pecaPorId).filter(Boolean):[]}catch(e){console.warn(e)}
   if(pd.length){pd.forEach(p=>vistos.add(p.id));const f=pd.filter(ok);if(f.length)h+=`<h4>Pedido${pedido.info&&pedido.info.pedido?' '+esc(pedido.info.pedido):''} <button type="button" class="mk-todos" data-mtodos="1">Pôr todas</button></h4>`+f.map(item).join('')}
   const sv=pecas.filter(p=>!p.rascunho&&!vistos.has(p.id)&&ok(p)).sort((a,b)=>dataPeca(b)-dataPeca(a));
-  h+=`<h4>Peças salvas</h4>`+(sv.length?sv.map(item).join(''):'<p class="aviso">Nenhuma peça salva encontrada. Salve a peça na aba Peça.</p>');
+  h+=`<h4>Peças salvas</h4>`+(sv.length?sv.map(item).join(''):'<p class="aviso">Nenhuma peça salva foi encontrada. Salve a peça na aba Peça.</p>');
   L.innerHTML=h;vistasNaTela(L)}
 {let tb=0;$('#m-busca').addEventListener('input',e=>{e.stopPropagation();clearTimeout(tb);tb=setTimeout(listarMapa,200)})}
 const miniMapa=p=>{const k=p.id+'|'+(window.verDesenho||0)+'|'+JSON.stringify(p).length;return miniaturas[k]||(miniaturas[k]=desenhar(p,'frente',.12).toDataURL())};
@@ -1909,7 +1912,7 @@ function vistaRodar(){if(vistaRodando)return;vistaRodando=true;const passo=()=>{
 {let tb=0;$('#s-busca').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listar,200)})}
 $('#lista-salvas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.dup){const o=pecas.find(p=>p.id===b.dataset.dup);const c=JSON.parse(JSON.stringify(o));c.id='p'+Date.now();c.ref=(o.ref?o.ref+' ':'')+'(CÓPIA)';pecas.splice(pecas.indexOf(o)+1,0,c);gravar('pecas',pecas);
-    P=JSON.parse(JSON.stringify(c));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca');toast('Cópia criada — é ela que está aberta agora');return}
+    P=JSON.parse(JSON.stringify(c));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca');toast('Cópia criada. É ela que está aberta agora');return}
   if(b.dataset.abrir){P=JSON.parse(JSON.stringify(pecas.find(p=>p.id===b.dataset.abrir)));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca')}
   if(b.dataset.pmapa){const id=b.dataset.pmapa;mapa.itens=mapa.itens.includes(id)?mapa.itens.filter(i=>i!==id):[...mapa.itens,id];gravar('mapa',mapa);listar()}
   if(b.dataset.apagar){if(b.dataset.ok){pecas=pecas.filter(p=>p.id!==b.dataset.apagar);mapa.itens=mapa.itens.filter(i=>i!==b.dataset.apagar);gravar('pecas',pecas);gravar('mapa',mapa);listar()}else{b.dataset.ok=1;b.textContent='Clique de novo para apagar'}}
@@ -1943,10 +1946,10 @@ $('#e-lista').addEventListener('click',e=>{const b=e.target.closest('[data-est]'
 $('#dlg-est').addEventListener('close',()=>{const k=estAberta,v=$('#dlg-est').returnValue;estAberta=null;if(!k)return;
   if(v==='ok'){const I0=INFO[k]||{},up=x=>x.trim().toUpperCase();INFO[k]={salva:1,nome:up($('#de-nome').value),loc:$('#de-loc').value,tipo:$('#de-tipo').value,larg:$('#de-larg').value.replace(',','.'),cor:$('#de-cor').value,ref:up($('#de-ref').value),cli:up($('#de-cli').value),obs:up($('#de-obs').value)};if(I0.vis)INFO[k].vis=I0.vis;
     if(!INFO[k].nome)delete INFO[k].nome;gravar('estinfo',INFO);
-    if(k.startsWith('up:')){const u=UPS.find(u=>u.k===k);if(u&&INFO[k].nome){u.nome=INFO[k].nome;EST[k].nome=u.nome;try{guardarUPS()}catch(e){console.error(e);avisoErro('Não consegui guardar a estampa neste aparelho.')}}}
+    if(k.startsWith('up:')){const u=UPS.find(u=>u.k===k);if(u&&INFO[k].nome){u.nome=INFO[k].nome;EST[k].nome=u.nome;try{guardarUPS()}catch(e){console.error(e);avisoErro('Não foi possível guardar a estampa neste aparelho.')}}}
     aplicarTroca(k);toast('Estampa guardada')}
   if(v==='del'){const us=usosEst(k);if(!confirm('Excluir a estampa '+nomeEst(k)+'?'+(us.length?' Ela continua nas peças que já usam ('+us.join(', ')+').':'')))return;
-    if(k.startsWith('up:')&&!us.length){UPS=UPS.filter(u=>u.k!==k);try{guardarUPS()}catch(e){console.error(e);avisoErro('Não consegui guardar a estampa neste aparelho.')}try{IDB.del('imgs','estampa-'+k)}catch(e){console.warn(e)}delete EST[k];delete INFO[k]}else INFO[k]={apagado:1};
+    if(k.startsWith('up:')&&!us.length){UPS=UPS.filter(u=>u.k!==k);try{guardarUPS()}catch(e){console.error(e);avisoErro('Não foi possível guardar a estampa neste aparelho.')}try{IDB.del('imgs','estampa-'+k)}catch(e){console.warn(e)}delete EST[k];delete INFO[k]}else INFO[k]={apagado:1};
     gravar('estinfo',INFO);toast('Estampa excluída')}
   atualizarTudo();listarEst()});
 $('#e-subir').onclick=()=>abrirUp(null,0);
@@ -2149,7 +2152,7 @@ $('#mk-lista').addEventListener('click',e=>{const b=e.target.closest('[data-mdv]
 function redesenharMed(id){const c=[...document.querySelectorAll('[data-mkmedc]')].find(x=>x.dataset.mkmedc===id);if(c)c.innerHTML=mdCorpo(id)}
 
 // ---------- mockups (artigos) ----------
-function salvarArtx(){try{localStorage.setItem('al_artx',JSON.stringify(ARTX));gravar('x',0);return true}catch(e){console.error(e);toast(e&&e.name==='QuotaExceededError'?'Sem espaço neste aparelho para guardar esta foto':'Não consegui guardar (erro: '+(e&&e.message||e)+')');return false}}
+function salvarArtx(){try{localStorage.setItem('al_artx',JSON.stringify(ARTX));gravar('x',0);return true}catch(e){console.error(e);toast(e&&e.name==='QuotaExceededError'?'Não há espaço neste aparelho para guardar esta foto':'Não foi possível guardar (erro: '+(e&&e.message||e)+')');return false}}
 function listarMockups(){const q=semAcento($('#mk-busca').value||'').trim();
   const abertos=new Set([...document.querySelectorAll('#mk-lista details[open]')].map(d=>d.dataset.k));
   const resumo=(k,a)=>[a.fr?'FRENTE':'',a.co?'COSTAS':''].filter(Boolean).join(' + ')+(ehDif(k)?'':` · FRONTAL ${String(a.frontal).replace('.',',')} CM · NUCA ${String(a.nuca).replace('.',',')} CM`)+(a.largMax?` · MÁX. ${String(a.largMax).replace('.',',')} CM`:'');
@@ -2352,23 +2355,23 @@ function locPainel(){if(!LOC)return;const A=ART[LOC.k],ch=[];const f1=v=>String(
     <div class="procura" style="margin-top:10px"><label>Nova posição<input type="text" id="dl-novo-nome" placeholder="EX.: BUNDA, ETIQUETA, MANGA"></label><label>Lado<select id="dl-novo-lado">${LOC.temF?'<option value="frente">Frente</option>':''}${LOC.temC?'<option value="costas">Costas</option>':''}${LOC.temF?'<option value="dentro">Dentro</option>':''}</select></label></div>
     <div class="botoes" style="margin-top:8px"><button type="button" class="btn claro" id="dl-novo">+ Adicionar posição</button></div>
     <div class="procura" style="margin-top:12px">
-      ${b?`<label><span>Girar ${esc(locNome(sel))} (<b id="dl-rot-v" style="font-weight:inherit">${LOC.rot[sel]||0}</b>°)</span><input type="range" id="dl-rot" min="-180" max="180" step="5" value="${LOC.rot[sel]||0}"></label>`:'<span class="aviso">Clique em um quadro para girar.</span>'}</div>
+      ${b?`<label><span>Girar ${esc(locNome(sel))} (<b id="dl-rot-v" style="font-weight:inherit">${LOC.rot[sel]||0}</b>°)</span><input type="range" id="dl-rot" min="-180" max="180" step="5" value="${LOC.rot[sel]||0}"></label>`:'<span class="aviso">Selecione um quadro para girá-lo.</span>'}</div>
     ${b?`<p class="aviso" style="margin:6px 0 0">${esc(locNome(sel))}: ${f1(b.w)} × ${f1(b.h)} cm no desenho.</p>`:''}`}
-function abrirLoc(k){if(typeof k!=='string')k=P&&P.artigo;if(!k||!ART[k]){toast('Escolha um artigo primeiro');return}LOC=locIni(k);if(!LOC){toast('Este artigo ainda não tem foto do mockup');return}
+function abrirLoc(k){if(typeof k!=='string')k=P&&P.artigo;if(!k||!ART[k]){toast('Selecione um artigo antes');return}LOC=locIni(k);if(!LOC){toast('Este artigo ainda não possui foto de mockup');return}
   $('#dl-tit').textContent='Onde ficam as estampas · '+(ART[k].nome||'');$('#dlg-loc').showModal();requestAnimationFrame(()=>locDesenhar())}
 $('#b-loc').onclick=()=>abrirLoc();
 /* "Posições da cartela em todos": cada mockup (menos os diferenciados) vai para as posições do seu modelo na cartela de localização.
    Só quando ele toca no botão; cada artigo guarda como era antes, e dá para voltar em "Onde ficam as estampas". */
 if(0)window._mkCartela=()=>{const vivos=Object.keys(ART).filter(k=>!(ARTX[k]&&(ARTX[k].apagado||ARTX[k].dif))&&(IMG[`${k}-frente-peca`]||IMG[`${k}-costas-peca`]));
   const lista=vivos.map(k=>[k,cartelaDoArtigo(k)]).filter(([k,m])=>m&&CART_LOC[m]),sem=vivos.filter(k=>!lista.some(([j])=>j===k));
-  if(!lista.length){toast('Nenhum mockup tem posições padrão');return}
+  if(!lista.length){toast('Nenhum mockup possui posições padrão');return}
   if(!confirm(`Colocar as estampas nas posições padrão (Ficha de Localização do Canva) em ${lista.length} mockups?\n\n${lista.map(([k,m])=>ART[k].nome+' → '+m).join('\n')}${sem.length?'\n\nSem posições padrão (ficam como estão): '+sem.map(k=>ART[k].nome).join(', '):''}\n\nDá para voltar cada um em "Onde ficam as estampas".`))return;
   let n=0;for(const[k,m]of lista){const S=locIni(k);if(!S)continue;LOC=S;try{if(locCartela(m)&&locGuardar(S))n++}catch(e){console.error(e)}finally{LOC=null}}
   if(!n){toast('Nenhum mockup mudou');return}if(!salvarArtx())return;aplicarArtx();for(const k2 in miniCache)delete miniCache[k2];vistaCache.clear();atualizarTudo();try{listarMockups()}catch(e){console.warn(e)}toast(n+' mockups nas posições padrão agora')};
 $('#mk-lista').addEventListener('click',e=>{const b=e.target.closest('[data-loc]');if(b)abrirLoc(b.dataset.loc)}); /* também dentro de cada mockup, em Biblioteca → Mockups */
 addEventListener('resize',()=>{if($('#dlg-loc').open)locDesenhar()});
 $('#dlg-loc').addEventListener('click',e=>{if(!LOC)return;const t=e.target.closest('[data-lsem],[data-lsel],[data-ltira],#dl-novo,#dl-cart-ok,#dl-cart-volta');if(!t)return;
-  if(t.id==='dl-cart-ok'){if(!LOC.cart){toast('Escolha o modelo de peça');return}const n=locCartela(LOC.cart);toast(n?'Estampas nas posições padrão. Confira e clique em Guardar':'Este modelo não tem posições para este artigo')}
+  if(t.id==='dl-cart-ok'){if(!LOC.cart){toast('Selecione o modelo da peça');return}const n=locCartela(LOC.cart);toast(n?'Estampas nas posições padrão. Confira e clique em Guardar':'Este modelo não tem posições para este artigo')}
   else if(t.id==='dl-cart-volta'){const k=LOC.k;if(!confirm('Voltar este artigo como era antes de usar as posições padrão?'))return;if(cartelaDesfazer(k)&&salvarArtx()){aplicarArtx();for(const k2 in miniCache)delete miniCache[k2];vistaCache.clear();atualizarTudo();if($('#t-mockups').classList.contains('on'))try{listarMockups()}catch(e){console.warn(e)}LOC=locIni(k);toast('Voltou como era antes')}}
   else if(t.dataset.lsem){const g=t.dataset.lsem;if(LOC.sem.has(g))LOC.sem.delete(g);else LOC.sem.add(g)}
   else if(t.dataset.lsel)LOC.sel=t.dataset.lsel;
@@ -2462,7 +2465,7 @@ function artDentro(){const f=$('#dlg-art form');rascCard=document.createElement(
   rascCard.scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>{const n=$('#da-nome');n&&n.focus({preventScroll:true})},350)}
 function artFora(){if(!rascCard)return;const f=rascCard.querySelector('form');if(f){f.classList.remove('mk-form-dentro');$('#dlg-art').appendChild(f)}rascCard.remove();rascCard=null}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('form.mk-form-dentro button[value]');if(!b)return;e.preventDefault();
-  if(b.value==='ok'){const f=b.closest('form');if(!artImgs.frente&&!artImgs.costas){toast('Escolha pelo menos uma foto');return}if(!f.reportValidity())return;artFora();fecharArt('ok')}
+  if(b.value==='ok'){const f=b.closest('form');if(!artImgs.frente&&!artImgs.costas){toast('Selecione ao menos uma foto');return}if(!f.reportValidity())return;artFora();fecharArt('ok')}
   else{artFora();artAberto=null;toast('Mockup novo cancelado')}});
 /* tela de adicionar: notas de costura em uma caixa por nota (igual à lista de mockups) e as regras do "diferenciado" */
 function notasDlg(txt,trava){const l=String(txt||'').split('\n').filter(t=>t.trim());if(!l.length)l.push('');
@@ -2491,8 +2494,22 @@ function consertarFundo(im,cab,k,l){ // mockup guardado com fundo: tira o fundo 
   let cb=null;if(cab||novo){cb=document.createElement('canvas');cb.width=W;cb.height=H;const z=cb.getContext('2d');if(cab)z.drawImage(cab,0,0,W,H);if(novo)z.drawImage(novo,0,0);X.idb[l+'Cab']=1;IDB.salvarImg({id:`${k}-${l}-cabide`,src:cb.toDataURL('image/png')})}
   if(l==='frente'){X.esc=g.esc;X.geoFr={cx:g.cx,gola:g.gola,ombro:g.ombro,lado:g.lado,barra:g.barra,ladoB:g.sem?g.ladoB:undefined}}else X.geoCo={cx:g.cx,gola:g.gola};
   IDB.salvarImg({id:`${k}-${l}-peca`,src:c.toDataURL('image/png')});salvarArtx();try{aplicarArtx()}catch(e){console.warn(e)}return {c,cb}}
+/* v145: limpa a beirada do recorte. (1) apaga pontinhos soltos (pedaços minúsculos separados da peça); (2) tampa furinhos minúsculos dentro da peça
+   (devolve o ponto original); (3) alisa a borda: ponta de 1 ponto sai, buraquinho de 1 ponto fecha. a = pixels RGBA, o = transparência original.
+   Só mexe em coisa muito pequena: o vão entre o cabide e a peça e as partes grandes não mudam. */
+function limparRecorte(a,W,H,o){const N=W*H,lab=new Int32Array(N),fila=new Int32Array(N);let total=0;for(let p=0;p<N;p++)if(a[p*4+3]>20)total++;if(!total)return;
+  const ponto=Math.max(24,Math.round(total*.0012)),furo=Math.max(10,Math.round(total*.00008));
+  const varre=(cheio,aplica)=>{lab.fill(0);let n=0;for(let s0=0;s0<N;s0++){if(lab[s0]||cheio(s0)!==true)continue;n++;let i0=0,i1=0,toca=false;fila[i1++]=s0;lab[s0]=n;
+      while(i0<i1){const p=fila[i0++],px=p%W,py=(p/W)|0;if(px===0||py===0||px===W-1||py===H-1)toca=true;
+        if(px>0&&!lab[p-1]&&cheio(p-1)){lab[p-1]=n;fila[i1++]=p-1}if(px<W-1&&!lab[p+1]&&cheio(p+1)){lab[p+1]=n;fila[i1++]=p+1}if(py>0&&!lab[p-W]&&cheio(p-W)){lab[p-W]=n;fila[i1++]=p-W}if(py<H-1&&!lab[p+W]&&cheio(p+W)){lab[p+W]=n;fila[i1++]=p+W}}
+      aplica(fila,i1,toca)}};
+  varre(p=>a[p*4+3]>20,(f,n)=>{if(n<ponto)for(let i=0;i<n;i++)a[f[i]*4+3]=0});
+  varre(p=>a[p*4+3]<=20,(f,n,toca)=>{if(!toca&&n<furo)for(let i=0;i<n;i++){const q=f[i];if(o[q]>20)a[q*4+3]=o[q]}});
+  const m=new Uint8Array(N);for(let p=0;p<N;p++)m[p]=a[p*4+3]>20?1:0;
+  for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){const p=j*W+i,viz=m[p-1]+m[p+1]+m[p-W]+m[p+W]+m[p-W-1]+m[p-W+1]+m[p+W-1]+m[p+W+1];
+    if(m[p]&&viz<=1)a[p*4+3]=0;else if(!m[p]&&viz>=7&&o[p]>20)a[p*4+3]=o[p]}}
 function tirarFundo(c){ // foto com fundo (branco/cinza/colorido), inteira ou colada num fundo transparente: tira o fundo
-  const W=c.width,H=c.height,x=c.getContext('2d'),im=x.getImageData(0,0,W,H),a=im.data,op=p=>a[p*4+3]>20;
+  const W=c.width,H=c.height,x=c.getContext('2d'),im=x.getImageData(0,0,W,H),a=im.data,op=p=>a[p*4+3]>20,o0=new Uint8Array(W*H);for(let p=0;p<W*H;p++)o0[p]=a[p*4+3];
   let x0=W,x1=-1,y0=H,y1=-1;for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(op(j*W+i)){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
   if(x1<0)return false;
   // a foto tem fundo quando a borda da parte visível é quase toda cheia (um retângulo); peça recortada não é
@@ -2526,6 +2543,7 @@ function tirarFundo(c){ // foto com fundo (branco/cinza/colorido), inteira ou co
   for(let p=0;p<W*H;p++)if(fundo[p])a[p*4+3]=0;
   // borda suave: pixel claro encostado no fundo fica meio transparente
   for(let p=W;p<W*(H-1);p++)if(!fundo[p]&&op(p)&&(fundo[p-1]||fundo[p+1]||fundo[p-W]||fundo[p+W])&&dif(p,p)===0&&Math.abs(a[p*4]-ref[0])+Math.abs(a[p*4+1]-ref[1])+Math.abs(a[p*4+2]-ref[2])<90)a[p*4+3]=128;
+  limparRecorte(a,W,H,o0);
   x.putImageData(im,0,0);return true}
 function separarFoto(c){tirarFundo(c);const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,op=(i,j)=>d[(j*W+i)*4+3]>30;
   /* v113: procura as duas peças pelo formato (dois pedaços grandes de tecido), não só pela proporção da foto. Antes, quando sobrava
@@ -2592,8 +2610,8 @@ for(const[id,l]of[['#da-foto-fr','frente'],['#da-foto-co','costas']])$(id).oncha
   $('#da-prev').innerHTML='<span class="aviso">Preparando a foto…</span>';const c=await lerFoto(f,2400);tirarFundo(c);const r=separarLado(c,1000);artImgs[l+'Cab']=r.cab;artImgs[l]=r.peca;prevArt();try{linPrep()}catch(e){console.error(e)}};
 $('#dlg-art').addEventListener('close',()=>fecharArt($('#dlg-art').returnValue));
 function fecharArt(v){const k=artAberto;artAberto=null;if(!k)return;
-  if(v==='del'){if(P.artigo===k||pecas.some(p=>p.artigo===k)){toast('Tem peça salva usando este mockup. Troque o artigo dessas peças antes.');return}if(!confirm('Excluir este mockup?'))return;ARTX[k]={apagado:1};salvarArtx();delete ART[k];listarMockups();atualizarTudo();return}
-  if(v!=='ok')return;const novo=$('#dlg-art').dataset.novo;if(novo&&!artImgs.frente&&!artImgs.costas){toast('Escolha pelo menos uma foto');return}
+  if(v==='del'){if(P.artigo===k||pecas.some(p=>p.artigo===k)){toast('Há peças salvas que utilizam este mockup. Altere o artigo dessas peças antes de continuar.');return}if(!confirm('Excluir este mockup?'))return;ARTX[k]={apagado:1};salvarArtx();delete ART[k];listarMockups();atualizarTudo();return}
+  if(v!=='ok')return;const novo=$('#dlg-art').dataset.novo;if(novo&&!artImgs.frente&&!artImgs.costas){toast('Selecione ao menos uma foto');return}
   const x=ARTX[k]=ARTX[k]||{};const num=id=>{const t=$(id).value.replace(',','.');return t===''?null:+t};
   x.mod=Date.now();x.nome=$('#da-nome').value.trim().toUpperCase()||'PEÇA NOVA';x.costura=novo?($('#da-cpad').checked?'':notasDlgTexto()):$('#da-cost').value.toUpperCase();if(novo&&$('#da-cpad').checked)x.costPad=1;if(novo){const tc=$('#da-tec').value.trim().toUpperCase();if(tc)x.tecido=tc;if($('#da-pub').value)x.pub=$('#da-pub').value}
   const peitoT=parseFloat(String($('#da-peito-cm').value||'').replace(',','.')),peito=peitoT>5&&peitoT<200?peitoT:50;x.img=x.img||{};x.idb=x.idb||{};const usouLin=!!LIN_G&&(LIN_M||artImgs.frente||artImgs.costas);
@@ -2684,6 +2702,12 @@ async function lerPDF(f){const pdfjs=await import('./arquivos/pdfjs/pdf.min.mjs'
   await pg.render({canvasContext:c.getContext('2d'),canvas:c,viewport:vp,background:'rgba(0,0,0,0)'}).promise;return {c,cmPorPx:2.54/72/sc}}
 function lerImagem(f){return new Promise((ok,erro)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');
   c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok({c,cmPorPx:0})};im.onerror=erro;im.src=r.result};r.readAsDataURL(f)})}
+/* v145: arte (estampa) que veio de fundo branco: apaga só os pontinhos CLAROS minúsculos que sobram soltos no vazio (restos do JPG). Pontos de verdade da arte (pingo do i, ponto final) são maiores e escuros, e ficam. */
+function limparPontosArte(a,W,H){const N=W*H,lab=new Uint8Array(N),fila=new Int32Array(N);let total=0;for(let p=0;p<N;p++)if(a[p*4+3]>20)total++;if(!total)return;const lim=Math.max(6,Math.round(total*.00002));
+  for(let s0=0;s0<N;s0++){if(lab[s0]||a[s0*4+3]<=20)continue;let i0=0,i1=0,soma=0;fila[i1++]=s0;lab[s0]=1;
+    while(i0<i1){const p=fila[i0++],px=p%W;soma+=.3*a[p*4]+.59*a[p*4+1]+.11*a[p*4+2];if(i1>lim&&i0>lim)break;
+      for(const q of[px>0?p-1:-1,px<W-1?p+1:-1,p>=W?p-W:-1,p<W*(H-1)?p+W:-1])if(q>=0&&!lab[q]&&a[q*4+3]>20){lab[q]=1;fila[i1++]=q}}
+    if(i1<=lim&&soma/i1>170)for(let i=0;i<i1;i++)a[fila[i]*4+3]=0}}
 async function processarArquivo(f){const pdf=/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name);const r=pdf?await lerPDF(f):await lerImagem(f);
   let c=r.c,larg=0;const x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),a=d.data,W=c.width,H=c.height;let x0=W,x1=-1,y0=H,y1=-1;
   // só o branco que encosta na borda vira transparente (o branco DENTRO da arte, como uma logo branca num círculo preto, fica)
@@ -2691,8 +2715,10 @@ async function processarArquivo(f){const pdf=/pdf$/i.test(f.type)||/\.pdf$/i.tes
   const pus=p=>{if(!fundo[p]&&claro(p)){fundo[p]=1;fila[ff++]=p}};
   for(let i=0;i<W;i++){pus(i);pus((H-1)*W+i)}for(let j=0;j<H;j++){pus(j*W);pus(j*W+W-1)}
   while(fi<ff){const p=fila[fi++],px=p%W;if(px>0)pus(p-1);if(px<W-1)pus(p+1);if(p>=W)pus(p-W);if(p<W*(H-1))pus(p+W)}
+  for(let p=0;p<W*H;p++)if(fundo[p])a[p*4+3]=0;
+  limparPontosArte(a,W,H);
   let op=0,cl=0,es=0;
-  for(let p=0;p<W*H;p++){const i=p*4;if(fundo[p])a[i+3]=0;
+  for(let p=0;p<W*H;p++){const i=p*4;
     if(a[i+3]>10){const px=p%W,py=(p/W)|0;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}
     if(a[i+3]>200){op++;const l=.3*a[i]+.59*a[i+1]+.11*a[i+2];if(l>200)cl++;else if(l<90)es++}}
   x.putImageData(d,0,0);const knock=op>0&&cl/op>.03&&es/op>.1; // arte com claro e escuro: o claro vira "vazado" quando pinta de uma cor só
@@ -2702,21 +2728,21 @@ async function processarArquivo(f){const pdf=/pdf$/i.test(f.type)||/\.pdf$/i.tes
 const miniCanvas=c=>{const v=document.createElement('canvas');v.width=c.width;v.height=c.height;v.getContext('2d').drawImage(c,0,0);v.style.maxHeight='110px';v.style.maxWidth='100%';return v};
 $('#du-arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   $('#du-prev').innerHTML='<span class="aviso">Lendo o arquivo…</span>';
-  let r;try{r=await processarArquivo(f)}catch(err){$('#du-prev').innerHTML='<span class="aviso">Não consegui abrir este arquivo.</span>';return}
+  let r;try{r=await processarArquivo(f)}catch(err){$('#du-prev').innerHTML='<span class="aviso">Não foi possível abrir este arquivo.</span>';return}
   upImg=r.c;upImg._knock=r.knock;if(r.larg)$('#du-larg').value=r.larg;$('#du-prev').innerHTML='';$('#du-prev').append(miniCanvas(r.c));
   if(r.pdf)$('#du-prev').insertAdjacentHTML('beforeend','<div class="aviso" style="width:100%;text-align:center">PDF lido em alta qualidade. A largura real veio do arquivo.</div>');
   if(!$('#du-nome').value)$('#du-nome').value=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').toUpperCase()};
 let trocaArq=null;
 $('#de-arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#de-prev').innerHTML='<span class="aviso">Lendo o arquivo…</span>';
-  try{trocaArq=await processarArquivo(f)}catch(err){$('#de-prev').innerHTML='<span class="aviso">Não consegui abrir este arquivo.</span>';return}
-  $('#de-prev').innerHTML='';$('#de-prev').append(miniCanvas(trocaArq.c));if(trocaArq.larg)$('#de-larg').value=trocaArq.larg;toast('Arquivo novo pronto. Clique em Guardar.')};
+  try{trocaArq=await processarArquivo(f)}catch(err){$('#de-prev').innerHTML='<span class="aviso">Não foi possível abrir este arquivo.</span>';return}
+  $('#de-prev').innerHTML='';$('#de-prev').append(miniCanvas(trocaArq.c));if(trocaArq.larg)$('#de-larg').value=trocaArq.larg;toast('Novo arquivo pronto. Selecione Guardar.')};
 async function aplicarTroca(k){const r=trocaArq;trocaArq=null;if(!r)return;const E=EST[k]||{},w=+String($('#de-larg').value).replace(',','.')||r.larg||E.w||10,h=w*r.c.height/r.c.width;
   const u={k,nome:(INFO[k]&&INFO[k].nome)||nomeEst(k),w,h,src:r.c.toDataURL('image/png'),car:E.car?1:0,knock:r.knock?1:0};const i=UPS.findIndex(x=>x.k===k);const antes=UPS.slice();if(i>=0)UPS[i]=u;else UPS.push(u);
-  try{await guardarUpImg(u);guardarUPS()}catch(e){UPS=antes;toast('Arquivo grande demais para guardar neste aparelho');return}
+  try{await guardarUpImg(u);guardarUPS()}catch(e){UPS=antes;toast('O arquivo é grande demais para ser guardado neste aparelho');return}
   EST[k]={...E,nome:u.nome,w,h,up:1,knock:u.knock};IMG['e-'+k]=r.c;delete cacheURL[k];pintarEditor()}
 $('#dlg-up').addEventListener('close',async()=>{const {sel,car}=subindo||{};subindo=null;if($('#dlg-up').returnValue!=='ok'||!upImg){if(sel)sel.dispatchEvent(new Event('voltar'));return}
   const nome=($('#du-nome').value||'ESTAMPA').toUpperCase(),w=+$('#du-larg').value||10,h=w*upImg.height/upImg.width,k='up:'+Date.now(),src=upImg.toDataURL('image/png');
-  const u={k,nome,w,h,src,car:car?1:0,knock:upImg._knock?1:0};UPS.push(u);try{await guardarUpImg(u);guardarUPS()}catch(e){UPS.pop();toast('Arquivo grande demais para guardar neste aparelho');return}
+  const u={k,nome,w,h,src,car:car?1:0,knock:upImg._knock?1:0};UPS.push(u);try{await guardarUpImg(u);guardarUPS()}catch(e){UPS.pop();toast('O arquivo é grande demais para ser guardado neste aparelho');return}
   EST[k]={nome:u.nome,w,h,car:u.car,up:1,knock:u.knock};IMG['e-'+k]=upImg;
   if($('#du-semcor').checked){INFO[k]={...(INFO[k]||{}),cor:'SEM COR'};gravar('estinfo',INFO)} /* v96: ilustração colorida entra sem aplicar cor */
   if(sel){garantirOpcao(sel,k);sel.querySelector(`option[value="${k}"]`).textContent=u.nome;sel.value=k;sel.dispatchEvent(new Event('change',{bubbles:true}))}
@@ -2733,7 +2759,7 @@ function desenharExtras(){
       <label>Lado<select data-x="${i}" data-k="lado">${op([['frente','Frente'],['costas','Costas']],x.lado)}</select></label>
       <label>Onde<select data-x="${i}" data-k="onde">${op(lug,x.onde)}</select></label>
       <label>Estampa<select data-x="${i}" data-k="est" class="selest">${op(listaEst(),x.est)}</select></label>
-      <label style="display:none">Ou escreva (só nesta peça)<input type="text" data-x="${i}" data-k="txt" value="${esc(x.est&&x.est.startsWith('txt:')&&!txtSalvo(x.est)?x.est.slice(4).toUpperCase():'')}"></label>
+      <label style="display:none">Ou digite um texto (vale apenas para esta peça)<input type="text" data-x="${i}" data-k="txt" value="${esc(x.est&&x.est.startsWith('txt:')&&!txtSalvo(x.est)?x.est.slice(4).toUpperCase():'')}"></label>
       <label>Cor só desta estampa<select data-x="${i}" data-k="cor" class="selpant">${op(listaCor('pant'),x.cor)}</select></label>
       <label>Tipo<select data-x="${i}" data-k="tipo">${op([['ESTAMPA','Estampa'],['BORDADO','Bordado']],x.tipo)}</select></label>
       <label>Quadro na ficha<select data-x="${i}" data-k="ordem">${op([['auto','Pela altura da estampa'],['antes','Em cima das outras'],['depois','Embaixo das outras']],x.ordem||'auto')}</select></label>
@@ -2881,7 +2907,7 @@ function acharCor(tipo,t){
   return null}
 function acharEstampa(t){const x=N(t);if(!x)return null;return Object.keys(EST).find(k=>N(EST[k].nome).split(' (')[0]===x||N(k).replace(/-/g,' ')===x)||null}
 let pedido=ler('pedido',null);
-function revisar(G){try{revisar0(G)}catch(err){$('#pd-rev').innerHTML=`<div class="vazio">Não consegui montar as peças (${esc(err.message||err)}). Me manda um print desta mensagem.</div>`;$('#pd-rev').scrollIntoView({behavior:'smooth'})}}
+function revisar(G){try{revisar0(G)}catch(err){$('#pd-rev').innerHTML=`<div class="vazio">Não foi possível montar as peças (${esc(err.message||err)}). Envie uma captura de tela desta mensagem.</div>`;$('#pd-rev').scrollIntoView({behavior:'smooth'})}}
 function revisar0(G){
   const r=lerPedido(G);if(obsGrade){r.obs=obsGrade;obsGrade=null}if(r.erro){$('#pd-rev').innerHTML=`<div class="vazio">${esc(r.erro)} Confira se copiou a planilha inteira.</div>`;return}
   pedido=r;r.carimbo='';r.carimboCor='GREY 3C';const novasT=[],novasP=[],al={};
@@ -2928,7 +2954,7 @@ function mostrarPedido(){
       <label>Artigo<select data-pp="artigo" class="selart">${op(Object.entries(ART).map(([k,x])=>[k,x.nome]).sort((a,b)=>a[1].localeCompare(b[1],'pt')),p.artigo)}</select></label>
       <label>Tingimento<select data-pp="ting" class="selting">${op([[p.ting,p.ting],...listaCor('ting').filter(([k])=>k!==p.ting)],p.ting)}</select></label>
       <label>Estampa da frente<select data-pp="est" class="selest">${op([['','SEM ESTAMPA'],...(p.fr.est&&!listaEst().some(([k])=>k===p.fr.est)?[[p.fr.est,p.fr.est.startsWith('txt:')?p.fr.est.slice(4).toUpperCase()+' (ALFABETO)':p.fr.est]]:[]),...listaEst()],p.fr.est)}</select></label>
-      <label>Ou escreva (só nesta peça)<input type="text" data-pp="txt" value="${esc(p.fr.est&&p.fr.est.startsWith('txt:')&&!txtSalvo(p.fr.est)?p.fr.est.slice(4).toUpperCase():'')}"></label>
+      <label>Ou digite um texto (vale apenas para esta peça)<input type="text" data-pp="txt" value="${esc(p.fr.est&&p.fr.est.startsWith('txt:')&&!txtSalvo(p.fr.est)?p.fr.est.slice(4).toUpperCase():'')}"></label>
       <label>Cor da estampa<select data-pp="cor" class="selpant">${op([[p.fr.cor,p.fr.cor],...listaCor('pant').filter(([k])=>k!==p.fr.cor)],p.fr.cor)}</select></label>
      </div>
      ${a.map(t=>`<div class="alerta">${esc(t)}</div>`).join('')}
@@ -2960,7 +2986,7 @@ $('#pd-rev').addEventListener('click',e=>{const t=e.target;
 $('#pd-arq').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';
   if(/\.xls$/i.test(f.name)){$('#pd-rev').innerHTML='<div class="vazio">Esse arquivo é do Excel antigo (.xls). Abra no Excel e salve como .xlsx, ou copie as células e cole na planilha abaixo.</div>';return}
   $('#pd-rev').innerHTML='<div class="vazio">Lendo a planilha…</div>';
-  try{revisar(await lerXLSX(await f.arrayBuffer()))}catch(er){$('#pd-rev').innerHTML=`<div class="vazio">Não consegui ler esse arquivo (${esc(er.message||er)}). Copie as células da planilha e cole na tabela abaixo, ou me mande o arquivo.</div>`}};
+  try{revisar(await lerXLSX(await f.arrayBuffer()))}catch(er){$('#pd-rev').innerHTML=`<div class="vazio">Não foi possível ler este arquivo (${esc(er.message||er)}). Copie as células da planilha e cole na tabela abaixo, ou envie o arquivo para análise.</div>`}};
 const PLC=['REF','PRODUTO','COR','ESTAMPA','COR ESTAMPA','PP','P','M','G','2G','3G','4G','OBS'];
 function plMontar(n){const t=$('#pl');const antes=[...t.querySelectorAll('tr.d')].map(tr=>[...tr.querySelectorAll('input')].map(i=>i.value));
   t.innerHTML=`<tr>${PLC.map(c=>`<th>${c}</th>`).join('')}</tr>`+Array.from({length:n},(_,r)=>`<tr class="d">${PLC.map((c,k)=>`<td><input data-r="${r}" data-c="${k}" value="${esc((antes[r]||[])[k]||'')}"></td>`).join('')}</tr>`).join('')}
@@ -2982,7 +3008,7 @@ $('#pd-ler').onclick=()=>{
   const G=[['CLIENTE:',$('#pl-cli').value],['NUMERO PEDIDO FABRICA',$('#pl-num').value],PLC];
   $$('#pl tr.d').forEach(tr=>{const v=[...tr.querySelectorAll('input')].map(i=>i.value.trim());if(v[1])G.push(v)});
   obsGrade=$('#pl-obs').value.split('\n').map(x=>x.trim()).filter(Boolean);
-  if(G.length<4){toast('Preencha pelo menos uma linha com o produto');return}
+  if(G.length<4){toast('Preencha ao menos uma linha com o produto');return}
   revisar(G)};
 let lote=ler('lote',[]);
 function mostrarLote(){const ps=lote.map(id=>pecas.find(p=>p.id===id)).filter(Boolean);
@@ -3111,7 +3137,7 @@ for(const lado of['frente','costas']){const cv=$('#cv-'+lado);let ar=null,raf=0;
     if(p==='frente'||p==='costas')ar.alvo.dist=String(Math.max(0,v));else if(p==='barra')P.barraDy=v;else if(p==='carimbo')CAR.dist=String(Math.max(0,v));else ar.alvo.dy=v;
     if(!raf)raf=requestAnimationFrame(()=>{raf=0;const src=desenhar(P,lado,cv._k||1);cv.getContext('2d').clearRect(0,0,cv.width,cv.height);cv.getContext('2d').drawImage(src,0,0)})});
   const fim=e=>{if(!ar)return;const a=ar;ar=null;if(a.moveu){const p=a.hit.papel;if(p==='carimbo')gravar('carPadrao',CAR);
-      guardarP();if(p==='frente')guardarMiniPadrao();preencher();desenharExtras();pintarEditor();toast('Altura mudada só no desenho (a ficha não muda)')}
+      guardarP();if(p==='frente')guardarMiniPadrao();preencher();desenharExtras();pintarEditor();toast('Altura alterada apenas no desenho; a ficha não é modificada')}
     else if(a.hit&&e.type==='pointerup'){const p=a.hit.papel,k=p==='frente'?'fr':p==='costas'?'co':p==='carimbo'?'car':p==='barra'?'barra':p.startsWith('extra')?'x'+p.slice(5):null;
       if(k&&$(`#tiles [data-tile="${k}"]`)){painelSel=k;mostrarPainel();const bl=$('#b-est');bl.scrollIntoView({behavior:'smooth',block:'start'});bl.classList.remove('pisca');void bl.offsetWidth;bl.classList.add('pisca')}}
     else if(e.type==='pointerup'&&e.pointerType!=='mouse')abrirZoom(lado)}; /* no computador não abre (ele clicava sem querer); no tablet/celular continua */
@@ -3148,7 +3174,7 @@ gravar('linhas',LIN);gravar('atual',P);gravar('pecas',pecas);
 montarForm();desenharExtras();preencher();
 preparar().then(()=>{try{const U=ART['camiseta-unissex'].costura;const fix=q=>{if(q&&q.artigo&&q.artigo!=='camiseta-unissex'&&ART[q.artigo]&&q.costura===U&&ART[q.artigo].costura!==U){q.costura=ART[q.artigo].costura||'';return 1}};let n=0;pecas.forEach(q=>{n+=fix(q)||0});if(n)gravar('pecas',pecas);if(fix(P))gravar('atual',P)}catch(e){console.warn(e)}if(!ler('miniPadrao',null))guardarMiniPadrao();preencher();pintarEditor();ir(location.hash.slice(1)||'peca');window.__pronto&&window.__pronto();try{const m=sessionStorage.getItem('al_msg');if(m){sessionStorage.removeItem('al_msg');ir('salvas');toast(m);clearTimeout(toast.t);toast.t=setTimeout(()=>{$('#toast').style.opacity=0},8000)}}catch(e){console.warn(e)}});
 window.__base={artx:Object.keys(ART0),medidas:MED0.map(m=>m.id),estinfo:Object.keys(EST),cores2:[...TING0.map(c=>'ting~'+c[0]),...PANT0.map(c=>'pant~'+c[0])]};
-window.__t=()=>({locSeguir,locIni,locGuardar,ART,ARTX,IMG,P,pecas,IDB,LOC,mapa,gravar,gerarPDF,EST,INFO,MEDX,medDe,mdCorpo,aplicarMed,novaPeca,posicoes}); /* só para o check-up (testes/checkup.py) ler o estado do site */
+window.__t=()=>({tirarFundo,limparRecorte,processarArquivo,locSeguir,locIni,locGuardar,ART,ARTX,IMG,P,pecas,IDB,LOC,mapa,gravar,gerarPDF,EST,INFO,MEDX,medDe,mdCorpo,aplicarMed,novaPeca,posicoes}); /* só para o check-up (testes/checkup.py) ler o estado do site */
 }
 </script>
 <script>
@@ -3199,9 +3225,9 @@ const aviso=document.createElement('div');aviso.id='nv-aviso';document.body.appe
 const barraPadrao=document.createElement('div');barraPadrao.id='nv-padrao';barraPadrao.setAttribute('role','status');barraPadrao.hidden=true;barraPadrao.innerHTML='<span></span><button type="button" class="nv-todos" hidden>Tornar padrão para todos</button><button type="button" class="nv-desf">Desfazer</button>';document.body.appendChild(barraPadrao);
 async function souEditor(){if(N.email===DONO)return true;if(N.editor!==undefined)return N.editor;try{N.editor=(await db.ref('editores/'+emailKey(N.email)).once('value')).val()===true}catch(e){N.editor=false}return N.editor}
 function avisoPadrao(nomes,desfazer,tornar){const sp=barraPadrao.querySelector('span'),bt=barraPadrao.querySelector('.nv-todos'),bd=barraPadrao.querySelector('.nv-desf');
-  sp.textContent='Você mudou um padrão do site ('+nomes+'). Por enquanto vale só na sua conta: as outras pessoas continuam vendo o padrão.';bt.hidden=true;barraPadrao.hidden=false;
+  sp.textContent='Você alterou um padrão do site ('+nomes+'). Por ora, a alteração vale apenas para a sua conta; as demais pessoas continuam vendo o padrão original.';bt.hidden=true;barraPadrao.hidden=false;
   bd.onclick=()=>{barraPadrao.hidden=true;desfazer()};clearTimeout(avisoPadrao.t);avisoPadrao.t=setTimeout(()=>{barraPadrao.hidden=true},tornar?25000:15000);
-  if(tornar)souEditor().then(ok=>{if(!ok||barraPadrao.hidden)return;bt.hidden=false;bt.onclick=async()=>{bt.disabled=true;try{await tornar();sp.textContent='Pronto: agora vale para todo mundo.';bt.hidden=true;bd.hidden=true;clearTimeout(avisoPadrao.t);avisoPadrao.t=setTimeout(()=>{barraPadrao.hidden=true;bd.hidden=false},4000)}catch(e){console.error(e);bt.disabled=false;sp.textContent='Não consegui tornar padrão agora. A mudança continua só na sua conta.'}}})}
+  if(tornar)souEditor().then(ok=>{if(!ok||barraPadrao.hidden)return;bt.hidden=false;bt.onclick=async()=>{bt.disabled=true;try{await tornar();sp.textContent='Concluído: a alteração agora vale para todas as pessoas.';bt.hidden=true;bd.hidden=true;clearTimeout(avisoPadrao.t);avisoPadrao.t=setTimeout(()=>{barraPadrao.hidden=true;bd.hidden=false},4000)}catch(e){console.error(e);bt.disabled=false;sp.textContent='Não foi possível definir como padrão neste momento. A alteração continua válida apenas na sua conta.'}}})}
 function avisar(t,ms){aviso.textContent=t;aviso.style.display='block';clearTimeout(avisar.t);if(ms)avisar.t=setTimeout(()=>{aviso.style.display='none'},ms)}
 
 /* ---------- itens: transforma cada chave em lista de itens com id ---------- */
@@ -3256,7 +3282,7 @@ async function subirChave(k){
   if(Object.keys(up).length)await db.ref().update(up);
   if(ITENS[k])lsSet('al__b_'+k,raw===null?'null':raw)}
 N.subir=function(){N.fila=N.fila.then(async()=>{if(!N.on||!navigator.onLine)return;const s=sujo();if(!s.size)return;
-  for(const k of[...s]){try{await subirChave(k);const s2=sujo();s2.delete(k);lsSet('al__sujo',JSON.stringify([...s2]))}catch(e){console.error('subir',k,e);window.avisoErro&&avisoErro('Não consegui mandar para a nuvem agora. Está guardado neste aparelho e eu tento de novo.')}}}).catch(e=>console.error(e));return N.fila};
+  for(const k of[...s]){try{await subirChave(k);const s2=sujo();s2.delete(k);lsSet('al__sujo',JSON.stringify([...s2]))}catch(e){console.error('subir',k,e);window.avisoErro&&avisoErro('Não foi possível enviar para a nuvem neste momento. Os dados estão guardados neste aparelho e o envio será tentado novamente.')}}}).catch(e=>console.error(e));return N.fila};
 
 /* imagens, fichas e mapas (IndexedDB) */
 const idbSujo=()=>J(lsGet('al__sujoIdb'))||[];
@@ -3288,7 +3314,7 @@ const comTempo=(p,ms)=>Promise.race([p,new Promise((_,er)=>setTimeout(()=>er(new
 /* este aparelho já tem os dados desta pessoa? (então dá para abrir sem internet) */
 function temLocal(){return lsGet('al__dono')===N.uid&&!!(lsGet('al__b_artx')||lsGet(PFX+'atual'))}
 async function puxar(){
-  const u='u/'+N.uid;msg('Trazendo os dados da nuvem…');
+  const u='u/'+N.uid;msg('Carregando os dados da nuvem…');
   const [sp,su]=await comTempo(Promise.all([db.ref('p').once('value'),db.ref(u).child('ls').once('value').then(async ls=>({ls:ls.val(),i:(await db.ref(u+'/i').once('value')).val(),meus:(await db.ref(u+'/meus').once('value')).val(),fi:(await db.ref(u+'/fi').once('value')).val(),ma:(await db.ref(u+'/ma').once('value')).val(),mig:(await db.ref(u+'/migrou').once('value')).val()}))]),temLocal()?8000:25000);
   const P=sp.val()||{},S=su;N.migrou=!!S.mig;
   const pendente=sujo();
@@ -3309,12 +3335,12 @@ async function puxar(){
   const mi=(S.meus||{}).imgs||{};for(const e in mi)imgs[dec(e)]=mi[e];
   const pendIdb=new Set(idbSujo().map(x=>x.st+'|'+x.id));
   const baixar=Object.entries(imgs).filter(([id,url])=>urls[id]!==url&&!pendIdb.has('imgs|'+id));
-  let n=0;for(const[id,url]of baixar){msg('Trazendo imagens… '+(++n)+' de '+baixar.length);barra(n/baixar.length);
+  let n=0;for(const[id,url]of baixar){msg('Carregando imagens… '+(++n)+' de '+baixar.length);barra(n/baixar.length);
     try{const b=await (await fetch(url)).blob();const src=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
       await idbOp(d,'imgs','readwrite',s=>s.put({id,src}));urls[id]=url;lsSet('al__imgurl',JSON.stringify(urls))}catch(e){console.error('img',id,e)}}
   const fi=S.fi||{},locais=new Set(await idbOp(d,'fichas','readonly',s=>s.getAllKeys()));
   const faltam=Object.keys(fi).map(dec).filter(id=>!locais.has(id));n=0;
-  for(const id of faltam){msg('Trazendo fichas… '+(++n)+' de '+faltam.length);barra(n/faltam.length);
+  for(const id of faltam){msg('Carregando fichas… '+(++n)+' de '+faltam.length);barra(n/faltam.length);
     try{const h=(await db.ref(`${u}/fh/${enc(id)}`).once('value')).val();const meta=J(fi[enc(id)])||{};await idbOp(d,'fichas','readwrite',s=>s.put({...meta,id,html:h||''}))}catch(e){console.error('ficha',id,e)}}
   for(const id of locais)if(!(enc(id)in fi)&&!pendIdb.has('fichas|'+id))await idbOp(d,'fichas','readwrite',s=>s.delete(id));
   const ma=S.ma||{};for(const e in ma){const v=J(ma[e]);if(v)await idbOp(d,'mapas','readwrite',s=>s.put(v))}
@@ -3335,9 +3361,9 @@ function abrirSite(){
     if(N.levarDepois){const d=N.levarDepois;N.levarDepois=null;N.padIni={};for(const k in N.pad)N.padIni[k]=new Set(N.pad[k]);N.migrando=true;
     for(const k of COMP){lsSet('al__b_'+k,lsGet('al__c_'+k)||'null');marcar(k)} /* tudo o que está neste aparelho e não está na nuvem sobe */window.__importarDados&&window.__importarDados(d,true)}},1500)};
   const n=document.createElement('script');n.textContent=s.textContent;document.body.appendChild(n);ligarIdb();
-  if(!N.levarDepois)tela.style.display='none';else msg('Juntando os dados…');
+  if(!N.levarDepois)tela.style.display='none';else msg('Consolidando os dados…');
   window.addEventListener('online',()=>{N.subir();N.subirIdb()});
-  setInterval(()=>{if(sujo().size||idbSujo().length){avisar(navigator.onLine?'Salvando na nuvem…':'Sem internet · salvo no aparelho')}else if(!navigator.onLine)avisar('Sem internet');else aviso.style.display='none'},2000)}
+  setInterval(()=>{if(sujo().size||idbSujo().length){avisar(navigator.onLine?'Salvando na nuvem…':'Sem conexão · salvo no aparelho')}else if(!navigator.onLine)avisar('Sem conexão');else aviso.style.display='none'},2000)}
 
 async function entrou(user){
   N.uid=user.uid;N.email=String(user.email||'').toLowerCase();
@@ -3350,27 +3376,27 @@ async function entrou(user){
   if(lsGet('al__dono')&&lsGet('al__dono')!==N.uid){ /* outra pessoa neste aparelho: limpa o que era da anterior */
     for(const k of Object.keys(localStorage))if(k.startsWith(PFX))remOrig.call(localStorage,k);try{indexedDB.deleteDatabase('jottas-aline')}catch(e){}}
   lsSet('al__dono',N.uid);N.on=true;
-  if(!navigator.onLine&&temLocal()){avisar('Sem internet: abrindo o que está neste aparelho',5000);abrirSite();return}
-  try{await puxar()}catch(e){console.error(e);if(!lsGet('al__b_artx')&&!lsGet(PFX+'atual')){msg('Não consegui falar com a nuvem. Confira a internet e tente de novo.');mostra('nv-sair');return}avisar('Sem internet: abrindo o que está neste aparelho',5000)}
+  if(!navigator.onLine&&temLocal()){avisar('Sem conexão: abrindo o conteúdo guardado neste aparelho',5000);abrirSite();return}
+  try{await puxar()}catch(e){console.error(e);if(!lsGet('al__b_artx')&&!lsGet(PFX+'atual')){msg('Não foi possível conectar à nuvem. Verifique a conexão com a internet e tente novamente.');mostra('nv-sair');return}avisar('Sem conexão: abrindo o conteúdo guardado neste aparelho',5000)}
   if(!lsGet('al__levou')&&temDadosAntigos()){ /* pergunta em cada aparelho que tem o site antigo */
-    msg('Este computador tem peças, fichas, estampas e mockups da versão antiga. Levar tudo para a sua conta? Nada é apagado daqui.');mostra('nv-levar','nv-pular');
-    $n('nv-levar').onclick=async()=>{mostra('nv-barra');msg('Juntando os dados…');N.levarDepois=await lerAntigos();abrirSite()};
+    msg('Este computador contém peças, fichas, estampas e mockups da versão anterior. Deseja levar todo o conteúdo para a sua conta? Nada será apagado deste computador.');mostra('nv-levar','nv-pular');
+    $n('nv-levar').onclick=async()=>{mostra('nv-barra');msg('Consolidando os dados…');N.levarDepois=await lerAntigos();abrirSite()};
     $n('nv-pular').onclick=()=>{lsSet('al__levou','pulou');abrirSite()};return}
   abrirSite()}
 
 /* chamado pelo site depois de importar: espera subir tudo e marca que já levou */
-N.depoisDeImportar=async function(migracao){tela.style.display='flex';mostra('nv-barra');msg('Subindo para a nuvem…');
-  const ok=await N.esvaziar(n=>{msg('Subindo para a nuvem… faltam '+n);});
+N.depoisDeImportar=async function(migracao){tela.style.display='flex';mostra('nv-barra');msg('Enviando para a nuvem…');
+  const ok=await N.esvaziar(n=>{msg('Enviando para a nuvem… faltam '+n);});
   if(migracao&&ok){lsSet('al__levou',String(Date.now()));await db.ref('u/'+N.uid+'/migrou').set(Date.now())}N.migrando=false;
   msg(ok?'Pronto! Tudo está na nuvem.':'Parte ficou neste aparelho e sobe quando a internet voltar.')}
 
-N.sair=async function(){if((sujo().size||idbSujo().length)&&!confirm('Ainda tem coisa subindo para a nuvem. Sair mesmo assim?'))return;await auth.signOut();location.reload()};
+N.sair=async function(){if((sujo().size||idbSujo().length)&&!confirm('Ainda há dados sendo enviados para a nuvem. Deseja sair mesmo assim?'))return;await auth.signOut();location.reload()};
 
 /* lista de e-mails liberados (só o dono) */
 N.acesso=async function(){if(N.email!==DONO)return;const dl=document.createElement('dialog');dl.id='nv-acesso';
   const desenhar=async()=>{const v=(await db.ref('acesso').once('value')).val()||{},ed=(await db.ref('editores').once('value')).val()||{};const l=Object.keys(v).filter(k=>v[k]===true).map(k=>k.replace(/,/g,'.')).sort();
-    dl.innerHTML=`<h3>Quem pode entrar</h3><p class="aviso">Você sempre entra e sempre pode mudar os padrões. Adicione o e-mail Google de cada pessoa. Quem estiver marcado em "pode mudar os padrões" consegue transformar uma mudança em padrão para todos.</p>
-      <div>${l.map(e=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><span style="flex:1;word-break:break-all">${e}</span><label style="display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap"><input type="checkbox" data-ed="${e}"${ed[emailKey(e)]===true?' checked':''}>pode mudar os padrões</label><button class="btn perigo" data-tira="${e}">Tirar</button></div>`).join('')||'<p class="aviso">Ninguém além de você ainda.</p>'}</div>
+    dl.innerHTML=`<h3>Quem pode entrar</h3><p class="aviso">Você mantém acesso permanente e pode sempre alterar os padrões. Informe o e-mail Google de cada pessoa autorizada. Quem estiver marcado em "pode mudar os padrões" pode transformar uma alteração em padrão para todos.</p>
+      <div>${l.map(e=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><span style="flex:1;word-break:break-all">${e}</span><label style="display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap"><input type="checkbox" data-ed="${e}"${ed[emailKey(e)]===true?' checked':''}>pode mudar os padrões</label><button class="btn perigo" data-tira="${e}">Tirar</button></div>`).join('')||'<p class="aviso">Ninguém além de você, por enquanto.</p>'}</div>
       <label style="margin-top:12px">E-mail<input type="email" id="nv-novo" placeholder="nome@gmail.com" autocomplete="off"></label>
       <div class="botoes" style="margin-top:10px"><button class="btn" id="nv-add">Liberar</button><button class="btn claro" id="nv-fechar">Fechar</button></div>`;
     dl.querySelector('#nv-add').onclick=async()=>{const e=dl.querySelector('#nv-novo').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){dl.querySelector('#nv-novo').focus();return}await db.ref('acesso/'+emailKey(e)).set(true);desenhar()};
@@ -3381,10 +3407,10 @@ N.acesso=async function(){if(N.email!==DONO)return;const dl=document.createEleme
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nv]');if(!b)return;if(b.dataset.nv==='sair')N.sair();if(b.dataset.nv==='acesso')N.acesso()});
 /* ---------- começar ---------- */
-try{firebase.initializeApp(FB);auth=firebase.auth();db=firebase.database()}catch(e){msg(navigator.onLine?'Não consegui carregar o login. Confira a internet e recarregue a página.':'Sem internet. Abra o sistema uma vez com internet neste computador para usar sem internet depois.');return}
+try{firebase.initializeApp(FB);auth=firebase.auth();db=firebase.database()}catch(e){msg(navigator.onLine?'Não foi possível carregar o login. Verifique a conexão com a internet e recarregue a página.':'Sem conexão. Abra o sistema uma vez com internet neste computador para usar sem internet depois.');return}
 $n('nv-entrar').onclick=()=>{msg('Abrindo o Google…');auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{msg(e&&e.code==='auth/popup-blocked'?'O navegador bloqueou a janela do Google. Clique de novo em Entrar.':'Não deu para entrar ('+(e&&e.code||'erro')+'). Tente de novo.');mostra('nv-entrar')})};
 $n('nv-sair').onclick=()=>auth.signOut().then(()=>location.reload());
-auth.onAuthStateChanged(u=>{if(u)entrou(u);else{msg(navigator.onLine?'Entre com a sua conta Google para usar o Jotta\'s Aline.':'Sem internet. Para usar sem internet, entre uma vez com internet neste aparelho.');mostra('nv-entrar')}});
+auth.onAuthStateChanged(u=>{if(u)entrou(u);else{msg(navigator.onLine?'Entre com a sua conta Google para usar o Jotta\'s Aline.':'Sem conexão. Para usar sem internet, entre uma vez com internet neste aparelho.');mostra('nv-entrar')}});
 })();
 
 </script>
