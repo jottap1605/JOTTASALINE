@@ -102,6 +102,21 @@ async def novos_testes(b,erros,n404,falhas):
     n=await pg.evaluate("(()=>{const o=JSON.parse(localStorage.getItem('__nuvem_teste')||'{}');return JSON.stringify((o.p||{}).artx||{}).includes('teste2')})()")
     if not n:falhas.append('Tornar padrão: não gravou na parte de todos')
   await pg.evaluate("(()=>{const a=JSON.parse(localStorage.getItem('al_artx')||'{}');if(a['camiseta-unissex'])delete a['camiseta-unissex'].teste2;localStorage.setItem('al_artx',JSON.stringify(a))})()");await pg.wait_for_timeout(800)
+  # 1c) v143: fichas guardam cada foto uma vez só e voltam IDÊNTICAS (letra por letra)
+  r=await pg.evaluate("""async()=>{const I=window.__IDB,uri=(n,t)=>'data:image/'+t+';base64,'+('QUJD'+n).repeat(3000);
+    const A=uri('a','png'),B=uri('b','jpeg'),C=uri('c','png');const h1='<div><img src="'+A+'"><img src="'+B+'"></div>',h2='<div><img src="'+A+'"><i style="background:url('+C+')"></i></div>';
+    await I.op('fichas','readwrite',s=>s.put({id:'old1',nome:'o1',data:1,html:h1}));await I.op('fichas','readwrite',s=>s.put({id:'old2',nome:'o2',data:2,html:h2}));
+    const m=await I.migrarFichas();const g1=await I.get('fichas','old1'),g2=await I.get('fichas','old2');
+    const cru=await I.op('fichas','readonly',s=>s.get('old1'));const fotos=(await I.op('fimgs','readonly',s=>s.getAllKeys())).length;
+    await I.put('fichas',{id:'novo1',nome:'n',data:3,html:h2});const g3=await I.get('fichas','novo1');
+    const todos=(await I.todos('fichas')).filter(x=>['old1','old2','novo1'].includes(x.id)).every(x=>x.html===({old1:h1,old2:h2,novo1:h2})[x.id]);
+    await I.del('fichas','old1');await I.del('fichas','old2');await I.del('fichas','novo1');await new Promise(r=>setTimeout(r,2500));
+    const sobrou=(await I.op('fimgs','readonly',s=>s.getAllKeys())).length;
+    return {m,igual1:g1.html===h1,igual2:g2.html===h2,igual3:g3.html===h2,todos,leve:cru.html.length<400,fotos,sobrou}}""")
+  if not(r['igual1'] and r['igual2'] and r['igual3'] and r['todos']):falhas.append(f'ficha leve: voltou diferente {r}')
+  if not r['leve']:falhas.append('ficha leve: ficha continua pesada')
+  if r['fotos']!=3:falhas.append(f"ficha leve: esperava 3 fotos guardadas, tem {r['fotos']}")
+  if r['sobrou']!=0:falhas.append(f"ficha leve: sobraram {r['sobrou']} fotos sem ficha")
   # 2) lista de Fichas: 60 fichas de 1 MB, buscar tem que ser rápido e a lista acompanha salvar/apagar
   await pg.evaluate("""async()=>{const html='<div>'+'x'.repeat(1000000)+'</div>';for(let i=0;i<60;i++)await window.__IDB.put('fichas',{id:'f'+i,ref:'REF '+i,nome:'N'+i,artigo:'camiseta-unissex',data:Date.now()-i*1000,thumb:'data:image/gif;base64,R0lGODlhAQABAAAAACw=',html})}""")
   r=await pg.evaluate("""async()=>{const q=document.querySelector('#fg-busca'),L=document.querySelector('#fg-lista');
