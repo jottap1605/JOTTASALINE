@@ -911,13 +911,17 @@ var F=ler('ficha',null);
    Mapa desfaz o mapa, Mockups desfaz as Medidas e as notas de costura. Várias mudanças seguidas (<1 s) viram um passo só. */
 var UNDO=null;
 const undoNovo=()=>({pilha:[],ult:null,t:0,id:null,rest:0});
-const ctxDe=t=>t==='mapa'?'mapa':t==='mockups'?'medidas':t==='ficha'?'ficha':'peca';
+const ctxDe=t=>t==='mapa'?'mapa':t==='mockups'?'medidas':t==='ficha'?'ficha':t==='peca'?'peca':'';
 const undoSnap={peca:()=>JSON.stringify(P),ficha:()=>JSON.stringify(F),mapa:()=>JSON.stringify(mapa),
   medidas:()=>JSON.stringify({m:MEDX,c:Object.fromEntries(Object.keys(ARTX).map(k=>[k,{costura:ARTX[k].costura,costPad:ARTX[k].costPad,semMed:ARTX[k].semMed}]))})};
-function undoBase(c){if(!UNDO)UNDO={peca:undoNovo(),ficha:undoNovo(),mapa:undoNovo(),medidas:undoNovo()};const U=UNDO[c];let j;try{j=undoSnap[c]()}catch(e){return}
+function undoBase(c){if(!undoSnap[c])return;if(!UNDO)UNDO={peca:undoNovo(),ficha:undoNovo(),mapa:undoNovo(),medidas:undoNovo()};const U=UNDO[c];let j;try{j=undoSnap[c]()}catch(e){return}
   if(c==='peca'&&U.id!==P.id){U.pilha=[];U.id=P.id;U.ult=j;return}if(c==='ficha'&&U.id!==(F&&F.id)){U.pilha=[];U.id=F&&F.id;U.ult=j;return}if(U.ult==null)U.ult=j}
-function registrarUndo(c){undoBase(c);const U=UNDO[c];if(U.rest)return;let j;try{j=undoSnap[c]()}catch(e){return}
+/* v142: "21" e 21 são a mesma coisa — não vira um passo de Desfazer que parece não fazer nada */
+const undoIgual=(a,b)=>{const n=v=>{if(Array.isArray(v))return v.map(n);if(v&&typeof v==='object'){const o={};Object.keys(v).sort().forEach(k=>{let x=n(v[k]);if(x===''||x===null||x===0||x===false||x===undefined||(k==='tipo'&&x==='ESTAMPA')||(x&&typeof x==='object'&&!Array.isArray(x)&&!Object.keys(x).length))return;o[k]=x});return o}
+  return typeof v==='string'&&/^-?(0|[1-9]\d*)(\.\d+)?$/.test(v)?+v:v};try{return JSON.stringify(n(JSON.parse(a)))===JSON.stringify(n(JSON.parse(b)))}catch(e){return false}};
+function registrarUndo(c){if(!undoSnap[c])return;undoBase(c);const U=UNDO[c];if(U.rest)return;let j;try{j=undoSnap[c]()}catch(e){return}
   if(U.ult==null||j===U.ult){botaoUndo();return}
+  if(undoIgual(j,U.ult)){U.ult=j;botaoUndo();return}
   if(j.length<3e6&&(Date.now()-U.t>900||!U.pilha.length)){U.pilha.push(U.ult);if(U.pilha.length>40)U.pilha.shift();U.t=Date.now()}
   U.ult=j;botaoUndo()}
 function undoHook(k){if(k==='mapa')registrarUndo('mapa');else if(k==='medidas'||k==='x')registrarUndo('medidas')}
@@ -1599,7 +1603,7 @@ function mostrarMapaTela(){$('#m-nome').value=mapa.nome||'';$('#m-lado').value=m
 function restaurarMedidas(o){for(const k of Object.keys(MEDX))delete MEDX[k];Object.assign(MEDX,o.m);gravar('medidas',MEDX);
   for(const k in o.c){const x=ARTX[k];if(!x)continue;for(const f of['costura','costPad','semMed']){if(o.c[k][f]===undefined)delete x[f];else x[f]=o.c[k][f]}}
   salvarArtx();aplicarArtx();aplicarMed();atualizarTudo();if(telaAtual==='mockups')listarMockups()}
-$('#b-desfazer').onclick=()=>{const c=ctxDe(telaAtual),U=UNDO&&UNDO[c];if(!U||!U.pilha.length)return;const ant=U.pilha.pop();U.rest=1;
+$('#b-desfazer').onclick=()=>{const c=ctxDe(telaAtual),U=c&&UNDO&&UNDO[c];if(!U||!U.pilha.length)return;const ant=U.pilha.pop();U.rest=1;
   try{if(c==='peca'){P=JSON.parse(ant);gravar('atual',P);
       const i=pecas.findIndex(p=>p.id===P.id);if(i>=0&&pecas[i].rascunho){pecas[i]=JSON.parse(ant);gravar('pecas',pecas)}
       desenharExtras();preencher();pintarEditor()}
