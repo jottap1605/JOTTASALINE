@@ -113,6 +113,8 @@ async def novos_testes(b,erros,n404,falhas):
     await I.del('fichas','old1');await I.del('fichas','old2');await I.del('fichas','novo1');await new Promise(r=>setTimeout(r,2500));
     const sobrou=(await I.op('fimgs','readonly',s=>s.getAllKeys())).length;
     return {m,igual1:g1.html===h1,igual2:g2.html===h2,igual3:g3.html===h2,todos,leve:cru.html.length<400,fotos,sobrou}}""")
+  mg=await pg.evaluate("new Promise(ok=>{const t=Date.now();const v=()=>window.__fichasMig||Date.now()-t>9000?ok(!!window.__fichasMig):setTimeout(v,300);v()})")
+  if not mg:falhas.append('ficha leve: a conversão das fichas antigas não rodou sozinha ao abrir o site')
   if not(r['igual1'] and r['igual2'] and r['igual3'] and r['todos']):falhas.append(f'ficha leve: voltou diferente {r}')
   if not r['leve']:falhas.append('ficha leve: ficha continua pesada')
   if r['fotos']!=3:falhas.append(f"ficha leve: esperava 3 fotos guardadas, tem {r['fotos']}")
