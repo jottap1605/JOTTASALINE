@@ -36,7 +36,7 @@ async def m():
     pg.on('dialog',lambda d:asyncio.ensure_future(d.accept()))
     # nuvem de antes da v149: padrões em /p, pessoas em /acesso e /editores
     await pg.goto(URL.replace('index.html','arquivos/alfabeto.json'))
-    await pg.evaluate("""()=>{localStorage.clear();localStorage.setItem('__nuvem_teste',JSON.stringify({p:{artx:{'mock-velho':JSON.stringify({nome:'MOCKUP ANTIGO',esc:10})},estinfo:{'sereia':JSON.stringify({nome:'SEREIA',larg:'3'})}},
+    await pg.evaluate("""()=>{localStorage.clear();localStorage.setItem('__nuvem_teste',JSON.stringify({p:{artx:{'mock-velho':JSON.stringify({nome:'MOCKUP ANTIGO',esc:10})},estinfo:{'sereia':JSON.stringify({nome:'SEREIA',larg:'3'})},fh:{'ficha-velha':'<div>FICHA ANTIGA</div>'},pecas:{'p1':'{}'}},
       acesso:{'maria@gmail,com':true,'ana@gmail,com':true},editores:{'ana@gmail,com':true}}))}""")
     await pg.goto(URL+'#peca');await pg.wait_for_timeout(6000)
     n=await pg.evaluate(NUVEM)
@@ -44,6 +44,8 @@ async def m():
     F(S.get('info',{}).get('nome')=='SANTACOSTA','Santacosta não foi criada na nuvem')
     F((S.get('p') or {}).get('artx',{}).get('mock-velho'),'mockups antigos (/p) não foram para a Santacosta')
     F(n.get('p',{}).get('artx',{}).get('mock-velho'),'/p antigo foi apagado (devia ficar como cópia)')
+    F(not (S.get('p') or {}).get('fh') and not (S.get('p') or {}).get('pecas'),'v150: fichas velhas do /p não deviam ser copiadas (60 MB travavam)')
+    F(n.get('p',{}).get('fh',{}).get('ficha-velha'),'fichas velhas do /p foram apagadas (deviam ficar como cópia)')
     F(S.get('membros')=={'jottap1605@gmail,com':'dona','maria@gmail,com':'membro','ana@gmail,com':'editor'},'pessoas não foram copiadas certo: '+json.dumps(S.get('membros')))
     F(n.get('usuarios',{}).get('maria@gmail,com')=='santacosta','usuarios não preenchido')
     F(n.get('alfabetos',{}).get('santacosta',{}).get('png','').startswith('data:image/png'),'alfabeto não foi para a nuvem')
