@@ -664,7 +664,7 @@ function mapaHTML(){
     const st=`left:${xr+(i%cols)*(cw+g)}px;top:${y0+r*(ch+g)}px;width:${cw}px;height:${ch}px`;
     if(v.e)return `<figure class="mfig mest" data-k="${esc(v.k)}" style="${st}"><img src="${v.u}" alt=""><button type="button" class="rm naoimprime" data-rm="${esc(v.e.id)}" aria-label="Tirar">×</button></figure>`;
     return `<figure class="mfig" data-k="${esc(v.k)}" style="${st}"><img src="${figMapa(v.p,v.l)}" alt=""><button type="button" class="rm naoimprime" data-mout="${esc(v.p.id)}" aria-label="Tirar do mapa">×</button></figure>`});
-  return `<div class="tit">${esc(String(EMP.nome||'').toUpperCase())}<br><b>MAPA ${esc(String(mapa.nome||'').toUpperCase())}</b></div>${figs.join('')||'<p style="position:absolute;left:22px;top:70px;color:#888">Clique nos mockups da lista ao lado para pôr no mapa.</p>'}`;
+  return `<div class="tit">${esc(String(EMP.nome||'').toUpperCase())}<br><b>MAPA ${esc(String(mapa.nome||'').toUpperCase())}</b></div>${figs.join('')||'<p style="position:absolute;left:22px;top:70px;color:#666">Clique nos mockups da lista ao lado para pôr no mapa.</p>'}`;
 }
 $('#mapa').addEventListener('click',e=>{const b=e.target.closest('[data-mout]');if(!b)return;mapa.itens=mapa.itens.filter(i=>i!==b.dataset.mout);gravar('mapa',mapa);atualizarMapa()});
 
@@ -2301,7 +2301,7 @@ $('#pd-arq').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.
   try{revisar(await lerXLSX(await f.arrayBuffer()))}catch(er){$('#pd-rev').innerHTML=`<div class="vazio">Não foi possível ler este arquivo (${esc(er.message||er)}). Copie as células da planilha e cole na tabela abaixo, ou envie o arquivo para análise.</div>`}};
 const PLC=['REF','PRODUTO','COR','ESTAMPA','COR ESTAMPA','PP','P','M','G','2G','3G','4G','OBS'];
 function plMontar(n){const t=$('#pl');const antes=[...t.querySelectorAll('tr.d')].map(tr=>[...tr.querySelectorAll('input')].map(i=>i.value));
-  t.innerHTML=`<tr>${PLC.map(c=>`<th>${c}</th>`).join('')}</tr>`+Array.from({length:n},(_,r)=>`<tr class="d">${PLC.map((c,k)=>`<td><input data-r="${r}" data-c="${k}" value="${esc((antes[r]||[])[k]||'')}"></td>`).join('')}</tr>`).join('')}
+  t.innerHTML=`<tr>${PLC.map(c=>`<th>${c}</th>`).join('')}</tr>`+Array.from({length:n},(_,r)=>`<tr class="d">${PLC.map((c,k)=>`<td><input aria-label="${esc(c)}, linha ${r+1}" data-r="${r}" data-c="${k}" value="${esc((antes[r]||[])[k]||'')}"></td>`).join('')}</tr>`).join('')}
 plMontar(6);
 $('#pl-mais').onclick=()=>plMontar($$('#pl tr.d').length+1);
 $('#pl-limpa').onclick=()=>{$$('#pl input').forEach(i=>i.value='');['pl-cli','pl-num','pl-prev','pl-obs'].forEach(i=>$('#'+i).value='')};
