@@ -44,6 +44,8 @@ DESENHO="""()=>{const {ART,IMG}=__t(),r={};for(const k of Object.keys(ART).sort(
     for(const l of['frente','costas']){try{r[k+'|'+pos+'|'+l]=posicoes(q,l).map(e=>[e.papel,Math.round(e.x),Math.round(e.y),Math.round(e.w),Math.round(e.h)])}catch(e){r[k+'|'+pos+'|'+l]='ERRO '+e.message}}}}return r}"""
 async def mais(pg,falhas):
   # 1) antes x depois: lugar e tamanho de cada estampa no desenho de cada mockup
+  # a escrita com o alfabeto (estampa padrão da frente) só tem tamanho depois que a imagem das letras chega: espera por ela (no GitHub às vezes demora)
+  await pg.wait_for_function("()=>{const k=novaPeca().fr.est;if(!k||!String(k).startsWith('txt:'))return true;garantirTexto(k);return !!__t().IMG['e-'+k]}",timeout=30000)
   d=await pg.evaluate(DESENHO)
   if NOVO or not os.path.exists(REF):
     open(REF,'w',encoding='utf-8').write('{\n'+',\n'.join(json.dumps(k,ensure_ascii=False)+': '+json.dumps(d[k]) for k in sorted(d))+'\n}\n');print('referência do desenho guardada:',len(d),'casos')
