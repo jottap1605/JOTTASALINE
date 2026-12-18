@@ -504,6 +504,14 @@ function vazarBranco(im){if(im._vaz)return im._vaz;const c=document.createElemen
 const daTinta=(chave,im)=>ehTextura(im)?tintaForte(im):(EST[chave]&&EST[chave].knock?tinta(im):vazarBranco(im));
 const semCorEst=k=>/^SEM COR$/i.test(String((INFO[k]||{}).cor||''));
 function imgEstURL(k){return semCorEst(k)?estMapaURL(k,'SEM COR'):pretoURL(k)}
+/* v154: miniatura leve (360 px) só para os cartões da Biblioteca → Estampas; antes cada cartão desenhava a estampa em 1400 px (a tela travava ~10 s) */
+const cacheMini={};
+const miniPronta=k=>!!cacheMini[k+'|'+(EST[k]&&EST[k].w)+'|'+(semCorEst(k)?1:0)];
+function miniEstURL(k){garantirTexto(k);const im=IMG['e-'+k];if(!im)return '';const ck=k+'|'+(EST[k]&&EST[k].w)+'|'+(semCorEst(k)?1:0);if(cacheMini[ck])return cacheMini[ck];
+  const sc=Math.min(1,360/im.width),w=Math.max(1,Math.round(im.width*sc)),h=Math.max(1,Math.round(im.height*sc));let c;
+  const p=document.createElement('canvas');p.width=w;p.height=h;p.getContext('2d').drawImage(reduzir(im,w,h),0,0,w,h); // reduz ANTES de pintar: pintar a arte grande era o que travava
+  if(semCorEst(k))c=p;else{const t=ehTextura(im)?tintaForte(p):(EST[k]&&EST[k].knock?tinta(p):vazarBranco(p));c=tingir(t,'#111111',w,h)}
+  return cacheMini[ck]=semMargem(c).toDataURL()}
 function pretoURL(chave){garantirTexto(chave);if(cacheURL[chave])return cacheURL[chave];const im=IMG['e-'+chave];if(!im)return '';const s=Math.min(1,1400/im.width);
   const t=tingir(daTinta(chave,im),'#111111',Math.round(im.width*s),Math.round(im.height*s));return cacheURL[chave]=semMargem(t).toDataURL()}
 /* corta as margens transparentes da arte (só na ficha): a arte ocupa o quadro inteiro */
@@ -1237,10 +1245,15 @@ function listarEst(){const q=semAcento($('#e-busca').value||'').trim();
   const h=ordenar(todasEst(),'e-ord',{az:k=>nomeEst(k),loc:k=>(INFO[k]||{}).loc,tipo:k=>(INFO[k]||{}).tipo}).map(k=>{garantirTexto(k);const I=INFO[k]||{},E=EST[k]||{},us=usosEst(k);
     const tam=I.larg?`${String(I.larg).replace('.',',')} CM DE LARGURA`:(E.w?fmtCm([E.up?E.w:(Math.round(E.w*2)/2||E.w),E.h]):'');
     const busca=semAcento([nomeEst(k),I.loc,I.tipo,I.ref,I.cli,I.obs,I.cor,us.join(' ')].join(' '));if(q&&!busca.includes(q))return '';
-    return `<button class="cest" data-est="${esc(k)}"><div class="im"><img loading="lazy" decoding="async" src="${imgEstURL(k)}" alt=""></div><b>${esc(nomeEst(k))}</b>
+    return `<button class="cest" data-est="${esc(k)}"><div class="im"><img decoding="async" ${miniPronta(k)?`src="${miniEstURL(k)}"`:`data-mini="${esc(k)}"`} alt=""></div><b>${esc(nomeEst(k))}</b>
       <span>${esc([I.loc||(E.car?'CARIMBO INTERNO':''),tam,I.tipo,I.cor].filter(Boolean).join(' · ')||'Clique para preencher')}</span>
       ${I.ref||I.cli?`<span>${esc([I.ref,I.cli].filter(Boolean).join(' · '))}</span>`:''}${us.length?`<span>Usada em ${us.length} peça${us.length>1?'s':''}</span>`:''}</button>`}).join('');
-  $('#e-lista').innerHTML=h||'<div class="vazio">Nenhuma estampa encontrada.</div>'}
+  $('#e-lista').innerHTML=h||'<div class="vazio">Nenhuma estampa encontrada.</div>';encherMinis()}
+/* v154: a tela abre na hora; as miniaturas que ainda não existem aparecem aos poucos, sem travar */
+let fazendoMinis=0;
+function encherMinis(){if(fazendoMinis)return;fazendoMinis=1;const passo=()=>{const im=document.querySelector('#e-lista img[data-mini]');if(!im){fazendoMinis=0;return}
+  const t=performance.now();let q=im;while(q&&performance.now()-t<40){const k=q.dataset.mini;q.removeAttribute('data-mini');q.src=miniEstURL(k)||'';q=document.querySelector('#e-lista img[data-mini]')}
+  setTimeout(passo,0)};setTimeout(passo,0)}
 $('#e-busca').addEventListener('input',listarEst);
 let estAberta=null;
 function abrirEst(k){estAberta=k;trocaArq=null;const I=INFO[k]||{},E=EST[k]||{};
@@ -2000,7 +2013,7 @@ $('#dlg-cor').addEventListener('close',()=>{
   const n=comporCor(tipo),h=hsv2hex(...hsv),obs=$('#dc-obs').value.trim().toUpperCase();let feito=null;
   const pantone=tipo==='ting'?$('#dc-ptn').value.trim().toUpperCase():'';if(v==='ok'&&n){if(i!=null){const velho=cores[tipo][i].n;cores[tipo][i]={n,h,obs,pantone};trocarNomeCor(tipo,velho,n)}else{const j=cores[tipo].findIndex(c=>c.n===n);if(j>=0){cores[tipo][j].h=h;cores[tipo][j].obs=obs;cores[tipo][j].pantone=pantone}else cores[tipo].push({n,h,obs,pantone})}feito=n}
   if(v==='del'&&i!=null){if(!confirm('Apagar a cor '+cores[tipo][i].n+'?'))return;cores[tipo].splice(i,1)}
-  gravar('cores2',cores);for(const k in cacheURL)delete cacheURL[k];
+  gravar('cores2',cores);for(const k in cacheURL)delete cacheURL[k];for(const k in cacheMini)delete cacheMini[k];
   if(sel&&feito){garantirOpcao(sel,feito);sel.value=feito;sel.dispatchEvent(new Event('change',{bubbles:true}))}
   atualizarTudo();
 });
@@ -2055,7 +2068,7 @@ $('#de-arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
 async function aplicarTroca(k){const r=trocaArq;trocaArq=null;if(!r)return;const E=EST[k]||{},w=+String($('#de-larg').value).replace(',','.')||r.larg||E.w||10,h=w*r.c.height/r.c.width;
   const u={k,nome:(INFO[k]&&INFO[k].nome)||nomeEst(k),w,h,src:r.c.toDataURL('image/png'),car:E.car?1:0,knock:r.knock?1:0};const i=UPS.findIndex(x=>x.k===k);const antes=UPS.slice();if(i>=0)UPS[i]=u;else UPS.push(u);
   try{await guardarUpImg(u);guardarUPS()}catch(e){UPS=antes;toast('O arquivo é grande demais para ser guardado neste aparelho');return}
-  EST[k]={...E,nome:u.nome,w,h,up:1,knock:u.knock};IMG['e-'+k]=r.c;delete cacheURL[k];pintarEditor()}
+  EST[k]={...E,nome:u.nome,w,h,up:1,knock:u.knock};IMG['e-'+k]=r.c;delete cacheURL[k];for(const c in cacheMini)if(c.startsWith(k+'|'))delete cacheMini[c];pintarEditor()}
 $('#dlg-up').addEventListener('close',async()=>{const {sel,car}=subindo||{};subindo=null;if($('#dlg-up').returnValue!=='ok'||!upImg){if(sel)sel.dispatchEvent(new Event('voltar'));return}
   const nome=($('#du-nome').value||'ESTAMPA').toUpperCase(),w=+$('#du-larg').value||10,h=w*upImg.height/upImg.width,k='up:'+Date.now(),src=upImg.toDataURL('image/png');
   const u={k,nome,w,h,src,car:car?1:0,knock:upImg._knock?1:0};UPS.push(u);try{await guardarUpImg(u);guardarUPS()}catch(e){UPS.pop();toast('O arquivo é grande demais para ser guardado neste aparelho');return}
