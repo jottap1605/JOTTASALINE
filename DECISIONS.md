@@ -80,3 +80,4 @@ Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do 
 - 2026-12-18 (v157): Ajustar estampas mostra as estampas em preto, no tamanho real da peça aberta (antes arte branca sumia e só se via o pontinho); bolinha de arrastar no canto de baixo, fora da estampa; explicação embaixo de cada opção; dica da Peça com passo 4 (Ajustar estampas).
 - 2026-12-18 (v158): foto pequena do artigo ao lado de cada opção ao escolher artigo (Peça e Pedido); Ficha e Mapa já mostram foto na lista.
 - 2026-12-18 (v159): "Conta" é UMA janela só (pedido dele: não separar): dados e logo da empresa, pessoas da empresa e, para o administrador, todas as empresas. Meu perfil e Sair continuam no rodapé.
+- 2026-12-18 (v160): Mockups: caixas das notas de costura com borda azul e caixas de medida das estampas com borda vermelha; "+ Nota de costura" com borda azul.

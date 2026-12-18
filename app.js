@@ -1510,7 +1510,7 @@ function miniNaTela(){const L=$$('#mk-lista img[data-mkmini]');if(!('Intersectio
 /* v101: notas de costura do mockup, uma caixa por nota (antes era uma caixa só, uma nota por linha) */
 function notasMk(k,txt,trava){const l=String(txt||'').split('\n').filter(t=>t.trim()),d=trava?' disabled':'';
   return `<div class="mk-notas" data-mknotas="${esc(k)}">${l.map((t,i)=>`<div class="mk-nota"><input type="text" data-mknota="${esc(k)}" value="${esc(t)}"${d}>${trava?'':`<button type="button" class="btn perigo leve" data-mknotax="${esc(k)}" data-i="${i}" title="Apagar esta nota">×</button>`}</div>`).join('')||'<p class="aviso" style="margin:0">Nenhuma nota.</p>'}
-    ${trava?'':`<button type="button" class="btn claro" data-mknotamais="${esc(k)}">+ Nota de costura</button>`}</div>`}
+    ${trava?'':`<button type="button" class="btn claro b-costura" data-mknotamais="${esc(k)}">+ Nota de costura</button>`}</div>`}
 function guardarNotasMk(k,box){const x=ARTX[k]=ARTX[k]||{};x.costura=[...box.querySelectorAll('[data-mknota]')].map(i=>i.value.trim().toUpperCase()).filter(Boolean).join('\n')||' '; /* ' ' = sem nenhuma nota (vazio voltaria para as notas de fábrica) */
   if(!salvarArtx())return false;aplicarArtx();atualizarTudo();return true}
 $('#mk-lista').addEventListener('click',e=>{const t=e.target.closest('[data-mknotax],[data-mknotamais]');if(!t)return;e.preventDefault();
