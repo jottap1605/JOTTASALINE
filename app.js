@@ -1680,23 +1680,33 @@ function locDesenhar(semPainel){if(!LOC)return;const k=LOC.k,wrap=$('#dlg-loc .l
     for(const n of Object.keys(LOC.b)){const b=LOC.b[n];if(b.l!==l||!locVe(n))continue;const[rx,ry,rw,rh]=locRet(b),sel=LOC.sel===n,r=(LOC.rot[n]||0)*Math.PI/180;
       if(b.mascara){x.save();x.setLineDash([6/esc,4/esc]);x.strokeStyle='#1f6fd1';x.lineWidth=(sel?3:2)/esc;x.fillStyle='rgba(31,111,209,.12)';x.beginPath();x.ellipse(b.x,b.y,rw/2,Math.max(1,rh),0,0,Math.PI);x.closePath();x.fill();x.stroke();x.restore();x.fillStyle='#1f6fd1';const t=locNome(n),tw=x.measureText(t).width;x.fillText(t,Math.max(0,Math.min(W-tw,rx)),ry-fs*.35);const[hx,hy]=locCanto(b),s=14/esc;x.fillRect(hx-s/2,hy-s/2,s,s);continue}
       {const ei=b.chave&&IMG['e-'+b.chave];x.save();x.translate(rx+rw/2,ry+rh/2);x.rotate(r);
-        if(ei){x.globalAlpha=.92;x.drawImage(ei,-rw/2,-rh/2,rw,rh);x.globalAlpha=1}else{x.fillStyle='rgba(214,31,31,.16)';x.fillRect(-rw/2,-rh/2,rw,rh)}
-        x.setLineDash([4/esc,3/esc]);x.strokeStyle=sel?'#d61f1f':'rgba(214,31,31,.55)';x.lineWidth=(sel?2:1)/esc;x.strokeRect(-rw/2,-rh/2,rw,rh);x.setLineDash([]);x.restore();
-        const pr=(sel?9:7)/esc;x.beginPath();x.arc(rx+rw/2,ry+rh/2,pr,0,2*Math.PI);x.fillStyle='#d61f1f';x.fill();x.lineWidth=2/esc;x.strokeStyle='#fff';x.stroke();
-        x.beginPath();x.moveTo(rx+rw/2-pr*.5,ry+rh/2);x.lineTo(rx+rw/2+pr*.5,ry+rh/2);x.moveTo(rx+rw/2,ry+rh/2-pr*.5);x.lineTo(rx+rw/2,ry+rh/2+pr*.5);x.stroke()}
+        /* v157: a estampa aparece em preto, no tamanho real dela na peça (antes, arte branca sobre a peça branca sumia e só se via o pontinho) */
+        if(!ei){x.fillStyle='rgba(214,31,31,.12)';x.fillRect(-rw/2,-rh/2,rw,rh)}
+        if(ei){const t=locPreta(b.chave,ei,rw*esc*(devicePixelRatio||1),rh*esc*(devicePixelRatio||1));x.drawImage(t||ei,-rw/2,-rh/2,rw,rh)}
+        x.setLineDash([4/esc,3/esc]);x.strokeStyle=sel?'#d61f1f':'rgba(214,31,31,.7)';x.lineWidth=(sel?2:1.2)/esc;x.strokeRect(-rw/2,-rh/2,rw,rh);x.setLineDash([]);x.restore();
+        /* marcação de arrastar no canto, fora da estampa, para não cobrir o desenho */
+        const pr=(sel?7:5.5)/esc,hx=rx+rw+pr*.6,hy=ry+rh+pr*.6;x.beginPath();x.arc(hx,hy,pr,0,2*Math.PI);x.fillStyle='#d61f1f';x.fill();x.lineWidth=1.5/esc;x.strokeStyle='#fff';x.stroke()}
       x.fillStyle='#d61f1f';const t=locNome(n),tw=x.measureText(t).width;x.fillText(t,Math.max(0,Math.min(W-tw,rx)),ry>fs*1.4?ry-fs*.35:ry+rh+fs*1.1)}}
   if(!semPainel)locPainel()}
+const cachePreta=new Map();
+function locPreta(k,im,w,h){w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));const ck=k+'|'+w+'x'+h;if(cachePreta.has(ck))return cachePreta.get(ck);let t=null;
+  try{const sc=Math.min(1,Math.max(w,h)*1.5/Math.max(im.width||1,im.height||1)),pw=Math.max(1,Math.round(im.width*sc)),ph=Math.max(1,Math.round(im.height*sc)),p=document.createElement('canvas');p.width=pw;p.height=ph;p.getContext('2d').drawImage(reduzir(im,pw,ph),0,0,pw,ph);
+    t=tingir(ehTextura(im)?tintaForte(p):(EST[k]&&EST[k].knock?tinta(p):vazarBranco(p)),'#111111',pw,ph)}catch(e){console.warn(e)}
+  if(cachePreta.size>60)cachePreta.clear();cachePreta.set(ck,t);return t}
 function locPainel(){if(!LOC)return;const A=ART[LOC.k],ch=[];const f1=v=>String(Math.round(v*10)/10).replace('.',',');
   if(LOC.temF)ch.push(['fr','FRENTE'],['mini','FRENTE · MINI'],['bar','BARRA'],['car','CARIMBO']);if(LOC.temC)ch.push(['nuca','COSTAS']);
   const sel=LOC.sel&&locVe(LOC.sel)?LOC.sel:null,b=sel&&LOC.b[sel];
   if(LOC.cart==null)LOC.cart=cartelaDoArtigo(LOC.k);const X=ARTX[LOC.k]||{};
   const cartHtml=`<label style="display:block;margin-top:14px">Seguir as posições de outro mockup<select id="dl-seguir" style="font-size:16px;min-height:44px;width:100%"><option value="">Escolher mockup…</option>${Object.keys(ART).filter(k2=>k2!==LOC.k&&(IMG[`${k2}-frente-peca`]||IMG[`${k2}-costas-peca`])).map(k2=>`<option value="${esc(k2)}">${esc(nomeMk(k2))}${ehDif(k2)?' (diferenciado)':''}</option>`).join('')}</select></label>`;
-  $('#dl-painel').innerHTML=`${cartHtml.replace('margin-top:14px','margin:0 0 12px')}<div class="mk-sec" style="margin-top:4px">ESTAMPAS DESTE ARTIGO <span style="font-weight:400">(clique para tirar ou pôr)</span></div>
+  const ex=t=>`<p class="aviso" style="margin:4px 0 0">${t}</p>`; /* v157: explicação de cada opção (pedido dele) */
+  $('#dl-painel').innerHTML=`${cartHtml.replace('margin-top:14px','margin:0 0 4px')}${ex('Copia o lugar das estampas de outro mockup que já está certo. Depois é só conferir e clicar em Guardar.')}<div class="mk-sec" style="margin-top:14px">ESTAMPAS DESTE ARTIGO <span style="font-weight:400">(clique para tirar ou pôr)</span></div>
+    ${ex('Tire os lugares que este modelo não tem (ex.: regata sem carimbo). Clique de novo para voltar.')}
     <div class="botoes">${ch.map(([g,t])=>`<button type="button" class="btn${LOC.sem.has(g)?' claro':''}" data-lsem="${g}">${LOC.sem.has(g)?'+ ':'✓ '}${t}</button>`).join('')}${Object.keys(LOC.b).filter(n=>/^n\d/.test(n)).map(n=>`<button type="button" class="btn" data-lsel="${n}">✓ ${esc(locNome(n))}</button><button type="button" class="btn perigo leve" data-ltira="${n}" title="Excluir ${esc(LOC.b[n].nome)}">✕</button>`).join('')}</div>
     <div class="procura" style="margin-top:10px"><label>Nova posição<input type="text" id="dl-novo-nome" placeholder="EX.: BUNDA, ETIQUETA, MANGA"></label><label>Lado<select id="dl-novo-lado">${LOC.temF?'<option value="frente">Frente</option>':''}${LOC.temC?'<option value="costas">Costas</option>':''}${LOC.temF?'<option value="dentro">Dentro</option>':''}</select></label></div>
     <div class="botoes" style="margin-top:8px"><button type="button" class="btn claro" id="dl-novo">+ Adicionar posição</button></div>
+    ${ex('Cria um lugar novo para estampa (ex.: manga, etiqueta). Ele aparece no meio da peça: arraste até o ponto certo.')}
     <div class="procura" style="margin-top:12px">
-      ${b?`<label><span>Girar ${esc(locNome(sel))} (<b id="dl-rot-v" style="font-weight:inherit">${LOC.rot[sel]||0}</b>°)</span><input type="range" id="dl-rot" min="-180" max="180" step="5" value="${LOC.rot[sel]||0}"></label>`:'<span class="aviso">Selecione um quadro para girá-lo.</span>'}</div>
+      ${b?`<label><span>Girar ${esc(locNome(sel))} (<b id="dl-rot-v" style="font-weight:inherit">${LOC.rot[sel]||0}</b>°)</span><input type="range" id="dl-rot" min="-180" max="180" step="5" value="${LOC.rot[sel]||0}"></label>`:'<span class="aviso"><b>Girar:</b> clique numa estampa no desenho e aparece aqui a barra para girar.</span>'}</div>
     ${b?`<p class="aviso" style="margin:6px 0 0">${esc(locNome(sel))}: ${f1(b.w)} × ${f1(b.h)} cm no desenho.</p>`:''}`}
 function abrirLoc(k){if(typeof k!=='string')k=P&&P.artigo;if(!k||!ART[k]){toast('Selecione um artigo antes');return}LOC=locIni(k);if(!LOC){toast('Este artigo ainda não possui foto de mockup');return}
   $('#dl-tit').textContent='Onde ficam as estampas · '+(ART[k].nome||'');$('#dlg-loc').showModal();requestAnimationFrame(()=>locDesenhar())}
