@@ -82,3 +82,4 @@ Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do 
 - 2026-12-18 (v159): "Conta" é UMA janela só (pedido dele: não separar): dados e logo da empresa, pessoas da empresa e, para o administrador, todas as empresas. Meu perfil e Sair continuam no rodapé.
 - 2026-12-18 (v160): Mockups: caixas das notas de costura com borda azul e caixas de medida das estampas com borda vermelha; "+ Nota de costura" com borda azul.
 - v161 (18/12): App Check ligado com Fraud Defense (reCAPTCHA Enterprise), chave pública em nuvem.js (APPCHECK), só ativa em github.io. Grátis até 10 mil verificações/mês, sem cartão. Bloqueio (enforcement) no banco só depois de ver as métricas verdes no painel.
+- v162 (18/12): se o artigo não tem a Frente grande (Ajustar estampas) mas tem a Mini, a peça passa sozinha para a Mini e o quadrinho vira "Frente mini" (antes sumia). Clicar na estampa no desenho só seleciona o quadrinho: sem rolar a tela e sem luz amarela.
