@@ -9,6 +9,10 @@
 */
 (function(){
 const DONO='jottap1605@gmail.com';
+/* v161: App Check = só o site de verdade consegue falar com o banco (bloqueia robôs e cópias do site).
+   Chave pública do reCAPTCHA (Fraud Defense), grátis até 10 mil verificações por mês. */
+const APPCHECK='6LcHB0suAAAAAA4jX0PAcO6Jmh3nKcgOhNfyj0Zw';
+function ligarAppCheck(){try{if(firebase.appCheck&&location.hostname.endsWith('github.io'))firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APPCHECK),true)}catch(e){console.warn('App Check',e)}}
 const FB={apiKey:"AIzaSyDyA5gp756quFg_8Bxa9YKtEob_rm1hqVU",authDomain:"jottas-aline.firebaseapp.com",databaseURL:"https://jottas-aline-default-rtdb.firebaseio.com",projectId:"jottas-aline",storageBucket:"jottas-aline.firebasestorage.app",messagingSenderId:"172618488125",appId:"1:172618488125:web:2feefd5f379f1bedd7cd54"};
 const CLD={nuvem:'wzjgmszm',preset:'aline_fichas',pasta:'aline'}; /* v147: configuração de envio só deste site (só PNG/JPG/WEBP, pasta aline/imgs, sem sobrescrever); a jotta_site fica para o portfólio */
 const PFX='al_';
@@ -418,7 +422,7 @@ const cssDlg=document.createElement('style');cssDlg.textContent=`.nv-dlg{width:m
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nv]');if(!b)return;const a=b.dataset.nv;if(a==='sair')N.sair();else if(a==='perfil')N.perfil();else if(a==='conta')N.conta();else if(a==='empresa')N.empresa();else if(a==='pessoas')N.pessoas();else if(a==='empresas')N.empresas();else if(a==='ajfichas')N.ajustesFichas()});
 /* ---------- começar ---------- */
-try{firebase.initializeApp(FB);auth=firebase.auth();db=firebase.database()}catch(e){msg(navigator.onLine?'Não foi possível carregar o login. Verifique a conexão com a internet e recarregue a página.':'Sem conexão. Abra o sistema uma vez com internet neste computador para usar sem internet depois.');return}
+try{firebase.initializeApp(FB);ligarAppCheck();auth=firebase.auth();db=firebase.database()}catch(e){msg(navigator.onLine?'Não foi possível carregar o login. Verifique a conexão com a internet e recarregue a página.':'Sem conexão. Abra o sistema uma vez com internet neste computador para usar sem internet depois.');return}
 $n('nv-entrar').onclick=()=>{msg('Abrindo o Google…');auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{msg(e&&e.code==='auth/popup-blocked'?'O navegador bloqueou a janela do Google. Clique de novo em Entrar.':'Não deu para entrar ('+(e&&e.code||'erro')+'). Tente de novo.');mostra('nv-entrar')})};
 $n('nv-sair').onclick=()=>auth.signOut().then(()=>location.reload());
 auth.onAuthStateChanged(u=>{if(u)entrou(u);else{msg(navigator.onLine?'Entre com a sua conta Google para usar o Jotta\'s Aline.':'Sem conexão. Para usar sem internet, entre uma vez com internet neste aparelho.');mostra('nv-entrar')}});
