@@ -664,7 +664,7 @@ function mapaHTML(){
     const st=`left:${xr+(i%cols)*(cw+g)}px;top:${y0+r*(ch+g)}px;width:${cw}px;height:${ch}px`;
     if(v.e)return `<figure class="mfig mest" data-k="${esc(v.k)}" style="${st}"><img src="${v.u}" alt=""><button type="button" class="rm naoimprime" data-rm="${esc(v.e.id)}" aria-label="Tirar">×</button></figure>`;
     return `<figure class="mfig" data-k="${esc(v.k)}" style="${st}"><img src="${figMapa(v.p,v.l)}" alt=""><button type="button" class="rm naoimprime" data-mout="${esc(v.p.id)}" aria-label="Tirar do mapa">×</button></figure>`});
-  return `<div class="tit">${esc(String(EMP.nome||'').toUpperCase())}<br><b>MAPA ${esc(String(mapa.nome||'').toUpperCase())}</b></div>${figs.join('')||'<p style="position:absolute;left:22px;top:70px;color:#888">Clique nos mockups da lista ao lado para pôr no mapa.</p>'}`;
+  return `<div class="tit">${esc(String(EMP.nome||'').toUpperCase())}<br><b>MAPA ${esc(String(mapa.nome||'').toUpperCase())}</b></div>${figs.join('')||'<p style="position:absolute;left:22px;top:70px;color:#666">Clique nos mockups da lista ao lado para pôr no mapa.</p>'}`;
 }
 $('#mapa').addEventListener('click',e=>{const b=e.target.closest('[data-mout]');if(!b)return;mapa.itens=mapa.itens.filter(i=>i!==b.dataset.mout);gravar('mapa',mapa);atualizarMapa()});
 
@@ -772,6 +772,9 @@ window.__IDB=null;const IDB={p:null,abrir(){return this.p||(this.p=new Promise((
 window.__IDB=IDB;window.NUVEM&&NUVEM.ligarIdb&&NUVEM.ligarIdb(); /* v149: a nuvem acompanha o banco do aparelho desde já (app.js agora carrega à parte) */
 setTimeout(()=>IDB.migrarFichas().catch(e=>console.warn(e)),5000); /* o site principal carrega depois do 'load', então não dá para esperar por ele */
 const dataBR=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
+/* v153: dica para quem abre o site pela primeira vez (some depois do Entendi, neste aparelho) */
+if($('#dica-peca')){if(!localStorage.getItem('al__dica_peca'))$('#dica-peca').hidden=false;$('#dica-peca-ok').onclick=()=>{$('#dica-peca').hidden=true;localStorage.setItem('al__dica_peca','1')}}
+const dataCurta=t=>new Date(t).toLocaleDateString('pt-BR'); /* v153: nos cartões da Biblioteca, só a data */
 /* peça do pedido que virou salva: se já existe a mesma peça (mesma REF + descrição), atualiza aquela; senão vira peça nova */
 function fixarRascunho(q){delete q.rascunho;const ch=chavePeca(q);const o=pecas.find(p=>p!==q&&!p.rascunho&&chavePeca(p)===ch);
   if(o){const novo=JSON.parse(JSON.stringify(q));novo.id=o.id;pecas[pecas.indexOf(o)]=novo;q.rascunho=1;gravar('pecas',pecas);return novo}
@@ -825,8 +828,8 @@ let fichasResumo=null;
 async function fichasLeves(){if(fichasResumo&&fichasResumo.v===IDB.v)return fichasResumo.l;const v=IDB.v,todas=await IDB.todos('fichas',1);const l=todas.map(({html,...m})=>m);fichasResumo={v,l};return l}
 async function listarFichas(){const q=semAcento($('#fg-busca').value||'').trim();let fs=[];try{fs=[...await fichasLeves()]}catch(e){console.error(e);avisoErro('Não foi possível abrir as fichas guardadas. Recarregue a página.')}
   fs=fs.filter(f=>!q||semAcento([f.ref,f.nome,f.artigo].join(' ')).includes(q));fs=ordenar(fs,'fg-ord',{az:f=>f.ref||f.nome,novo:f=>+f.data||0,art:f=>f.artigo});
-  $('#fg-lista').innerHTML=fs.length?fs.map(f=>`<div class="cartao"><img loading="lazy" decoding="async" src="${f.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc(f.ref||f.nome||'SEM REF.')}</b><span>${esc([f.nome,f.artigo].filter(Boolean).join(' · '))}<br>Guardada em ${dataBR(f.data)}</span>
-    <div class="botoes caixa-bt"><button class="btn" data-fver="${f.id}">Ver</button><button class="btn perigo" data-fdel="${f.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhuma ficha guardada ainda. Ela entra aqui quando você clica em Salvar ou Imprimir na ficha.</div>'}
+  $('#fg-lista').innerHTML=fs.length?fs.map(f=>`<div class="cartao"><img loading="lazy" decoding="async" src="${f.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc([f.ref,f.nome||f.artigo].filter(Boolean).join(' - ')||'SEM REF.')}</b><span>${dataCurta(f.data)}</span>
+    <div class="botoes caixa-bt"><button class="btn azul" data-fver="${f.id}">Ver</button><button class="btn perigo" data-fdel="${f.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhuma ficha guardada ainda. Ela entra aqui quando você clica em Salvar ou Imprimir na ficha.</div>'}
 $('#fg-busca').addEventListener('input',listarFichas);
 $('#fc-mk-l').addEventListener('click',e=>{const b=e.target.closest('[data-fmk]');if(b)escolherMockup(b.dataset.fmk)});
 {let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
@@ -883,8 +886,8 @@ window.__importarDados=importarDados;
 
 async function listarMapas(){const q=semAcento($('#mg-busca').value||'').trim();let ms=[];try{ms=await IDB.todos('mapas')}catch(e){console.error(e);avisoErro('Não foi possível abrir os mapas guardados. Recarregue a página.')}
   ms=ms.filter(m=>!q||semAcento(m.nome).includes(q));ms=ordenar(ms,'mg-ord',{az:m=>m.nome,novo:m=>+m.data||0});
-  $('#mg-lista').innerHTML=ms.length?ms.map(m=>`<div class="cartao"><img loading="lazy" decoding="async" src="${m.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc(m.nome)}</b><span>${m.mapa.itens.length} peça(s) · guardado em ${dataBR(m.data)}</span>
-    <div class="botoes caixa-bt"><button class="btn" data-mabrir="${m.id}">Abrir</button><button class="btn perigo" data-mdel="${m.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhum mapa guardado ainda.</div>'}
+  $('#mg-lista').innerHTML=ms.length?ms.map(m=>`<div class="cartao"><img loading="lazy" decoding="async" src="${m.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc(m.nome)}</b><span>${m.mapa.itens.length} peça(s) · ${dataCurta(m.data)}</span>
+    <div class="botoes caixa-bt"><button class="btn azul" data-mabrir="${m.id}">Abrir</button><button class="btn perigo" data-mdel="${m.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhum mapa guardado ainda.</div>'}
 $('#mg-busca').addEventListener('input',listarMapas);
 $('#mg-lista').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const ms=await IDB.todos('mapas');
   if(b.dataset.mabrir){const m=ms.find(x=>x.id===b.dataset.mabrir);if(!m)return;mapa=JSON.parse(JSON.stringify(m.mapa));mapa.itens=mapa.itens.filter(id=>pecas.some(p=>p.id===id));gravar('mapa',mapa);ir('mapa')}
@@ -971,8 +974,8 @@ function salvar(silencio){
   const k=pecas.findIndex(p=>p.id===P.id);const copia=JSON.parse(JSON.stringify(P));
   if(k>=0)pecas[k]=copia;else pecas.unshift(copia);gravar('pecas',pecas);if(!silencio)toast('Peça salva');
 }
-/* v100: nome do arquivo do mockup: nome da peça/cliente (se tiver) + descrição. Nunca a referência da ficha. */
-function nomeMockup(q){return (([String(q.nome||'').trim(),descricaoPeca(q)].filter(Boolean).join(' - '))||'MOCKUP').replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').trim()+'.png'}
+/* v153: nome do arquivo da peça = só a descrição (artigo, cor, estampa, cor da estampa). O NOME do cabeçalho da ficha não entra. */
+function nomeMockup(q){return (descricaoPeca(q)||'MOCKUP').replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').trim()+'.png'}
 function mockupPNG(q){const a=desenhar(q,'frente'),b=desenhar(q,'costas'),c=document.createElement('canvas');c.width=a.width+b.width+40;c.height=Math.max(a.height,b.height,1);
   const x=c.getContext('2d');x.drawImage(a,0,0);x.drawImage(b,a.width+40,0);return c}
 /* v100: Salvar da Peça = guarda na Biblioteca E baixa o mockup (frente e costas, PNG) */
@@ -1050,7 +1053,7 @@ function preencherMapaEst(){const a=$('#m-est'),c=$('#m-car'),k=$('#m-est-cor');
   opcoes(k,listaCor('pant').filter(([v])=>!v.startsWith('__')));if(![...k.options].some(o=>o.value===mapa.estCor))mapa.estCor='PRETO';k.value=[...k.options].some(o=>o.value==='PRETO')?mapa.estCor:k.options[0].value;
   ligarBuscas($('#m-estbox'));listarMapaEst()}
 function listarMapaEst(){const L=$('#m-est-lista');if(!L)return;const qt=$('#mp-qt'),nq=(mapa.est||[]).length;if(qt){qt.hidden=!nq;qt.textContent=nq}const cs=['SEM COR',...cores.pant.map(c=>c.n).filter(n=>n!=='SEM COR')];
-  L.innerHTML=(mapa.est||[]).map(e=>`<div class="it on"><img src="${estMapaURL(e.chave,e.cor)}" alt="" style="background:#faf8f5"><span style="flex:1;min-width:0">${esc(nomeEst(e.chave))}</span><select data-mcor="${esc(e.id)}" aria-label="Cor" style="flex:none;width:170px;max-width:45%">${cs.map(n=>`<option${n===e.cor?' selected':''}>${esc(n)}</option>`).join('')}</select><button class="btn perigo" data-rm="${esc(e.id)}" aria-label="Tirar">×</button></div>`).join('')}
+  L.innerHTML=(mapa.est||[]).map(e=>`<div class="it on"><img src="${estMapaURL(e.chave,e.cor)}" alt="" style="background:#faf8f5"><span style="flex:1;min-width:0">${esc(nomeEst(e.chave))}</span><select data-mcor="${esc(e.id)}" aria-label="Cor" style="flex:none;width:170px;max-width:45%">${cs.map(n=>`<option${n===e.cor?' selected':''}>${esc(n)}</option>`).join('')}</select><button class="btn perigo leve" data-rm="${esc(e.id)}" aria-label="Tirar">×</button></div>`).join('')}
 function porEstNoMapa(sel){const v=sel.value;if(!v||v.startsWith('__'))return;mapa.est=mapa.est||[];mapa.est.push({id:'m'+Date.now()+'_'+mapa.est.length,chave:v,cor:$('#m-est-cor').value||'PRETO'});mapa.estCor=$('#m-est-cor').value;
   sel.value='';const w=sel.nextElementSibling;if(w&&w.sync)w.sync();gravar('mapa',mapa);atualizarMapa()}
 $('#m-est').addEventListener('change',e=>porEstNoMapa(e.target));$('#m-car').addEventListener('change',e=>porEstNoMapa(e.target));
@@ -1200,10 +1203,10 @@ function ordenar(lista,id,campos){const m=campos[ORD[id]]||['za','velho'].includ
   return lista.map(x=>[x,f(x)]).sort((a,b)=>{const r=typeof a[1]==='number'?b[1]-a[1]:cmpTxt(a[1],b[1]);return (inv?-r:r)||cmpTxt(campos.az(a[0]),campos.az(b[0]))}).map(x=>x[0])}
 const dataPeca=p=>+p.mod||+String(p.id).replace(/^p/,'').split('_')[0]||0;
 function listar(){const q=semAcento($('#s-busca').value||'').trim();
-  const ps=ordenar(pecas.filter(p=>!p.rascunho).filter(p=>!q||semAcento([p.ref,p.nome,p.pedido,p.colecao,p.ting,(ART[p.artigo]||{}).nome,p.obs].join(' ')).includes(q)),'s-ord',
-    {az:p=>p.ref||descricaoPeca(p),novo:dataPeca,art:p=>(ART[p.artigo]||{}).nome});
-  $('#lista-salvas').innerHTML=!pecas.length?'<div class="vazio">Nenhuma peça salva ainda. Monte uma peça na aba Peça e clique em Salvar.</div>':!ps.length?'<div class="vazio">Nenhuma peça encontrada.</div>':`<div class="lista">${ps.map(p=>`<div class="cartao"><img data-vis="${p.id}" alt=""><b>${esc(p.ref||descricaoPeca(p)||'Sem referência')}</b><span>${esc(ART[p.artigo].nome)} · ${esc(p.ting)}</span><span>${estampasDe(p).map(esc).join('<br>')}</span><span>${esc(p.nome)}</span>
-   <div class="botoes caixa-bt"><button class="btn" data-abrir="${p.id}">Abrir</button><button class="btn claro" data-dup="${p.id}">Duplicar</button><button class="btn claro" data-pmapa="${p.id}">${mapa.itens.includes(p.id)?'No mapa ✓':'Pôr no mapa'}</button><button class="btn perigo" data-apagar="${p.id}">Apagar</button></div></div>`).join('')}</div>`;
+  const ps=ordenar(pecas.filter(p=>!p.rascunho).filter(p=>!q||semAcento([descricaoPeca(p),p.ref,p.nome,p.pedido,p.colecao,p.ting,(ART[p.artigo]||{}).nome,p.obs].join(' ')).includes(q)),'s-ord',
+    {az:p=>descricaoPeca(p),novo:dataPeca,art:p=>(ART[p.artigo]||{}).nome});
+  $('#lista-salvas').innerHTML=!pecas.length?'<div class="vazio">Nenhuma peça salva ainda. Monte uma peça na aba Peça e clique em Salvar.</div>':!ps.length?'<div class="vazio">Nenhuma peça encontrada.</div>':`<div class="lista">${ps.map(p=>`<div class="cartao"><img data-vis="${p.id}" alt=""><b>${esc(descricaoPeca(p)||ART[p.artigo].nome)}</b>
+   <div class="botoes caixa-bt"><button class="btn azul" data-abrir="${p.id}">Abrir</button><button class="btn claro" data-dup="${p.id}">Duplicar</button><button class="btn claro" data-pmapa="${p.id}">${mapa.itens.includes(p.id)?'No mapa ✓':'Pôr no mapa'}</button><button class="btn perigo" data-apagar="${p.id}">Apagar</button></div></div>`).join('')}</div>`;
   vistasNaTela($('#lista-salvas'));
 }
 /* Biblioteca leve: cada peça só é desenhada quando aparece na tela, pequena, uma de cada vez, e fica guardada até a peça mudar */
@@ -1228,7 +1231,7 @@ $('#lista-salvas').addEventListener('click',e=>{const b=e.target.closest('button
 // ---------- estampas guardadas ----------
 function novaEstampaTalvez(k){} // escrever na peça não salva estampa: só a Biblioteca > Estampas salva
 const txtSalvo=k=>{const I=INFO[k];return !!I&&!I.apagado&&!!(I.salva||I.ref||I.cli||I.larg||I.loc||I.nome)};
-function usosEst(k){const r=[];for(const p of pecas){const ch=[p.fr&&p.fr.est,p.co&&p.co.est,p.barra,p.carimbo,...(p.extras||[]).map(x=>x.est)];if(ch.includes(k))r.push(p.ref||p.nome||'SEM REF.')}return [...new Set(r)]}
+function usosEst(k){const r=[];for(const p of pecas){const ch=[p.fr&&p.fr.est,p.co&&p.co.est,p.barra,p.carimbo,...(p.extras||[]).map(x=>x.est)];if(ch.includes(k))r.push(p.id)}return [...new Set(r)]}
 function todasEst(){return [...new Set([...PRONTOS.map(t=>'txt:'+t),...Object.keys(INFO).filter(k=>k.startsWith('txt:')&&txtSalvo(k)),...Object.keys(EST).filter(k=>!k.startsWith('txt:')&&!EST[k].ref)])].filter(k=>!(INFO[k]&&INFO[k].apagado))}
 function listarEst(){const q=semAcento($('#e-busca').value||'').trim();
   const h=ordenar(todasEst(),'e-ord',{az:k=>nomeEst(k),loc:k=>(INFO[k]||{}).loc,tipo:k=>(INFO[k]||{}).tipo}).map(k=>{garantirTexto(k);const I=INFO[k]||{},E=EST[k]||{},us=usosEst(k);
@@ -1236,7 +1239,7 @@ function listarEst(){const q=semAcento($('#e-busca').value||'').trim();
     const busca=semAcento([nomeEst(k),I.loc,I.tipo,I.ref,I.cli,I.obs,I.cor,us.join(' ')].join(' '));if(q&&!busca.includes(q))return '';
     return `<button class="cest" data-est="${esc(k)}"><div class="im"><img loading="lazy" decoding="async" src="${imgEstURL(k)}" alt=""></div><b>${esc(nomeEst(k))}</b>
       <span>${esc([I.loc||(E.car?'CARIMBO INTERNO':''),tam,I.tipo,I.cor].filter(Boolean).join(' · ')||'Clique para preencher')}</span>
-      ${I.ref||I.cli?`<span>${esc([I.ref,I.cli].filter(Boolean).join(' · '))}</span>`:''}${us.length?`<span>Usada em: ${esc(us.slice(0,6).join(', '))}${us.length>6?'…':''}</span>`:''}</button>`}).join('');
+      ${I.ref||I.cli?`<span>${esc([I.ref,I.cli].filter(Boolean).join(' · '))}</span>`:''}${us.length?`<span>Usada em ${us.length} peça${us.length>1?'s':''}</span>`:''}</button>`}).join('');
   $('#e-lista').innerHTML=h||'<div class="vazio">Nenhuma estampa encontrada.</div>'}
 $('#e-busca').addEventListener('input',listarEst);
 let estAberta=null;
@@ -1246,7 +1249,7 @@ function abrirEst(k){estAberta=k;trocaArq=null;const I=INFO[k]||{},E=EST[k]||{};
   $('#de-larg').value=I.larg||'';$('#de-larg').placeholder=E.w?String(Math.round(E.w*10)/10).replace('.',','):'';
   opcoes($('#de-cor'),[['SEM COR','SEM COR (manter as cores da ilustração)'],...cores.pant.filter(c=>c.n!=='SEM COR').map(c=>[c.n,c.n])],'—');$('#de-cor').value=I.cor||'BRANCO';
   $('#de-ref').value=I.ref||'';$('#de-cli').value=I.cli||'';$('#de-obs').value=I.obs||'';
-  const us=usosEst(k);$('#de-usada').textContent=us.length?'Usada nas fichas: '+us.join(', '):'Ainda não usada em nenhuma peça salva.';
+  const us=usosEst(k);$('#de-usada').textContent=us.length?'Usada em '+us.length+(us.length>1?' peças salvas.':' peça salva.'):'Ainda não usada em nenhuma peça salva.';
   $('#de-del').style.display='';
   $('#dlg-est').showModal()}
 $('#e-lista').addEventListener('click',e=>{const b=e.target.closest('[data-est]');if(b)abrirEst(b.dataset.est)});
@@ -1255,7 +1258,7 @@ $('#dlg-est').addEventListener('close',()=>{const k=estAberta,v=$('#dlg-est').re
     if(!INFO[k].nome)delete INFO[k].nome;gravar('estinfo',INFO);
     if(k.startsWith('up:')){const u=UPS.find(u=>u.k===k);if(u&&INFO[k].nome){u.nome=INFO[k].nome;EST[k].nome=u.nome;try{guardarUPS()}catch(e){console.error(e);avisoErro('Não foi possível guardar a estampa neste aparelho.')}}}
     aplicarTroca(k);toast('Estampa guardada')}
-  if(v==='del'){const us=usosEst(k);if(!confirm('Excluir a estampa '+nomeEst(k)+'?'+(us.length?' Ela continua nas peças que já usam ('+us.join(', ')+').':'')))return;
+  if(v==='del'){const us=usosEst(k);if(!confirm('Excluir a estampa '+nomeEst(k)+'?'+(us.length?' Ela continua nas '+us.length+' peça(s) que já usam.':'')))return;
     if(k.startsWith('up:')&&!us.length){UPS=UPS.filter(u=>u.k!==k);try{guardarUPS()}catch(e){console.error(e);avisoErro('Não foi possível guardar a estampa neste aparelho.')}try{IDB.del('imgs','estampa-'+k)}catch(e){console.warn(e)}delete EST[k];delete INFO[k]}else INFO[k]={apagado:1};
     gravar('estinfo',INFO);toast('Estampa excluída')}
   atualizarTudo();listarEst()});
@@ -1418,7 +1421,7 @@ function quadro(id,m,q){const Q=QD[q],A=ART[id];if(A&&!A.fr&&!['nuca','car'].inc
     else{const falta=T.filter(t=>!R.some(r=>tamDe(r).includes(t)&&!vazio(r[1])));
       corpo+=R.map((r,i)=>{const g=limpaG(r[0]),a=(m[Q.a]||[]).find(x=>limpaG(x[0])===g&&g);return `<div style="border-top:1px solid #e6e0d6;margin-top:10px;padding-top:8px">
         <div class="botoes" style="flex-wrap:wrap;gap:4px">${T.map(t=>`<button type="button" class="btn${tamDe(r).includes(t)?'':' claro'}" style="min-width:44px;padding:4px 8px" aria-pressed="${tamDe(r).includes(t)}" ${d('tam',i+'|'+t)}>${t}</button>`).join('')}</div>
-        <div style="display:flex;gap:8px;align-items:flex-end;margin-top:6px;flex-wrap:wrap">${campo('cm',i,r[1],Q.ref,'EX.: 11')}${campo('larg',i,a?a[1]:'','largura da estampa em cm (opcional)','do cadastro da estampa')}<button type="button" class="btn perigo" title="Apagar este grupo" aria-label="Apagar este grupo" ${d('tira',i)}>×</button></div></div>`}).join('');
+        <div style="display:flex;gap:8px;align-items:flex-end;margin-top:6px;flex-wrap:wrap">${campo('cm',i,r[1],Q.ref,'EX.: 11')}${campo('larg',i,a?a[1]:'','largura da estampa em cm (opcional)','do cadastro da estampa')}<button type="button" class="btn perigo leve" title="Apagar este grupo" aria-label="Apagar este grupo" ${d('tira',i)}>×</button></div></div>`}).join('');
       corpo+=`<button type="button" class="btn claro" style="margin-top:8px" ${d('mais')}>+ Grupo de tamanhos</button>${falta.length?`<p class="aviso" style="margin:6px 0 0;color:#b00">Falta medida para: ${falta.join(', ')}</p>`:''}`}}
   let img='';if(usa&&Q.fig&&A){/* o desenho mostra os números do quadro, inclusive quando muda por tamanho */
     const todos=Q.um&&muda?{...m,[Q.um]:R.filter(r=>!vazio(r[1])).map(r=>v(r[1])).join(' / ')}:m,src=diagrama(id,Q.fig,todos);if(src)img=`<img src="${src}" alt="" style="width:110px;height:auto;border-radius:8px;align-self:flex-start">`}
@@ -1480,13 +1483,13 @@ function miniNaTela(){const L=$$('#mk-lista img[data-mkmini]');if(!('Intersectio
   miniObs=miniObs||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){miniObs.unobserve(e.target);setTimeout(()=>miniDesenhar(e.target),0)}}),{rootMargin:'300px 0px'});L.forEach(i=>miniObs.observe(i))}
 /* v101: notas de costura do mockup, uma caixa por nota (antes era uma caixa só, uma nota por linha) */
 function notasMk(k,txt,trava){const l=String(txt||'').split('\n').filter(t=>t.trim()),d=trava?' disabled':'';
-  return `<div class="mk-notas" data-mknotas="${esc(k)}">${l.map((t,i)=>`<div class="mk-nota"><input type="text" data-mknota="${esc(k)}" value="${esc(t)}"${d}>${trava?'':`<button type="button" class="btn perigo" data-mknotax="${esc(k)}" data-i="${i}" title="Apagar esta nota">×</button>`}</div>`).join('')||'<p class="aviso" style="margin:0">Nenhuma nota.</p>'}
+  return `<div class="mk-notas" data-mknotas="${esc(k)}">${l.map((t,i)=>`<div class="mk-nota"><input type="text" data-mknota="${esc(k)}" value="${esc(t)}"${d}>${trava?'':`<button type="button" class="btn perigo leve" data-mknotax="${esc(k)}" data-i="${i}" title="Apagar esta nota">×</button>`}</div>`).join('')||'<p class="aviso" style="margin:0">Nenhuma nota.</p>'}
     ${trava?'':`<button type="button" class="btn claro" data-mknotamais="${esc(k)}">+ Nota de costura</button>`}</div>`}
 function guardarNotasMk(k,box){const x=ARTX[k]=ARTX[k]||{};x.costura=[...box.querySelectorAll('[data-mknota]')].map(i=>i.value.trim().toUpperCase()).filter(Boolean).join('\n')||' '; /* ' ' = sem nenhuma nota (vazio voltaria para as notas de fábrica) */
   if(!salvarArtx())return false;aplicarArtx();atualizarTudo();return true}
 $('#mk-lista').addEventListener('click',e=>{const t=e.target.closest('[data-mknotax],[data-mknotamais]');if(!t)return;e.preventDefault();
   const k=t.dataset.mknotax||t.dataset.mknotamais,box=t.closest('[data-mknotas]');
-  if(t.dataset.mknotamais){const n=document.createElement('div');n.className='mk-nota';n.innerHTML=`<input type="text" data-mknota="${esc(k)}" placeholder="EX.: BAINHA 2CM"><button type="button" class="btn perigo" data-mknotax="${esc(k)}" title="Apagar esta nota">×</button>`;
+  if(t.dataset.mknotamais){const n=document.createElement('div');n.className='mk-nota';n.innerHTML=`<input type="text" data-mknota="${esc(k)}" placeholder="EX.: BAINHA 2CM"><button type="button" class="btn perigo leve" data-mknotax="${esc(k)}" title="Apagar esta nota">×</button>`;
     const vz=box.querySelector('p.aviso');if(vz)vz.remove();t.before(n);n.querySelector('input').focus();return}
   t.closest('.mk-nota').remove();if(guardarNotasMk(k,box))toast('Nota apagada')});
 /* o conteúdo de cada artigo só é montado quando abre (deixa a lista leve) */
@@ -1664,7 +1667,7 @@ function locPainel(){if(!LOC)return;const A=ART[LOC.k],ch=[];const f1=v=>String(
   if(LOC.cart==null)LOC.cart=cartelaDoArtigo(LOC.k);const X=ARTX[LOC.k]||{};
   const cartHtml=`<label style="display:block;margin-top:14px">Seguir as posições de outro mockup<select id="dl-seguir" style="font-size:16px;min-height:44px;width:100%"><option value="">Escolher mockup…</option>${Object.keys(ART).filter(k2=>k2!==LOC.k&&(IMG[`${k2}-frente-peca`]||IMG[`${k2}-costas-peca`])).map(k2=>`<option value="${esc(k2)}">${esc(nomeMk(k2))}${ehDif(k2)?' (diferenciado)':''}</option>`).join('')}</select></label>`;
   $('#dl-painel').innerHTML=`${cartHtml.replace('margin-top:14px','margin:0 0 12px')}<div class="mk-sec" style="margin-top:4px">ESTAMPAS DESTE ARTIGO <span style="font-weight:400">(clique para tirar ou pôr)</span></div>
-    <div class="botoes">${ch.map(([g,t])=>`<button type="button" class="btn${LOC.sem.has(g)?' claro':''}" data-lsem="${g}">${LOC.sem.has(g)?'+ ':'✓ '}${t}</button>`).join('')}${Object.keys(LOC.b).filter(n=>/^n\d/.test(n)).map(n=>`<button type="button" class="btn" data-lsel="${n}">✓ ${esc(locNome(n))}</button><button type="button" class="btn perigo" data-ltira="${n}" title="Excluir ${esc(LOC.b[n].nome)}">✕</button>`).join('')}</div>
+    <div class="botoes">${ch.map(([g,t])=>`<button type="button" class="btn${LOC.sem.has(g)?' claro':''}" data-lsem="${g}">${LOC.sem.has(g)?'+ ':'✓ '}${t}</button>`).join('')}${Object.keys(LOC.b).filter(n=>/^n\d/.test(n)).map(n=>`<button type="button" class="btn" data-lsel="${n}">✓ ${esc(locNome(n))}</button><button type="button" class="btn perigo leve" data-ltira="${n}" title="Excluir ${esc(LOC.b[n].nome)}">✕</button>`).join('')}</div>
     <div class="procura" style="margin-top:10px"><label>Nova posição<input type="text" id="dl-novo-nome" placeholder="EX.: BUNDA, ETIQUETA, MANGA"></label><label>Lado<select id="dl-novo-lado">${LOC.temF?'<option value="frente">Frente</option>':''}${LOC.temC?'<option value="costas">Costas</option>':''}${LOC.temF?'<option value="dentro">Dentro</option>':''}</select></label></div>
     <div class="botoes" style="margin-top:8px"><button type="button" class="btn claro" id="dl-novo">+ Adicionar posição</button></div>
     <div class="procura" style="margin-top:12px">
@@ -1782,10 +1785,10 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   else{artFora();artAberto=null;toast('Mockup novo cancelado')}});
 /* tela de adicionar: notas de costura em uma caixa por nota (igual à lista de mockups) e as regras do "diferenciado" */
 function notasDlg(txt,trava){const l=String(txt||'').split('\n').filter(t=>t.trim());if(!l.length)l.push('');
-  $('#da-notas').innerHTML=l.map(t=>`<div class="mk-nota"><input type="text" data-danota value="${esc(t)}" placeholder="EX.: BAINHA 2CM"${trava?' disabled':''}><button type="button" class="btn perigo" data-danotax title="Apagar esta nota" aria-label="Apagar esta nota"${trava?' disabled':''}>×</button></div>`).join('')+`<button type="button" class="btn claro" data-danotamais${trava?' disabled':''}>+ Nota de costura</button>`}
+  $('#da-notas').innerHTML=l.map(t=>`<div class="mk-nota"><input type="text" data-danota value="${esc(t)}" placeholder="EX.: BAINHA 2CM"${trava?' disabled':''}><button type="button" class="btn perigo leve" data-danotax title="Apagar esta nota" aria-label="Apagar esta nota"${trava?' disabled':''}>×</button></div>`).join('')+`<button type="button" class="btn claro" data-danotamais${trava?' disabled':''}>+ Nota de costura</button>`}
 function notasDlgTexto(){return[...document.querySelectorAll('#da-notas [data-danota]')].map(i=>i.value.trim().toUpperCase()).filter(Boolean).join('\n')}
 $('#da-notas').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;e.preventDefault();
-  if(t.hasAttribute('data-danotamais')){const n=document.createElement('div');n.className='mk-nota';n.innerHTML='<input type="text" data-danota placeholder="EX.: BAINHA 2CM"><button type="button" class="btn perigo" data-danotax title="Apagar esta nota" aria-label="Apagar esta nota">×</button>';t.before(n);n.querySelector('input').focus();return}
+  if(t.hasAttribute('data-danotamais')){const n=document.createElement('div');n.className='mk-nota';n.innerHTML='<input type="text" data-danota placeholder="EX.: BAINHA 2CM"><button type="button" class="btn perigo leve" data-danotax title="Apagar esta nota" aria-label="Apagar esta nota">×</button>';t.before(n);n.querySelector('input').focus();return}
   if(t.hasAttribute('data-danotax')){const n=t.closest('.mk-nota'),ps=document.querySelectorAll('#da-notas .mk-nota');if(ps.length>1)n.remove();else n.querySelector('input').value=''}});
 $('#da-notas').addEventListener('input',e=>{if(e.target.matches('[data-danota]'))e.target.value=e.target.value.toUpperCase()});
 function difDlg(){const dif=$('#da-dif').value==='S',novo=!!$('#dlg-art').dataset.novo;if(!novo)return;$('#dlg-art').dataset.dif=dif?1:'';
@@ -1947,14 +1950,14 @@ function fecharArt(v){const k=artAberto;artAberto=null;if(!k)return;
 
 // ---------- cores ----------
 const FAMS=[['AM','AMARELO'],['AZ','AZUL'],['BG','BEGE'],['BO','BORDÔ'],['CH','CHUMBO'],['CL','CORAL'],['CQ','CAQUI'],['CZ','CINZA'],['LJ','LARANJA'],['LS','LILÁS'],['MR','MARROM'],['RS','ROSA'],['RX','ROXO'],['VD','VERDE'],['VM','VERMELHO']];
-const CORES_BASE=['AMARELO','AZUL','BEGE','BORDÔ','BRANCO','CAQUI','CHUMBO','CINZA','CORAL','LARANJA','LILÁS','MARROM','OFF WHITE','PRETO','ROSA','ROXO','VERDE','VERMELHO'];
-function partesCor(tipo,c){if(c.nome!=null)return c;const tk=String(c.n).split(/\s+/);let fam='';
-  if(tk[0]+' '+tk[1]==='OFF WHITE'){fam='OFF WHITE';tk.splice(0,2)}else if(CORES_BASE.includes(tk[0]))fam=tk.shift();else{const f=FAMS.find(([a])=>a===tk[0]);if(f){fam=f[1];tk.shift()}}
-  let i=tk.length;while(i>0&&(/\d/.test(tk[i-1])||tk[i-1]==='/'))i--;const cods=tk.slice(i).join(' ').split('/').map(t=>t.trim()).filter(Boolean);
-  return {fam,nome:tk.slice(0,i).join(' '),pan:tipo==='ting'?(cods[0]||''):'',cod:tipo==='ting'?(cods[1]||''):(cods.join(' ')),obs:c.obs||''}}
-function comporCor(tipo){const fam=$('#dc-fam').value,nome=$('#dc-nome').value.trim().toUpperCase(),pan=$('#dc-pan').value.trim().toUpperCase(),cod=$('#dc-cod').value.trim().toUpperCase();
-  const ptn=$('#dc-ptn').value.trim().toUpperCase();if(tipo==='pant')return nomeCor('pant',[fam,nome].filter(Boolean).join(' '),ptn);return [fam,nome,[pan,cod].filter(Boolean).join(' / ')].filter(Boolean).join(' ')}
-['#dc-fam','#dc-nome','#dc-pan','#dc-cod','#dc-ptn'].forEach(id=>$(id).addEventListener('input',()=>{if(editando)$('#dc-final').textContent=comporCor(editando.tipo)}));
+/* v153: mais cores para escolher; o nome salvo é COR + CÓDIGO, exatamente como está escrito (nada é trocado nem inventado) */
+const CORES_BASE=['AMARELO','AREIA','AZUL','AZUL CLARO','AZUL MARINHO','BEGE','BORDÔ','BRANCO','CAQUI','CARAMELO','CHUMBO','CINZA','CINZA MESCLA','CORAL','CREME','DOURADO','FÚCSIA','GRAFITE','JEANS','LARANJA','LAVANDA','LILÁS','MARROM','MENTA','MOSTARDA','NUDE','OFF WHITE','OLIVA','PÊSSEGO','PRATA','PRETO','ROSA','ROSA BEBÊ','ROXO','SALMÃO','TERRACOTA','TURQUESA','VERDE','VERDE MILITAR','VERMELHO','VINHO'];
+function partesCor(tipo,c){const n=String(c.n||'').trim().toUpperCase().replace(/\s+/g,' ');
+  const fam=[...CORES_BASE].sort((a,b)=>b.length-a.length).find(f=>n===f||n.startsWith(f+' '))||'';
+  return {fam,cod:n.slice(fam.length).trim()}}
+function comporCor(tipo){const fam=$('#dc-fam').value,cod=$('#dc-cod').value.trim().toUpperCase().replace(/\s+/g,' ');
+  if(tipo==='pant')return nomeCor('pant',fam,cod);return [fam,cod].filter(Boolean).join(' ')}
+['#dc-fam','#dc-cod'].forEach(id=>$(id).addEventListener('input',()=>{if(editando)$('#dc-final').textContent=comporCor(editando.tipo)}));
 $('#dc-fam').innerHTML='<option value="">—</option>'+CORES_BASE.map(n=>`<option>${n}</option>`).join('');
 function listarCores(){const q=semAcento($('#c-busca').value||'');
   for(const t of['ting','pant']){const l=cores[t].map((c,i)=>[c,i]);$('#c-'+t).innerHTML=(ORD['c-ord']==='cart'?l:ordenar(l,'c-ord',{az:([c])=>c.n})).map(([c,i])=>semAcento(c.n).includes(q)?`<button class="cor" data-ed="${t}|${i}"><i style="background:${esc(c.h)}"></i>${esc(c.n)}${c.pantone?` <small style="opacity:.6">· PANTONE ${esc(c.pantone)}</small>`:''}${c.obs?` <small style="opacity:.6">· ${esc(c.obs)}</small>`:''}</button>`:'').join('')}
@@ -1969,8 +1972,8 @@ let editando=null,hsv=[0,0,.5];
 function abrirCor(tipo,i,sel,nomeSugerido){
   editando={tipo,i,sel};const c=i!=null?cores[tipo][i]:{n:nomeSugerido||'',h:'#888888'};
   $('#dc-tit').textContent=(i!=null?'Editar cor':'Nova cor')+(tipo==='ting'?' de tingimento':' de estampa (Pantone)');
-  const pc=partesCor(tipo,c);$('#dc-fam').value=pc.fam||'';$('#dc-nome').value=pc.nome||'';$('#dc-pan').value=pc.pan||'';$('#dc-cod').value=tipo==='ting'?(pc.cod||''):'';$('#dc-ptn').value=tipo==='pant'?String(pc.cod||'').replace(/U$/,''):(c.pantone||'');$('#dc-obs').value=c.obs||'';
-  $('#dc-lav').style.display=tipo==='ting'?'':'none';$('#dc-final').textContent=comporCor(tipo)||c.n;
+  const pc=partesCor(tipo,c);$('#dc-fam').value=pc.fam||'';$('#dc-cod').value=pc.cod||'';$('#dc-ptn').value=tipo==='ting'?(c.pantone||''):'';$('#dc-obs').value=c.obs||'';
+  $('#dc-cod-l').firstChild.textContent=tipo==='pant'?'Código Pantone':'Código';$('#dc-final').textContent=comporCor(tipo)||c.n;
   $('#dc-del').style.display=i!=null?'':'none';
   $('#dc-dica').textContent=tipo==='pant'?'O código Pantone sai com U no final (ex.: 2945 → 2945U).':'';
   $('#cartela').innerHTML=tipo==='ting'?CARTELA.map(n=>`<option value="${esc(n.toUpperCase())}">`).join(''):'';
@@ -2067,7 +2070,7 @@ function desenharExtras(){
   const op=(lista,v)=>{if(v&&!lista.some(([k])=>k===v))lista=[[v,v.startsWith('txt:')?v.slice(4).toUpperCase()+' (ALFABETO)':v],...lista];return lista.map(([k,t])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`).join('')};
   {
     $('#extras-todas').innerHTML=P.extras.map((x,i)=>(()=>{const lug=Object.keys((A.lugares||{})[x.lado]||{}).map(k=>[k,k.toUpperCase()]);
-     return `<div class="extra${painelSel==='x'+i?' on':''}" data-i="${i}"><div class="topo">Estampa a mais ${i+1}<button type="button" class="btn perigo" data-rx="${i}">Tirar</button></div>
+     return `<div class="extra${painelSel==='x'+i?' on':''}" data-i="${i}"><div class="topo">Estampa a mais ${i+1}<button type="button" class="btn perigo leve" data-rx="${i}">Tirar</button></div>
      <div class="linha">
       <label>Lado<select data-x="${i}" data-k="lado">${op([['frente','Frente'],['costas','Costas']],x.lado)}</select></label>
       <label>Onde<select data-x="${i}" data-k="onde">${op(lug,x.onde)}</select></label>
@@ -2271,7 +2274,7 @@ function mostrarPedido(){
      </div>
      ${a.map(t=>`<div class="alerta">${esc(t)}</div>`).join('')}
      <div class="botoes" style="margin-top:8px"><button class="btn claro" data-pe="${p.id}">Editar peça completa</button><button class="btn claro" data-pf="${p.id}">Ver ficha</button></div></div></div>`}).join('')}</div>
-   <div class="botoes" style="margin-top:12px"><button class="btn" data-ir="lote">Ver todas as fichas</button><button class="btn claro" id="pd-mapa">Pôr todas no mapa</button></div>`;
+   <div class="botoes" style="margin-top:12px"><button class="btn azul" data-ir="lote">Ver todas as fichas</button><button class="btn claro" id="pd-mapa">Pôr todas no mapa</button></div>`;
   ligarBuscas($('#pd-rev'));
 }
 function salvarPedido(){gravar('pedido',{info:pedido.info,obs:pedido.obs,ids:pedido.ids,alertas:pedido.alertas,carimbo:pedido.carimbo,carimboCor:pedido.carimboCor})}
@@ -2301,7 +2304,7 @@ $('#pd-arq').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.
   try{revisar(await lerXLSX(await f.arrayBuffer()))}catch(er){$('#pd-rev').innerHTML=`<div class="vazio">Não foi possível ler este arquivo (${esc(er.message||er)}). Copie as células da planilha e cole na tabela abaixo, ou envie o arquivo para análise.</div>`}};
 const PLC=['REF','PRODUTO','COR','ESTAMPA','COR ESTAMPA','PP','P','M','G','2G','3G','4G','OBS'];
 function plMontar(n){const t=$('#pl');const antes=[...t.querySelectorAll('tr.d')].map(tr=>[...tr.querySelectorAll('input')].map(i=>i.value));
-  t.innerHTML=`<tr>${PLC.map(c=>`<th>${c}</th>`).join('')}</tr>`+Array.from({length:n},(_,r)=>`<tr class="d">${PLC.map((c,k)=>`<td><input data-r="${r}" data-c="${k}" value="${esc((antes[r]||[])[k]||'')}"></td>`).join('')}</tr>`).join('')}
+  t.innerHTML=`<tr>${PLC.map(c=>`<th>${c}</th>`).join('')}</tr>`+Array.from({length:n},(_,r)=>`<tr class="d">${PLC.map((c,k)=>`<td><input aria-label="${esc(c)}, linha ${r+1}" data-r="${r}" data-c="${k}" value="${esc((antes[r]||[])[k]||'')}"></td>`).join('')}</tr>`).join('')}
 plMontar(6);
 $('#pl-mais').onclick=()=>plMontar($$('#pl tr.d').length+1);
 $('#pl-limpa').onclick=()=>{$$('#pl input').forEach(i=>i.value='');['pl-cli','pl-num','pl-prev','pl-obs'].forEach(i=>$('#'+i).value='')};
@@ -2324,7 +2327,7 @@ $('#pd-ler').onclick=()=>{
   revisar(G)};
 let lote=ler('lote',[]);
 function mostrarLote(){const ps=lote.map(id=>pecas.find(p=>p.id===id)).filter(Boolean);
-  $('#lote').innerHTML=ps.length?ps.map(p=>`<div class="lote-f"><div class="botoes naoimprime" style="margin-bottom:6px"><button class="btn claro" data-abrirl="${p.id}">Editar esta peça</button><button class="btn claro" data-pngl="${p.id}">Salvar esta ficha</button></div><div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha">${fichaHTML(p)}</div></div></div></div>`).join(''):'<div class="vazio">Nenhum pedido lido ainda.</div>'}
+  $('#lote').innerHTML=ps.length?ps.map(p=>`<div class="lote-f"><div class="botoes naoimprime" style="margin-bottom:6px"><button class="btn claro" data-abrirl="${p.id}">Editar esta peça</button><button class="btn azul" data-pngl="${p.id}">Salvar esta ficha</button></div><div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha">${fichaHTML(p)}</div></div></div></div>`).join(''):'<div class="vazio">Nenhum pedido lido ainda.</div>'}
 $('#lote').addEventListener('click',e=>{const b=e.target.closest('[data-abrirl]');if(!b)return;P=JSON.parse(JSON.stringify(pecas.find(p=>p.id===b.dataset.abrirl)));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca')});
 $('#lote').addEventListener('click',e=>{const b=e.target.closest('[data-pngl]');if(b)saida('lote','salvar',b.dataset.pngl)});
 $('#b-lote-mapa').onclick=()=>{lote.forEach(id=>{if(!mapa.itens.includes(id))mapa.itens.push(id)});gravar('mapa',mapa);toast('Peças no mapa')};
@@ -2486,5 +2489,5 @@ gravar('linhas',LIN);gravar('atual',P);gravar('pecas',pecas);
 montarForm();desenharExtras();preencher();
 preparar().then(()=>{try{const U=ART['camiseta-unissex'].costura;const fix=q=>{if(q&&q.artigo&&q.artigo!=='camiseta-unissex'&&ART[q.artigo]&&q.costura===U&&ART[q.artigo].costura!==U){q.costura=ART[q.artigo].costura||'';return 1}};let n=0;pecas.forEach(q=>{n+=fix(q)||0});if(n)gravar('pecas',pecas);if(fix(P))gravar('atual',P)}catch(e){console.warn(e)}if(semearEstampas.n){montarForm();desenharExtras()} /* v149: estampas da empresa chegaram agora: refaz as listas */if(!ler('miniPadrao',null))guardarMiniPadrao();preencher();pintarEditor();ir(location.hash.slice(1)||'peca');window.__pronto&&window.__pronto();try{const m=sessionStorage.getItem('al_msg');if(m){sessionStorage.removeItem('al_msg');ir('salvas');toast(m);clearTimeout(toast.t);toast.t=setTimeout(()=>{$('#toast').style.opacity=0},8000)}}catch(e){console.warn(e)}});
 window.__base={artx:Object.keys(ART0),medidas:MED0.map(m=>m.id),estinfo:Object.keys(EST).filter(k=>!EST[k].ref)}; /* v149: as cores são da empresa (vão para a nuvem dela na criação), não um padrão de fábrica do site */
-window.__t=()=>({tirarFundo,limparRecorte,processarArquivo,locSeguir,locIni,locGuardar,ART,ARTX,IMG,P,F,dockId,pecas,IDB,LOC,mapa,gravar,gerarPDF,EST,INFO,MEDX,medDe,mdCorpo,aplicarMed,novaPeca,posicoes}); /* só para o check-up (testes/checkup.py) ler o estado do site */
+window.__t=()=>({cores,tirarFundo,limparRecorte,processarArquivo,locSeguir,locIni,locGuardar,ART,ARTX,IMG,P,F,dockId,pecas,IDB,LOC,mapa,gravar,gerarPDF,EST,INFO,MEDX,medDe,mdCorpo,aplicarMed,novaPeca,posicoes}); /* só para o check-up (testes/checkup.py) ler o estado do site */
 }

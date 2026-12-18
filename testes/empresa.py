@@ -63,6 +63,10 @@ async def m():
     grade=await pg.evaluate("[...document.querySelectorAll('#f-grade th')].map(x=>x.textContent).join('|')")
     F('BRAVA' in grade and 'ITAMIRIM' in grade,'grade sem as lojas da empresa')
     await shot(pg,'01-ficha-santacosta','#ficha')
+    # v153: nome da cor abre e salva exatamente igual; arquivo da peça sem o NOME da ficha
+    r=await pg.evaluate("(()=>{const {cores}=__t();return cores.ting.filter(c=>{const p=partesCor('ting',c);return [p.fam,p.cod].filter(Boolean).join(' ')!==String(c.n).trim().toUpperCase().replace(/\\s+/g,' ')}).map(c=>c.n)})()")
+    F(r==[],'cores mudariam de nome ao abrir e salvar: '+str(r[:5]))
+    F(await pg.evaluate("(()=>{const P=__t().P;P.nome='YOUR EGOTAINHA';return !nomeMockup(P).includes('EGOTAINHA')})()"),'arquivo da peça ainda usa o NOME da ficha')
     F(await pg.evaluate("logoAntigo('<img src=\"arquivos/estampas/sereia.png?v=140\">').includes('data:image')"),'ficha antiga sem o logo da empresa')
     # janelas
     await pg.evaluate("ir('peca')");await pg.wait_for_timeout(500)
