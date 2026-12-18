@@ -793,8 +793,6 @@ window.__IDB=IDB;window.NUVEM&&NUVEM.ligarIdb&&NUVEM.ligarIdb(); /* v149: a nuve
 setTimeout(()=>IDB.migrarFichas().catch(e=>console.warn(e)),5000); /* o site principal carrega depois do 'load', então não dá para esperar por ele */
 const dataBR=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
 /* v153: dica para quem abre o site pela primeira vez (some depois do Entendi, neste aparelho) */
-/* v156: texto de ajuda no alto de cada tela; "Entendi" esconde e o aparelho lembra (al__dica_<tela>) */
-$$('[data-dica]').forEach(d=>{const k='al__dica_'+d.dataset.dica;if(!localStorage.getItem(k))d.hidden=false;const ok=d.querySelector('[data-dica-ok]');if(ok)ok.onclick=()=>{d.hidden=true;localStorage.setItem(k,'1');if(typeof encaixar==='function')encaixar()}});
 const dataCurta=t=>new Date(t).toLocaleDateString('pt-BR'); /* v153: nos cartões da Biblioteca, só a data */
 /* peça do pedido que virou salva: se já existe a mesma peça (mesma REF + descrição), atualiza aquela; senão vira peça nova */
 function fixarRascunho(q){delete q.rascunho;const ch=chavePeca(q);const o=pecas.find(p=>p!==q&&!p.rascunho&&chavePeca(p)===ch);

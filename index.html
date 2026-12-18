@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="163";</script>
+<script>var VERSAO="164";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -56,7 +56,8 @@ header .marca img.logo{height:46px;width:auto;display:block}
 .barra-peca{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:12px}
 .barra-peca small{display:block;font-size:11px;color:var(--mute)}.barra-peca b{font-size:16px;font-weight:600}
 #fv .mv,#fv .pt{display:none!important}
-.dica1{display:flex;align-items:center;gap:12px}.dica1>span{flex:1}.dica1[hidden]{display:none}.dica1 .btn{min-height:36px;padding:4px 14px;margin-left:auto}
+/* v164: caixa amarela de ajuda sempre à mostra, em cima da barra de botões, uma por tela (sem o botão Entendi) */
+.dica1{display:block}
 .padrao{background:#fffbe8;border:1px solid #f0d98a;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;margin-bottom:12px}
 #cv-frente,#cv-costas{touch-action:none;cursor:pointer}
 #salvo{font-size:12px;background:#2e7d32;color:#fff;border-radius:999px;padding:3px 10px;opacity:0;transition:opacity .3s}
@@ -530,7 +531,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 </section>
 <!-- ================= PEÇA ================= -->
 <section class="tela on" id="t-peca">
- <div class="padrao naoimprime dica1" id="dica-peca" data-dica="peca" hidden><span><b>Como começar:</b> 1) escolha o artigo e o tingimento; 2) escolha as estampas da frente, das costas, da barra e o carimbo; 3) confira o desenho ao lado; 4) se alguma estampa não estiver no lugar certo, use <b>Ajustar estampas</b>, na barra de cima. Depois, em <b>Arquivo → Salvar</b>, a peça vai para a Biblioteca. Em <b>Ficha técnica</b> você monta a ficha desta peça.</span><button type="button" class="btn claro" id="dica-peca-ok" data-dica-ok>Entendi</button></div>
+ <div class="padrao naoimprime dica1" id="dica-peca"><span><b>Como começar:</b> 1) escolha o artigo e o tingimento; 2) escolha as estampas da frente, das costas, da barra e o carimbo; 3) confira o desenho ao lado; 4) se alguma estampa não estiver no lugar certo, use <b>Ajustar estampas</b>, na barra de cima. Depois, em <b>Arquivo → Salvar</b>, a peça vai para a Biblioteca. Em <b>Ficha técnica</b> você monta a ficha desta peça.</span></div>
  <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn azul arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-salvar">Salvar<small>Ctrl+S</small></button><button type="button" id="b-mapa">Pôr no mapa</button></div></div><div class="ferrs"><button type="button" class="btn claro b-estampa arq-b" id="b-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9.5 5.5 12 3l2.5 2.5M9.5 18.5 12 21l2.5-2.5M5.5 9.5 3 12l2.5 2.5M18.5 9.5 21 12l-2.5 2.5"/></svg><span>Ajustar estampas</span></button><button type="button" class="btn perigo arq-b" id="b-padronizar" title="As próximas peças deste modelo já começam com o lugar e o tamanho das estampas desta peça"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/><path d="m11.6 14.6 1.9 1.9 3.8-3.9"/></svg><span>Padronizar modelo</span></button></div><b class="bp-nome" id="pc-nome">—</b><div class="botoes"><button class="btn claro" id="b-volta-pedido" hidden data-ir="pedido">← Pedido</button><button type="button" class="btn claro dockso" id="b-dock-ficha">Ver ficha</button><button type="button" class="btn claro dockso" id="b-dock-grande">Painel grande</button><button type="button" class="btn cancela dockso" id="b-dock-fechar">Fechar</button></div></div>
  <div class="editor">
   <div class="palco">
@@ -624,13 +625,14 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 </section>
 <!-- ================= FICHA ================= -->
 <section class="tela" id="t-ficha">
+ <div class="padrao naoimprime dica1"><span><b>Como usar:</b> a ficha vem da peça aberta. Clique em qualquer texto da ficha para mudar. <b>Nota de costura</b> acrescenta uma linha de costura; <b>Estampa</b> põe uma estampa a mais só nesta ficha (ex.: na manga). Em <b>Arquivo → Salvar</b>, a ficha vai para Biblioteca → Fichas.</span></div>
  <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn azul arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-saida-ficha">Salvar<small>Ctrl+S</small></button><button type="button" id="b-imp-ficha">Imprimir<small>Ctrl+P</small></button></div></div><div class="ferrs"><button type="button" class="btn claro b-costura arq-b" id="b-nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 10h11M4 14h7"/><path d="M18 13v7M14.5 16.5h7"/></svg><span>Nota de costura</span></button><button type="button" class="btn claro b-estampa arq-b" id="b-fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="13" rx="2"/><circle cx="7.3" cy="10.3" r="1.4"/><path d="m3.5 17 4-4 2.8 2.8 2.2-2.2 3 3"/><path d="M19.5 2.5v6M16.5 5.5h6"/></svg><span>Estampa</span></button><button type="button" class="btn perigo arq-b" id="b-padronizar-f" title="As próximas peças deste modelo já começam com o lugar e o tamanho das estampas desta ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/><path d="m11.6 14.6 1.9 1.9 3.8-3.9"/></svg><span>Padronizar modelo</span></button></div><b class="bp-nome" id="fc-nome">—</b><div class="botoes"></div></div>
-  <div class="padrao naoimprime dica1" data-dica="ficha" hidden><span><b>Como usar:</b> a ficha vem da peça aberta. Clique em qualquer texto da ficha para mudar. <b>Nota de costura</b> acrescenta uma linha de costura; <b>Estampa</b> põe uma estampa a mais só nesta ficha (ex.: na manga). Em <b>Arquivo → Salvar</b>, a ficha vai para Biblioteca → Fichas.</span><button type="button" class="btn claro" data-dica-ok>Entendi</button></div>
   <div class="fc-corpo fc"><aside class="fc-lista naoimprime"><div class="mk-topo"><b>Mockups</b><input type="search" id="fc-mk-b" placeholder="Procurar"></div><div id="fc-mk-l"></div></aside>
   <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha" id="ficha"></div></div></div></div>
 </section>
 <!-- ================= MAPA ================= -->
 <section class="tela" id="t-mapa">
+ <div class="padrao naoimprime dica1"><span><b>Como usar:</b> clique nas peças da lista ao lado para pôr ou tirar do mapa (ou use <b>Pôr no mapa</b> em Peças salvas). Escreva o nome do mapa (cliente) e escolha se mostra a frente, as costas ou as duas. <b>Estampa</b> põe estampas e carimbos soltos no mapa. Em <b>Arquivo → Salvar</b>, o mapa vai para Biblioteca → Mapas.</span></div>
  <div class="barra-peca naoimprime"><div class="arq"><button type="button" class="btn azul arq-b" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10.2h18"/></svg><span>Arquivo</span></button><div class="arq-m" hidden><button type="button" id="b-pdf-mapa">Salvar<small>Ctrl+S</small></button><button type="button" id="b-imp-mapa">Imprimir<small>Ctrl+P</small></button></div></div><div class="ferrs"><div class="mp-estw"><button type="button" class="btn claro b-estampa arq-b" id="b-mp-est" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="13" rx="2"/><circle cx="7.3" cy="10.3" r="1.4"/><path d="m3.5 17 4-4 2.8 2.8 2.2-2.2 3 3"/><path d="M19.5 2.5v6M16.5 5.5h6"/></svg><span>Estampa</span><b class="mp-qt" id="mp-qt" hidden></b></button>
     <div class="mp-pop" id="mp-pop" hidden><b>Estampas e carimbos soltos no mapa</b>
       <div id="m-estbox"><label class="mp-l">Estampa<select id="m-est" class="selest"></select></label><label class="mp-l">Carimbo<select id="m-car" class="selcar"></select></label><label class="mp-l">Cor<select id="m-est-cor" class="selpant"></select></label></div>
@@ -638,17 +640,16 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
     <input type="text" id="m-nome" class="mp-nome" placeholder="NOME DO MAPA (CLIENTE)" autocomplete="off" aria-label="Nome do mapa">
     <select id="m-lado" class="mp-lado" aria-label="Mostrar"><option value="frente">Só a frente</option><option value="costas">Só as costas</option><option value="ambos">Frente e costas</option><option value="um">Frente e costas de um exemplar por modelo</option><option value="escolher">Escolher manualmente quais exibem frente e costas</option></select>
     <div class="botoes"></div></div>
-  <div class="padrao naoimprime dica1" data-dica="mapa" hidden><span><b>Como usar:</b> clique nas peças da lista ao lado para pôr ou tirar do mapa (ou use <b>Pôr no mapa</b> em Peças salvas). Escreva o nome do mapa (cliente) e escolha se mostra a frente, as costas ou as duas. <b>Estampa</b> põe estampas e carimbos soltos no mapa. Em <b>Arquivo → Salvar</b>, o mapa vai para Biblioteca → Mapas.</span><button type="button" class="btn claro" data-dica-ok>Entendi</button></div>
   <div class="fc-corpo fc mp"><aside class="fc-lista naoimprime"><div class="mk-topo"><b>Mockups</b><input type="search" id="m-busca" placeholder="Procurar"></div>
     <div id="m-lista"></div>
   </aside>
   <div class="folha-wrap"><button type="button" class="btn claro amplia naoimprime">Ampliar</button><div class="folha-espaco"><div class="folha mapa" id="mapa"></div></div></div></div>
 </section>
 <!-- ================= SALVAS ================= -->
-<section class="tela" id="t-salvas"><div class="padrao naoimprime dica1" data-dica="salvas" hidden><span>Aqui ficam as peças salvas na tela Peça. <b>Abrir</b> leva a peça de volta para a tela Peça; <b>Duplicar</b> faz uma cópia para mudar só o que precisa; <b>Pôr no mapa</b> coloca a peça na tela Mapa.</span><button type="button" class="btn claro" data-dica-ok>Entendi</button></div><div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Procurar peça<input type="search" id="s-busca" placeholder="ARTIGO, COR, ESTAMPA…"></label><label>Ordenar<select id="s-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigas</option><option value="art">Artigo (A–Z)</option></select></label></div></div><div id="lista-salvas"></div></section>
+<section class="tela" id="t-salvas"><div class="padrao naoimprime dica1"><span>Aqui ficam as peças salvas na tela Peça. <b>Abrir</b> leva a peça de volta para a tela Peça; <b>Duplicar</b> faz uma cópia para mudar só o que precisa; <b>Pôr no mapa</b> coloca a peça na tela Mapa.</span></div><div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Procurar peça<input type="search" id="s-busca" placeholder="ARTIGO, COR, ESTAMPA…"></label><label>Ordenar<select id="s-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigas</option><option value="art">Artigo (A–Z)</option></select></label></div></div><div id="lista-salvas"></div></section>
 <!-- ================= MOCKUPS ================= -->
 <section class="tela" id="t-mockups">
-  <div class="padrao naoimprime dica1" id="mk-padrao" data-dica="mockups" hidden><span><b>Medidas de localização e notas de costura padrão.</b> O que você muda aqui vale para as próximas peças deste modelo. Exemplo: se você mudar a altura da estampa da frente na Camiseta Unissex, as próximas camisetas unissex já começam com essa altura. As peças e fichas que já existem não mudam.</span><button type="button" class="btn claro" data-dica-ok>Entendi</button></div>
+  <div class="padrao naoimprime dica1" id="mk-padrao"><span><b>Medidas de localização e notas de costura padrão.</b> O que você muda aqui vale para as próximas peças deste modelo. Exemplo: se você mudar a altura da estampa da frente na Camiseta Unissex, as próximas camisetas unissex já começam com essa altura. As peças e fichas que já existem não mudam.</span></div>
   <div class="bloco" style="margin-bottom:12px">
     <div class="mk-linha"><label>Procurar artigo<input type="search" id="mk-busca" placeholder="EX.: CROPPED, REGATA, INFANTIL"></label><label>Ordenar<select id="mk-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigos</option></select></label>
     <div class="botoes"><button class="btn azul" id="mk-novo">+ Novo mockup</button></div></div>
@@ -658,7 +659,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 </section>
 <!-- ================= FICHAS GUARDADAS ================= -->
 <section class="tela" id="t-fichas">
-  <div class="padrao naoimprime dica1" data-dica="fichas" hidden><span>Aqui ficam as fichas salvas ou impressas na tela Ficha técnica. Cada ficha fica exatamente como estava quando foi salva: mudar a peça depois não muda a ficha arquivada. <b>Ajustes das fichas</b> muda as lojas da grade e as escritas prontas.</span><button type="button" class="btn claro" data-dica-ok>Entendi</button></div>
+  <div class="padrao naoimprime dica1"><span>Aqui ficam as fichas salvas ou impressas na tela Ficha técnica. Cada ficha fica exatamente como estava quando foi salva: mudar a peça depois não muda a ficha arquivada. <b>Ajustes das fichas</b> muda as lojas da grade e as escritas prontas.</span></div>
   <div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Procurar ficha<input type="search" id="fg-busca" placeholder="REFERÊNCIA, NOME, CLIENTE…"></label><label>Ordenar<select id="fg-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigas</option><option value="art">Artigo (A–Z)</option></select></label></div>
   
   <div class="botoes" style="margin-top:10px"><button type="button" class="btn claro" data-nv="ajfichas">Ajustes das fichas (lojas, escritas)</button></div></div>
@@ -670,14 +671,14 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 </section>
 <!-- ================= MAPAS GUARDADOS ================= -->
 <section class="tela" id="t-mapas">
-  <div class="padrao naoimprime dica1" data-dica="mapas" hidden><span>Aqui ficam os mapas salvos ou impressos na tela Mapa. <b>Abrir</b> leva o mapa de volta para a tela Mapa.</span><button type="button" class="btn claro" data-dica-ok>Entendi</button></div>
+  <div class="padrao naoimprime dica1"><span>Aqui ficam os mapas salvos ou impressos na tela Mapa. <b>Abrir</b> leva o mapa de volta para a tela Mapa.</span></div>
   <div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Procurar mapa<input type="search" id="mg-busca" placeholder="NOME DO MAPA"></label><label>Ordenar<select id="mg-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigas</option></select></label></div>
   </div>
   <div class="lista" id="mg-lista"></div>
 </section>
 <!-- ================= ESTAMPAS ================= -->
 <section class="tela" id="t-estampas">
-  <div class="padrao naoimprime dica1" data-dica="estampas" hidden><span>Clique numa estampa para editar. A largura real vai para a ficha técnica; a cor e o tipo viram o padrão quando a estampa é usada numa peça. <b>Tipografia</b> muda as letras das escritas com o alfabeto.</span><button type="button" class="btn claro" data-dica-ok>Entendi</button></div>
+  <div class="padrao naoimprime dica1"><span>Clique numa estampa para editar. A largura real vai para a ficha técnica; a cor e o tipo viram o padrão quando a estampa é usada numa peça. <b>Tipografia</b> muda as letras das escritas com o alfabeto.</span></div>
   <div class="bloco" style="margin-bottom:12px">
     <div class="procura"><label>Procurar estampa<input type="search" id="e-busca" placeholder="NOME, LOCAL, REFERÊNCIA, CLIENTE…"></label><label>Ordenar<select id="e-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="loc">Local (A–Z)</option><option value="tipo">Tipo (A–Z)</option></select></label><div class="e-escr botoes"><button class="btn azul" id="e-subir">+ Subir estampa</button><button class="btn claro b-estampa" id="e-escrever">+ Escrever com o alfabeto</button></div><label class="e-tipo-l">Tipografia<select id="e-tipo" title="Letras usadas nas escritas com o alfabeto, em todas as fichas da empresa"></select></label></div><p class="nv-msg" id="e-tipo-msg" role="status"></p>
     
@@ -687,7 +688,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 </section>
 <!-- ================= CORES ================= -->
 <section class="tela" id="t-cores">
-  <div class="padrao naoimprime dica1" data-dica="cores" hidden><span><b>Nome da cor:</b> escolha a cor e escreva o código, do jeito que ele é (número ou texto). Ex.: AZUL 1449P / 11068, PRETO MARMORIZADO.</span><button type="button" class="btn claro" data-dica-ok>Entendi</button></div>
+  <div class="padrao naoimprime dica1"><span><b>Nome da cor:</b> escolha a cor e escreva o código, do jeito que ele é (número ou texto). Ex.: AZUL 1449P / 11068, PRETO MARMORIZADO.</span></div>
   <div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Pesquisar cor<input type="search" id="c-busca" placeholder="NOME OU CÓDIGO"></label><label>Ordenar<select id="c-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="cart">Ordem da cartela</option></select></label></div></div>
   <div class="bloco" style="margin-bottom:12px">
     <h3>Cores de tingimento</h3>
@@ -763,7 +764,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 <dialog id="dlg-loc" aria-labelledby="dl-tit">
   <form method="dialog">
     <h3 style="margin-top:0" id="dl-tit">Onde ficam as estampas</h3>
-    <p class="aviso" style="margin:0 0 8px"><b>Arraste cada estampa</b> (ou a bolinha vermelha do canto) até o lugar certo. As estampas aparecem em preto, no tamanho real da peça aberta; o tamanho muda na tela Peça. A área azul é a <b>abertura da gola</b>: arraste o quadradinho azul para acertar onde o carimbo aparece. Ao clicar em <b>Guardar</b>, vale para todas as peças deste modelo.</p>
+    <div class="padrao dica1" style="margin:0 0 10px"><span><b>Arraste cada estampa</b> (ou a bolinha vermelha do canto) até o lugar certo. As estampas aparecem em preto, no tamanho real da peça aberta; o tamanho muda na tela Peça. A área azul é a <b>abertura da gola</b>: arraste o quadradinho azul para acertar onde o carimbo aparece. Ao clicar em <b>Guardar</b>, vale para todas as peças deste modelo.</span></div>
     <div class="loc-wrap"><figure id="dl-ffr"><canvas id="dl-frente"></canvas><figcaption>FRENTE</figcaption></figure><figure id="dl-fco"><canvas id="dl-costas"></canvas><figcaption>COSTAS</figcaption></figure></div>
     <div id="dl-painel"></div>
     <div class="botoes" style="margin-top:12px"><button class="btn azul" value="ok">Guardar</button><button class="btn cancela" value="cancel" formnovalidate>Cancelar</button></div>
@@ -832,6 +833,6 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
-<script src="nuvem.js?v=163"></script>
+<script src="nuvem.js?v=164"></script>
 </body>
 </html>
