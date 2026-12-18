@@ -504,6 +504,14 @@ function vazarBranco(im){if(im._vaz)return im._vaz;const c=document.createElemen
 const daTinta=(chave,im)=>ehTextura(im)?tintaForte(im):(EST[chave]&&EST[chave].knock?tinta(im):vazarBranco(im));
 const semCorEst=k=>/^SEM COR$/i.test(String((INFO[k]||{}).cor||''));
 function imgEstURL(k){return semCorEst(k)?estMapaURL(k,'SEM COR'):pretoURL(k)}
+/* v154: miniatura leve (360 px) só para os cartões da Biblioteca → Estampas; antes cada cartão desenhava a estampa em 1400 px (a tela travava ~10 s) */
+const cacheMini={};
+const miniPronta=k=>!!cacheMini[k+'|'+(EST[k]&&EST[k].w)+'|'+(semCorEst(k)?1:0)];
+function miniEstURL(k){garantirTexto(k);const im=IMG['e-'+k];if(!im)return '';const ck=k+'|'+(EST[k]&&EST[k].w)+'|'+(semCorEst(k)?1:0);if(cacheMini[ck])return cacheMini[ck];
+  const sc=Math.min(1,360/im.width),w=Math.max(1,Math.round(im.width*sc)),h=Math.max(1,Math.round(im.height*sc));let c;
+  const p=document.createElement('canvas');p.width=w;p.height=h;p.getContext('2d').drawImage(reduzir(im,w,h),0,0,w,h); // reduz ANTES de pintar: pintar a arte grande era o que travava
+  if(semCorEst(k))c=p;else{const t=ehTextura(im)?tintaForte(p):(EST[k]&&EST[k].knock?tinta(p):vazarBranco(p));c=tingir(t,'#111111',w,h)}
+  return cacheMini[ck]=semMargem(c).toDataURL()}
 function pretoURL(chave){garantirTexto(chave);if(cacheURL[chave])return cacheURL[chave];const im=IMG['e-'+chave];if(!im)return '';const s=Math.min(1,1400/im.width);
   const t=tingir(daTinta(chave,im),'#111111',Math.round(im.width*s),Math.round(im.height*s));return cacheURL[chave]=semMargem(t).toDataURL()}
 /* corta as margens transparentes da arte (só na ficha): a arte ocupa o quadro inteiro */
@@ -829,7 +837,7 @@ async function fichasLeves(){if(fichasResumo&&fichasResumo.v===IDB.v)return fich
 async function listarFichas(){const q=semAcento($('#fg-busca').value||'').trim();let fs=[];try{fs=[...await fichasLeves()]}catch(e){console.error(e);avisoErro('Não foi possível abrir as fichas guardadas. Recarregue a página.')}
   fs=fs.filter(f=>!q||semAcento([f.ref,f.nome,f.artigo].join(' ')).includes(q));fs=ordenar(fs,'fg-ord',{az:f=>f.ref||f.nome,novo:f=>+f.data||0,art:f=>f.artigo});
   $('#fg-lista').innerHTML=fs.length?fs.map(f=>`<div class="cartao"><img loading="lazy" decoding="async" src="${f.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc([f.ref,f.nome||f.artigo].filter(Boolean).join(' - ')||'SEM REF.')}</b><span>${dataCurta(f.data)}</span>
-    <div class="botoes caixa-bt"><button class="btn azul" data-fver="${f.id}">Ver</button><button class="btn perigo" data-fdel="${f.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhuma ficha guardada ainda. Ela entra aqui quando você clica em Salvar ou Imprimir na ficha.</div>'}
+    <div class="botoes caixa-bt"><button class="btn azul leve" data-fver="${f.id}">Ver</button><button class="btn perigo leve" data-fdel="${f.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhuma ficha guardada ainda. Ela entra aqui quando você clica em Salvar ou Imprimir na ficha.</div>'}
 $('#fg-busca').addEventListener('input',listarFichas);
 $('#fc-mk-l').addEventListener('click',e=>{const b=e.target.closest('[data-fmk]');if(b)escolherMockup(b.dataset.fmk)});
 {let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
@@ -887,7 +895,7 @@ window.__importarDados=importarDados;
 async function listarMapas(){const q=semAcento($('#mg-busca').value||'').trim();let ms=[];try{ms=await IDB.todos('mapas')}catch(e){console.error(e);avisoErro('Não foi possível abrir os mapas guardados. Recarregue a página.')}
   ms=ms.filter(m=>!q||semAcento(m.nome).includes(q));ms=ordenar(ms,'mg-ord',{az:m=>m.nome,novo:m=>+m.data||0});
   $('#mg-lista').innerHTML=ms.length?ms.map(m=>`<div class="cartao"><img loading="lazy" decoding="async" src="${m.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc(m.nome)}</b><span>${m.mapa.itens.length} peça(s) · ${dataCurta(m.data)}</span>
-    <div class="botoes caixa-bt"><button class="btn azul" data-mabrir="${m.id}">Abrir</button><button class="btn perigo" data-mdel="${m.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhum mapa guardado ainda.</div>'}
+    <div class="botoes caixa-bt"><button class="btn azul leve" data-mabrir="${m.id}">Abrir</button><button class="btn perigo leve" data-mdel="${m.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhum mapa guardado ainda.</div>'}
 $('#mg-busca').addEventListener('input',listarMapas);
 $('#mg-lista').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const ms=await IDB.todos('mapas');
   if(b.dataset.mabrir){const m=ms.find(x=>x.id===b.dataset.mabrir);if(!m)return;mapa=JSON.parse(JSON.stringify(m.mapa));mapa.itens=mapa.itens.filter(id=>pecas.some(p=>p.id===id));gravar('mapa',mapa);ir('mapa')}
@@ -1206,7 +1214,7 @@ function listar(){const q=semAcento($('#s-busca').value||'').trim();
   const ps=ordenar(pecas.filter(p=>!p.rascunho).filter(p=>!q||semAcento([descricaoPeca(p),p.ref,p.nome,p.pedido,p.colecao,p.ting,(ART[p.artigo]||{}).nome,p.obs].join(' ')).includes(q)),'s-ord',
     {az:p=>descricaoPeca(p),novo:dataPeca,art:p=>(ART[p.artigo]||{}).nome});
   $('#lista-salvas').innerHTML=!pecas.length?'<div class="vazio">Nenhuma peça salva ainda. Monte uma peça na aba Peça e clique em Salvar.</div>':!ps.length?'<div class="vazio">Nenhuma peça encontrada.</div>':`<div class="lista">${ps.map(p=>`<div class="cartao"><img data-vis="${p.id}" alt=""><b>${esc(descricaoPeca(p)||ART[p.artigo].nome)}</b>
-   <div class="botoes caixa-bt"><button class="btn azul" data-abrir="${p.id}">Abrir</button><button class="btn claro" data-dup="${p.id}">Duplicar</button><button class="btn claro" data-pmapa="${p.id}">${mapa.itens.includes(p.id)?'No mapa ✓':'Pôr no mapa'}</button><button class="btn perigo" data-apagar="${p.id}">Apagar</button></div></div>`).join('')}</div>`;
+   <div class="botoes caixa-bt"><button class="btn claro" data-pmapa="${p.id}">${mapa.itens.includes(p.id)?'No mapa ✓':'Pôr no mapa'}</button><button class="btn claro" data-dup="${p.id}">Duplicar</button><button class="btn azul leve" data-abrir="${p.id}">Abrir</button><button class="btn perigo leve" data-apagar="${p.id}">Apagar</button></div></div>`).join('')}</div>`;
   vistasNaTela($('#lista-salvas'));
 }
 /* Biblioteca leve: cada peça só é desenhada quando aparece na tela, pequena, uma de cada vez, e fica guardada até a peça mudar */
@@ -1237,10 +1245,15 @@ function listarEst(){const q=semAcento($('#e-busca').value||'').trim();
   const h=ordenar(todasEst(),'e-ord',{az:k=>nomeEst(k),loc:k=>(INFO[k]||{}).loc,tipo:k=>(INFO[k]||{}).tipo}).map(k=>{garantirTexto(k);const I=INFO[k]||{},E=EST[k]||{},us=usosEst(k);
     const tam=I.larg?`${String(I.larg).replace('.',',')} CM DE LARGURA`:(E.w?fmtCm([E.up?E.w:(Math.round(E.w*2)/2||E.w),E.h]):'');
     const busca=semAcento([nomeEst(k),I.loc,I.tipo,I.ref,I.cli,I.obs,I.cor,us.join(' ')].join(' '));if(q&&!busca.includes(q))return '';
-    return `<button class="cest" data-est="${esc(k)}"><div class="im"><img loading="lazy" decoding="async" src="${imgEstURL(k)}" alt=""></div><b>${esc(nomeEst(k))}</b>
+    return `<button class="cest" data-est="${esc(k)}"><div class="im"><img decoding="async" ${miniPronta(k)?`src="${miniEstURL(k)}"`:`data-mini="${esc(k)}"`} alt=""></div><b>${esc(nomeEst(k))}</b>
       <span>${esc([I.loc||(E.car?'CARIMBO INTERNO':''),tam,I.tipo,I.cor].filter(Boolean).join(' · ')||'Clique para preencher')}</span>
       ${I.ref||I.cli?`<span>${esc([I.ref,I.cli].filter(Boolean).join(' · '))}</span>`:''}${us.length?`<span>Usada em ${us.length} peça${us.length>1?'s':''}</span>`:''}</button>`}).join('');
-  $('#e-lista').innerHTML=h||'<div class="vazio">Nenhuma estampa encontrada.</div>'}
+  $('#e-lista').innerHTML=h||'<div class="vazio">Nenhuma estampa encontrada.</div>';encherMinis()}
+/* v154: a tela abre na hora; as miniaturas que ainda não existem aparecem aos poucos, sem travar */
+let fazendoMinis=0;
+function encherMinis(){if(fazendoMinis)return;fazendoMinis=1;const passo=()=>{const im=document.querySelector('#e-lista img[data-mini]');if(!im){fazendoMinis=0;return}
+  const t=performance.now();let q=im;while(q&&performance.now()-t<40){const k=q.dataset.mini;q.removeAttribute('data-mini');q.src=miniEstURL(k)||'';q=document.querySelector('#e-lista img[data-mini]')}
+  setTimeout(passo,0)};setTimeout(passo,0)}
 $('#e-busca').addEventListener('input',listarEst);
 let estAberta=null;
 function abrirEst(k){estAberta=k;trocaArq=null;const I=INFO[k]||{},E=EST[k]||{};
@@ -1951,7 +1964,7 @@ function fecharArt(v){const k=artAberto;artAberto=null;if(!k)return;
 // ---------- cores ----------
 const FAMS=[['AM','AMARELO'],['AZ','AZUL'],['BG','BEGE'],['BO','BORDÔ'],['CH','CHUMBO'],['CL','CORAL'],['CQ','CAQUI'],['CZ','CINZA'],['LJ','LARANJA'],['LS','LILÁS'],['MR','MARROM'],['RS','ROSA'],['RX','ROXO'],['VD','VERDE'],['VM','VERMELHO']];
 /* v153: mais cores para escolher; o nome salvo é COR + CÓDIGO, exatamente como está escrito (nada é trocado nem inventado) */
-const CORES_BASE=['AMARELO','AREIA','AZUL','AZUL CLARO','AZUL MARINHO','BEGE','BORDÔ','BRANCO','CAQUI','CARAMELO','CHUMBO','CINZA','CINZA MESCLA','CORAL','CREME','DOURADO','FÚCSIA','GRAFITE','JEANS','LARANJA','LAVANDA','LILÁS','MARROM','MENTA','MOSTARDA','NUDE','OFF WHITE','OLIVA','PÊSSEGO','PRATA','PRETO','ROSA','ROSA BEBÊ','ROXO','SALMÃO','TERRACOTA','TURQUESA','VERDE','VERDE MILITAR','VERMELHO','VINHO'];
+const CORES_BASE=['AMARELO','AZUL','AZUL MARINHO','BEGE','BORDÔ','BRANCO','CAQUI','CHUMBO','CINZA','CORAL','LARANJA','LILÁS','MARROM','MOSTARDA','OFF WHITE','PRETO','ROSA','TERRACOTA','TURQUESA','VERDE','VERDE MILITAR','VERMELHO','VINHO']; // v154: lista mais curta (escolha do JOTTA); cor antiga com outro nome continua igual, o resto vai para o Código
 function partesCor(tipo,c){const n=String(c.n||'').trim().toUpperCase().replace(/\s+/g,' ');
   const fam=[...CORES_BASE].sort((a,b)=>b.length-a.length).find(f=>n===f||n.startsWith(f+' '))||'';
   return {fam,cod:n.slice(fam.length).trim()}}
@@ -2000,7 +2013,7 @@ $('#dlg-cor').addEventListener('close',()=>{
   const n=comporCor(tipo),h=hsv2hex(...hsv),obs=$('#dc-obs').value.trim().toUpperCase();let feito=null;
   const pantone=tipo==='ting'?$('#dc-ptn').value.trim().toUpperCase():'';if(v==='ok'&&n){if(i!=null){const velho=cores[tipo][i].n;cores[tipo][i]={n,h,obs,pantone};trocarNomeCor(tipo,velho,n)}else{const j=cores[tipo].findIndex(c=>c.n===n);if(j>=0){cores[tipo][j].h=h;cores[tipo][j].obs=obs;cores[tipo][j].pantone=pantone}else cores[tipo].push({n,h,obs,pantone})}feito=n}
   if(v==='del'&&i!=null){if(!confirm('Apagar a cor '+cores[tipo][i].n+'?'))return;cores[tipo].splice(i,1)}
-  gravar('cores2',cores);for(const k in cacheURL)delete cacheURL[k];
+  gravar('cores2',cores);for(const k in cacheURL)delete cacheURL[k];for(const k in cacheMini)delete cacheMini[k];
   if(sel&&feito){garantirOpcao(sel,feito);sel.value=feito;sel.dispatchEvent(new Event('change',{bubbles:true}))}
   atualizarTudo();
 });
@@ -2055,7 +2068,7 @@ $('#de-arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
 async function aplicarTroca(k){const r=trocaArq;trocaArq=null;if(!r)return;const E=EST[k]||{},w=+String($('#de-larg').value).replace(',','.')||r.larg||E.w||10,h=w*r.c.height/r.c.width;
   const u={k,nome:(INFO[k]&&INFO[k].nome)||nomeEst(k),w,h,src:r.c.toDataURL('image/png'),car:E.car?1:0,knock:r.knock?1:0};const i=UPS.findIndex(x=>x.k===k);const antes=UPS.slice();if(i>=0)UPS[i]=u;else UPS.push(u);
   try{await guardarUpImg(u);guardarUPS()}catch(e){UPS=antes;toast('O arquivo é grande demais para ser guardado neste aparelho');return}
-  EST[k]={...E,nome:u.nome,w,h,up:1,knock:u.knock};IMG['e-'+k]=r.c;delete cacheURL[k];pintarEditor()}
+  EST[k]={...E,nome:u.nome,w,h,up:1,knock:u.knock};IMG['e-'+k]=r.c;delete cacheURL[k];for(const c in cacheMini)if(c.startsWith(k+'|'))delete cacheMini[c];pintarEditor()}
 $('#dlg-up').addEventListener('close',async()=>{const {sel,car}=subindo||{};subindo=null;if($('#dlg-up').returnValue!=='ok'||!upImg){if(sel)sel.dispatchEvent(new Event('voltar'));return}
   const nome=($('#du-nome').value||'ESTAMPA').toUpperCase(),w=+$('#du-larg').value||10,h=w*upImg.height/upImg.width,k='up:'+Date.now(),src=upImg.toDataURL('image/png');
   const u={k,nome,w,h,src,car:car?1:0,knock:upImg._knock?1:0};UPS.push(u);try{await guardarUpImg(u);guardarUPS()}catch(e){UPS.pop();toast('O arquivo é grande demais para ser guardado neste aparelho');return}
