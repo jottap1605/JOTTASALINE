@@ -781,7 +781,8 @@ window.__IDB=IDB;window.NUVEM&&NUVEM.ligarIdb&&NUVEM.ligarIdb(); /* v149: a nuve
 setTimeout(()=>IDB.migrarFichas().catch(e=>console.warn(e)),5000); /* o site principal carrega depois do 'load', então não dá para esperar por ele */
 const dataBR=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
 /* v153: dica para quem abre o site pela primeira vez (some depois do Entendi, neste aparelho) */
-if($('#dica-peca')){if(!localStorage.getItem('al__dica_peca'))$('#dica-peca').hidden=false;$('#dica-peca-ok').onclick=()=>{$('#dica-peca').hidden=true;localStorage.setItem('al__dica_peca','1')}}
+/* v156: texto de ajuda no alto de cada tela; "Entendi" esconde e o aparelho lembra (al__dica_<tela>) */
+$$('[data-dica]').forEach(d=>{const k='al__dica_'+d.dataset.dica;if(!localStorage.getItem(k))d.hidden=false;const ok=d.querySelector('[data-dica-ok]');if(ok)ok.onclick=()=>{d.hidden=true;localStorage.setItem(k,'1');if(typeof encaixar==='function')encaixar()}});
 const dataCurta=t=>new Date(t).toLocaleDateString('pt-BR'); /* v153: nos cartões da Biblioteca, só a data */
 /* peça do pedido que virou salva: se já existe a mesma peça (mesma REF + descrição), atualiza aquela; senão vira peça nova */
 function fixarRascunho(q){delete q.rascunho;const ch=chavePeca(q);const o=pecas.find(p=>p!==q&&!p.rascunho&&chavePeca(p)===ch);
@@ -917,7 +918,14 @@ function rodapeMenu(){const vn=document.getElementById('ver-n');if(vn)vn.textCon
   const m=NV.meu||{},av=$('#b-perfil-av'),nm=$('#b-perfil-nome');if(av&&NV.avatar)av.innerHTML=NV.avatar(m.foto,m.nome||NV.email,28);if(nm)nm.textContent=m.nome||'Meu perfil';
   if(s)s.title=NV.email?'Sair ('+NV.email+')':'Sair'}
 window.rodapeMenu=rodapeMenu;
-document.addEventListener('click',e=>{const m=$('#bib-menu');if(!m)return;const b=e.target.closest('[data-bibmenu]');if(b){m.hidden=!m.hidden;if(!m.hidden){const r=b.getBoundingClientRect(),h=m.offsetHeight,y=Math.max(16,Math.min(r.top-12,innerHeight-16-h));m.style.setProperty('--by',y+'px');m.style.setProperty('--bay',Math.round(r.top+r.height/2-y)+'px')}return}if(!m.hidden&&!e.target.closest('#bib-menu'))m.hidden=true});
+function abrirBib(b){const m=$('#bib-menu');m.hidden=false;const r=b.getBoundingClientRect(),h=m.offsetHeight,y=Math.max(16,Math.min(r.top-12,innerHeight-16-h));m.style.setProperty('--by',y+'px');m.style.setProperty('--bay',Math.round(r.top+r.height/2-y)+'px')}
+let bibFecha=0;
+document.addEventListener('click',e=>{const m=$('#bib-menu');if(!m)return;const b=e.target.closest('[data-bibmenu]');if(b){abrirBib(b);return}if(!m.hidden&&!e.target.closest('#bib-menu'))m.hidden=true});
+/* v156: o menu da Biblioteca abre ao passar o mouse (pedido dele) e fecha quando o mouse sai do botão e do menu */
+document.addEventListener('mouseover',e=>{const m=$('#bib-menu');if(!m)return;const b=e.target.closest('[data-bibmenu]');
+  if(b||e.target.closest('#bib-menu')){clearTimeout(bibFecha);if(b&&m.hidden)abrirBib(b)}});
+document.addEventListener('mouseout',e=>{const m=$('#bib-menu');if(!m||m.hidden)return;const de=e.target.closest('[data-bibmenu],#bib-menu'),para=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('[data-bibmenu],#bib-menu');
+  if(de&&!para){clearTimeout(bibFecha);bibFecha=setTimeout(()=>{m.hidden=true},350)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#bib-menu'))$('#bib-menu').hidden=true});
 addEventListener('scroll',()=>$$('.cbx-p.lado').forEach(p=>{if(!p.hidden)p.hidden=true}),{passive:true});
 const BIB=[['salvas','Peças salvas'],['fichas','Fichas'],['mapas','Mapas'],['mockups','Mockups'],['estampas','Estampas'],['cores','Cores']];
