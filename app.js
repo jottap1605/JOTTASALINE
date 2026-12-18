@@ -208,10 +208,16 @@ var F=ler('ficha',null);
 var UNDO=null;
 const undoNovo=()=>({pilha:[],ult:null,t:0,id:null,rest:0});
 const ctxDe=t=>t==='mapa'?'mapa':t==='mockups'?'medidas':t==='ficha'?'ficha':t==='peca'?'peca':'';
-const undoSnap={peca:()=>JSON.stringify(P),ficha:()=>JSON.stringify(F),mapa:()=>JSON.stringify(mapa),
+/* v163: o Desfazer da Peça guarda TUDO o que se mexe na tela da Peça, na ordem em que foi feito: a peça, o Ajustar estampas
+   do artigo, o Padronizar modelo, o carimbo e a mini padrão. Antes só guardava a peça: o que era feito no Ajustar estampas e no
+   Padronizar ia para outra lista, e o Desfazer pulava essas coisas e desfazia outras mais antigas. */
+const UNDO_FOTO=new Set(['img','idb']);
+function artxLeve(k){const x=ARTX[k];if(!x)return null;const o={};for(const c in x)if(!UNDO_FOTO.has(c))o[c]=x[c];return o}
+const UNDO_VE={peca:['atual','carPadrao','padroes','miniPadrao','x'],ficha:['ficha','padroes'],mapa:['mapa'],medidas:['medidas','x']};
+const undoSnap={peca:()=>JSON.stringify({P,car:CAR,pad:PAD,mini:ler('miniPadrao',null),k:P.artigo,x:artxLeve(P.artigo)}),ficha:()=>JSON.stringify({F,pad:PAD}),mapa:()=>JSON.stringify(mapa),
   medidas:()=>JSON.stringify({m:MEDX,c:Object.fromEntries(Object.keys(ARTX).map(k=>[k,{costura:ARTX[k].costura,costPad:ARTX[k].costPad,semMed:ARTX[k].semMed}]))})};
-function undoBase(c){if(!undoSnap[c])return;if(!UNDO)UNDO={peca:undoNovo(),ficha:undoNovo(),mapa:undoNovo(),medidas:undoNovo()};const U=UNDO[c];let j;try{j=undoSnap[c]()}catch(e){return}
-  if(c==='peca'&&U.id!==P.id){U.pilha=[];U.id=P.id;U.ult=j;return}if(c==='ficha'&&U.id!==(F&&F.id)){U.pilha=[];U.id=F&&F.id;U.ult=j;return}if(U.ult==null)U.ult=j}
+function undoBase(c,entrando){if(!undoSnap[c])return;if(!UNDO)UNDO={peca:undoNovo(),ficha:undoNovo(),mapa:undoNovo(),medidas:undoNovo()};const U=UNDO[c];let j;try{j=undoSnap[c]()}catch(e){return}
+  if(c==='peca'&&U.id!==P.id){U.pilha=[];U.id=P.id;U.ult=j;return}if(c==='ficha'&&U.id!==(F&&F.id)){U.pilha=[];U.id=F&&F.id;U.ult=j;return}if(U.ult==null||entrando)U.ult=j} /* v163: ao entrar na tela, o que foi mudado em OUTRA tela não vira um passo do Desfazer desta */
 /* v142: "21" e 21 são a mesma coisa — não vira um passo de Desfazer que parece não fazer nada */
 const undoIgual=(a,b)=>{const n=v=>{if(Array.isArray(v))return v.map(n);if(v&&typeof v==='object'){const o={};Object.keys(v).sort().forEach(k=>{let x=n(v[k]);if(x===''||x===null||x===0||x===false||x===undefined||(k==='tipo'&&x==='ESTAMPA')||(x&&typeof x==='object'&&!Array.isArray(x)&&!Object.keys(x).length))return;o[k]=x});return o}
   return typeof v==='string'&&/^-?(0|[1-9]\d*)(\.\d+)?$/.test(v)?+v:v};try{return JSON.stringify(n(JSON.parse(a)))===JSON.stringify(n(JSON.parse(b)))}catch(e){return false}};
@@ -220,7 +226,7 @@ function registrarUndo(c){if(!undoSnap[c])return;undoBase(c);const U=UNDO[c];if(
   if(undoIgual(j,U.ult)){U.ult=j;botaoUndo();return}
   if(j.length<3e6&&(Date.now()-U.t>900||!U.pilha.length)){U.pilha.push(U.ult);if(U.pilha.length>40)U.pilha.shift();U.t=Date.now()}
   U.ult=j;botaoUndo()}
-function undoHook(k){if(k==='mapa')registrarUndo('mapa');else if(k==='medidas'||k==='x')registrarUndo('medidas')}
+function undoHook(k){const c=ctxDe(telaAtual);if(c&&UNDO_VE[c].includes(k)){registrarUndo(c);return}if(k==='mapa')registrarUndo('mapa');else if(k==='medidas'||k==='x')registrarUndo('medidas')}
 function botaoUndo(){try{const b=document.getElementById('b-desfazer'),U=UNDO&&UNDO[ctxDe(telaAtual)];if(b)b.hidden=!(U&&U.pilha.length)}catch(e){console.warn(e)}}
 function marcarDesfazer(){registrarUndo('peca')}
 function guardarP(){marcarDesfazer();gravar('atual',P);gravar('atualT',Date.now());if(!ehDoPedido(P))gravar('propria',P);const i=pecas.findIndex(p=>p.id===P.id),c=JSON.parse(JSON.stringify(P));const salva=i>=0&&!pecas[i].rascunho;if(i>=0&&!salva){pecas[i]=c;gravar('pecas',pecas)}const t=document.getElementById('pc-nome');if(t)t.textContent=nomeAberto(P)}
@@ -941,7 +947,7 @@ function ir(t,voltando){if(window.NUVEM&&NUVEM.antesDeIr&&NUVEM.antesDeIr(t,volt
   document.querySelectorAll('.folha-wrap.cheia').forEach(w=>{w.classList.remove('cheia');const b=w.querySelector('.amplia');if(b)b.textContent='Ampliar'});document.documentElement.style.overflow='';
   if(t==='medidas')t='mockups'; /* a aba Medidas agora fica dentro de cada mockup */
   if(!voltando&&telaAtual&&telaAtual!==t){pilha.push(telaAtual);try{history.pushState({t},'','#'+t)}catch(e){console.warn(e)}}
-  telaAtual=t;$('#b-voltar').hidden=!pilha.length;try{undoBase(ctxDe(t));botaoUndo()}catch(e){console.warn(e)}
+  telaAtual=t;$('#b-voltar').hidden=!pilha.length;try{undoBase(ctxDe(t),true);botaoUndo()}catch(e){console.warn(e)}
   const naBib=BIB.some(([k])=>k===t);
   $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t||(b.hasAttribute('data-bib')&&naBib)));
   if(naBib){const sec=$('#t-'+t);let sn=sec.querySelector('.subnav,.bib-tit'); /* v113: achava só .subnav e criava outro título a cada visita */if(!sn){sn=document.createElement('div');sn.className='subnav naoimprime';sec.prepend(sn);
@@ -967,14 +973,23 @@ function mostrarMapaTela(){$('#m-nome').value=mapa.nome||'';$('#m-lado').value=m
 function restaurarMedidas(o){for(const k of Object.keys(MEDX))delete MEDX[k];Object.assign(MEDX,o.m);gravar('medidas',MEDX);
   for(const k in o.c){const x=ARTX[k];if(!x)continue;for(const f of['costura','costPad','semMed']){if(o.c[k][f]===undefined)delete x[f];else x[f]=o.c[k][f]}}
   salvarArtx();aplicarArtx();aplicarMed();atualizarTudo();if(telaAtual==='mockups')listarMockups()}
-$('#b-desfazer').onclick=()=>{const c=ctxDe(telaAtual),U=c&&UNDO&&UNDO[c];if(!U||!U.pilha.length)return;const ant=U.pilha.pop();U.rest=1;
-  try{if(c==='peca'){P=JSON.parse(ant);gravar('atual',P);
-      const i=pecas.findIndex(p=>p.id===P.id);if(i>=0&&pecas[i].rascunho){pecas[i]=JSON.parse(ant);gravar('pecas',pecas)}
-      desenharExtras();preencher();pintarEditor()}
-    else if(c==='ficha'){F=JSON.parse(ant);gravar('ficha',F);$('#ficha').innerHTML=fichaHTML(F);encaixar()}
+function voltarPeca(o){const mud=(a,b)=>JSON.stringify(a)!==JSON.stringify(b);
+  P=o.P;gravar('atual',P);const i=pecas.findIndex(p=>p.id===P.id);if(i>=0&&pecas[i].rascunho){pecas[i]=JSON.parse(JSON.stringify(P));gravar('pecas',pecas)}
+  if(mud(CAR,o.car)){CAR=o.car;gravar('carPadrao',CAR)}
+  if(mud(PAD,o.pad)){PAD=o.pad;gravar('padroes',PAD)}
+  if(mud(ler('miniPadrao',null),o.mini)){if(o.mini)gravar('miniPadrao',o.mini);else localStorage.removeItem('al_miniPadrao')}
+  const k=o.k;if(mud(artxLeve(k),o.x)){const foto={};if(ARTX[k])for(const c of UNDO_FOTO)if(ARTX[k][c]!==undefined)foto[c]=ARTX[k][c];
+    if(o.x||Object.keys(foto).length)ARTX[k]={...(o.x||{}),...foto};else delete ARTX[k];
+    if(ART0[k])ART[k]=JSON.parse(JSON.stringify(ART0[k]));salvarArtx();aplicarArtx();aplicarMed();atualizarTudo()}
+  else{desenharExtras();preencher();pintarEditor()}}
+$('#b-desfazer').onclick=()=>{const c=ctxDe(telaAtual),U=c&&UNDO&&UNDO[c];if(!U)return;
+  U.t=0;registrarUndo(c); /* v163: o que acabou de ser mexido e ainda não estava na lista entra agora, como o último passo */
+  if(!U.pilha.length)return;const ant=U.pilha.pop();U.rest=1;
+  try{if(c==='peca')voltarPeca(JSON.parse(ant))
+    else if(c==='ficha'){const o=JSON.parse(ant);F=o.F;gravar('ficha',F);if(JSON.stringify(PAD)!==JSON.stringify(o.pad)){PAD=o.pad;gravar('padroes',PAD)}$('#ficha').innerHTML=fichaHTML(F);encaixar()}
     else if(c==='mapa'){mapa=JSON.parse(ant);gravar('mapa',mapa);mostrarMapaTela()}
     else restaurarMedidas(JSON.parse(ant))}finally{U.rest=0}
-  U.ult=ant;U.t=Date.now();botaoUndo();toast('Desfeito')};
+  try{U.ult=undoSnap[c]()}catch(e){U.ult=ant}U.t=Date.now();botaoUndo();toast('Desfeito')};
 $('#b-voltar').onclick=()=>{if(pilha.length)history.back()};
 addEventListener('popstate',()=>{const t=pilha.pop();if(t)ir(t,true);else $('#b-voltar').hidden=true});
 let larguraAntes=innerWidth;addEventListener('resize',()=>{if(innerWidth!==larguraAntes){larguraAntes=innerWidth;encaixar()}});
