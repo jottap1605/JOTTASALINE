@@ -208,9 +208,6 @@ var F=ler('ficha',null);
 var UNDO=null;
 const undoNovo=()=>({pilha:[],ult:null,t:0,id:null,rest:0});
 const ctxDe=t=>t==='mapa'?'mapa':t==='mockups'?'medidas':t==='ficha'?'ficha':t==='peca'?'peca':'';
-/* v164: na Peça a barra fica presa no alto ao rolar; o texto de ajuda (dentro dela) sobe e some, e só os botões ficam presos */
-(g=>document.readyState==='loading'?addEventListener('DOMContentLoaded',g):g())(()=>{const b=document.querySelector('#t-peca>.barra-peca'),t=b&&b.querySelector('.ajuda');if(!t)return;
-  const f=()=>{b.style.top=t.offsetHeight?(16-t.offsetTop-t.offsetHeight-10)+'px':''};try{new ResizeObserver(f).observe(t)}catch(e){}f()});
 /* v163: o Desfazer da Peça guarda TUDO o que se mexe na tela da Peça, na ordem em que foi feito: a peça, o Ajustar estampas
    do artigo, o Padronizar modelo, o carimbo e a mini padrão. Antes só guardava a peça: o que era feito no Ajustar estampas e no
    Padronizar ia para outra lista, e o Desfazer pulava essas coisas e desfazia outras mais antigas. */

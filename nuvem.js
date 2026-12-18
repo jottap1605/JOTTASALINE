@@ -290,7 +290,7 @@ N.avatar=(foto,nome,tam)=>foto?`<img class="nv-av" src="${hh(foto)}" alt="" styl
 const avisoDlg=(dl,t,ruim)=>{const a=dl.querySelector('.nv-msg');if(a){a.textContent=t;a.classList.toggle('ruim',!!ruim)}};
 
 N.perfil=function(){let foto=(N.meu||{}).foto||'';const nome=(N.meu||{}).nome||'';
-  const dl=janela('nv-perfil',`<h3>Meu perfil</h3><p class="aviso ajuda">Seu nome e sua foto aparecem no menu e para as outras pessoas da empresa.</p>
+  const dl=janela('nv-perfil',`<h3>Meu perfil</h3><div class="padrao dica1"><span>Seu nome e sua foto aparecem no menu e para as outras pessoas da empresa.</span></div>
     <div class="nv-linha"><span id="pf-av">${N.avatar(foto,nome||N.email,72)}</span><div class="botoes"><label class="btn claro" style="cursor:pointer">Trocar foto<input type="file" id="pf-foto" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn perigo leve" id="pf-tira" type="button"${foto?'':' hidden'}>Tirar foto</button></div></div>
     <label>Nome<input type="text" id="pf-nome" value="${hh(nome)}" autocomplete="name" maxlength="60"></label>
     <p class="aviso">${hh(N.email)} · ${hh((N.info||{}).nome||'')} · ${hh(N.super&&!N.papel?'Administrador geral':PAPEIS[N.papel]||'')}</p>
@@ -380,7 +380,7 @@ N.pessoas=async function(alvo){if(!podeEmpresa())return;const E='empresas/'+N.ei
 
 /* v159: Conta = uma janela só (pedido dele): dados da empresa e pessoas juntos; o administrador vê também todas as empresas */
 N.conta=async function(){const pode=podeEmpresa();
-  const dl=janela('nv-conta',`<h3>Conta · ${hh((N.info||{}).nome||'Empresa')}</h3><p class="aviso ajuda">Aqui ficam os dados da empresa (nome na ficha, cadastro e endereço)${pode?' e as pessoas que podem usar o sistema':''}. O que você muda aqui vale para todas as pessoas da empresa.</p>
+  const dl=janela('nv-conta',`<h3>Conta · ${hh((N.info||{}).nome||'Empresa')}</h3><div class="padrao dica1"><span>Aqui ficam os dados da empresa (nome na ficha, cadastro e endereço)${pode?' e as pessoas que podem usar o sistema':''}. O que você muda aqui vale para todas as pessoas da empresa.</span></div>
     <div id="ct-empresa"></div>
     ${pode?'<div class="nv-sec">Pessoas da empresa</div><div id="ct-pessoas"></div>':''}
     ${N.super?'<div class="nv-sec">Todas as empresas (administrador)</div><div id="ct-empresas"></div>':''}
