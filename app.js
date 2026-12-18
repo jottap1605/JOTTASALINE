@@ -926,13 +926,8 @@ document.addEventListener('mouseover',e=>{const m=$('#bib-menu');if(!m)return;co
   if(b||e.target.closest('#bib-menu')){clearTimeout(bibFecha);if(b&&m.hidden)abrirBib(b)}});
 document.addEventListener('mouseout',e=>{const m=$('#bib-menu');if(!m||m.hidden)return;const de=e.target.closest('[data-bibmenu],#bib-menu'),para=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('[data-bibmenu],#bib-menu');
   if(de&&!para){clearTimeout(bibFecha);bibFecha=setTimeout(()=>{m.hidden=true},350)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#bib-menu'))$('#bib-menu').hidden=true;if($('#conta-menu'))$('#conta-menu').hidden=true}});
-/* v159: "Conta" junta Empresa, Pessoas e Empresas num menu ao lado, igual ao da Biblioteca (abre no clique ou ao passar o mouse) */
-function abrirConta(b){const m=$('#conta-menu');if(!m)return;m.hidden=false;const r=b.getBoundingClientRect(),h=m.offsetHeight,y=Math.max(16,Math.min(r.top-12,innerHeight-16-h));m.style.setProperty('--by',y+'px');m.style.setProperty('--bay',Math.round(r.top+r.height/2-y)+'px')}
-let contaFecha=0;
-document.addEventListener('click',e=>{const m=$('#conta-menu');if(!m)return;const b=e.target.closest('[data-contamenu]');if(b){abrirConta(b);return}if(!m.hidden&&(!e.target.closest('#conta-menu')||e.target.closest('[data-nv]')))m.hidden=true});
-document.addEventListener('mouseover',e=>{const m=$('#conta-menu');if(!m)return;const b=e.target.closest('[data-contamenu]');if(b||e.target.closest('#conta-menu')){clearTimeout(contaFecha);if(b&&m.hidden)abrirConta(b)}});
-document.addEventListener('mouseout',e=>{const m=$('#conta-menu');if(!m||m.hidden)return;const de=e.target.closest('[data-contamenu],#conta-menu'),para=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('[data-contamenu],#conta-menu');if(de&&!para){clearTimeout(contaFecha);contaFecha=setTimeout(()=>{m.hidden=true},350)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#bib-menu'))$('#bib-menu').hidden=true}});
+
 addEventListener('scroll',()=>$$('.cbx-p.lado').forEach(p=>{if(!p.hidden)p.hidden=true}),{passive:true});
 const BIB=[['salvas','Peças salvas'],['fichas','Fichas'],['mapas','Mapas'],['mockups','Mockups'],['estampas','Estampas'],['cores','Cores']];
 let telaAtual=null;const pilha=[];
