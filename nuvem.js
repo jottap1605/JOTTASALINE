@@ -289,7 +289,7 @@ N.perfil=function(){let foto=(N.meu||{}).foto||'';const nome=(N.meu||{}).nome||'
     <label>Nome<input type="text" id="pf-nome" value="${hh(nome)}" autocomplete="name" maxlength="60"></label>
     <p class="aviso">${hh(N.email)} · ${hh((N.info||{}).nome||'')} · ${hh(N.super&&!N.papel?'Administrador geral':PAPEIS[N.papel]||'')}</p>
     <p class="nv-msg" role="status"></p>
-    <div class="botoes"><button class="btn" id="pf-ok" type="button">Salvar</button><button class="btn claro" type="button" data-fechar>Cancelar</button></div>`);
+    <div class="botoes"><button class="btn azul" id="pf-ok" type="button">Salvar</button><button class="btn cancela" type="button" data-fechar>Cancelar</button></div>`);
   const pinta=()=>{dl.querySelector('#pf-av').innerHTML=N.avatar(foto,dl.querySelector('#pf-nome').value||N.email,72);dl.querySelector('#pf-tira').hidden=!foto};
   dl.querySelector('#pf-foto').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){avisoDlg(dl,'Use uma foto PNG, JPG ou WEBP.',1);return}
     try{foto=await reduzirFoto(f,160,'image/jpeg');pinta();avisoDlg(dl,'')}catch(er){avisoDlg(dl,'Não foi possível ler esta foto.',1)}};
@@ -302,14 +302,14 @@ N.empresa=async function(){const pode=podeEmpresa(),i=JSON.parse(JSON.stringify(
   const campo=(id,rot,v,x)=>`<label>${rot}<input type="text" id="em-${id}" value="${hh(v)}"${pode?'':' disabled'}${x||''}></label>`;
   const dl=janela('nv-empresa',`<h3>Empresa</h3>${pode?'':'<p class="aviso">Só a pessoa responsável pela empresa pode mudar estes dados.</p>'}
     <div class="nv-sec">Na ficha e no mapa</div>
-    <div class="nv-linha"><div id="em-logo-v" class="nv-logo">${logo?`<img src="${hh(logo)}" alt="Logo atual">`:'<span>Sem logo</span>'}</div>${pode?`<div class="botoes"><label class="btn claro" style="cursor:pointer">Trocar logo<input type="file" id="em-logo" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn claro" id="em-logo-x" type="button"${logo?'':' hidden'}>Tirar logo</button></div>`:''}</div>
+    <div class="nv-linha"><div id="em-logo-v" class="nv-logo">${logo?`<img src="${hh(logo)}" alt="Logo atual">`:'<span>Sem logo</span>'}</div>${pode?`<div class="botoes"><label class="btn claro" style="cursor:pointer">Trocar logo<input type="file" id="em-logo" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn perigo leve" id="em-logo-x" type="button"${logo?'':' hidden'}>Tirar logo</button></div>`:''}</div>
     ${campo('nome','Nome da empresa (aparece na ficha e no mapa)',i.nome,' maxlength="40"')}
     <div class="nv-sec">Cadastro</div>
     <div class="nv-g2">${campo('razao','Razão social',i.razao)}${campo('cnpj','CNPJ',i.cnpj,' inputmode="numeric"')}${campo('ie','Inscrição estadual',i.ie)}${campo('resp','Responsável',i.resp)}${campo('tel','Telefone',i.tel,' inputmode="tel"')}${campo('email','E-mail',i.email,' inputmode="email"')}${campo('site','Site',i.site)}${campo('insta','Instagram',i.insta)}</div>
     <div class="nv-sec">Endereço</div>
     <div class="nv-g2">${campo('cep','CEP',e.cep,' inputmode="numeric"')}${campo('rua','Rua',e.rua)}${campo('num','Número',e.num)}${campo('comp','Complemento',e.comp)}${campo('bairro','Bairro',e.bairro)}${campo('cidade','Cidade',e.cidade)}${campo('uf','Estado (UF)',e.uf,' maxlength="2"')}</div>
     <p class="nv-msg" role="status"></p>
-    <div class="botoes">${pode?'<button class="btn" id="em-ok" type="button">Salvar</button>':''}<button class="btn claro" type="button" data-fechar>${pode?'Cancelar':'Fechar'}</button></div>`);
+    <div class="botoes">${pode?'<button class="btn azul" id="em-ok" type="button">Salvar</button>':''}<button class="btn ${pode?'cancela':'claro'}" type="button" data-fechar>${pode?'Cancelar':'Fechar'}</button></div>`);
   if(!pode)return;
   const pintaLogo=()=>{dl.querySelector('#em-logo-v').innerHTML=logo?`<img src="${hh(logo)}" alt="Logo novo">`:'<span>Sem logo</span>';dl.querySelector('#em-logo-x').hidden=!logo};
   dl.querySelector('#em-logo').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){avisoDlg(dl,'Use um logo PNG, JPG ou WEBP.',1);return}
@@ -341,7 +341,7 @@ N.ajustesFichas=function(){const pode=podeEmpresa(),i=N.info||{},T=i.tipo||{},me
     <div class="nv-g2"><label>Letras das escritas<select id="af-tipo"${dis}>${Object.entries(meus).map(([k,n])=>`<option value="a:${hh(k)}">${hh(n)}</option>`).join('')}${FONTES.map(f=>`<option value="f:${hh(f)}">Fonte ${hh(f)}</option>`).join('')}</select></label>
       <label>Maiúsculas ou minúsculas<select id="af-caixa"${dis}><option value="">Como foi escrito</option><option value="alta">Tudo em maiúsculas</option></select></label></div>
     <p class="nv-msg" role="status"></p>
-    <div class="botoes">${pode?'<button class="btn" id="af-ok" type="button">Salvar</button>':''}<button class="btn claro" type="button" data-fechar>${pode?'Cancelar':'Fechar'}</button></div>`);
+    <div class="botoes">${pode?'<button class="btn azul" id="af-ok" type="button">Salvar</button>':''}<button class="btn ${pode?'cancela':'claro'}" type="button" data-fechar>${pode?'Cancelar':'Fechar'}</button></div>`);
   const sl=dl.querySelector('#af-tipo');sl.value=atual;if(!sl.value)sl.selectedIndex=0;dl.querySelector('#af-caixa').value=T.caixa||'';
   if(!pode)return;
   dl.querySelector('#af-ok').onclick=async()=>{const v=id=>dl.querySelector('#af-'+id).value.trim(),lista=id=>v(id).split('\n').map(x=>x.trim()).filter(Boolean);
