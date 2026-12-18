@@ -309,7 +309,7 @@ N.empresa=async function(){const pode=podeEmpresa(),i=JSON.parse(JSON.stringify(
     <div class="nv-sec">Endereço</div>
     <div class="nv-g2">${campo('cep','CEP',e.cep,' inputmode="numeric"')}${campo('rua','Rua',e.rua)}${campo('num','Número',e.num)}${campo('comp','Complemento',e.comp)}${campo('bairro','Bairro',e.bairro)}${campo('cidade','Cidade',e.cidade)}${campo('uf','Estado (UF)',e.uf,' maxlength="2"')}</div>
     <p class="nv-msg" role="status"></p>
-    <div class="botoes">${pode?'<button class="btn azul" id="em-ok" type="button">Salvar</button>':''}<button class="btn ${pode?'cancela':'claro'}" type="button" data-fechar>${pode?'Cancelar':'Fechar'}</button></div>`);
+    <div class="botoes">${pode?'<button class="btn azul" id="em-ok" type="button">Salvar</button>':''}<button class="btn cancela" type="button" data-fechar>${pode?'Cancelar':'Fechar'}</button></div>`);
   if(!pode)return;
   const pintaLogo=()=>{dl.querySelector('#em-logo-v').innerHTML=logo?`<img src="${hh(logo)}" alt="Logo novo">`:'<span>Sem logo</span>';dl.querySelector('#em-logo-x').hidden=!logo};
   dl.querySelector('#em-logo').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){avisoDlg(dl,'Use um logo PNG, JPG ou WEBP.',1);return}
@@ -341,7 +341,7 @@ N.ajustesFichas=function(){const pode=podeEmpresa(),i=N.info||{},T=i.tipo||{},me
     <div class="nv-g2"><label>Letras das escritas<select id="af-tipo"${dis}>${Object.entries(meus).map(([k,n])=>`<option value="a:${hh(k)}">${hh(n)}</option>`).join('')}${FONTES.map(f=>`<option value="f:${hh(f)}">Fonte ${hh(f)}</option>`).join('')}</select></label>
       <label>Maiúsculas ou minúsculas<select id="af-caixa"${dis}><option value="">Como foi escrito</option><option value="alta">Tudo em maiúsculas</option></select></label></div>
     <p class="nv-msg" role="status"></p>
-    <div class="botoes">${pode?'<button class="btn azul" id="af-ok" type="button">Salvar</button>':''}<button class="btn ${pode?'cancela':'claro'}" type="button" data-fechar>${pode?'Cancelar':'Fechar'}</button></div>`);
+    <div class="botoes">${pode?'<button class="btn azul" id="af-ok" type="button">Salvar</button>':''}<button class="btn cancela" type="button" data-fechar>${pode?'Cancelar':'Fechar'}</button></div>`);
   const sl=dl.querySelector('#af-tipo');sl.value=atual;if(!sl.value)sl.selectedIndex=0;dl.querySelector('#af-caixa').value=T.caixa||'';
   if(!pode)return;
   dl.querySelector('#af-ok').onclick=async()=>{const v=id=>dl.querySelector('#af-'+id).value.trim(),lista=id=>v(id).split('\n').map(x=>x.trim()).filter(Boolean);
@@ -353,7 +353,7 @@ N.pessoas=async function(){if(!podeEmpresa())return;const E='empresas/'+N.eid;
   const dl=janela('nv-pessoas',`<h3>Pessoas da empresa</h3><p class="aviso">Cada pessoa entra com a própria conta Google. Informe o e-mail Google e o que ela pode fazer.</p><div id="ps-lista"><p class="aviso">Carregando…</p></div>
     <div class="nv-g2" style="margin-top:12px"><label>E-mail<input type="email" id="ps-novo" placeholder="nome@gmail.com" autocomplete="off"></label><label>Pode<select id="ps-papel"><option value="membro">${PAPEIS.membro}</option><option value="editor">${PAPEIS.editor}</option><option value="dona">${PAPEIS.dona}</option></select></label></div>
     <p class="nv-msg" role="status"></p>
-    <div class="botoes"><button class="btn azul" id="ps-add" type="button">Incluir</button><button class="btn claro" type="button" data-fechar>Fechar</button></div>`);
+    <div class="botoes"><button class="btn azul" id="ps-add" type="button">Incluir</button><button class="btn cancela" type="button" data-fechar>Fechar</button></div>`);
   const desenhar=async()=>{let m={},pf={};try{[m,pf]=await Promise.all([lerNv(E+'/membros'),lerNv(E+'/perfis')]);m=m||{};pf=pf||{}}catch(er){avisoDlg(dl,'Não foi possível carregar a lista.',1);return}
     const l=Object.keys(m).sort((a,b)=>(m[a]==='dona'?0:1)-(m[b]==='dona'?0:1)||a.localeCompare(b));
     dl.querySelector('#ps-lista').innerHTML=l.map(k=>{const em=k.replace(/,/g,'.'),p=pf[k]||{},eu=k===ek();return `<div class="nv-pessoa">${N.avatar(p.foto,p.nome||em,40)}<div class="nv-pn"><b>${hh(p.nome||em)}</b>${p.nome?`<small>${hh(em)}</small>`:''}</div>
@@ -371,7 +371,7 @@ N.empresas=async function(){if(!N.super)return;
   const dl=janela('nv-empresas',`<h3>Empresas</h3><p class="aviso">Toque numa empresa para ver quem faz parte dela. Cada empresa tem os próprios dados, estampas, mockups e pessoas. Ao criar, informe o e-mail Google da pessoa responsável: ela entra e completa o cadastro.</p><div id="es-lista"><p class="aviso">Carregando…</p></div>
     <div class="nv-g2" style="margin-top:12px"><label>Nome da empresa nova<input type="text" id="es-nome" maxlength="40" autocomplete="off"></label><label>E-mail da responsável<input type="email" id="es-email" placeholder="nome@gmail.com" autocomplete="off"></label></div>
     <p class="nv-msg" role="status"></p>
-    <div class="botoes"><button class="btn azul" id="es-add" type="button">Criar empresa</button><button class="btn claro" type="button" data-fechar>Fechar</button></div>`);
+    <div class="botoes"><button class="btn azul" id="es-add" type="button">Criar empresa</button><button class="btn cancela" type="button" data-fechar>Fechar</button></div>`);
   const desenhar=async()=>{let l={};try{l=await lerNv('empresasLista')||{}}catch(er){avisoDlg(dl,'Não foi possível carregar a lista.',1);return}
     /* v149: quem é de cada empresa (nome, e-mail e o que pode) */
     const ids=Object.keys(l).sort((a,b)=>String(l[a].nome).localeCompare(String(l[b].nome)));
