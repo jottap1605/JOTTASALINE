@@ -234,7 +234,7 @@ async function carregarEmpresa(){const info=await lerNv('empresas/'+N.eid+'/info
   if(T.alf){const c=J(lsGet('al__alf'));if(c&&c.id===T.alf&&c.json)alf=c;else{try{const a=await lerNv('alfabetos/'+T.alf,30000);if(a){alf={id:T.alf,json:a.json,png:a.png};try{lsSet('al__alf',JSON.stringify(alf))}catch(e){console.warn(e)}}}catch(e){console.error(e)}}}
   const emp={id:N.eid,papel:N.papel,super:N.super,email:N.email,info,perfil:per||{}};lsSet('al__emp',JSON.stringify(emp));return {emp,alf}}
 function usarEmpresa(emp,alf){N.eid=emp.id;N.papel=emp.papel;N.super=!!emp.super;N.info=emp.info||{};N.meu=emp.perfil||{};const i=N.info;
-  window.EMPRESA={id:emp.id,nome:i.nome||'',logo:i.logo||'',lojas:i.lojas||[],prontos:i.prontos||[],ting:i.ting||[],cartela:i.cartela||[],pad:i.pad||{},tipo:i.tipo||{},alf:alf&&alf.id===((i.tipo||{}).alf)?alf:null,semear:i.semear||null}}
+  window.EMPRESA={id:emp.id,nome:i.nome||'',logo:i.logo||'',lojas:i.lojas||[],prontos:i.prontos||[],ting:i.ting||[],cartela:i.cartela||[],pad:i.pad||{},tipo:i.tipo||{},alf:alf&&alf.id===((i.tipo||{}).alf)?alf:null,semear:i.semear||null};N.tipografia()}
 
 async function entrou(user){
   N.uid=user.uid;N.email=String(user.email||'').toLowerCase();
@@ -333,22 +333,27 @@ async function salvarInfo(dl,novo,b,nome){avisoDlg(dl,'Salvando…');
 /* v149: ajustes das fichas (fica em Biblioteca > Fichas): lojas da grade, escritas prontas, coleção da peça nova e as letras das escritas.
    O alfabeto desenhado de uma empresa (ex.: Santacosta) só aparece para ela; as outras escolhem uma fonte. */
 N.ajustesFichas=function(){const pode=podeEmpresa(),i=N.info||{},T=i.tipo||{},meus=i.alfabetos||{};
-  const dis=pode?'':' disabled',atual=T.fonte?'f:'+T.fonte:T.alf?'a:'+T.alf:'f:'+FONTES[0];
+  const dis=pode?'':' disabled';
   const dl=janela('nv-ajfichas',`<h3>Ajustes das fichas</h3>${pode?'':'<p class="aviso">Só a pessoa responsável pela empresa pode mudar estes ajustes.</p>'}
     <label>Lojas da grade (uma por linha)<textarea id="af-lojas" rows="4"${dis}>${hh((i.lojas||[]).join('\n'))}</textarea></label>
     <label>Escritas prontas (uma por linha)<textarea id="af-prontos" rows="3"${dis}>${hh((i.prontos||[]).join('\n'))}</textarea></label>
     <label>Coleção que já vem na peça nova<input type="text" id="af-colecao" value="${hh((i.pad||{}).colecao)}"${dis}></label>
-    <div class="nv-g2"><label>Letras das escritas<select id="af-tipo"${dis}>${Object.entries(meus).map(([k,n])=>`<option value="a:${hh(k)}">${hh(n)}</option>`).join('')}${FONTES.map(f=>`<option value="f:${hh(f)}">Fonte ${hh(f)}</option>`).join('')}</select></label>
-      <label>Maiúsculas ou minúsculas<select id="af-caixa"${dis}><option value="">Como foi escrito</option><option value="alta">Tudo em maiúsculas</option></select></label></div>
+    <label>Maiúsculas ou minúsculas nas escritas<select id="af-caixa"${dis}><option value="">Como foi escrito</option><option value="alta">Tudo em maiúsculas</option></select></label>
     <p class="nv-msg" role="status"></p>
     <div class="botoes">${pode?'<button class="btn azul" id="af-ok" type="button">Salvar</button>':''}<button class="btn cancela" type="button" data-fechar>${pode?'Cancelar':'Fechar'}</button></div>`);
-  const sl=dl.querySelector('#af-tipo');sl.value=atual;if(!sl.value)sl.selectedIndex=0;dl.querySelector('#af-caixa').value=T.caixa||'';
+  dl.querySelector('#af-caixa').value=T.caixa||'';
   if(!pode)return;
   dl.querySelector('#af-ok').onclick=async()=>{const v=id=>dl.querySelector('#af-'+id).value.trim(),lista=id=>v(id).split('\n').map(x=>x.trim()).filter(Boolean);
-    const tp=v('tipo'),tipo=tp.startsWith('f:')?{fonte:tp.slice(2)}:{alf:tp.slice(2)};if(v('caixa'))tipo.caixa=v('caixa');
+    const tipo={...T};delete tipo.caixa;if(v('caixa'))tipo.caixa=v('caixa');
     const b=dl.querySelector('#af-ok');b.disabled=true;
     await salvarInfo(dl,{lojas:lista('lojas').map(x=>x.toUpperCase()),prontos:lista('prontos').map(x=>x.toLowerCase()),pad:{...(i.pad||{}),colecao:v('colecao').toUpperCase()},tipo},b)}};
 
+/* v154: Tipografia (letras das escritas) fica em Biblioteca > Estampas, embaixo de Ordenar. Só a responsável pela empresa muda. */
+N.tipografia=function(){const sl=document.getElementById('e-tipo');if(!sl||!N.eid)return;const pode=podeEmpresa(),i=N.info||{},T=i.tipo||{},meus=i.alfabetos||{};
+  sl.innerHTML=Object.entries(meus).map(([k,n])=>`<option value="a:${hh(k)}">${hh(n)}</option>`).join('')+FONTES.map(f=>`<option value="f:${hh(f)}">Fonte ${hh(f)}</option>`).join('');
+  sl.value=T.fonte?'f:'+T.fonte:T.alf?'a:'+T.alf:'f:'+FONTES[0];if(!sl.value)sl.selectedIndex=0;sl.disabled=!pode;sl.title=pode?'Letras usadas nas escritas com o alfabeto, em todas as fichas da empresa':'Só a pessoa responsável pela empresa pode mudar a tipografia';
+  sl.onchange=async()=>{const tp=sl.value,tipo=tp.startsWith('f:')?{fonte:tp.slice(2)}:{alf:tp.slice(2)};if(T.caixa)tipo.caixa=T.caixa;sl.disabled=true;
+    await salvarInfo(sl.closest('.bloco'),{tipo},sl)}};
 N.pessoas=async function(){if(!podeEmpresa())return;const E='empresas/'+N.eid;
   const dl=janela('nv-pessoas',`<h3>Pessoas da empresa</h3><p class="aviso">Cada pessoa entra com a própria conta Google. Informe o e-mail Google e o que ela pode fazer.</p><div id="ps-lista"><p class="aviso">Carregando…</p></div>
     <div class="nv-g2" style="margin-top:12px"><label>E-mail<input type="email" id="ps-novo" placeholder="nome@gmail.com" autocomplete="off"></label><label>Pode<select id="ps-papel"><option value="membro">${PAPEIS.membro}</option><option value="editor">${PAPEIS.editor}</option><option value="dona">${PAPEIS.dona}</option></select></label></div>

@@ -837,7 +837,7 @@ async function fichasLeves(){if(fichasResumo&&fichasResumo.v===IDB.v)return fich
 async function listarFichas(){const q=semAcento($('#fg-busca').value||'').trim();let fs=[];try{fs=[...await fichasLeves()]}catch(e){console.error(e);avisoErro('Não foi possível abrir as fichas guardadas. Recarregue a página.')}
   fs=fs.filter(f=>!q||semAcento([f.ref,f.nome,f.artigo].join(' ')).includes(q));fs=ordenar(fs,'fg-ord',{az:f=>f.ref||f.nome,novo:f=>+f.data||0,art:f=>f.artigo});
   $('#fg-lista').innerHTML=fs.length?fs.map(f=>`<div class="cartao"><img loading="lazy" decoding="async" src="${f.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc([f.ref,f.nome||f.artigo].filter(Boolean).join(' - ')||'SEM REF.')}</b><span>${dataCurta(f.data)}</span>
-    <div class="botoes caixa-bt"><button class="btn azul" data-fver="${f.id}">Ver</button><button class="btn perigo" data-fdel="${f.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhuma ficha guardada ainda. Ela entra aqui quando você clica em Salvar ou Imprimir na ficha.</div>'}
+    <div class="botoes caixa-bt"><button class="btn azul leve" data-fver="${f.id}">Ver</button><button class="btn perigo leve" data-fdel="${f.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhuma ficha guardada ainda. Ela entra aqui quando você clica em Salvar ou Imprimir na ficha.</div>'}
 $('#fg-busca').addEventListener('input',listarFichas);
 $('#fc-mk-l').addEventListener('click',e=>{const b=e.target.closest('[data-fmk]');if(b)escolherMockup(b.dataset.fmk)});
 {let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
@@ -895,7 +895,7 @@ window.__importarDados=importarDados;
 async function listarMapas(){const q=semAcento($('#mg-busca').value||'').trim();let ms=[];try{ms=await IDB.todos('mapas')}catch(e){console.error(e);avisoErro('Não foi possível abrir os mapas guardados. Recarregue a página.')}
   ms=ms.filter(m=>!q||semAcento(m.nome).includes(q));ms=ordenar(ms,'mg-ord',{az:m=>m.nome,novo:m=>+m.data||0});
   $('#mg-lista').innerHTML=ms.length?ms.map(m=>`<div class="cartao"><img loading="lazy" decoding="async" src="${m.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc(m.nome)}</b><span>${m.mapa.itens.length} peça(s) · ${dataCurta(m.data)}</span>
-    <div class="botoes caixa-bt"><button class="btn azul" data-mabrir="${m.id}">Abrir</button><button class="btn perigo" data-mdel="${m.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhum mapa guardado ainda.</div>'}
+    <div class="botoes caixa-bt"><button class="btn azul leve" data-mabrir="${m.id}">Abrir</button><button class="btn perigo leve" data-mdel="${m.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhum mapa guardado ainda.</div>'}
 $('#mg-busca').addEventListener('input',listarMapas);
 $('#mg-lista').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const ms=await IDB.todos('mapas');
   if(b.dataset.mabrir){const m=ms.find(x=>x.id===b.dataset.mabrir);if(!m)return;mapa=JSON.parse(JSON.stringify(m.mapa));mapa.itens=mapa.itens.filter(id=>pecas.some(p=>p.id===id));gravar('mapa',mapa);ir('mapa')}
@@ -1214,7 +1214,7 @@ function listar(){const q=semAcento($('#s-busca').value||'').trim();
   const ps=ordenar(pecas.filter(p=>!p.rascunho).filter(p=>!q||semAcento([descricaoPeca(p),p.ref,p.nome,p.pedido,p.colecao,p.ting,(ART[p.artigo]||{}).nome,p.obs].join(' ')).includes(q)),'s-ord',
     {az:p=>descricaoPeca(p),novo:dataPeca,art:p=>(ART[p.artigo]||{}).nome});
   $('#lista-salvas').innerHTML=!pecas.length?'<div class="vazio">Nenhuma peça salva ainda. Monte uma peça na aba Peça e clique em Salvar.</div>':!ps.length?'<div class="vazio">Nenhuma peça encontrada.</div>':`<div class="lista">${ps.map(p=>`<div class="cartao"><img data-vis="${p.id}" alt=""><b>${esc(descricaoPeca(p)||ART[p.artigo].nome)}</b>
-   <div class="botoes caixa-bt"><button class="btn azul" data-abrir="${p.id}">Abrir</button><button class="btn claro" data-dup="${p.id}">Duplicar</button><button class="btn claro" data-pmapa="${p.id}">${mapa.itens.includes(p.id)?'No mapa ✓':'Pôr no mapa'}</button><button class="btn perigo" data-apagar="${p.id}">Apagar</button></div></div>`).join('')}</div>`;
+   <div class="botoes caixa-bt"><button class="btn claro" data-pmapa="${p.id}">${mapa.itens.includes(p.id)?'No mapa ✓':'Pôr no mapa'}</button><button class="btn claro" data-dup="${p.id}">Duplicar</button><button class="btn azul leve" data-abrir="${p.id}">Abrir</button><button class="btn perigo leve" data-apagar="${p.id}">Apagar</button></div></div>`).join('')}</div>`;
   vistasNaTela($('#lista-salvas'));
 }
 /* Biblioteca leve: cada peça só é desenhada quando aparece na tela, pequena, uma de cada vez, e fica guardada até a peça mudar */
@@ -1964,7 +1964,7 @@ function fecharArt(v){const k=artAberto;artAberto=null;if(!k)return;
 // ---------- cores ----------
 const FAMS=[['AM','AMARELO'],['AZ','AZUL'],['BG','BEGE'],['BO','BORDÔ'],['CH','CHUMBO'],['CL','CORAL'],['CQ','CAQUI'],['CZ','CINZA'],['LJ','LARANJA'],['LS','LILÁS'],['MR','MARROM'],['RS','ROSA'],['RX','ROXO'],['VD','VERDE'],['VM','VERMELHO']];
 /* v153: mais cores para escolher; o nome salvo é COR + CÓDIGO, exatamente como está escrito (nada é trocado nem inventado) */
-const CORES_BASE=['AMARELO','AREIA','AZUL','AZUL CLARO','AZUL MARINHO','BEGE','BORDÔ','BRANCO','CAQUI','CARAMELO','CHUMBO','CINZA','CINZA MESCLA','CORAL','CREME','DOURADO','FÚCSIA','GRAFITE','JEANS','LARANJA','LAVANDA','LILÁS','MARROM','MENTA','MOSTARDA','NUDE','OFF WHITE','OLIVA','PÊSSEGO','PRATA','PRETO','ROSA','ROSA BEBÊ','ROXO','SALMÃO','TERRACOTA','TURQUESA','VERDE','VERDE MILITAR','VERMELHO','VINHO'];
+const CORES_BASE=['AMARELO','AZUL','AZUL MARINHO','BEGE','BORDÔ','BRANCO','CAQUI','CHUMBO','CINZA','CORAL','LARANJA','LILÁS','MARROM','MOSTARDA','OFF WHITE','PRETO','ROSA','TERRACOTA','TURQUESA','VERDE','VERDE MILITAR','VERMELHO','VINHO']; // v154: lista mais curta (escolha do JOTTA); cor antiga com outro nome continua igual, o resto vai para o Código
 function partesCor(tipo,c){const n=String(c.n||'').trim().toUpperCase().replace(/\s+/g,' ');
   const fam=[...CORES_BASE].sort((a,b)=>b.length-a.length).find(f=>n===f||n.startsWith(f+' '))||'';
   return {fam,cod:n.slice(fam.length).trim()}}
