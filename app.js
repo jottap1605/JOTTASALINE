@@ -2433,7 +2433,14 @@ function lateral(pn){const pai=pn.closest('#t-peca .painel');pn.classList.toggle
   const L=pn.closest('label')||(pn.parentElement&&pn.parentElement.parentElement);let t='';if(L)for(const n of L.childNodes){if(n.nodeType===3&&n.data.trim()){t=n.data.trim();break}}
   pn.dataset.tit=t}
 const semAcento=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-function miniDe(tipo,v){if(tipo==='art')return '';if(!v)return '<i class="mini"></i>';
+/* v158: foto do artigo ao lado em toda lista de escolher artigo (Peça, Pedido); a foto pequena é feita uma vez e guardada */
+const cacheArt={};
+function miniArtURL(k){if(cacheArt[k])return cacheArt[k];const im=IMG[`${k}-frente-peca`]||IMG[`${k}-costas-peca`];if(!im||!(im.width||im.naturalWidth))return '';
+  const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,sc=Math.min(1,96/H),w=Math.max(1,Math.round(W*sc)),h=Math.max(1,Math.round(H*sc)),c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.drawImage(reduzir(im,w,h),0,0,w,h);const cab=IMG[`${k}-${IMG[`${k}-frente-peca`]?'frente':'costas'}-cabide`];if(cab)x.drawImage(reduzir(cab,w,h),0,0,w,h);
+  try{return cacheArt[k]=c.toDataURL('image/png')}catch(e){return ''}}
+function encherArt(raiz){const L=[...raiz.querySelectorAll('img[data-art]')];let i=0;const passo=()=>{const t=performance.now();while(i<L.length&&performance.now()-t<30){const im=L[i++];const u=miniArtURL(im.dataset.art);im.removeAttribute('data-art');if(u)im.src=u}if(i<L.length)setTimeout(passo,0)};passo()}
+function miniDe(tipo,v){if(tipo==='art'){if(!v||v.startsWith('__'))return '<i class="mini"></i>';const u=cacheArt[v];return u?`<img class="mini" src="${u}" alt="">`:`<img class="mini" data-art="${esc(v)}" alt="">`}if(!v)return '<i class="mini"></i>';
   if(v.startsWith('__'))return '<i class="mini" style="display:grid;place-items:center;font-size:18px">+</i>';
   if(tipo==='ting')return `<i class="mini bola" style="background:${esc(hexDe('ting',v))}"></i>`;
   if(tipo==='pant')return `<i class="mini bola" style="background:${esc(hexDe('pant',v))}"></i>`;
@@ -2443,12 +2450,12 @@ function buscavel(sel,tipo){
   const w=document.createElement('div');w.className='cbx';sel.after(w);sel.hidden=true;
   w.innerHTML=`<button type="button" class="cbx-b"></button><div class="cbx-p" hidden><input type="search" placeholder="Pesquisar…" autocomplete="off"><ul></ul></div>`;
   const b=w.querySelector('.cbx-b'),pn=w.querySelector('.cbx-p'),q=w.querySelector('input'),ul=w.querySelector('ul');if(sel.classList.contains('selest'))q.placeholder='Procure ou escreva…';
-  w.sync=()=>{const o=sel.selectedOptions[0];const h=miniDe(tipo,sel.value)+`<span>${esc(o?o.textContent:'')}</span>`;if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}};
+  w.sync=()=>{const o=sel.selectedOptions[0];if(tipo==='art'&&sel.value)miniArtURL(sel.value);const h=miniDe(tipo,sel.value)+`<span>${esc(o?o.textContent:'')}</span>`;if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;if(tipo==='art')encherArt(b)}};
   const podeCriar=tipo==='est'&&sel.classList.contains('selest');
   const lista=()=>{const t=semAcento(q.value),tt=q.value.trim();let extra='';
     if(podeCriar&&tt&&![...sel.options].some(o=>semAcento(o.textContent.replace(/\s*(\(ALFABETO\))?\s*(·.*)?$/,''))===semAcento(tt)))extra=`<li data-v="__txt:${esc(tt)}">${miniDe(tipo,'__')}<b>✎ ESCREVER “${esc(tt.toUpperCase())}”</b>&nbsp;<small style="color:#888">(só nesta peça, não salva)</small></li>`;
     ul.innerHTML=extra+[...sel.options].sort((a,b)=>(b.value.startsWith('__')?1:0)-(a.value.startsWith('__')?1:0)).filter(o=>o.value.startsWith('__')||semAcento(o.textContent+' '+o.value).includes(t))
-     .map(o=>`<li data-v="${esc(o.value)}" class="${o.value===sel.value?'on':''}">${miniDe(tipo,o.value)}${esc(o.textContent)}</li>`).join('')||'<li style="cursor:default;color:#888">Nada encontrado</li>'};
+     .map(o=>`<li data-v="${esc(o.value)}" class="${o.value===sel.value?'on':''}">${miniDe(tipo,o.value)}${esc(o.textContent)}</li>`).join('')||'<li style="cursor:default;color:#888">Nada encontrado</li>';if(tipo==='art')encherArt(ul)};
   const fechar=()=>{pn.hidden=true};
   b.onclick=()=>{const abrir=pn.hidden;$$('.cbx-p').forEach(x=>x.hidden=true);if(abrir){pn.hidden=false;lateral(pn);q.value='';lista();if(matchMedia('(pointer:fine)').matches)q.focus()}};
   q.oninput=lista;q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const li=ul.querySelector('li[data-v]:not([data-v="__up"]):not([data-v="__nova"])')||ul.querySelector('li[data-v]');if(li)li.click()}};
