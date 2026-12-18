@@ -364,7 +364,7 @@ header .rodape-menu button:hover{background:#ffffff17;color:#fff}header .rodape-
 .mp-estw{position:relative}.mp-qt{font-size:12px!important;background:var(--ink);color:#fff;border-radius:10px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 6px}.mp-qt[hidden]{display:none}
 .mp-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:45;width:380px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #0002;padding:14px;display:flex;flex-direction:column;gap:8px}.mp-pop[hidden]{display:none}.mp-pop>b{font-size:15px}
 #m-estbox{display:flex;flex-direction:column;gap:8px}
-#t-mapa .mp-nome{flex:1 1 260px;min-width:180px;max-width:520px;font:inherit;font-size:16px;font-weight:600;text-transform:uppercase;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}#t-mapa .mp-nome:placeholder-shown{border-color:var(--verm)}#t-mapa .mp-nome::placeholder{font-weight:500;color:#c0392b}
+#t-mapa .mp-nome{flex:1 1 260px;min-width:180px;max-width:520px;font:inherit;font-size:16px;font-weight:600;text-transform:uppercase;padding:9px 12px;border:1px solid #8f897e;border-radius:10px;background:#fff;color:var(--ink)}#t-mapa .mp-nome::placeholder{font-weight:500;color:#757068} /* v153: sem vermelho no nome do mapa */
 #t-mapa .mp-lado{flex:0 1 250px;min-width:150px;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
 #t-mapa .mp-leg{flex:none;white-space:nowrap;font-size:14px}#t-mapa .barra-peca .arq-b{white-space:nowrap}
 .mp-l{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute,#777)}.mp-l input,.mp-l select{font-size:16px}
@@ -741,7 +741,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
     <div class="linha" style="margin-top:10px"><label>Cor (Pantone)<select id="fx-cor"></select></label><label>Tipo<select id="fx-tipo"><option>ESTAMPA</option><option>BORDADO</option></select></label></div>
     <label style="margin-top:10px">Localização (texto vermelho da ficha)<input type="text" id="fx-loc" placeholder="EX.: 5CM ABAIXO DA COSTURA DO OMBRO, CENTRALIZADA NA MANGA"></label>
     <p class="aviso">Em seguida, é possível arrastar a estampa no desenho e a ponta da linha na ficha.</p>
-    <div class="botoes" style="margin-top:10px"><button class="btn" value="ok">Colocar</button><button class="btn cancela" value="cancel" formnovalidate>Cancelar</button></div>
+    <div class="botoes" style="margin-top:10px"><button class="btn azul" value="ok">Colocar</button><button class="btn cancela" value="cancel" formnovalidate>Cancelar</button></div>
   </form>
 </dialog>
 <dialog id="dlg-loc" aria-labelledby="dl-tit">

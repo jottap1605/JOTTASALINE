@@ -2070,7 +2070,7 @@ function desenharExtras(){
   const op=(lista,v)=>{if(v&&!lista.some(([k])=>k===v))lista=[[v,v.startsWith('txt:')?v.slice(4).toUpperCase()+' (ALFABETO)':v],...lista];return lista.map(([k,t])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`).join('')};
   {
     $('#extras-todas').innerHTML=P.extras.map((x,i)=>(()=>{const lug=Object.keys((A.lugares||{})[x.lado]||{}).map(k=>[k,k.toUpperCase()]);
-     return `<div class="extra${painelSel==='x'+i?' on':''}" data-i="${i}"><div class="topo">Estampa a mais ${i+1}<button type="button" class="btn perigo leve" data-rx="${i}">Tirar</button></div>
+     return `<div class="extra${painelSel==='x'+i?' on':''}" data-i="${i}"><div class="topo">Estampa a mais ${i+1}<button type="button" class="btn perigo" data-rx="${i}">Tirar</button></div>
      <div class="linha">
       <label>Lado<select data-x="${i}" data-k="lado">${op([['frente','Frente'],['costas','Costas']],x.lado)}</select></label>
       <label>Onde<select data-x="${i}" data-k="onde">${op(lug,x.onde)}</select></label>
