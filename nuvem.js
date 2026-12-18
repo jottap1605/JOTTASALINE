@@ -277,6 +277,8 @@ const hh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const FONTES=['Jost','Archivo Black','Bebas Neue','DM Serif Display','Pacifico','Space Mono','Playfair Display','Anton','Righteous'];
 const PAPEIS={dona:'Responsável',editor:'Muda os padrões',membro:'Usa o sistema'};
 const podeEmpresa=()=>N.super||N.papel==='dona';
+/* v159: dentro da janela Conta, cada parte (empresa, pessoas, empresas) é montada num pedaço da mesma janela, sem título nem botão Fechar próprios */
+function montarEm(alvo,id,html){if(!alvo)return janela(id,html);alvo.innerHTML=html.replace(/^<h3>.*?<\/h3>/,'').replace(/<button class="btn cancela" type="button" data-fechar>[^<]*<\/button>/g,'');return alvo}
 function janela(id,html){let dl=document.getElementById(id);if(dl)dl.remove();dl=document.createElement('dialog');dl.id=id;dl.className='nv-dlg';dl.innerHTML=html;document.body.appendChild(dl);
   dl.addEventListener('close',()=>dl.remove());dl.querySelectorAll('[data-fechar]').forEach(b=>b.onclick=()=>dl.close());dl.showModal();return dl}
 const iniciais=t=>String(t||'?').trim().split(/[\s@.]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'?';
@@ -298,9 +300,9 @@ N.perfil=function(){let foto=(N.meu||{}).foto||'';const nome=(N.meu||{}).nome||'
     try{await db.ref('empresas/'+N.eid+'/perfis/'+ek()).set(v);N.meu=v;const c=J(lsGet('al__emp'));if(c){c.perfil=v;lsSet('al__emp',JSON.stringify(c))}window.rodapeMenu&&rodapeMenu();dl.close()}
     catch(er){console.error(er);b.disabled=false;avisoDlg(dl,'Não foi possível salvar agora. Confira a internet e tente de novo.',1)}}};
 
-N.empresa=async function(){const pode=podeEmpresa(),i=JSON.parse(JSON.stringify(N.info||{})),e=i.end||{};let logo=i.logo||'';
+N.empresa=async function(alvo){const pode=podeEmpresa(),i=JSON.parse(JSON.stringify(N.info||{})),e=i.end||{};let logo=i.logo||'';
   const campo=(id,rot,v,x)=>`<label>${rot}<input type="text" id="em-${id}" value="${hh(v)}"${pode?'':' disabled'}${x||''}></label>`;
-  const dl=janela('nv-empresa',`<h3>Empresa</h3>${pode?'':'<p class="aviso">Só a pessoa responsável pela empresa pode mudar estes dados.</p>'}
+  const dl=montarEm(alvo,'nv-empresa',`<h3>Empresa</h3>${pode?'':'<p class="aviso">Só a pessoa responsável pela empresa pode mudar estes dados.</p>'}
     <div class="nv-sec">Na ficha e no mapa</div>
     <div class="nv-linha"><div id="em-logo-v" class="nv-logo">${logo?`<img src="${hh(logo)}" alt="Logo atual">`:'<span>Sem logo</span>'}</div>${pode?`<div class="botoes"><label class="btn claro" style="cursor:pointer">Trocar logo<input type="file" id="em-logo" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn perigo leve" id="em-logo-x" type="button"${logo?'':' hidden'}>Tirar logo</button></div>`:''}</div>
     ${campo('nome','Nome da empresa (aparece na ficha e no mapa)',i.nome,' maxlength="40"')}
@@ -354,8 +356,8 @@ N.tipografia=function(){const sl=document.getElementById('e-tipo');if(!sl||!N.ei
   sl.value=T.fonte?'f:'+T.fonte:T.alf?'a:'+T.alf:'f:'+FONTES[0];if(!sl.value)sl.selectedIndex=0;sl.disabled=!pode;sl.title=pode?'Letras usadas nas escritas com o alfabeto, em todas as fichas da empresa':'Só a pessoa responsável pela empresa pode mudar a tipografia';
   sl.onchange=async()=>{const tp=sl.value,tipo=tp.startsWith('f:')?{fonte:tp.slice(2)}:{alf:tp.slice(2)};if(T.caixa)tipo.caixa=T.caixa;sl.disabled=true;
     await salvarInfo(sl.closest('.bloco'),{tipo},sl)}};
-N.pessoas=async function(){if(!podeEmpresa())return;const E='empresas/'+N.eid;
-  const dl=janela('nv-pessoas',`<h3>Pessoas da empresa</h3><p class="aviso">Cada pessoa entra com a própria conta Google. Informe o e-mail Google e o que ela pode fazer.</p><div id="ps-lista"><p class="aviso">Carregando…</p></div>
+N.pessoas=async function(alvo){if(!podeEmpresa())return;const E='empresas/'+N.eid;
+  const dl=montarEm(alvo,'nv-pessoas',`<h3>Pessoas da empresa</h3><p class="aviso">Cada pessoa entra com a própria conta Google. Informe o e-mail Google e o que ela pode fazer.</p><div id="ps-lista"><p class="aviso">Carregando…</p></div>
     <div class="nv-g2" style="margin-top:12px"><label>E-mail<input type="email" id="ps-novo" placeholder="nome@gmail.com" autocomplete="off"></label><label>Pode<select id="ps-papel"><option value="membro">${PAPEIS.membro}</option><option value="editor">${PAPEIS.editor}</option><option value="dona">${PAPEIS.dona}</option></select></label></div>
     <p class="nv-msg" role="status"></p>
     <div class="botoes"><button class="btn azul" id="ps-add" type="button">Incluir</button><button class="btn cancela" type="button" data-fechar>Fechar</button></div>`);
@@ -372,8 +374,16 @@ N.pessoas=async function(){if(!podeEmpresa())return;const E='empresas/'+N.eid;
     catch(er){console.error(er);avisoDlg(dl,/permission/i.test(String(er&&(er.code||er.message)))?'Este e-mail já faz parte de outra empresa.':'Não foi possível incluir agora.',1)}};
   desenhar()};
 
-N.empresas=async function(){if(!N.super)return;
-  const dl=janela('nv-empresas',`<h3>Empresas</h3><p class="aviso">Toque numa empresa para ver quem faz parte dela. Cada empresa tem os próprios dados, estampas, mockups e pessoas. Ao criar, informe o e-mail Google da pessoa responsável: ela entra e completa o cadastro.</p><div id="es-lista"><p class="aviso">Carregando…</p></div>
+/* v159: Conta = uma janela só (pedido dele): dados da empresa e pessoas juntos; o administrador vê também todas as empresas */
+N.conta=async function(){const pode=podeEmpresa();
+  const dl=janela('nv-conta',`<h3>Conta · ${hh((N.info||{}).nome||'Empresa')}</h3>
+    <div id="ct-empresa"></div>
+    ${pode?'<div class="nv-sec">Pessoas da empresa</div><div id="ct-pessoas"></div>':''}
+    ${N.super?'<div class="nv-sec">Todas as empresas (administrador)</div><div id="ct-empresas"></div>':''}
+    <div class="botoes" style="margin-top:16px"><button class="btn cancela" type="button" data-fechar>Fechar</button></div>`);
+  await N.empresa(dl.querySelector('#ct-empresa'));if(pode)N.pessoas(dl.querySelector('#ct-pessoas'));if(N.super)N.empresas(dl.querySelector('#ct-empresas'));return dl};
+N.empresas=async function(alvo){if(!N.super)return;
+  const dl=montarEm(alvo,'nv-empresas',`<h3>Empresas</h3><p class="aviso">Toque numa empresa para ver quem faz parte dela. Cada empresa tem os próprios dados, estampas, mockups e pessoas. Ao criar, informe o e-mail Google da pessoa responsável: ela entra e completa o cadastro.</p><div id="es-lista"><p class="aviso">Carregando…</p></div>
     <div class="nv-g2" style="margin-top:12px"><label>Nome da empresa nova<input type="text" id="es-nome" maxlength="40" autocomplete="off"></label><label>E-mail da responsável<input type="email" id="es-email" placeholder="nome@gmail.com" autocomplete="off"></label></div>
     <p class="nv-msg" role="status"></p>
     <div class="botoes"><button class="btn azul" id="es-add" type="button">Criar empresa</button><button class="btn cancela" type="button" data-fechar>Fechar</button></div>`);
@@ -406,7 +416,7 @@ const cssDlg=document.createElement('style');cssDlg.textContent=`.nv-dlg{width:m
 .nv-emp{border-bottom:1px solid #0001;padding:6px 0}.nv-emp summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none;padding:4px 0}.nv-emp summary::-webkit-details-marker{display:none}.nv-emp .nv-pessoa{padding-left:50px;border:0}
 .nv-msg{min-height:1.3em;margin:10px 0 0;font-size:14px;color:#2b6b3a}.nv-msg.ruim{color:#b3261e}`;document.head.appendChild(cssDlg);
 
-document.addEventListener('click',e=>{const b=e.target.closest('[data-nv]');if(!b)return;const a=b.dataset.nv;if(a==='sair')N.sair();else if(a==='perfil')N.perfil();else if(a==='empresa')N.empresa();else if(a==='pessoas')N.pessoas();else if(a==='empresas')N.empresas();else if(a==='ajfichas')N.ajustesFichas()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nv]');if(!b)return;const a=b.dataset.nv;if(a==='sair')N.sair();else if(a==='perfil')N.perfil();else if(a==='conta')N.conta();else if(a==='empresa')N.empresa();else if(a==='pessoas')N.pessoas();else if(a==='empresas')N.empresas();else if(a==='ajfichas')N.ajustesFichas()});
 /* ---------- começar ---------- */
 try{firebase.initializeApp(FB);auth=firebase.auth();db=firebase.database()}catch(e){msg(navigator.onLine?'Não foi possível carregar o login. Verifique a conexão com a internet e recarregue a página.':'Sem conexão. Abra o sistema uma vez com internet neste computador para usar sem internet depois.');return}
 $n('nv-entrar').onclick=()=>{msg('Abrindo o Google…');auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{msg(e&&e.code==='auth/popup-blocked'?'O navegador bloqueou a janela do Google. Clique de novo em Entrar.':'Não deu para entrar ('+(e&&e.code||'erro')+'). Tente de novo.');mostra('nv-entrar')})};

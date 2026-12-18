@@ -926,7 +926,8 @@ document.addEventListener('mouseover',e=>{const m=$('#bib-menu');if(!m)return;co
   if(b||e.target.closest('#bib-menu')){clearTimeout(bibFecha);if(b&&m.hidden)abrirBib(b)}});
 document.addEventListener('mouseout',e=>{const m=$('#bib-menu');if(!m||m.hidden)return;const de=e.target.closest('[data-bibmenu],#bib-menu'),para=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('[data-bibmenu],#bib-menu');
   if(de&&!para){clearTimeout(bibFecha);bibFecha=setTimeout(()=>{m.hidden=true},350)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#bib-menu'))$('#bib-menu').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#bib-menu'))$('#bib-menu').hidden=true}});
+
 addEventListener('scroll',()=>$$('.cbx-p.lado').forEach(p=>{if(!p.hidden)p.hidden=true}),{passive:true});
 const BIB=[['salvas','Peças salvas'],['fichas','Fichas'],['mapas','Mapas'],['mockups','Mockups'],['estampas','Estampas'],['cores','Cores']];
 let telaAtual=null;const pilha=[];
@@ -2438,8 +2439,11 @@ const cacheArt={};
 function miniArtURL(k){if(cacheArt[k])return cacheArt[k];const im=IMG[`${k}-frente-peca`]||IMG[`${k}-costas-peca`];if(!im||!(im.width||im.naturalWidth))return '';
   const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,sc=Math.min(1,96/H),w=Math.max(1,Math.round(W*sc)),h=Math.max(1,Math.round(H*sc)),c=document.createElement('canvas');c.width=w;c.height=h;
   const x=c.getContext('2d');x.drawImage(reduzir(im,w,h),0,0,w,h);const cab=IMG[`${k}-${IMG[`${k}-frente-peca`]?'frente':'costas'}-cabide`];if(cab)x.drawImage(reduzir(cab,w,h),0,0,w,h);
-  try{return cacheArt[k]=c.toDataURL('image/png')}catch(e){return ''}}
-function encherArt(raiz){const L=[...raiz.querySelectorAll('img[data-art]')];let i=0;const passo=()=>{const t=performance.now();while(i<L.length&&performance.now()-t<30){const im=L[i++];const u=miniArtURL(im.dataset.art);im.removeAttribute('data-art');if(u)im.src=u}if(i<L.length)setTimeout(passo,0)};passo()}
+  try{return cacheArt[k]=c.toDataURL('image/png')}catch(e){return cacheArt[k]=im.currentSrc||im.src||''}} /* foto vinda da nuvem sem permissão de cópia: usa a própria foto */
+function encherArt(raiz,vez=0){const L=[...raiz.querySelectorAll('img[data-art]')];let i=0;const falta=[];
+  const passo=()=>{const t=performance.now();while(i<L.length&&performance.now()-t<30){const im=L[i++];const u=miniArtURL(im.dataset.art);if(u){im.src=u;im.removeAttribute('data-art')}else falta.push(im)}
+    if(i<L.length)return setTimeout(passo,0);if(falta.length&&vez<20&&raiz.isConnected)setTimeout(()=>encherArt(raiz,vez+1),500)}; /* foto ainda chegando: tenta de novo */
+  passo()}
 function miniDe(tipo,v){if(tipo==='art'){if(!v||v.startsWith('__'))return '<i class="mini"></i>';const u=cacheArt[v];return u?`<img class="mini" src="${u}" alt="">`:`<img class="mini" data-art="${esc(v)}" alt="">`}if(!v)return '<i class="mini"></i>';
   if(v.startsWith('__'))return '<i class="mini" style="display:grid;place-items:center;font-size:18px">+</i>';
   if(tipo==='ting')return `<i class="mini bola" style="background:${esc(hexDe('ting',v))}"></i>`;
