@@ -400,8 +400,14 @@ function montarForm(){
   $$('#t-peca .selpant').forEach(s=>opcoes(s,listaCor('pant')));opcoes($('#f-ting'),listaCor('ting'));
   $('#f-grade').innerHTML=`<table class="grade"><tr><th></th>${GRADE.map(g=>`<th>${g}</th>`).join('')}<th>TOTAL</th></tr>${[...LOJAS,'PROJETO'].map(l=>`<tr><th>${l}</th>${GRADE.map(g=>`<td><input inputmode="numeric" data-g="${l}|${g}"></td>`).join('')}<td class="tot" data-tl="${l}"></td></tr>`).join('')}<tr><th>GRADE TOTAL</th>${GRADE.map(g=>`<td class="tot" data-tg="${g}"></td>`).join('')}<td class="tot" data-tt></td></tr></table>`;
 }
+/* v162: se o artigo não tem a Frente grande (Ajustar estampas) mas tem a Mini, a peça passa sozinha para a Mini (e o contrário).
+   Antes o quadrinho Frente sumia junto e a Mini não aparecia na peça. */
+function acertarPosFr(p){const A=p&&ART[p.artigo];if(!A||!A.fr||!p.fr)return 0;const S=A.sem||[],mi=String(p.fr.pos).startsWith('mini');
+  if(!mi&&S.includes('fr')&&!S.includes('mini')){p.fr.pos='mini';p.fr.dx=0;p.fr.vz=1;p.fr.dist=A.mini[0];if(p===P)usarMiniPadrao();if(p.barra)p.barra='';return 1}
+  if(mi&&S.includes('mini')&&!S.includes('fr')){p.fr.pos='frontal';p.fr.dx=0;p.fr.vz=1;p.fr.dist=A.frontal;return 1}return 0}
 function preencher(){
-  trocaLoja(P);sincCost(P);
+  trocaLoja(P);sincCost(P);acertarPosFr(P);
+  {const S=ART[P.artigo].sem||[];for(const o of $('#f-fr-pos').options)o.hidden=o.disabled=o.value==='frontal'?S.includes('fr'):S.includes('mini')}
   if(P.barra===undefined){P.barra=P.sereia===false?'':'sereia';P.barraCor=P.sereiaCor||'BRANCO';P.barraTipo=P.sereiaTipo||'ESTAMPA'}
   $('#f-artigo').value=P.artigo;garantirOpcao($('#f-ting'),P.ting);$('#f-ting').value=P.ting;
   for(const k of['fr','co']){const se=$(`#f-${k}-est`);garantirOpcao(se,P[k].est);
@@ -439,7 +445,7 @@ function ler_form(e){
     P[k].pos=$(`#f-${k}-pos`).value;P[k].cor=$(`#f-${k}-cor`).value;
     if(id===`f-${k}-est`||id===`f-${k}-txt`){const I=INFO[P[k].est];if(I){if(I.cor){garantirOpcao($(`#f-${k}-cor`),I.cor);$(`#f-${k}-cor`).value=P[k].cor=I.cor}if(I.tipo)$(`#f-${k}-tipo`).value=I.tipo}}P[k].dist=$(`#f-${k}-dist`).value;P[k].tipo=$(`#f-${k}-tipo`).value;
     const d=$(`#f-${k}-dist`).value,lg=$(`#f-${k}-larg`).value;P.ov=P.ov||{};if(String(P[k].dist)!==d)delete P.ov[k+'.loc'];P[k].dist=d;P[k].larg=lg}
-  const A=ART[P.artigo];
+  const A=ART[P.artigo];if(id==='f-artigo')acertarPosFr(P);
   if(id==='f-fr-pos'||id==='f-artigo'){const vz0=P.fr.vz;P.fr.dx=0;P.fr.vz=1;P.fr.dist=String(P.fr.pos).startsWith('mini')?A.mini[0]:A.frontal;if(String(P.fr.pos).startsWith('mini'))usarMiniPadrao();if(id==='f-artigo')P.fr.vz=vz0}
   /* v118: trocar de mockup não muda o tamanho que ele ajustou na barrinha (só o padrão de tamanho do novo mockup, se ele tiver padronizado, troca) */
   if(id==='f-co-pos'||id==='f-artigo'){P.co.dx=0}
@@ -2135,7 +2141,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rx]');if(!
 let painelSel='fr';
 function tilesEst(){const t=(k,nome,est,sub)=>`<button type="button" class="tile${painelSel===k?' on':''}" data-tile="${k}"><span class="ti">${est&&IMG['e-'+est]!==undefined||est&&est.startsWith('txt:')?`<img src="${pretoURL(est)}" alt="">`:'<small>—</small>'}</span><b>${nome}</b><small>${esc(sub||'')}</small></button>`;
   const A=ART[P.artigo],SEM=A.sem||[];let h='';
-  if(A.fr&&!SEM.includes('fr'))h+=t('fr','Frente',P.fr.est,P.fr.est?nomeEst(P.fr.est):'sem estampa');
+  if(A.fr&&!(SEM.includes('fr')&&SEM.includes('mini')))h+=t('fr',String(P.fr.pos).startsWith('mini')?'Frente mini':'Frente',P.fr.est,P.fr.est?nomeEst(P.fr.est):'sem estampa');
   if(A.fr&&!SEM.includes('bar'))h+=t('barra','Barra',P.barra,P.barra?nomeEst(P.barra):'nada');
   if(A.co&&!SEM.includes('nuca'))h+=t('co','Costas',P.co.est,P.co.est?nomeEst(P.co.est):'sem estampa');
   if(!SEM.includes('car'))h+=t('car','Carimbo',P.carimbo,P.carimbo?nomeEst(P.carimbo):'sem carimbo');
@@ -2500,7 +2506,8 @@ for(const lado of['frente','costas']){const cv=$('#cv-'+lado);let ar=null,raf=0;
   const fim=e=>{if(!ar)return;const a=ar;ar=null;if(a.moveu){const p=a.hit.papel;if(p==='carimbo')gravar('carPadrao',CAR);
       guardarP();if(p==='frente')guardarMiniPadrao();preencher();desenharExtras();pintarEditor();toast('Altura alterada apenas no desenho; a ficha não é modificada')}
     else if(a.hit&&e.type==='pointerup'){const p=a.hit.papel,k=p==='frente'?'fr':p==='costas'?'co':p==='carimbo'?'car':p==='barra'?'barra':p.startsWith('extra')?'x'+p.slice(5):null;
-      if(k&&$(`#tiles [data-tile="${k}"]`)){painelSel=k;mostrarPainel();const bl=$('#b-est');bl.scrollIntoView({behavior:'smooth',block:'start'});bl.classList.remove('pisca');void bl.offsetWidth;bl.classList.add('pisca')}}
+      if(k&&$(`#tiles [data-tile="${k}"]`)){painelSel=k;mostrarPainel();/* v162: sem pulo e sem luz amarela; a seleção fica no quadrinho preto da estampa. Só rola a tela se o quadro Estampas estiver fora da vista */
+        const t=$('#tiles').getBoundingClientRect();if(t.bottom<0||t.top>innerHeight-60)$('#b-est').scrollIntoView({behavior:'smooth',block:'start'})}}
     else if(e.type==='pointerup'&&e.pointerType!=='mouse')abrirZoom(lado)}; /* no computador não abre (ele clicava sem querer); no tablet/celular continua */
   cv.addEventListener('pointerup',fim);cv.addEventListener('pointercancel',fim)}
 $('#zoom').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const d=+b.dataset.z;
