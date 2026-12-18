@@ -81,3 +81,4 @@ Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do 
 - 2026-12-18 (v158): foto pequena do artigo ao lado de cada opção ao escolher artigo (Peça e Pedido); Ficha e Mapa já mostram foto na lista.
 - 2026-12-18 (v159): "Conta" é UMA janela só (pedido dele: não separar): dados e logo da empresa, pessoas da empresa e, para o administrador, todas as empresas. Meu perfil e Sair continuam no rodapé.
 - 2026-12-18 (v160): Mockups: caixas das notas de costura com borda azul e caixas de medida das estampas com borda vermelha; "+ Nota de costura" com borda azul.
+- v161 (18/12): App Check ligado com Fraud Defense (reCAPTCHA Enterprise), chave pública em nuvem.js (APPCHECK), só ativa em github.io. Grátis até 10 mil verificações/mês, sem cartão. Bloqueio (enforcement) no banco só depois de ver as métricas verdes no painel.
