@@ -1251,9 +1251,13 @@ function listarEst(){const q=semAcento($('#e-busca').value||'').trim();
   $('#e-lista').innerHTML=h||'<div class="vazio">Nenhuma estampa encontrada.</div>';encherMinis()}
 /* v154: a tela abre na hora; as miniaturas que ainda não existem aparecem aos poucos, sem travar */
 let fazendoMinis=0;
-function encherMinis(){if(fazendoMinis)return;fazendoMinis=1;const passo=()=>{const im=document.querySelector('#e-lista img[data-mini]');if(!im){fazendoMinis=0;return}
-  const t=performance.now();let q=im;while(q&&performance.now()-t<40){const k=q.dataset.mini;q.removeAttribute('data-mini');q.src=miniEstURL(k)||'';q=document.querySelector('#e-lista img[data-mini]')}
-  setTimeout(passo,0)};setTimeout(passo,0)}
+function encherMinis(){if(fazendoMinis)return;fazendoMinis=1;const passo=()=>{const im=document.querySelector('#e-lista img[data-mini]');if(!im&&!document.querySelector('#e-lista img[data-espera]')){fazendoMinis=0;return}
+  const t=performance.now();let q=im;while(q&&performance.now()-t<40){const k=q.dataset.mini,u=miniEstURL(k);q.removeAttribute('data-mini');
+    if(u)q.src=u;else if((+q.dataset.tenta||0)<20){q.dataset.tenta=(+q.dataset.tenta||0)+1;q.dataset.espera=k} /* escrita com o alfabeto: a imagem das letras ainda está chegando; tenta de novo */
+    q=document.querySelector('#e-lista img[data-mini]')}
+  if(document.querySelector('#e-lista img[data-mini]'))return setTimeout(passo,0);
+  const esp=document.querySelectorAll('#e-lista img[data-espera]');if(!esp.length){fazendoMinis=0;return}
+  setTimeout(()=>{esp.forEach(i=>{i.dataset.mini=i.dataset.espera;i.removeAttribute('data-espera')});passo()},500)};setTimeout(passo,0)}
 $('#e-busca').addEventListener('input',listarEst);
 let estAberta=null;
 function abrirEst(k){estAberta=k;trocaArq=null;const I=INFO[k]||{},E=EST[k]||{};
