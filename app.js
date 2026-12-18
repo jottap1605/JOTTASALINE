@@ -1025,7 +1025,14 @@ $('#b-mapa').onclick=()=>{salvar(true);if(!mapa.itens.includes(P.id))mapa.itens.
 function padronizarAgora(Q){Q=Q&&Q.artigo?Q:P;const A=ART[Q.artigo],K=padChaves(Q);if(!Object.keys(K).length&&!(Q.extras||[]).length){toast('Selecione uma estampa antes');return}
   const chaves=new Set(Object.values(K));for(const x of Q.extras||[]){const k=padX(Q,x);if(k)chaves.add(k)}
   const afet=pecasAfetadas(Q,chaves),jaTem=[...chaves].some(k=>PAD[k]);
-  const txt='Padronizar '+A.nome+' com esta peça?'+(jaTem?'\nIsso troca o padrão que já existia.':'')+(afet.length?'\n\n'+afet.length+' peça(s) salva(s) deste modelo com as mesmas estampas vão acompanhar o novo padrão ('+afet.slice(0,4).map(q=>q.ref||q.nome||'SEM REF.').join(', ')+(afet.length>4?'…':'')+'). As fichas já guardadas na Biblioteca não mudam.':'');
+  /* v165: a janela explica o que vai acontecer antes do OK */
+  const partes=[K.fr&&(miniOuFr(Q)==='mini'?'frente mini':'frente'),K.co&&'costas',K.barra&&'barra',K.car&&'carimbo',(Q.extras||[]).length&&'estampas a mais'].filter(Boolean);
+  const txt='Padronizar '+A.nome+' com esta peça?\n\nO que vai acontecer:\n'
+    +'• As próximas peças de '+A.nome+' já começam com as estampas no mesmo lugar desta peça ('+partes.join(', ')+').\n'
+    +'• Quando você usar estas mesmas estampas neste modelo, elas já vêm com o tamanho desta peça.\n'
+    +(jaTem?'• Troca o padrão que este modelo já tinha.\n':'')
+    +(afet.length?'• '+afet.length+' peça(s) salva(s) deste modelo com as mesmas estampas mudam junto ('+afet.slice(0,4).map(q=>q.ref||q.nome||'SEM REF.').join(', ')+(afet.length>4?'…':'')+').\n':'')
+    +'• As fichas já guardadas na Biblioteca não mudam.'+(afet.length?'':'\n\nSe mudar de ideia, use Desfazer.');
   if(!confirm(txt))return;
   const r=padronizarDe(Q);let n=0;for(const q of afet){aplicarPadroes(q,false,['fr','co','barra','x'],r.chaves);n++}
   if(n)gravar('pecas',pecas);
