@@ -829,7 +829,7 @@ async function fichasLeves(){if(fichasResumo&&fichasResumo.v===IDB.v)return fich
 async function listarFichas(){const q=semAcento($('#fg-busca').value||'').trim();let fs=[];try{fs=[...await fichasLeves()]}catch(e){console.error(e);avisoErro('Não foi possível abrir as fichas guardadas. Recarregue a página.')}
   fs=fs.filter(f=>!q||semAcento([f.ref,f.nome,f.artigo].join(' ')).includes(q));fs=ordenar(fs,'fg-ord',{az:f=>f.ref||f.nome,novo:f=>+f.data||0,art:f=>f.artigo});
   $('#fg-lista').innerHTML=fs.length?fs.map(f=>`<div class="cartao"><img loading="lazy" decoding="async" src="${f.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc([f.ref,f.nome||f.artigo].filter(Boolean).join(' - ')||'SEM REF.')}</b><span>${dataCurta(f.data)}</span>
-    <div class="botoes caixa-bt"><button class="btn" data-fver="${f.id}">Ver</button><button class="btn perigo" data-fdel="${f.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhuma ficha guardada ainda. Ela entra aqui quando você clica em Salvar ou Imprimir na ficha.</div>'}
+    <div class="botoes caixa-bt"><button class="btn azul" data-fver="${f.id}">Ver</button><button class="btn perigo" data-fdel="${f.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhuma ficha guardada ainda. Ela entra aqui quando você clica em Salvar ou Imprimir na ficha.</div>'}
 $('#fg-busca').addEventListener('input',listarFichas);
 $('#fc-mk-l').addEventListener('click',e=>{const b=e.target.closest('[data-fmk]');if(b)escolherMockup(b.dataset.fmk)});
 {let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
@@ -2070,7 +2070,7 @@ function desenharExtras(){
   const op=(lista,v)=>{if(v&&!lista.some(([k])=>k===v))lista=[[v,v.startsWith('txt:')?v.slice(4).toUpperCase()+' (ALFABETO)':v],...lista];return lista.map(([k,t])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`).join('')};
   {
     $('#extras-todas').innerHTML=P.extras.map((x,i)=>(()=>{const lug=Object.keys((A.lugares||{})[x.lado]||{}).map(k=>[k,k.toUpperCase()]);
-     return `<div class="extra${painelSel==='x'+i?' on':''}" data-i="${i}"><div class="topo">Estampa a mais ${i+1}<button type="button" class="btn perigo" data-rx="${i}">Tirar</button></div>
+     return `<div class="extra${painelSel==='x'+i?' on':''}" data-i="${i}"><div class="topo">Estampa a mais ${i+1}<button type="button" class="btn perigo leve" data-rx="${i}">Tirar</button></div>
      <div class="linha">
       <label>Lado<select data-x="${i}" data-k="lado">${op([['frente','Frente'],['costas','Costas']],x.lado)}</select></label>
       <label>Onde<select data-x="${i}" data-k="onde">${op(lug,x.onde)}</select></label>
@@ -2274,7 +2274,7 @@ function mostrarPedido(){
      </div>
      ${a.map(t=>`<div class="alerta">${esc(t)}</div>`).join('')}
      <div class="botoes" style="margin-top:8px"><button class="btn claro" data-pe="${p.id}">Editar peça completa</button><button class="btn claro" data-pf="${p.id}">Ver ficha</button></div></div></div>`}).join('')}</div>
-   <div class="botoes" style="margin-top:12px"><button class="btn" data-ir="lote">Ver todas as fichas</button><button class="btn claro" id="pd-mapa">Pôr todas no mapa</button></div>`;
+   <div class="botoes" style="margin-top:12px"><button class="btn azul" data-ir="lote">Ver todas as fichas</button><button class="btn claro" id="pd-mapa">Pôr todas no mapa</button></div>`;
   ligarBuscas($('#pd-rev'));
 }
 function salvarPedido(){gravar('pedido',{info:pedido.info,obs:pedido.obs,ids:pedido.ids,alertas:pedido.alertas,carimbo:pedido.carimbo,carimboCor:pedido.carimboCor})}

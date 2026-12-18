@@ -285,7 +285,7 @@ const avisoDlg=(dl,t,ruim)=>{const a=dl.querySelector('.nv-msg');if(a){a.textCon
 
 N.perfil=function(){let foto=(N.meu||{}).foto||'';const nome=(N.meu||{}).nome||'';
   const dl=janela('nv-perfil',`<h3>Meu perfil</h3>
-    <div class="nv-linha"><span id="pf-av">${N.avatar(foto,nome||N.email,72)}</span><div class="botoes"><label class="btn claro" style="cursor:pointer">Trocar foto<input type="file" id="pf-foto" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn perigo" id="pf-tira" type="button"${foto?'':' hidden'}>Tirar foto</button></div></div>
+    <div class="nv-linha"><span id="pf-av">${N.avatar(foto,nome||N.email,72)}</span><div class="botoes"><label class="btn claro" style="cursor:pointer">Trocar foto<input type="file" id="pf-foto" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn perigo leve" id="pf-tira" type="button"${foto?'':' hidden'}>Tirar foto</button></div></div>
     <label>Nome<input type="text" id="pf-nome" value="${hh(nome)}" autocomplete="name" maxlength="60"></label>
     <p class="aviso">${hh(N.email)} · ${hh((N.info||{}).nome||'')} · ${hh(N.super&&!N.papel?'Administrador geral':PAPEIS[N.papel]||'')}</p>
     <p class="nv-msg" role="status"></p>
@@ -302,7 +302,7 @@ N.empresa=async function(){const pode=podeEmpresa(),i=JSON.parse(JSON.stringify(
   const campo=(id,rot,v,x)=>`<label>${rot}<input type="text" id="em-${id}" value="${hh(v)}"${pode?'':' disabled'}${x||''}></label>`;
   const dl=janela('nv-empresa',`<h3>Empresa</h3>${pode?'':'<p class="aviso">Só a pessoa responsável pela empresa pode mudar estes dados.</p>'}
     <div class="nv-sec">Na ficha e no mapa</div>
-    <div class="nv-linha"><div id="em-logo-v" class="nv-logo">${logo?`<img src="${hh(logo)}" alt="Logo atual">`:'<span>Sem logo</span>'}</div>${pode?`<div class="botoes"><label class="btn claro" style="cursor:pointer">Trocar logo<input type="file" id="em-logo" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn perigo" id="em-logo-x" type="button"${logo?'':' hidden'}>Tirar logo</button></div>`:''}</div>
+    <div class="nv-linha"><div id="em-logo-v" class="nv-logo">${logo?`<img src="${hh(logo)}" alt="Logo atual">`:'<span>Sem logo</span>'}</div>${pode?`<div class="botoes"><label class="btn claro" style="cursor:pointer">Trocar logo<input type="file" id="em-logo" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn perigo leve" id="em-logo-x" type="button"${logo?'':' hidden'}>Tirar logo</button></div>`:''}</div>
     ${campo('nome','Nome da empresa (aparece na ficha e no mapa)',i.nome,' maxlength="40"')}
     <div class="nv-sec">Cadastro</div>
     <div class="nv-g2">${campo('razao','Razão social',i.razao)}${campo('cnpj','CNPJ',i.cnpj,' inputmode="numeric"')}${campo('ie','Inscrição estadual',i.ie)}${campo('resp','Responsável',i.resp)}${campo('tel','Telefone',i.tel,' inputmode="tel"')}${campo('email','E-mail',i.email,' inputmode="email"')}${campo('site','Site',i.site)}${campo('insta','Instagram',i.insta)}</div>
@@ -358,7 +358,7 @@ N.pessoas=async function(){if(!podeEmpresa())return;const E='empresas/'+N.eid;
     const l=Object.keys(m).sort((a,b)=>(m[a]==='dona'?0:1)-(m[b]==='dona'?0:1)||a.localeCompare(b));
     dl.querySelector('#ps-lista').innerHTML=l.map(k=>{const em=k.replace(/,/g,'.'),p=pf[k]||{},eu=k===ek();return `<div class="nv-pessoa">${N.avatar(p.foto,p.nome||em,40)}<div class="nv-pn"><b>${hh(p.nome||em)}</b>${p.nome?`<small>${hh(em)}</small>`:''}</div>
       <select data-pp="${hh(k)}" aria-label="O que ${hh(p.nome||em)} pode fazer"${eu?' disabled':''}>${Object.entries(PAPEIS).map(([v,t])=>`<option value="${v}"${m[k]===v?' selected':''}>${t}</option>`).join('')}</select>
-      ${eu?'<span class="nv-eu">Você</span>':`<button class="btn perigo" type="button" data-tira="${hh(k)}">Tirar</button>`}</div>`}).join('')||'<p class="aviso">Ninguém ainda.</p>';
+      ${eu?'<span class="nv-eu">Você</span>':`<button class="btn perigo leve" type="button" data-tira="${hh(k)}">Tirar</button>`}</div>`}).join('')||'<p class="aviso">Ninguém ainda.</p>';
     dl.querySelectorAll('[data-pp]').forEach(sl=>sl.onchange=async()=>{try{await db.ref(E+'/membros/'+sl.dataset.pp).set(sl.value);avisoDlg(dl,'Alterado.')}catch(er){avisoDlg(dl,'Não foi possível alterar agora.',1);desenhar()}});
     dl.querySelectorAll('[data-tira]').forEach(b=>b.onclick=async()=>{const k=b.dataset.tira;try{await db.ref().update({[E+'/membros/'+k]:null,['usuarios/'+k]:null});avisoDlg(dl,'A pessoa não entra mais nesta empresa.');desenhar()}catch(er){avisoDlg(dl,'Não foi possível tirar agora.',1)}})};
   dl.querySelector('#ps-add').onclick=async()=>{const e=dl.querySelector('#ps-novo').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){avisoDlg(dl,'Escreva um e-mail válido.',1);dl.querySelector('#ps-novo').focus();return}

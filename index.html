@@ -499,7 +499,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
     <div class="linha"><label>Cliente<input type="text" id="pl-cli"></label><label>Nº do pedido<input type="text" id="pl-num"></label><input type="hidden" id="pl-prev"></div>
     <div class="scroll" style="margin-top:10px"><table class="grade planilha" id="pl"></table></div>
     <label style="margin-top:10px">Observações<textarea id="pl-obs" placeholder="EX.: VAI TAG"></textarea></label>
-    <div class="botoes" style="margin-top:10px"><button class="btn" id="pd-ler">Montar fichas</button><button class="btn claro" id="pl-mais">+ Linha</button><button class="btn perigo" id="pl-limpa">Limpar</button></div>
+    <div class="botoes" style="margin-top:10px"><button class="btn azul" id="pd-ler">Montar fichas</button><button class="btn claro" id="pl-mais">+ Linha</button><button class="btn perigo" id="pl-limpa">Limpar</button></div>
   </div>
   <div class="bloco naoimprime" id="pd-mk" style="margin-bottom:12px">
     <div class="mk-topo"><b>Mockups</b><input type="search" id="pd-mk-b" placeholder="Procurar"></div>
@@ -638,7 +638,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
   <div class="padrao naoimprime" id="mk-padrao"><b>Medidas de localização e notas de costura padrão.</b> O que você muda aqui vale para as próximas peças deste modelo. Exemplo: se você mudar a altura da estampa da frente na Camiseta Unissex, as próximas camisetas unissex já começam com essa altura. As peças e fichas que já existem não mudam.</div>
   <div class="bloco" style="margin-bottom:12px">
     <div class="mk-linha"><label>Procurar artigo<input type="search" id="mk-busca" placeholder="EX.: CROPPED, REGATA, INFANTIL"></label><label>Ordenar<select id="mk-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigos</option></select></label>
-    <div class="botoes"><button class="btn" id="mk-novo">+ Novo mockup</button></div></div>
+    <div class="botoes"><button class="btn azul" id="mk-novo">+ Novo mockup</button></div></div>
         <p class="aviso" id="mk-aviso-n" style="margin-bottom:0">Selecione um modelo para consultar fotos, notas de costura e medidas. Os modelos marcados como <b>DIFERENCIADO</b> não utilizam as medidas nem as notas padrão: cada um contém apenas o que for registrado nele.</p>
   </div>
   <div id="mk-lista"></div>
@@ -664,7 +664,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 <section class="tela" id="t-estampas">
   <div class="bloco" style="margin-bottom:12px">
     <div class="procura"><label>Procurar estampa<input type="search" id="e-busca" placeholder="NOME, LOCAL, REFERÊNCIA, CLIENTE…"></label><label>Ordenar<select id="e-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="loc">Local (A–Z)</option><option value="tipo">Tipo (A–Z)</option></select></label></div>
-    <div class="botoes" style="margin-top:10px"><button class="btn" id="e-subir">+ Subir estampa</button><button class="btn claro" id="e-escrever">+ Escrever com o alfabeto</button></div>
+    <div class="botoes" style="margin-top:10px"><button class="btn azul" id="e-subir">+ Subir estampa</button><button class="btn claro" id="e-escrever">+ Escrever com o alfabeto</button></div>
     <p class="aviso" style="margin-bottom:0">Selecione uma estampa para editá-la. A largura real é enviada à ficha técnica; cor e tipo tornam-se o padrão quando a estampa é utilizada em uma peça.</p>
   </div>
   <div class="lista" id="e-lista"></div>
@@ -807,7 +807,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
   </form>
 </dialog>
 <div id="zoom" hidden>
-  <div class="zbar"><button class="btn claro" data-z="-1">−</button><button class="btn claro" data-z="1">+</button><span id="z-lado" style="color:#fff;margin:0 auto"></span><button class="btn" data-z="0">Fechar</button></div>
+  <div class="zbar"><button class="btn claro" data-z="-1">−</button><button class="btn claro" data-z="1">+</button><span id="z-lado" style="color:#fff;margin:0 auto"></span><button class="btn cancela" data-z="0">Fechar</button></div>
   <div class="zarea"><img id="z-img" alt=""></div>
 </div>
 <div id="toast" class="naoimprime" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#17150f;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50"></div>
