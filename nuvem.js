@@ -387,17 +387,21 @@ N.conta=async function(){const pode=podeEmpresa();
     <div class="botoes" style="margin-top:16px"><button class="btn cancela" type="button" data-fechar>Fechar</button></div>`);
   await N.empresa(dl.querySelector('#ct-empresa'));if(pode)N.pessoas(dl.querySelector('#ct-pessoas'));if(N.super)N.empresas(dl.querySelector('#ct-empresas'));return dl};
 N.empresas=async function(alvo){if(!N.super)return;
-  const dl=montarEm(alvo,'nv-empresas',`<h3>Empresas</h3><p class="aviso">Toque numa empresa para ver quem faz parte dela. Cada empresa tem os próprios dados, estampas, mockups e pessoas. Ao criar, informe o e-mail Google da pessoa responsável: ela entra e completa o cadastro.</p><div id="es-lista"><p class="aviso">Carregando…</p></div>
-    <div class="nv-g2" style="margin-top:12px"><label>Nome da empresa nova<input type="text" id="es-nome" maxlength="40" autocomplete="off"></label><label>E-mail da responsável<input type="email" id="es-email" placeholder="nome@gmail.com" autocomplete="off"></label></div>
-    <p class="nv-msg" role="status"></p>
-    <div class="botoes"><button class="btn azul" id="es-add" type="button">Criar empresa</button><button class="btn cancela" type="button" data-fechar>Fechar</button></div>`);
+  /* v166: lista curta (uma linha por empresa) e os campos de criar só aparecem ao clicar em Criar empresa (ele achou complexo) */
+  const dl=montarEm(alvo,'nv-empresas',`<h3>Empresas</h3><div id="es-lista"><p class="aviso">Carregando…</p></div>
+    <div class="botoes" id="es-abrir-l" style="margin-top:12px"><button class="btn azul" id="es-abrir" type="button">Criar empresa</button><button class="btn cancela" type="button" data-fechar>Fechar</button></div>
+    <div id="es-form" hidden style="margin-top:12px"><p class="aviso">Escreva o nome da empresa e o e-mail Google da pessoa responsável. Ela entra com esse e-mail e completa o cadastro.</p>
+    <div class="nv-g2"><label>Nome da empresa nova<input type="text" id="es-nome" maxlength="40" autocomplete="off"></label><label>E-mail da responsável<input type="email" id="es-email" placeholder="nome@gmail.com" autocomplete="off"></label></div>
+    <div class="botoes" style="margin-top:12px"><button class="btn azul" id="es-add" type="button">Criar</button><button class="btn cancela" id="es-cancela" type="button">Cancelar</button></div></div>
+    <p class="nv-msg" role="status"></p>`);
+  const form=dl.querySelector('#es-form'),abrirL=dl.querySelector('#es-abrir-l'),mostrarForm=v=>{form.hidden=!v;abrirL.style.display=v?'none':'';if(v)dl.querySelector('#es-nome').focus()};
+  dl.querySelector('#es-abrir').onclick=()=>mostrarForm(true);
+  dl.querySelector('#es-cancela').onclick=()=>{dl.querySelector('#es-nome').value='';dl.querySelector('#es-email').value='';mostrarForm(false)};
   const desenhar=async()=>{let l={};try{l=await lerNv('empresasLista')||{}}catch(er){avisoDlg(dl,'Não foi possível carregar a lista.',1);return}
-    /* v149: quem é de cada empresa (nome, e-mail e o que pode) */
     const ids=Object.keys(l).sort((a,b)=>String(l[a].nome).localeCompare(String(l[b].nome)));
-    const gente=await Promise.all(ids.map(k=>Promise.all([lerNv('empresas/'+k+'/membros').catch(()=>null),lerNv('empresas/'+k+'/perfis').catch(()=>null)])));
-    dl.querySelector('#es-lista').innerHTML=ids.map((k,n)=>{const v=l[k],[m,pf]=gente[n],ms=Object.keys(m||{}).sort((a,b)=>(m[a]==='dona'?0:1)-(m[b]==='dona'?0:1)||a.localeCompare(b));
-      return `<details class="nv-emp"${k===N.eid?' open':''}><summary><span class="nv-av" aria-hidden="true" style="width:40px;height:40px;font-size:16px">${hh(iniciais(v.nome))}</span><span class="nv-pn"><b>${hh(v.nome)}</b><small>${ms.length} ${ms.length===1?'pessoa':'pessoas'}${k===N.eid?' · você está nesta':''}</small></span></summary>
-        ${ms.map(e=>{const em=e.replace(/,/g,'.'),p=(pf||{})[e]||{};return `<div class="nv-pessoa">${N.avatar(p.foto,p.nome||em,32)}<div class="nv-pn"><b>${hh(p.nome||em)}</b>${p.nome?`<small>${hh(em)}</small>`:''}</div><span class="nv-eu">${hh(PAPEIS[m[e]]||'')}</span></div>`}).join('')||'<p class="aviso">Ninguém ainda.</p>'}</details>`}).join('')||'<p class="aviso">Nenhuma empresa ainda.</p>'};
+    const qtd=await Promise.all(ids.map(k=>lerNv('empresas/'+k+'/membros').then(m=>Object.keys(m||{}).length).catch(()=>0)));
+    dl.querySelector('#es-lista').innerHTML=ids.map((k,n)=>{const v=l[k],q=qtd[n];
+      return `<div class="nv-pessoa nv-emp"><span class="nv-av" aria-hidden="true" style="width:40px;height:40px;font-size:16px">${hh(iniciais(v.nome))}</span><span class="nv-pn"><b>${hh(v.nome)}</b><small>${q} ${q===1?'pessoa':'pessoas'}</small></span>${k===N.eid?'<span class="nv-eu">Você está nesta</span>':''}</div>`}).join('')||'<p class="aviso">Nenhuma empresa ainda.</p>'};
   dl.querySelector('#es-add').onclick=async()=>{const nome=dl.querySelector('#es-nome').value.trim(),e=dl.querySelector('#es-email').value.trim().toLowerCase();
     if(!nome){avisoDlg(dl,'Escreva o nome da empresa.',1);dl.querySelector('#es-nome').focus();return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){avisoDlg(dl,'Escreva o e-mail da responsável.',1);dl.querySelector('#es-email').focus();return}
@@ -405,7 +409,7 @@ N.empresas=async function(alvo){if(!N.super)return;
     try{if(await lerNv('usuarios/'+k)){avisoDlg(dl,'Este e-mail já faz parte de outra empresa.',1);return}
       for(let n=2;await lerNv('empresasLista/'+id);n++)id=slug(nome)+'-'+n;
       await db.ref().update({['empresas/'+id+'/info']:{nome:nome.toUpperCase(),lojas:[],prontos:[],ting:[],pad:{},tipo:{fonte:'Jost'},criada:Date.now()},['empresas/'+id+'/membros/'+k]:'dona',['usuarios/'+k]:id,['empresasLista/'+id]:{nome:nome.toUpperCase(),dona:k,criada:Date.now()}});
-      dl.querySelector('#es-nome').value='';dl.querySelector('#es-email').value='';avisoDlg(dl,'Empresa criada. A responsável já pode entrar com esse e-mail.');desenhar()}
+      dl.querySelector('#es-nome').value='';dl.querySelector('#es-email').value='';mostrarForm(false);avisoDlg(dl,'Empresa criada. A responsável já pode entrar com esse e-mail.');desenhar()}
     catch(er){console.error(er);avisoDlg(dl,'Não foi possível criar agora.',1)}};
   desenhar()};
 
@@ -417,7 +421,7 @@ const cssDlg=document.createElement('style');cssDlg.textContent=`.nv-dlg{width:m
 .nv-av{border-radius:50%;object-fit:cover;flex:none;display:inline-flex;align-items:center;justify-content:center;background:#e9e3d6;color:#17150f;font-weight:600;font-family:Jost,system-ui,sans-serif}
 .nv-pessoa{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #0001}.nv-pn{flex:1;min-width:0;display:flex;flex-direction:column}.nv-pn b,.nv-pn small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nv-pn small{color:#6b665b}
 .nv-pessoa select{max-width:200px}.nv-eu{font-size:13px;color:#6b665b;padding:0 8px}
-.nv-emp{border-bottom:1px solid #0001;padding:6px 0}.nv-emp summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none;padding:4px 0}.nv-emp summary::-webkit-details-marker{display:none}.nv-emp .nv-pessoa{padding-left:50px;border:0}
+
 .nv-msg{min-height:1.3em;margin:10px 0 0;font-size:14px;color:#2b6b3a}.nv-msg.ruim{color:#b3261e}`;document.head.appendChild(cssDlg);
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nv]');if(!b)return;const a=b.dataset.nv;if(a==='sair')N.sair();else if(a==='perfil')N.perfil();else if(a==='conta')N.conta();else if(a==='empresa')N.empresa();else if(a==='pessoas')N.pessoas();else if(a==='empresas')N.empresas();else if(a==='ajfichas')N.ajustesFichas()});
