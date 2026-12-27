@@ -71,4 +71,22 @@ await t('não verificado NÃO lê empresa',0,get(ref(nv,'empresas/santacosta/p')
 await t('sem login NÃO lê nada',0,get(ref(anon,'empresas')));
 // transição: quem só está no /acesso antigo continua com os próprios dados
 await t('pessoa antiga ainda lê os próprios dados',1,get(ref(velho,'u/velho')));
+// plano com limite de acessos (v167): cada pessoa ocupa uma vaga; a trava fica no banco
+const carla=U('carla','carla@aurora.com'),cris=U('cris','cris@aurora.com');
+const PL={tipo:'empresa',acessos:2,vagas:{a1:true,a2:true}};
+await t('admin cria Aurora com plano de 2 acessos',1,update(ref(dono),{'empresas/aurora/info':{nome:'AURORA',cadastroPendente:true},'empresas/aurora/plano':PL,
+  'empresas/aurora/membros/carla@aurora,com':'dona','empresas/aurora/vaga/carla@aurora,com':'a1','empresas/aurora/slot/a1':'carla@aurora,com','usuarios/carla@aurora,com':'aurora','empresasLista/aurora':{nome:'AURORA',dona:'carla@aurora,com'}}));
+await t('carla completa o cadastro',1,update(ref(carla,'empresas/aurora/info'),{nome:'AURORA MODA',razao:'Aurora Ltda',cnpj:'12345678000190',cadastroPendente:null}));
+await t('carla inclui a 2ª pessoa (vaga a2)',1,update(ref(carla),{'usuarios/bia@aurora,com':'aurora','empresas/aurora/membros/bia@aurora,com':'membro','empresas/aurora/vaga/bia@aurora,com':'a2','empresas/aurora/slot/a2':'bia@aurora,com'}));
+await t('carla NÃO inclui 3ª pessoa sem vaga',0,update(ref(carla),{'usuarios/cris@aurora,com':'aurora','empresas/aurora/membros/cris@aurora,com':'membro'}));
+await t('carla NÃO cria vaga a3 fora do plano',0,update(ref(carla),{'usuarios/cris@aurora,com':'aurora','empresas/aurora/membros/cris@aurora,com':'membro','empresas/aurora/vaga/cris@aurora,com':'a3','empresas/aurora/slot/a3':'cris@aurora,com'}));
+await t('carla NÃO toma a vaga ocupada da bia',0,update(ref(carla),{'usuarios/cris@aurora,com':'aurora','empresas/aurora/membros/cris@aurora,com':'membro','empresas/aurora/vaga/cris@aurora,com':'a2','empresas/aurora/slot/a2':'cris@aurora,com'}));
+await t('carla NÃO solta a vaga da bia sem tirar a bia',0,remove(ref(carla,'empresas/aurora/slot/a2')));
+await t('carla NÃO aumenta o plano',0,set(ref(carla,'empresas/aurora/plano'),{tipo:'empresa',acessos:9,vagas:{a1:true,a2:true,a3:true}}));
+await t('cris (não incluída) NÃO lê a Aurora',0,get(ref(cris,'empresas/aurora/info')));
+await t('carla tira a bia (solta a vaga)',1,update(ref(carla),{'usuarios/bia@aurora,com':null,'empresas/aurora/membros/bia@aurora,com':null,'empresas/aurora/vaga/bia@aurora,com':null,'empresas/aurora/slot/a2':null}));
+await t('carla inclui a cris na vaga livre',1,update(ref(carla),{'usuarios/cris@aurora,com':'aurora','empresas/aurora/membros/cris@aurora,com':'membro','empresas/aurora/vaga/cris@aurora,com':'a2','empresas/aurora/slot/a2':'cris@aurora,com'}));
+await t('cris lê a Aurora',1,get(ref(cris,'empresas/aurora/info')));
+await t('dona2 NÃO mexe nas vagas da Aurora',0,remove(ref(dona2,'empresas/aurora/slot/a2')));
+await t('admin aumenta o plano da Aurora',1,set(ref(dono,'empresas/aurora/plano'),{tipo:'empresa3',acessos:3,vagas:{a1:true,a2:true,a3:true}}));
 console.log(`\n${ok} ok, ${falha} falhas`);await env.cleanup();process.exit(falha?1:0);

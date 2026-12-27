@@ -21,7 +21,15 @@ function ref(p){const ps=partes(p);return{child:c=>ref(ps.concat(partes(c)).join
   e.membros=Object.assign({},e.membros,{[D]:'dona'});o.usuarios=Object.assign({},o.usuarios,{[D]:E});
   o.empresasLista=Object.assign({},o.empresasLista,{[E]:{nome:s.nome,criada:1}});gravar(o)})();
 /* outra conta no teste: localStorage __conta_teste = {uid,email} */
-const conta=(()=>{try{return JSON.parse(localStorage.getItem('__conta_teste'))}catch(e){return null}})()||{uid:'checkup',email:'jottap1605@gmail.com'};
-const A={onAuthStateChanged(cb){setTimeout(()=>cb(conta),50)},signInWithPopup:async()=>{},signOut:async()=>{}};
+/* v167: __conta_teste = 'ninguem' abre a tela de entrada; contas com senha ficam em __senhas_teste {email:{senha,ok}} (ok = e-mail confirmado) */
+const ct=localStorage.getItem('__conta_teste');
+const SEN=()=>{try{return JSON.parse(localStorage.getItem('__senhas_teste'))||{}}catch(e){return {}}},gravaSen=o=>localStorage.setItem('__senhas_teste',JSON.stringify(o));
+const usuarioSenha=e=>{const u={uid:'s-'+e,email:e,providerData:[{providerId:'password'}],get emailVerified(){return !!(SEN()[e]||{}).ok},reload:async()=>{},getIdToken:async()=>'t',sendEmailVerification:async()=>{localStorage.setItem('__link_teste',e)}};return u};
+const conta=ct==='ninguem'?null:(()=>{try{const c=JSON.parse(ct);return c&&c.senha?usuarioSenha(c.email):c}catch(e){return null}})()||{uid:'checkup',email:'jottap1605@gmail.com'};
+let ouvinte=null;const erro=c=>Object.assign(new Error(c),{code:c});
+const A={currentUser:conta,onAuthStateChanged(cb){ouvinte=cb;setTimeout(()=>cb(conta),50)},signInWithPopup:async()=>{},signOut:async()=>{localStorage.setItem('__conta_teste','ninguem')},
+  async createUserWithEmailAndPassword(e,s){const o=SEN();if(o[e])throw erro('auth/email-already-in-use');o[e]={senha:s,ok:false};gravaSen(o);const u=usuarioSenha(e);A.currentUser=u;localStorage.setItem('__conta_teste',JSON.stringify({senha:1,email:e}));return {user:u}},
+  async signInWithEmailAndPassword(e,s){const o=SEN();if(!o[e]||o[e].senha!==s)throw erro('auth/invalid-credential');const u=usuarioSenha(e);A.currentUser=u;localStorage.setItem('__conta_teste',JSON.stringify({senha:1,email:e}));setTimeout(()=>ouvinte&&ouvinte(u),10);return {user:u}},
+  async sendPasswordResetEmail(e){localStorage.setItem('__reset_teste',e)}};
 const auth=()=>A;auth.GoogleAuthProvider=function(){};
 window.firebase={initializeApp(){},auth,database:()=>({ref})};})();
