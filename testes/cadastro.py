@@ -92,7 +92,7 @@ async def m():
     await pg.click('#nv-confirmei');await pg.wait_for_timeout(1500)
     F('não está vinculado a nenhuma empresa' in await pg.inner_text('#nv-msg'),'e-mail não incluído entrou')
     await pg.click('#nv-sair');await pg.wait_for_timeout(1200)
-    await pg.click('#nv-esqueci');F('Informe seu e-mail' in await pg.inner_text('#nv-msg'),'Esqueci a senha sem e-mail não avisou')
+    await pg.click('#nv-esqueci');F('Informe o seu e-mail' in await pg.inner_text('#nv-msg'),'Esqueci a senha sem e-mail não avisou')
     await pg.fill('#nv-email','carla@aurora.com');await pg.click('#nv-esqueci');await pg.wait_for_timeout(300)
     F(await pg.evaluate("localStorage.getItem('__reset_teste')")=='carla@aurora.com','Esqueci a senha não mandou o link')
     # a responsável entra de novo com senha: abre direto, sem o cadastro
