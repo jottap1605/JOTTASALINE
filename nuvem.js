@@ -31,7 +31,7 @@ let db=null,auth=null;
 
 /* ---------- tela de entrada ---------- */
 const tela=document.createElement('div');tela.id='nuvem-tela';
-tela.innerHTML=`<div class="nv-caixa"><img src="arquivos/logo-clara.png" alt="Jotta's Aline" width="564" height="311"><p id="nv-msg">Carregando…</p><button id="nv-entrar" hidden>Entrar com Google</button><form id="nv-senha-f" hidden novalidate><div class="nv-ou"><span>ou com e-mail e senha</span></div><label class="nv-esc" for="nv-email">E-mail</label><input id="nv-email" type="email" placeholder="E-mail" autocomplete="username"><label class="nv-esc" for="nv-pass">Senha</label><input id="nv-pass" type="password" placeholder="Senha" autocomplete="current-password"><label class="nv-esc" for="nv-pass2">Repita a senha</label><input id="nv-pass2" type="password" placeholder="Repita a senha" autocomplete="new-password" hidden><button id="nv-entrar-s" type="submit">Entrar</button><div class="nv-links"><button class="nv-link" id="nv-criar" type="button">Primeiro acesso: criar senha</button><button class="nv-link" id="nv-esqueci" type="button">Esqueci a senha</button></div></form><button id="nv-confirmei" hidden>Já confirmei</button><button id="nv-reenviar" class="nv-claro" hidden>Mandar o link de novo</button><button id="nv-sair" class="nv-claro" hidden>Sair</button><button id="nv-levar" hidden>Levar os dados deste aparelho para a nuvem</button><button id="nv-pular" class="nv-claro" hidden>Agora não</button><div id="nv-barra" hidden><i></i></div></div>`;
+tela.innerHTML=`<div class="nv-caixa"><img src="arquivos/logo-clara.png" alt="Jotta's Aline" width="564" height="311"><p id="nv-msg">Carregando…</p><button id="nv-entrar" hidden>Entrar com Google</button><form id="nv-senha-f" hidden novalidate><div class="nv-ou"><span>ou acesse com e-mail e senha</span></div><label class="nv-esc" for="nv-email">E-mail</label><input id="nv-email" type="email" placeholder="E-mail" autocomplete="username"><label class="nv-esc" for="nv-pass">Senha</label><input id="nv-pass" type="password" placeholder="Senha" autocomplete="current-password"><label class="nv-esc" for="nv-pass2">Repita a senha</label><input id="nv-pass2" type="password" placeholder="Repita a senha" autocomplete="new-password" hidden><button id="nv-entrar-s" type="submit">Entrar</button><div class="nv-links"><button class="nv-link" id="nv-criar" type="button">Primeiro acesso? Cadastrar senha</button><button class="nv-link" id="nv-esqueci" type="button">Esqueci minha senha</button></div></form><button id="nv-confirmei" hidden>Já confirmei meu e-mail</button><button id="nv-reenviar" class="nv-claro" hidden>Reenviar link de confirmação</button><button id="nv-sair" class="nv-claro" hidden>Sair</button><button id="nv-levar" hidden>Levar os dados deste aparelho para a nuvem</button><button id="nv-pular" class="nv-claro" hidden>Agora não</button><div id="nv-barra" hidden><i></i></div></div>`;
 const css=document.createElement('style');css.textContent=`#nuvem-tela{position:fixed;inset:0;z-index:9999;background:#17150f;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Jost,system-ui,sans-serif}
 #nuvem-tela .nv-caixa{max-width:380px;width:100%;text-align:center;color:#f3f0ea}#nuvem-tela img{width:200px;height:auto;margin:0 auto 18px;display:block}
 #nuvem-tela p{font-size:16px;line-height:1.5;margin:0 0 16px;color:#d8d3c8}#nuvem-tela button{display:block;width:100%;min-height:48px;margin:8px 0;border-radius:999px;border:0;background:#f3f0ea;color:#17150f;font:600 16px Jost,system-ui,sans-serif;cursor:pointer}
@@ -39,7 +39,7 @@ const css=document.createElement('style');css.textContent=`#nuvem-tela{position:
 #nuvem-tela [hidden]{display:none!important}
 #nuvem-tela input{display:block;width:100%;box-sizing:border-box;min-height:48px;margin:8px 0;padding:0 16px;border-radius:12px;border:1px solid #6b665b;background:#24211a;color:#f3f0ea;font:16px Jost,system-ui,sans-serif}#nuvem-tela input::placeholder{color:#a39d90}#nuvem-tela input:focus{outline:2px solid #f3f0ea;outline-offset:1px}
 #nuvem-tela .nv-ou{display:flex;align-items:center;gap:10px;color:#a39d90;font-size:14px;margin:14px 0 6px}#nuvem-tela .nv-ou:before,#nuvem-tela .nv-ou:after{content:'';flex:1;border-top:1px solid #3a362d}
-#nuvem-tela .nv-links{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}#nuvem-tela button.nv-link{display:inline-block;width:auto;min-height:44px;margin:2px 0;padding:0 4px;background:transparent;color:#d8d3c8;text-decoration:underline;font-weight:500;font-size:15px}
+#nuvem-tela .nv-links{display:flex;justify-content:space-between;gap:8px}#nuvem-tela button.nv-link{display:inline-block;width:auto;min-height:44px;margin:2px 0;padding:0 4px;background:transparent;color:#d8d3c8;text-decoration:underline;font-weight:500;font-size:14px;white-space:nowrap}
 #nuvem-tela .nv-esc{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #nv-padrao{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:9998;max-width:min(560px,92vw);background:#17150f;color:#f3f0ea;padding:10px 12px 10px 16px;border-radius:14px;font:500 14px/1.35 Jost,system-ui,sans-serif;display:flex;gap:12px;align-items:center;box-shadow:0 4px 18px rgba(0,0,0,.3)}#nv-padrao[hidden]{display:none}#nv-padrao button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #6b665b;background:transparent;color:#f3f0ea;font:600 14px Jost,system-ui,sans-serif;cursor:pointer}
 #nv-padrao .nv-todos{background:#e3201b;border-color:#e3201b;color:#fff}#nv-padrao button[hidden]{display:none}
@@ -254,13 +254,13 @@ async function entrou(user){
       N.super=N.email===DONO||await lerNv('super/'+ek(),temLocal()?6000:15000).catch(()=>false)===true;
       let eid=await lerNv('usuarios/'+ek(),temLocal()?6000:15000);
       if(!eid&&N.email===DONO)eid=await religarSantacosta();
-      if(!eid){msg('O e-mail '+N.email+' ainda não faz parte de nenhuma empresa. Peça à pessoa responsável pela sua empresa para incluir você e entre de novo.');mostra('nv-sair');return}
+      if(!eid){msg('O e-mail '+N.email+' ainda não está vinculado a nenhuma empresa. Solicite a inclusão ao responsável pela sua empresa e acesse novamente.');mostra('nv-sair');return}
       N.eid=eid;N.papel=await lerNv('empresas/'+eid+'/membros/'+ek())||'';
-      if(!N.papel&&!N.super){msg('O e-mail '+N.email+' não faz mais parte da empresa. Fale com a pessoa responsável.');mostra('nv-sair');return}
+      if(!N.papel&&!N.super){msg('O e-mail '+N.email+' não está mais vinculado à empresa. Entre em contato com o responsável.');mostra('nv-sair');return}
       msg('Carregando a empresa…');let r=await carregarEmpresa();
       if(r.emp.info&&r.emp.info.cadastroPendente){ /* v167: empresa nova: a responsável completa o cadastro antes de usar */
-        if(N.papel!=='dona'){msg('A sua empresa ainda está terminando o cadastro. Tente de novo daqui a pouco.');mostra('nv-sair');return}
-        N.info=r.emp.info;msg('Complete o cadastro da empresa para começar.');await primeiroCadastro();msg('Carregando a empresa…');r=await carregarEmpresa()}
+        if(N.papel!=='dona'){msg('O cadastro da sua empresa ainda não foi concluído pelo responsável. Tente novamente mais tarde.');mostra('nv-sair');return}
+        N.info=r.emp.info;msg('Conclua o cadastro da empresa para começar.');await primeiroCadastro();msg('Carregando a empresa…');r=await carregarEmpresa()}
       usarEmpresa(r.emp,r.alf)}
     catch(e){console.error(e);if(temCache&&temLocal()){usarEmpresa(cache,J(lsGet('al__alf')));avisar('Sem conexão: abrindo o conteúdo guardado neste aparelho',5000)}
       else{msg('Não foi possível conectar à nuvem. Verifique a conexão com a internet e tente novamente.');mostra('nv-sair');return}}}
@@ -296,7 +296,7 @@ const nomePlano=pl=>(PLANOS[pl&&pl.tipo]||{}).nome||'Plano';
 const qtAc=n=>n+' '+(n===1?'acesso':'acessos');
 const vagaLivre=(pl,sl)=>Object.keys((pl&&pl.vagas)||{}).sort().find(v=>!(sl||{})[v]);
 const barraAc=(u,t)=>`<div class="pr-ac"><div class="pr-ac-l"><b>${u} de ${t} ${t===1?'acesso usado':'acessos usados'}</b></div><div class="pr-bar" role="img" aria-label="${u} de ${t} acessos usados"><span style="width:${Math.min(100,Math.round(u/t*100))}%"></span></div></div>`;
-const caixaPlano=(pl,u)=>`<div class="pr-plano"><div><b>Plano ${hh(nomePlano(pl))}</b><small>${qtAc(pl.acessos)} · para ter mais, fale com o Jotta's Aline</small></div>${barraAc(u,pl.acessos)}</div>`;
+const caixaPlano=(pl,u)=>`<div class="pr-plano"><div><b>Plano ${hh(nomePlano(pl))}</b><small>${qtAc(pl.acessos)} · Para ampliar o plano, entre em contato com o suporte Jotta's Aline.</small></div>${barraAc(u,pl.acessos)}</div>`;
 const podeEmpresa=()=>N.super||N.papel==='dona';
 /* v159: dentro da janela Conta, cada parte (empresa, pessoas, empresas) é montada num pedaço da mesma janela, sem título nem botão Fechar próprios */
 function montarEm(alvo,id,html){if(!alvo)return janela(id,html);alvo.innerHTML=html.replace(/^<h3>.*?<\/h3>/,'').replace(/<button class="btn cancela" type="button" data-fechar>[^<]*<\/button>/g,'');return alvo}
@@ -378,10 +378,10 @@ N.tipografia=function(){const sl=document.getElementById('e-tipo');if(!sl||!N.ei
   sl.onchange=async()=>{const tp=sl.value,tipo=tp.startsWith('f:')?{fonte:tp.slice(2)}:{alf:tp.slice(2)};if(T.caixa)tipo.caixa=T.caixa;sl.disabled=true;
     await salvarInfo(sl.closest('.bloco'),{tipo},sl)}};
 N.pessoas=async function(alvo){if(!podeEmpresa())return;const E='empresas/'+N.eid;
-  const dl=montarEm(alvo,'nv-pessoas',`<h3>Acessos da empresa</h3><p class="aviso">Cada pessoa entra com o próprio e-mail, pela conta Google ou com e-mail e senha. Quem você tira daqui perde o acesso na hora.</p><div id="ps-lista"><p class="aviso">Carregando…</p></div>
-    <div id="ps-novo-l"><div class="nv-g2" style="margin-top:12px"><label>E-mail<input type="email" id="ps-novo" placeholder="nome@empresa.com" autocomplete="off"></label><label>Pode<select id="ps-papel"><option value="membro">${PAPEIS.membro}</option><option value="editor">${PAPEIS.editor}</option><option value="dona">${PAPEIS.dona}</option></select></label></div>
+  const dl=montarEm(alvo,'nv-pessoas',`<h3>Acessos da empresa</h3><p class="aviso">Cada usuário acessa com o próprio e-mail, pela conta Google ou com e-mail e senha. Usuários removidos perdem o acesso imediatamente.</p><div id="ps-lista"><p class="aviso">Carregando…</p></div>
+    <div id="ps-novo-l"><div class="nv-g2" style="margin-top:12px"><label>E-mail<input type="email" id="ps-novo" placeholder="nome@empresa.com" autocomplete="off"></label><label>Permissão<select id="ps-papel"><option value="membro">${PAPEIS.membro}</option><option value="editor">${PAPEIS.editor}</option><option value="dona">${PAPEIS.dona}</option></select></label></div>
     <div class="botoes" style="margin-top:12px"><button class="btn azul" id="ps-add" type="button">Incluir</button></div></div>
-    <div class="pr-cheio" id="ps-cheio" hidden>Todos os acessos do plano estão em uso. Para incluir outra pessoa, tire alguém da lista ou peça mais acessos.</div>
+    <div class="pr-cheio" id="ps-cheio" hidden>Todos os acessos do plano estão em uso. Para incluir um novo usuário, remova um usuário existente ou solicite a ampliação do plano.</div>
     <p class="nv-msg" role="status"></p>
     <div class="botoes"><button class="btn cancela" type="button" data-fechar>Fechar</button></div>`);
   let m={},pl=null,vg={},sl={};
@@ -389,28 +389,28 @@ N.pessoas=async function(alvo){if(!podeEmpresa())return;const E='empresas/'+N.ei
     const l=Object.keys(m).sort((a,b)=>(m[a]==='dona'?0:1)-(m[b]==='dona'?0:1)||a.localeCompare(b));
     dl.querySelector('#ps-lista').innerHTML=l.map(k=>{const em=k.replace(/,/g,'.'),p=pf[k]||{},eu=k===ek();return `<div class="nv-pessoa">${N.avatar(p.foto,p.nome||em,40)}<div class="nv-pn"><b>${hh(p.nome||em)}</b>${p.nome?`<small>${hh(em)}</small>`:''}</div>
       <select data-pp="${hh(k)}" aria-label="O que ${hh(p.nome||em)} pode fazer"${eu?' disabled':''}>${Object.entries(PAPEIS).map(([v,t])=>`<option value="${v}"${m[k]===v?' selected':''}>${t}</option>`).join('')}</select>
-      ${eu?'<span class="nv-eu">Você</span>':`<button class="btn perigo leve" type="button" data-tira="${hh(k)}">Tirar</button>`}</div>`}).join('')||'<p class="aviso">Ninguém ainda.</p>';
+      ${eu?'<span class="nv-eu">Você</span>':`<button class="btn perigo leve" type="button" data-tira="${hh(k)}">Remover</button>`}</div>`}).join('')||'<p class="aviso">Nenhum usuário cadastrado.</p>';
     const cheio=!!pl&&l.length>=pl.acessos;dl.querySelector('#ps-novo-l').hidden=cheio;dl.querySelector('#ps-cheio').hidden=!cheio;
     dl.querySelectorAll('[data-pp]').forEach(x=>x.onchange=async()=>{try{await db.ref(E+'/membros/'+x.dataset.pp).set(x.value);avisoDlg(dl,'Alterado.')}catch(er){avisoDlg(dl,'Não foi possível alterar agora.',1);desenhar()}});
     dl.querySelectorAll('[data-tira]').forEach(b=>b.onclick=async()=>{const k=b.dataset.tira,up={[E+'/membros/'+k]:null,['usuarios/'+k]:null};
       if(vg[k]){up[E+'/vaga/'+k]=null;if(sl[vg[k]]===k)up[E+'/slot/'+vg[k]]=null}
-      try{await db.ref().update(up);avisoDlg(dl,'A pessoa não entra mais nesta empresa.');desenhar();N.atualizarPlano&&N.atualizarPlano()}catch(er){console.error(er);avisoDlg(dl,'Não foi possível tirar agora.',1)}})};
-  dl.querySelector('#ps-add').onclick=async()=>{const e=dl.querySelector('#ps-novo').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){avisoDlg(dl,'Escreva um e-mail válido.',1);dl.querySelector('#ps-novo').focus();return}
-    const k=emailKey(e);if(m[k]){avisoDlg(dl,'Este e-mail já está na lista.',1);return}
+      try{await db.ref().update(up);avisoDlg(dl,'Usuário removido. O acesso foi encerrado.');desenhar();N.atualizarPlano&&N.atualizarPlano()}catch(er){console.error(er);avisoDlg(dl,'Não foi possível remover agora.',1)}})};
+  dl.querySelector('#ps-add').onclick=async()=>{const e=dl.querySelector('#ps-novo').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){avisoDlg(dl,'Informe um e-mail válido.',1);dl.querySelector('#ps-novo').focus();return}
+    const k=emailKey(e);if(m[k]){avisoDlg(dl,'Este e-mail já está cadastrado.',1);return}
     const up={['usuarios/'+k]:N.eid,[E+'/membros/'+k]:dl.querySelector('#ps-papel').value};
     if(pl){const v=vagaLivre(pl,sl);if(!v){avisoDlg(dl,'Todos os acessos do plano estão em uso.',1);return}up[E+'/vaga/'+k]=v;up[E+'/slot/'+v]=k}
-    try{const ja=await lerNv('usuarios/'+k).catch(()=>null);if(ja&&ja!==N.eid){avisoDlg(dl,'Este e-mail já faz parte de outra empresa.',1);return}
-      await db.ref().update(up);dl.querySelector('#ps-novo').value='';avisoDlg(dl,'Incluído. A pessoa já pode entrar com esse e-mail.');desenhar();N.atualizarPlano&&N.atualizarPlano()}
-    catch(er){console.error(er);avisoDlg(dl,/permission/i.test(String(er&&(er.code||er.message)))?(pl?'Não foi possível incluir: o e-mail já é de outra empresa ou os acessos do plano estão em uso.':'Este e-mail já faz parte de outra empresa.'):'Não foi possível incluir agora.',1)}};
+    try{const ja=await lerNv('usuarios/'+k).catch(()=>null);if(ja&&ja!==N.eid){avisoDlg(dl,'Este e-mail já está vinculado a outra empresa.',1);return}
+      await db.ref().update(up);dl.querySelector('#ps-novo').value='';avisoDlg(dl,'Usuário incluído. O acesso já está liberado para este e-mail.');desenhar();N.atualizarPlano&&N.atualizarPlano()}
+    catch(er){console.error(er);avisoDlg(dl,/permission/i.test(String(er&&(er.code||er.message)))?(pl?'Não foi possível incluir: o e-mail já está vinculado a outra empresa ou os acessos do plano estão em uso.':'Este e-mail já está vinculado a outra empresa.'):'Não foi possível incluir agora.',1)}};
   await desenhar()};
 
 /* v159: Conta = uma janela só (pedido dele): plano, dados da empresa e acessos juntos. v167: o painel do administrador abre à parte. */
 N.conta=async function(){const pode=podeEmpresa();
-  const dl=janela('nv-conta',`<h3>Conta · ${hh((N.info||{}).nome||'Empresa')}</h3><div class="padrao dica1"><span>Aqui ficam o plano, os dados da empresa${pode?' e quem tem acesso':''}. O que você muda aqui vale para todas as pessoas da empresa.</span></div>
+  const dl=janela('nv-conta',`<h3>Conta · ${hh((N.info||{}).nome||'Empresa')}</h3><div class="padrao dica1"><span>Plano, dados cadastrais${pode?' e usuários':''} da empresa. As alterações feitas aqui valem para todos os usuários da empresa.</span></div>
     <div id="ct-plano"></div>
     <div id="ct-empresa"></div>
     ${pode?'<div class="nv-sec">Acessos da empresa</div><div id="ct-pessoas"></div>':''}
-    ${N.super?'<div class="nv-sec">Painel do administrador</div><p class="aviso">Todas as empresas clientes, o plano de cada uma e os acessos em uso. Só você vê.</p><div class="botoes"><button class="btn azul" id="ct-painel" type="button">Abrir o painel</button></div>':''}
+    ${N.super?'<div class="nv-sec">Painel do administrador</div><p class="aviso">Empresas clientes, planos e acessos em uso. Visível apenas para o administrador.</p><div class="botoes"><button class="btn azul" id="ct-painel" type="button">Abrir painel</button></div>':''}
     <div class="botoes" style="margin-top:16px"><button class="btn cancela" type="button" data-fechar>Fechar</button></div>`);
   N.atualizarPlano=async()=>{const c=dl.querySelector('#ct-plano');if(!c||!dl.isConnected)return;try{const [pl,m]=await Promise.all([lerNv('empresas/'+N.eid+'/plano'),lerNv('empresas/'+N.eid+'/membros')]);c.innerHTML=pl?caixaPlano(pl,Object.keys(m||{}).length):''}catch(er){c.innerHTML=''}};
   if(N.super)dl.querySelector('#ct-painel').onclick=()=>{dl.close();N.empresas()};
@@ -418,11 +418,11 @@ N.conta=async function(){const pode=podeEmpresa();
 N.empresas=async function(alvo){if(!N.super)return;
   /* v167: painel do administrador: plano e acessos de cada empresa; criar empresa com plano. A responsável completa o cadastro no primeiro acesso. */
   const opPlano=(sel,antiga)=>(antiga?'<option value="">Sem plano (sem limite)</option>':'')+Object.entries(PLANOS).map(([t,p])=>`<option value="${t}"${t===sel?' selected':''}>${hh(p.nome)} (${qtAc(p.acessos)})</option>`).join('');
-  const dl=montarEm(alvo,'nv-empresas',`<h3>Painel do administrador</h3><div class="padrao dica1"><span>Só você vê esta tela. Aqui ficam todas as empresas clientes, o plano de cada uma e quantos acessos estão em uso.</span></div>
+  const dl=montarEm(alvo,'nv-empresas',`<h3>Painel do administrador</h3><div class="padrao dica1"><span>Visível apenas para o administrador. Relação das empresas clientes, com o plano contratado e os acessos em uso.</span></div>
     <div id="es-lista"><p class="aviso">Carregando…</p></div>
     <div class="botoes" id="es-abrir-l" style="margin-top:12px"><button class="btn azul" id="es-abrir" type="button">Criar empresa</button><button class="btn cancela" type="button" data-fechar>Fechar</button></div>
-    <div id="es-form" hidden style="margin-top:12px"><p class="aviso">Escreva o nome da empresa, o e-mail da pessoa responsável e o plano. Ela entra com esse e-mail e completa o cadastro antes de usar.</p>
-    <div class="nv-g3"><label>Nome da empresa nova<input type="text" id="es-nome" maxlength="40" autocomplete="off"></label><label>E-mail da responsável<input type="email" id="es-email" placeholder="nome@empresa.com" autocomplete="off"></label><label>Plano<select id="es-plano">${opPlano('empresa')}</select></label></div>
+    <div id="es-form" hidden style="margin-top:12px"><p class="aviso">Informe o nome da empresa, o e-mail do responsável e o plano. No primeiro acesso, o responsável conclui o cadastro da empresa.</p>
+    <div class="nv-g3"><label>Nome da empresa nova<input type="text" id="es-nome" maxlength="40" autocomplete="off"></label><label>E-mail do responsável<input type="email" id="es-email" placeholder="nome@empresa.com" autocomplete="off"></label><label>Plano<select id="es-plano">${opPlano('empresa')}</select></label></div>
     <div class="botoes" style="margin-top:12px"><button class="btn azul" id="es-add" type="button">Criar</button><button class="btn cancela" id="es-cancela" type="button">Cancelar</button></div></div>
     <p class="nv-msg" role="status"></p>`);
   if(!alvo)dl.classList.add('nv-largo');
@@ -435,29 +435,29 @@ N.empresas=async function(alvo){if(!N.super)return;
     const r=await Promise.all(ids.map(k=>Promise.all([lerNv('empresas/'+k+'/plano').catch(()=>null),lerNv('empresas/'+k+'/membros').catch(()=>null),lerNv('empresas/'+k+'/vaga').catch(()=>null),lerNv('empresas/'+k+'/slot').catch(()=>null),lerNv('empresas/'+k+'/info/cadastroPendente').catch(()=>null)])));
     dados={};ids.forEach((k,n)=>{const [pl,m,vg,sl,pend]=r[n];dados[k]={pl,m:m||{},vg:vg||{},sl:sl||{},pend}});
     dl.querySelector('#es-lista').innerHTML=ids.map(k=>{const v=l[k],d=dados[k],u=Object.keys(d.m).length;
-      const sub=k===N.eid?'Você está nesta':(d.pend?'Esperando a responsável completar o cadastro':'Responsável: '+hh(String(v.dona||'').replace(/,/g,'.')));
+      const sub=k===N.eid?'Sua empresa':(d.pend?'Cadastro pendente':'Responsável: '+hh(String(v.dona||'').replace(/,/g,'.')));
       return `<div class="pr-emp"><span class="nv-av" aria-hidden="true" style="width:40px;height:40px;font-size:16px">${hh(iniciais(v.nome))}</span><span class="nv-pn"><b>${hh(v.nome)}</b><small>${sub}</small></span>
-        <select data-plano="${hh(k)}" aria-label="Plano de ${hh(v.nome)}">${opPlano(d.pl&&d.pl.tipo,!d.pl)}</select>${d.pl?barraAc(u,d.pl.acessos):`<div class="pr-ac"><div class="pr-ac-l">${u} ${u===1?'pessoa':'pessoas'}, sem limite</div></div>`}</div>`}).join('')||'<p class="aviso">Nenhuma empresa ainda.</p>';
+        <select data-plano="${hh(k)}" aria-label="Plano de ${hh(v.nome)}">${opPlano(d.pl&&d.pl.tipo,!d.pl)}</select>${d.pl?barraAc(u,d.pl.acessos):`<div class="pr-ac"><div class="pr-ac-l">${u} ${u===1?'usuário':'usuários'}, sem limite</div></div>`}</div>`}).join('')||'<p class="aviso">Nenhuma empresa ainda.</p>';
     dl.querySelectorAll('[data-plano]').forEach(x=>x.onchange=()=>mudarPlano(x.dataset.plano,x.value))};
   /* trocar o plano: dá uma vaga a quem ainda não tem; não deixa um plano menor que as pessoas que já estão na empresa */
-  const mudarPlano=async(k,t)=>{const d=dados[k];if(!d)return;if(!t){avisoDlg(dl,'Para tirar o limite de uma empresa, fale com o suporte técnico.',1);desenhar();return}
+  const mudarPlano=async(k,t)=>{const d=dados[k];if(!d)return;if(!t){avisoDlg(dl,'Não é possível remover o plano de uma empresa por esta tela.',1);desenhar();return}
     const pl=planoNovo(t),gente=Object.keys(d.m);
-    if(gente.length>pl.acessos){avisoDlg(dl,`Esta empresa tem ${gente.length} pessoas. Para o plano ${pl.acessos===1?'de 1 acesso':'de '+pl.acessos+' acessos'}, a responsável precisa tirar alguém antes.`,1);desenhar();return}
+    if(gente.length>pl.acessos){avisoDlg(dl,`Esta empresa possui ${gente.length} usuários. Para mudar para um plano de ${qtAc(pl.acessos)}, o responsável deve remover usuários antes.`,1);desenhar();return}
     const E='empresas/'+k,up={[E+'/plano']:pl},sl={};
     for(const [v,q] of Object.entries(d.sl))if(pl.vagas[v]&&d.m[q]&&d.vg[q]===v)sl[v]=q; /* vagas que continuam valendo */
     for(const [v,q] of Object.entries(d.sl))if(!sl[v])up[E+'/slot/'+v]=null;
     for(const q of gente)if(!Object.values(sl).includes(q)){const v=vagaLivre(pl,sl);sl[v]=q;up[E+'/vaga/'+q]=v;up[E+'/slot/'+v]=q}
     try{await db.ref().update(up);avisoDlg(dl,'Plano alterado.');desenhar()}catch(er){console.error(er);avisoDlg(dl,'Não foi possível trocar o plano agora.',1);desenhar()}};
   dl.querySelector('#es-add').onclick=async()=>{const nome=dl.querySelector('#es-nome').value.trim(),e=dl.querySelector('#es-email').value.trim().toLowerCase(),pl=planoNovo(dl.querySelector('#es-plano').value);
-    if(!nome){avisoDlg(dl,'Escreva o nome da empresa.',1);dl.querySelector('#es-nome').focus();return}
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){avisoDlg(dl,'Escreva o e-mail da responsável.',1);dl.querySelector('#es-email').focus();return}
+    if(!nome){avisoDlg(dl,'Informe o nome da empresa.',1);dl.querySelector('#es-nome').focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){avisoDlg(dl,'Informe o e-mail do responsável.',1);dl.querySelector('#es-email').focus();return}
     let id=slug(nome)||'empresa';const k=emailKey(e);
-    try{if(await lerNv('usuarios/'+k)){avisoDlg(dl,'Este e-mail já faz parte de outra empresa.',1);return}
+    try{if(await lerNv('usuarios/'+k)){avisoDlg(dl,'Este e-mail já está vinculado a outra empresa.',1);return}
       for(let n=2;await lerNv('empresasLista/'+id);n++)id=slug(nome)+'-'+n;
       const E='empresas/'+id;
       await db.ref().update({[E+'/info']:{nome:nome.toUpperCase(),lojas:[],prontos:[],ting:[],pad:{},tipo:{fonte:'Jost'},criada:Date.now(),cadastroPendente:true},[E+'/plano']:pl,
         [E+'/membros/'+k]:'dona',[E+'/vaga/'+k]:'a1',[E+'/slot/a1']:k,['usuarios/'+k]:id,['empresasLista/'+id]:{nome:nome.toUpperCase(),dona:k,criada:Date.now()}});
-      dl.querySelector('#es-nome').value='';dl.querySelector('#es-email').value='';mostrarForm(false);avisoDlg(dl,'Empresa criada. A responsável já pode entrar com esse e-mail e completar o cadastro.');desenhar()}
+      dl.querySelector('#es-nome').value='';dl.querySelector('#es-email').value='';mostrarForm(false);avisoDlg(dl,'Empresa criada. O acesso do responsável já está liberado para a conclusão do cadastro.');desenhar()}
     catch(er){console.error(er);avisoDlg(dl,'Não foi possível criar agora.',1)}};
   await desenhar();return dl};
 
@@ -467,26 +467,26 @@ function primeiroCadastro(){return new Promise(async pronto=>{const E='empresas/
   let pl=null,m={};try{[pl,m]=await Promise.all([lerNv(E+'/plano'),lerNv(E+'/membros')]);m=m||{}}catch(er){}
   const livres=pl?Math.max(0,pl.acessos-Object.keys(m).length):3;
   const val=k=>k==='cidade'||k==='uf'?(en[k]||''):(i[k]||'');
-  const dl=janela('nv-primeiro',`<h3>Boas-vindas! Complete o cadastro da empresa</h3><div class="padrao dica1"><span>Preencha os dados da empresa e diga quem mais vai usar o sistema. O site abre assim que você concluir. Depois, tudo isso pode ser mudado em Conta.</span></div>
+  const dl=janela('nv-primeiro',`<h3>Cadastro da empresa</h3><div class="padrao dica1"><span>Para começar a utilizar o sistema, preencha os dados da empresa e informe os usuários que terão acesso. Essas informações podem ser alteradas posteriormente em Conta.</span></div>
     <div class="nv-sec">Dados da empresa (obrigatórios)</div>
     <div class="nv-g2">${OBRIG.map(([k,r,x])=>`<label${k==='nome'?' class="nv-cheia"':''}>${r}<input type="text" id="pc-${k}" value="${hh(val(k))}" required aria-required="true"${x}></label>`).join('')}</div>
-    <div class="nv-sec">Quem mais vai usar</div>
-    ${pl?`<p class="aviso">Seu plano é o ${hh(nomePlano(pl))}, com ${qtAc(pl.acessos)}. Você já usa 1.${livres?` Pode indicar mais ${livres===1?'1 pessoa':livres+' pessoas'} agora ou depois, em Conta.`:' Para incluir mais pessoas, peça mais acessos.'}</p>`:'<p class="aviso">Indique os e-mails de quem vai usar. Pode deixar em branco e incluir depois, em Conta.</p>'}
-    ${Array.from({length:livres},(_,n)=>`<div class="nv-g2"><label>E-mail da pessoa ${n+1}<input type="email" data-pc-mail placeholder="nome@empresa.com" autocomplete="off"></label><label>Pode<select data-pc-papel><option value="membro">${PAPEIS.membro}</option><option value="editor">${PAPEIS.editor}</option></select></label></div>`).join('')}
-    <p class="aviso" style="margin-top:8px">Cada pessoa entra com o próprio e-mail: pela conta Google ou criando uma senha na tela de entrada.</p>
+    <div class="nv-sec">Usuários</div>
+    ${pl?`<p class="aviso">Plano ${hh(nomePlano(pl))}: ${qtAc(pl.acessos)}, sendo 1 utilizado pelo responsável.${livres?` Você pode cadastrar mais ${livres===1?'1 usuário':livres+' usuários'} agora ou posteriormente, em Conta.`:' Para cadastrar mais usuários, solicite a ampliação do plano.'}</p>`:'<p class="aviso">Informe os e-mails dos usuários que terão acesso. Este campo pode ficar em branco e ser preenchido posteriormente, em Conta.</p>'}
+    ${Array.from({length:livres},(_,n)=>`<div class="nv-g2"><label>E-mail do usuário ${n+1}<input type="email" data-pc-mail placeholder="nome@empresa.com" autocomplete="off"></label><label>Permissão<select data-pc-papel><option value="membro">${PAPEIS.membro}</option><option value="editor">${PAPEIS.editor}</option></select></label></div>`).join('')}
+    <p class="aviso" style="margin-top:8px">Cada usuário acessa com o próprio e-mail, pela conta Google ou com senha cadastrada na tela de acesso.</p>
     <p class="nv-msg" role="status"></p>
     <div class="botoes"><button class="btn azul" id="pc-ok" type="button">Concluir cadastro</button><button class="btn cancela" id="pc-sair" type="button">Sair</button></div>`);
   dl.addEventListener('cancel',e=>e.preventDefault()); /* não fecha com Esc: o cadastro é obrigatório */
   dl.querySelector('#pc-sair').onclick=()=>auth.signOut().then(()=>location.reload());
   dl.querySelector('#pc-ok').onclick=async()=>{const v=k=>dl.querySelector('#pc-'+k).value.trim();
-    for(const [k,r] of OBRIG)if(!v(k)){avisoDlg(dl,'Preencha: '+r.replace(/ \(.*\)$/,'')+'.',1);dl.querySelector('#pc-'+k).focus();return}
-    if(v('cnpj').replace(/\D/g,'').length!==14){avisoDlg(dl,'O CNPJ tem 14 números.',1);dl.querySelector('#pc-cnpj').focus();return}
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){avisoDlg(dl,'Escreva um e-mail de contato válido.',1);dl.querySelector('#pc-email').focus();return}
-    if(!/^[A-Za-z]{2}$/.test(v('uf'))){avisoDlg(dl,'O estado tem 2 letras, por exemplo SP.',1);dl.querySelector('#pc-uf').focus();return}
+    for(const [k,r] of OBRIG)if(!v(k)){avisoDlg(dl,'Preencha o campo '+r.replace(/ \(.*\)$/,'')+'.',1);dl.querySelector('#pc-'+k).focus();return}
+    if(v('cnpj').replace(/\D/g,'').length!==14){avisoDlg(dl,'O CNPJ deve conter 14 dígitos.',1);dl.querySelector('#pc-cnpj').focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){avisoDlg(dl,'Informe um e-mail de contato válido.',1);dl.querySelector('#pc-email').focus();return}
+    if(!/^[A-Za-z]{2}$/.test(v('uf'))){avisoDlg(dl,'Informe a sigla do estado com 2 letras (ex.: SP).',1);dl.querySelector('#pc-uf').focus();return}
     const mails=[...dl.querySelectorAll('[data-pc-mail]')],papeis=[...dl.querySelectorAll('[data-pc-papel]')],gente=[];
     for(let n=0;n<mails.length;n++){const e=mails[n].value.trim().toLowerCase();if(!e)continue;
-      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){avisoDlg(dl,'Confira o e-mail da pessoa '+(n+1)+'.',1);mails[n].focus();return}
-      const k=emailKey(e);if(k===ek()||m[k]||gente.some(g=>g.k===k)){avisoDlg(dl,'O e-mail da pessoa '+(n+1)+' já está na lista.',1);mails[n].focus();return}
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){avisoDlg(dl,'Verifique o e-mail do usuário '+(n+1)+'.',1);mails[n].focus();return}
+      const k=emailKey(e);if(k===ek()||m[k]||gente.some(g=>g.k===k)){avisoDlg(dl,'O e-mail do usuário '+(n+1)+' já está cadastrado.',1);mails[n].focus();return}
       gente.push({k,papel:papeis[n].value})}
     const b=dl.querySelector('#pc-ok');b.disabled=true;avisoDlg(dl,'Salvando…');
     const up={},sl=Object.assign({},await lerNv(E+'/slot').catch(()=>null));
@@ -494,7 +494,7 @@ function primeiroCadastro(){return new Promise(async pronto=>{const E='empresas/
     up[E+'/info/end/cidade']=v('cidade');up[E+'/info/end/uf']=v('uf').toUpperCase();up[E+'/info/cadastroPendente']=null;up['empresasLista/'+N.eid+'/nome']=v('nome').toUpperCase();
     for(const g of gente){up['usuarios/'+g.k]=N.eid;up[E+'/membros/'+g.k]=g.papel;if(pl){const vg=vagaLivre(pl,sl);sl[vg]=g.k;up[E+'/vaga/'+g.k]=vg;up[E+'/slot/'+vg]=g.k}}
     try{await db.ref().update(up);dl.remove();pronto()}
-    catch(er){console.error(er);b.disabled=false;avisoDlg(dl,/permission/i.test(String(er&&(er.code||er.message)))?'Não foi possível salvar: algum desses e-mails já é de outra empresa. Confira e tente de novo.':'Não foi possível salvar agora. Confira a internet e tente de novo.',1)}};
+    catch(er){console.error(er);b.disabled=false;avisoDlg(dl,/permission/i.test(String(er&&(er.code||er.message)))?'Não foi possível salvar: um dos e-mails informados já está vinculado a outra empresa. Verifique e tente novamente.':'Não foi possível salvar agora. Verifique a conexão com a internet e tente novamente.',1)}};
 })}
 
 const cssDlg=document.createElement('style');cssDlg.textContent=`.nv-dlg.nv-largo{width:min(900px,94vw);max-width:94vw}.nv-g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 12px}.nv-g3 label{margin:0}.nv-g2 .nv-cheia{grid-column:1/-1}
@@ -520,28 +520,28 @@ $n('nv-entrar').onclick=()=>{msg('Abrindo o Google…');auth.signInWithPopup(new
 $n('nv-sair').onclick=()=>auth.signOut().then(()=>location.reload());
 /* v167: entrar com e-mail e senha. Quem cria senha confirma o e-mail pelo link antes de entrar (as regras do banco só deixam entrar e-mail confirmado). */
 let modoSenha='entrar';
-const ERROS_SENHA={'auth/invalid-credential':'E-mail ou senha errados.','auth/wrong-password':'E-mail ou senha errados.','auth/user-not-found':'E-mail ou senha errados.','auth/invalid-email':'Escreva um e-mail válido.',
-  'auth/email-already-in-use':'Este e-mail já tem acesso. Use Entrar, ou Esqueci a senha para criar uma senha nova.','auth/weak-password':'A senha precisa ter pelo menos 8 caracteres.',
-  'auth/too-many-requests':'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.','auth/network-request-failed':'Sem conexão. Confira a internet e tente de novo.','auth/operation-not-allowed':'A entrada com senha ainda não foi ligada. Use Entrar com Google.'};
-const erroSenha=e=>ERROS_SENHA[e&&e.code]||'Não deu para entrar agora ('+(e&&e.code||'erro')+'). Tente de novo.';
-const modo=m=>{modoSenha=m;const c=m==='criar';$n('nv-pass2').hidden=!c;$n('nv-pass').autocomplete=c?'new-password':'current-password';$n('nv-pass').placeholder=c?'Crie uma senha (mínimo 8 caracteres)':'Senha';
-  $n('nv-entrar-s').textContent=c?'Criar senha':'Entrar';$n('nv-criar').textContent=c?'Já tenho senha: entrar':'Primeiro acesso: criar senha';$n('nv-esqueci').hidden=c;
-  msg(c?'Use o e-mail que a sua empresa cadastrou. Depois de criar a senha, chega um link no seu e-mail para confirmar.':'Entre com a sua conta Google ou com e-mail e senha para usar o Jotta\'s Aline.')};
+const ERROS_SENHA={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail ou senha incorretos.','auth/invalid-email':'Informe um e-mail válido.',
+  'auth/email-already-in-use':'Este e-mail já possui acesso. Utilize Entrar ou Esqueci minha senha.','auth/weak-password':'A senha deve ter no mínimo 8 caracteres.',
+  'auth/too-many-requests':'Muitas tentativas consecutivas. Aguarde alguns minutos e tente novamente.','auth/network-request-failed':'Sem conexão com a internet. Verifique a conexão e tente novamente.','auth/operation-not-allowed':'O acesso com e-mail e senha ainda não está disponível. Utilize Entrar com Google.'};
+const erroSenha=e=>ERROS_SENHA[e&&e.code]||'Não foi possível acessar agora ('+(e&&e.code||'erro')+'). Tente novamente.';
+const modo=m=>{modoSenha=m;const c=m==='criar';$n('nv-pass2').hidden=!c;$n('nv-pass').autocomplete=c?'new-password':'current-password';$n('nv-pass').placeholder=c?'Nova senha (mínimo de 8 caracteres)':'Senha';
+  $n('nv-entrar-s').textContent=c?'Cadastrar senha':'Entrar';$n('nv-criar').textContent=c?'Já possuo senha':'Primeiro acesso? Cadastrar senha';$n('nv-esqueci').hidden=c;
+  msg(c?'Utilize o e-mail cadastrado pela sua empresa. Após o cadastro da senha, você receberá um link de confirmação por e-mail.':'Acesse o Jotta\'s Aline com sua conta Google ou com seu e-mail e senha.')};
 $n('nv-criar').onclick=()=>modo(modoSenha==='criar'?'entrar':'criar');
 $n('nv-senha-f').onsubmit=async ev=>{ev.preventDefault();const e=$n('nv-email').value.trim().toLowerCase(),s1=$n('nv-pass').value,b=$n('nv-entrar-s');
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){msg('Escreva um e-mail válido.');$n('nv-email').focus();return}
-  if(modoSenha==='criar'){if(s1.length<8){msg('A senha precisa ter pelo menos 8 caracteres.');$n('nv-pass').focus();return}if(s1!==$n('nv-pass2').value){msg('As duas senhas não estão iguais.');$n('nv-pass2').focus();return}}
-  else if(!s1){msg('Escreva a senha.');$n('nv-pass').focus();return}
-  b.disabled=true;msg(modoSenha==='criar'?'Criando a senha…':'Entrando…');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){msg('Informe um e-mail válido.');$n('nv-email').focus();return}
+  if(modoSenha==='criar'){if(s1.length<8){msg('A senha deve ter no mínimo 8 caracteres.');$n('nv-pass').focus();return}if(s1!==$n('nv-pass2').value){msg('As senhas informadas não coincidem.');$n('nv-pass2').focus();return}}
+  else if(!s1){msg('Informe a senha.');$n('nv-pass').focus();return}
+  b.disabled=true;msg(modoSenha==='criar'?'Cadastrando a senha…':'Acessando…');
   try{if(modoSenha==='criar'){const c=await auth.createUserWithEmailAndPassword(e,s1);try{await c.user.sendEmailVerification()}catch(er){console.warn(er)}mostrarConfirmar(c.user)}
     else await auth.signInWithEmailAndPassword(e,s1)}
   catch(er){console.warn(er);msg(erroSenha(er))}finally{b.disabled=false}};
-$n('nv-esqueci').onclick=async()=>{const e=$n('nv-email').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){msg('Escreva o seu e-mail no campo E-mail e clique de novo em Esqueci a senha.');$n('nv-email').focus();return}
-  try{await auth.sendPasswordResetEmail(e);msg('Se esse e-mail tiver acesso, enviamos um link para criar uma senha nova. Confira também a caixa de spam.')}catch(er){console.warn(er);msg(erroSenha(er))}};
-function mostrarConfirmar(u){msg('Enviamos um link de confirmação para '+u.email+'. Abra o e-mail, clique no link e depois clique em Já confirmei. Confira também a caixa de spam.');mostra('nv-confirmei','nv-reenviar','nv-sair')}
-$n('nv-confirmei').onclick=async()=>{const u=auth.currentUser;if(!u){location.reload();return}msg('Conferindo…');
-  try{await u.reload();const v=auth.currentUser;if(v&&v.emailVerified){await v.getIdToken(true);entrou(v)}else msg('O e-mail ainda não aparece confirmado. Clique no link que chegou no e-mail e depois em Já confirmei.')}catch(er){console.warn(er);msg(erroSenha(er))}};
-$n('nv-reenviar').onclick=async()=>{const u=auth.currentUser;if(!u)return;try{await u.sendEmailVerification();msg('Mandamos o link de novo para '+u.email+'. Confira também a caixa de spam.')}catch(er){console.warn(er);msg(erroSenha(er))}};
+$n('nv-esqueci').onclick=async()=>{const e=$n('nv-email').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){msg('Informe seu e-mail no campo E-mail e selecione novamente Esqueci minha senha.');$n('nv-email').focus();return}
+  try{await auth.sendPasswordResetEmail(e);msg('Caso este e-mail esteja cadastrado, você receberá um link para redefinir a senha. Verifique também a caixa de spam.')}catch(er){console.warn(er);msg(erroSenha(er))}};
+function mostrarConfirmar(u){msg('Enviamos um link de confirmação para '+u.email+'. Acesse seu e-mail, clique no link e, em seguida, selecione Já confirmei meu e-mail. Caso não encontre a mensagem, verifique a caixa de spam.');mostra('nv-confirmei','nv-reenviar','nv-sair')}
+$n('nv-confirmei').onclick=async()=>{const u=auth.currentUser;if(!u){location.reload();return}msg('Verificando…');
+  try{await u.reload();const v=auth.currentUser;if(v&&v.emailVerified){await v.getIdToken(true);entrou(v)}else msg('Seu e-mail ainda não foi confirmado. Clique no link enviado e tente novamente.')}catch(er){console.warn(er);msg(erroSenha(er))}};
+$n('nv-reenviar').onclick=async()=>{const u=auth.currentUser;if(!u)return;try{await u.sendEmailVerification();msg('Link de confirmação reenviado para '+u.email+'. Verifique também a caixa de spam.')}catch(er){console.warn(er);msg(erroSenha(er))}};
 const comSenha=u=>(u.providerData||[]).some(x=>x&&x.providerId==='password');
 auth.onAuthStateChanged(u=>{if(u&&!u.emailVerified&&comSenha(u)){mostrarConfirmar(u);return}if(u)entrou(u);else{modo('entrar');if(!navigator.onLine)msg('Sem conexão. Para usar sem internet, entre uma vez com internet neste aparelho.');mostra('nv-entrar')}});
 })();
