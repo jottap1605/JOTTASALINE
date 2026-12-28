@@ -20,6 +20,9 @@ async def main():
     r=await pg.evaluate("Object.keys(__t().ART).map(k=>(__t().medDe(k)||{}).nota||'').filter(t=>/CONFERIR|SEREIA|SANTACOSTA/i.test(t))")
     F(not r,f'anotação interna no conteúdo de fábrica: {r}')
     F(not __import__('re').search(r'"nota": "[^"]*(CONFERIR|SEREIA|SANTACOSTA)',open(os.path.join(RAIZ,'app.js'),encoding='utf-8').read()),'anotação interna em app.js')
+    # 1c) os desenhos das medidas, dentro de cada mockup, também não citam estampa de uma marca
+    r=await pg.evaluate("Object.keys(__t().ART).map(k=>figsMed(k,__t().medDe(k)).replace(/<img[^>]*>/g,'')).filter(t=>/SEREIA|SANTACOSTA/i.test(t)).length")
+    F(r==0,f'nome de estampa de uma marca nas medidas de {r} mockups')
     # 2) lista de mockups: nomes iguais aos dos mockups, em ordem alfabética
     await pg.evaluate("ir('mockups')");await pg.evaluate("document.querySelector('#mk-lista details').open=true");await pg.wait_for_timeout(800)
     await pg.evaluate("abrirLoc('camiseta-unissex')");await pg.wait_for_timeout(400)
