@@ -222,7 +222,7 @@ function abrirSite(){
   n.onerror=()=>{msg('Não foi possível abrir o sistema. Verifique a conexão com a internet e recarregue a página.');mostra('nv-sair')};
   document.body.appendChild(n);
   window.addEventListener('online',()=>{N.subir();N.subirIdb()});
-  let desde=0;setInterval(()=>{if(sujo().size||idbSujo().length){if(!desde)desde=Date.now();if(!navigator.onLine)avisar('Sem conexão · salvo no aparelho');else if(Date.now()-desde>8000)avisar('Salvando na nuvem…')}else{desde=0;if(!navigator.onLine)avisar('Sem conexão');else aviso.style.display='none'}},2000)} /* v169: "Salvando" só aparece se demorar mais de 8 segundos */
+  let salvando=0;setInterval(()=>{if(sujo().size||idbSujo().length){salvando=1;avisar(navigator.onLine?'Salvando na nuvem…':'Sem conexão · salvo no aparelho')}else if(!navigator.onLine)avisar('Sem conexão');else if(salvando){salvando=0;avisar('Salvo na nuvem',1500)}},2000)} /* v169: depois de salvar, mostra "Salvo na nuvem" por um instante */
 
 /* ---------- v149: empresa ----------
    Cada pessoa faz parte de uma empresa (usuarios/<e-mail> = id da empresa). A empresa guarda o cadastro, o logo, as lojas da grade,

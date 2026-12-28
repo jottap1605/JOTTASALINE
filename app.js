@@ -412,7 +412,8 @@ function listaEst(car){ // [valor, nome] para as caixas de estampa
   const vivo=k=>!(INFO[k]&&INFO[k].apagado);
   const txts=[...new Set([...PRONTOS.map(t=>'txt:'+t),...Object.keys(INFO).filter(k=>k.startsWith('txt:')&&txtSalvo(k))])].filter(vivo);
   const l=car?Object.entries(EST).filter(([k,e])=>vivo(k)&&!e.ref&&(e.car||e.up||(INFO[k]||{}).loc==='CARIMBO INTERNO')).map(([k,e])=>[k,rotuloEst(k)])
-    :[...txts.map(k=>[k,rotuloEst(k)]),...Object.entries(EST).filter(([k,e])=>vivo(k)&&!e.car&&!e.ref&&!k.startsWith('txt:')).map(([k,e])=>[k,rotuloEst(k)])];
+    :[...txts.map(k=>[k,rotuloEst(k)]),...Object.entries(EST).filter(([k,e])=>vivo(k)&&!e.car&&!e.ref&&!k.startsWith('txt:')).map(([k,e])=>[k,rotuloEst(k)]),
+      ...Object.entries(EST).filter(([k,e])=>vivo(k)&&!e.ref&&e.car).map(([k,e])=>[k,rotuloEst(k)])]; /* v169: carimbos também (filtro Carimbo) */
   return [['__up','+ SUBIR ARQUIVO…'],...l]}
 const listaCor=t=>[['__nova','+ NOVA COR…'],['SEM COR','SEM COR'],...cores[t].filter(c=>c.n!=='SEM COR').map(c=>[c.n,c.n])];
 function garantirOpcao(sel,v){if(v&&![...sel.options].some(o=>o.value===v)){garantirTexto(v);sel.add(new Option(v.startsWith('txt:')?v.slice(4).toUpperCase()+' (ALFABETO)':v,v),sel.options[1]||null)}}
@@ -2501,9 +2502,9 @@ function miniDe(tipo,v){if(tipo==='art'){if(!v||v.startsWith('__'))return '<i cl
   if(tipo==='pant')return `<i class="mini bola" style="background:${esc(hexDe('pant',v))}"></i>`;
   if(v.startsWith('txt:'))return '<i class="mini" style="display:grid;place-items:center;font-size:11px;font-weight:600">Aa</i>';
   const u=UPS.find(x=>x.k===v);return `<i class="mini" style="background-image:url('${u?u.src:''}')"></i>`}
-/* v169: filtro por lugar na escolha de estampas (abre no lugar da caixa; estampa sem lugar definido aparece em todos) */
-const FILTRO_EST=[['fr','Frente',['FRONTAL (PEITO)']],['mini','Mini',['MINI (LADO DO PEITO)']],['co','Costas',['NUCA','COSTAS (GRANDE)']],['barra','Barra',['BARRA']],['todas','Todas',null]];
-function filtroInicial(sel){if(sel.id==='f-fr-est')return String(P&&P.fr&&P.fr.pos).startsWith('mini')?'mini':'fr';if(sel.id==='f-co-est')return 'co';if(sel.id==='f-barra')return 'barra';if(sel.dataset.pp==='est')return 'fr';return 'todas'}
+/* v169: filtro por lugar na escolha de estampas: abre com todas; clicar num lugar mostra só as dele; clicar de novo volta a todas */
+const FILTRO_EST=[['fr','Frente',['FRONTAL (PEITO)']],['mini','Mini',['MINI (LADO DO PEITO)']],['co','Costas',['NUCA','COSTAS (GRANDE)']],['barra','Barra',['BARRA']],['car','Carimbo',['CARIMBO INTERNO']]];
+const ehCarimbo=k=>!!((EST[k]||{}).car||(INFO[k]||{}).loc==='CARIMBO INTERNO');
 const ordemOpc=(a,b)=>{const esp=o=>!o.value||o.value.startsWith('__')||o.value==='SEM COR'?(o.value.startsWith('__')?0:1):2;return esp(a)-esp(b)||(esp(a)<2?0:String(a.textContent).localeCompare(String(b.textContent),'pt',{numeric:true,sensitivity:'base'}))};
 function buscavel(sel,tipo){
   const w=document.createElement('div');w.className='cbx';sel.after(w);sel.hidden=true;
@@ -2512,14 +2513,14 @@ function buscavel(sel,tipo){
   w.sync=()=>{const o=sel.selectedOptions[0];if(tipo==='art'&&sel.value)miniArtURL(sel.value);const h=miniDe(tipo,sel.value)+`<span>${esc(o?o.textContent:'')}</span>`;if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;if(tipo==='art')encherArt(b)}};
   const podeCriar=tipo==='est'&&sel.classList.contains('selest');let filtro='todas';
   if(podeCriar){const fd=document.createElement('div');fd.className='cbx-f';fd.innerHTML=FILTRO_EST.map(([v,t])=>`<button type="button" data-f="${v}">${t}</button>`).join('');q.after(fd);
-    fd.onclick=e=>{const bt=e.target.closest('button[data-f]');if(!bt)return;filtro=bt.dataset.f;lista();q.focus()}}
-  const passa=o=>{if(!podeCriar||filtro==='todas'||!o.value||o.value.startsWith('__'))return true;const g=FILTRO_EST.find(f=>f[0]===filtro),loc=(INFO[o.value]||{}).loc||'';return !loc||g[2].includes(loc)};
+    fd.onclick=e=>{const bt=e.target.closest('button[data-f]');if(!bt)return;filtro=filtro===bt.dataset.f?'todas':bt.dataset.f;lista();q.focus()}} /* clicar de novo no mesmo volta a mostrar todas */
+  const passa=o=>{if(!podeCriar||filtro==='todas'||!o.value||o.value.startsWith('__'))return true;const g=FILTRO_EST.find(f=>f[0]===filtro),loc=(INFO[o.value]||{}).loc||'';if(filtro==='car')return ehCarimbo(o.value);if(ehCarimbo(o.value))return false;return g[2].includes(loc)};
   const lista=()=>{const t=semAcento(q.value),tt=q.value.trim();let extra='';w.querySelectorAll('.cbx-f button').forEach(b=>b.classList.toggle('on',b.dataset.f===filtro));
     if(podeCriar&&tt&&![...sel.options].some(o=>semAcento(o.textContent.replace(/\s*(\(ALFABETO\))?\s*(·.*)?$/,''))===semAcento(tt)))extra=`<li data-v="__txt:${esc(tt)}">${miniDe(tipo,'__')}<b>✎ ESCREVER “${esc(tt.toUpperCase())}”</b>&nbsp;<small style="color:#888">(só nesta peça, não salva)</small></li>`;
     ul.innerHTML=extra+[...sel.options].sort(ordemOpc).filter(o=>o.value.startsWith('__')||((t||passa(o))&&semAcento(o.textContent+' '+o.value).includes(t)))
      .map(o=>`<li data-v="${esc(o.value)}" class="${o.value===sel.value?'on':''}">${miniDe(tipo,o.value)}${esc(o.textContent)}</li>`).join('')||'<li style="cursor:default;color:#888">Nada encontrado</li>';if(tipo==='art')encherArt(ul)};
   const fechar=()=>{pn.hidden=true};
-  b.onclick=()=>{const abrir=pn.hidden;$$('.cbx-p').forEach(x=>x.hidden=true);if(abrir){pn.hidden=false;lateral(pn);q.value='';if(podeCriar)filtro=filtroInicial(sel);lista();if(matchMedia('(pointer:fine)').matches)q.focus()}};
+  b.onclick=()=>{const abrir=pn.hidden;$$('.cbx-p').forEach(x=>x.hidden=true);if(abrir){pn.hidden=false;lateral(pn);q.value='';filtro='todas';lista();if(matchMedia('(pointer:fine)').matches)q.focus()}};
   q.oninput=lista;q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const li=ul.querySelector('li[data-v]:not([data-v="__up"]):not([data-v="__nova"])')||ul.querySelector('li[data-v]');if(li)li.click()}};
   ul.onclick=e=>{const li=e.target.closest('li[data-v]');if(!li)return;const v=li.dataset.v;fechar();
     if(v.startsWith('__txt:')){const k='txt:'+v.slice(6).trim().toLowerCase();garantirOpcao(sel,k);sel.value=k;w.sync();sel.dispatchEvent(new Event('change',{bubbles:true}));return}
