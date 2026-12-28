@@ -91,7 +91,7 @@ async def novos_testes(b,erros,n404,falhas):
   # 1) v169: mudar um padrão do site não mostra aviso, não abre janela nem recarrega; a dona muda direto para todos (empresas/<id>/p)
   await pg.evaluate("window.__marca=1")
   await pg.evaluate("""()=>{const a=JSON.parse(localStorage.getItem('al_artx')||'{}');a['camiseta-unissex']=Object.assign({},a['camiseta-unissex'],{teste2:7});localStorage.setItem('al_artx',JSON.stringify(a))}""");await pg.wait_for_timeout(2500)
-  if not await pg.evaluate("document.querySelector('#nv-padrao').hidden"):falhas.append('mudar padrão: apareceu o aviso grande')
+  if not await pg.evaluate("!document.querySelector('#nv-padrao')"):falhas.append('mudar padrão: apareceu o aviso grande')
   if dialogos:falhas.append('mudar padrão: abriu janela do navegador')
   if not await pg.evaluate("window.__marca===1"):falhas.append('mudar padrão: a página recarregou sozinha')
   n=await pg.evaluate("(()=>{const o=JSON.parse(localStorage.getItem('__nuvem_teste')||'{}');return JSON.stringify((((o.empresas||{}).santacosta||{}).p||{}).artx||{}).includes('teste2')})()")

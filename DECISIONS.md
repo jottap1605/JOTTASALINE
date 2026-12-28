@@ -103,3 +103,12 @@ Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do 
 - Só "Salvar" e "Apagar" no site todo, em botões, perguntas, avisos e ajudas (antes também havia "Guardar" e "Excluir"). "Remover" pessoa, em Conta, continua: tira o acesso, não apaga nada.
 - "Seguir as medidas de outro mockup" e "Seguir as posições de outro mockup": só os mockups que existem, com o nome do mockup, em ordem alfabética.
 - Remover pessoa pergunta antes. E-mail, site e Instagram aparecem como foram digitados, sem maiúsculas forçadas (Conta e cadastro).
+
+## v171 (28/12): o trabalho é da empresa
+- Pedido dele: numa empresa com 2 ou mais acessos, tudo o que uma pessoa faz a outra vê. Peças salvas, fichas, mapas, padrões do Padronizar modelo e linhas da ficha são da empresa, não do funcionário (substitui a parte da v71 "fichas, mapas e peças salvas são de cada um"). O mapa leva junto as peças do pedido ainda não salvas.
+- Continua de cada pessoa: o que está aberto na tela e não foi salvo, foto de perfil e impressão.
+- O que um colega salva aparece em segundos na lista, sem mexer no que está aberto. Mockup, estampa, cor e medida mudados por um colega entram na próxima troca de tela.
+- Duas pessoas mudaram a mesma peça ou ficha: a segunda vira cópia, com "Cópia de (nome)" no cartão. A trava é do banco (número de versão). Nos padrões vale o último.
+- Só o responsável e quem muda os padrões alteram mockups, estampas, cores e padrões que já existem (escolha dele no plano). Quem usa o sistema cria novos e continua mudando o que criou; o resto aparece travado. As linhas que essa pessoa arrasta valem só naquela ficha.
+- Passagem do trabalho antigo: só copia (u/<uid> fica intacto), baixa uma cópia no computador antes e lê tudo de volta para comparar. Voltar à 169: rodar NUVEM.voltarParaPessoa() no console (leva também o que foi feito depois) e só então voltar a versão.
+- Quem é removido da empresa sai na hora e a cópia no computador dele é apagada; o trabalho fica. O administrador não abre peças, fichas nem mapas de outra empresa.
