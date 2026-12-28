@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jotta's Aline</title>
-<script>var VERSAO="169";</script>
+<script>var VERSAO="170";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17150f">
 <link rel="apple-touch-icon" href="arquivos/icones/apple-icone-180.png">
@@ -99,6 +99,8 @@ main{padding:16px max(16px,env(safe-area-inset-left)) 40px;max-width:min(2200px,
 .pest .linha{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.pest .linha{grid-template-columns:minmax(0,1fr)}}
 label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
 input[type=text],input[type=search],textarea,.cbx-b span,.cbx-p li,.cor,.grade th,.rev .peca b,#pd-rev h3{text-transform:uppercase}
+/* v170: e-mail, site e Instagram aparecem como foram digitados */
+#em-email,#em-site,#em-insta,#pc-email{text-transform:none}
 select,input[type=text],input[type=email],input[type=number],input[type=search],textarea{font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
 textarea{min-height:90px;resize:vertical}
 .check{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px}
@@ -672,7 +674,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 <!-- ================= MAPAS GUARDADOS ================= -->
 <section class="tela" id="t-mapas">
   <div class="padrao naoimprime dica1"><span>Aqui ficam os mapas salvos ou impressos na tela Mapa. <b>Abrir</b> leva o mapa de volta para a tela Mapa.</span></div>
-  <div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Procurar mapa<input type="search" id="mg-busca" placeholder="NOME DO MAPA"></label><label>Ordenar<select id="mg-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigas</option></select></label></div>
+  <div class="bloco" style="margin-bottom:12px"><div class="procura"><label>Procurar mapa<input type="search" id="mg-busca" placeholder="NOME DO MAPA"></label><label>Ordenar<select id="mg-ord"><option value="az">Nome (A–Z)</option><option value="za">Nome (Z–A)</option><option value="novo">Mais recentes</option><option value="velho">Mais antigos</option></select></label></div>
   </div>
   <div class="lista" id="mg-lista"></div>
 </section>
@@ -699,7 +701,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
     <h3>Cores de estamparia (Pantone)</h3>
     <div class="cores" id="c-pant"></div>
     <div class="botoes" style="margin-top:10px"><button class="btn claro" data-nova="pant">+ Nova cor Pantone</button></div>
-    <p class="aviso">Selecione uma cor para editá-la ou excluí-la. Os tons exibidos na tela são aproximados.</p>
+    <p class="aviso">Selecione uma cor para editá-la ou apagá-la. Os tons exibidos na tela são aproximados.</p>
   </div>
 </section>
 </main>
@@ -735,7 +737,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
     <div id="du-prev" style="margin:10px 0;min-height:60px;display:grid;place-items:center;background:#faf8f5;border-radius:10px"></div>
     <div class="linha"><label>Nome<input type="text" id="du-nome" required></label><label>Largura real (cm)<input type="number" step="0.1" id="du-larg" value="10"></label></div>
     <label style="margin-top:8px;flex-direction:row;align-items:center;gap:8px;display:flex"><input type="checkbox" id="du-semcor" style="width:22px;height:22px;flex:none"> Ilustração colorida: manter as cores originais (sem aplicar cor)</label>
-    <div class="botoes" style="margin-top:14px"><button class="btn azul" value="ok">Guardar</button><button class="btn cancela" value="cancel" formnovalidate>Cancelar</button></div>
+    <div class="botoes" style="margin-top:14px"><button class="btn azul" value="ok">Salvar</button><button class="btn cancela" value="cancel" formnovalidate>Cancelar</button></div>
   </form>
 </dialog>
 <dialog id="dlg-saida" aria-labelledby="ds-tit">
@@ -764,10 +766,10 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 <dialog id="dlg-loc" aria-labelledby="dl-tit">
   <form method="dialog">
     <h3 style="margin-top:0" id="dl-tit">Onde ficam as estampas</h3>
-    <div class="padrao dica1" style="margin:0 0 10px"><span><b>Arraste cada estampa</b> (ou a bolinha vermelha do canto) até o lugar certo. As estampas aparecem em preto, no tamanho real da peça aberta; o tamanho muda na tela Peça. A área azul é a <b>abertura da gola</b>: arraste o quadradinho azul para acertar onde o carimbo aparece. Ao clicar em <b>Guardar</b>, vale para todas as peças deste modelo.</span></div>
+    <div class="padrao dica1" style="margin:0 0 10px"><span><b>Arraste cada estampa</b> (ou a bolinha vermelha do canto) até o lugar certo. As estampas aparecem em preto, no tamanho real da peça aberta; o tamanho muda na tela Peça. A área azul é a <b>abertura da gola</b>: arraste o quadradinho azul para acertar onde o carimbo aparece. Ao clicar em <b>Salvar</b>, vale para todas as peças deste modelo.</span></div>
     <div class="loc-wrap"><figure id="dl-ffr"><canvas id="dl-frente"></canvas><figcaption>FRENTE</figcaption></figure><figure id="dl-fco"><canvas id="dl-costas"></canvas><figcaption>COSTAS</figcaption></figure></div>
     <div id="dl-painel"></div>
-    <div class="botoes" style="margin-top:12px"><button class="btn azul" value="ok">Guardar</button><button class="btn cancela" value="cancel" formnovalidate>Cancelar</button></div>
+    <div class="botoes" style="margin-top:12px"><button class="btn azul" value="ok">Salvar</button><button class="btn cancela" value="cancel" formnovalidate>Cancelar</button></div>
   </form>
 </dialog>
 <dialog id="dlg-art" aria-labelledby="da-tit">
@@ -785,18 +787,18 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
       <label style="margin-top:10px">Peito da peça, de lado a lado (cm)<input type="text" inputmode="decimal" id="da-peito-cm" placeholder="EX.: 50"></label>
       <p class="aviso" style="margin:4px 0 0">Largura da peça medida na linha verde. Essa medida define o tamanho das estampas no desenho.</p>
     </div>
-    <p class="aviso" id="da-av-loc" style="margin:6px 0 0">Após guardar, o mockup é aberto automaticamente na lista. Confira a posição das estampas em <b>Ajustar onde ficam as estampas</b> e preencha as medidas de cada uma.</p>
+    <p class="aviso" id="da-av-loc" style="margin:6px 0 0">Após salvar, o mockup é aberto automaticamente na lista. Confira a posição das estampas em <b>Ajustar onde ficam as estampas</b> e preencha as medidas de cada uma.</p>
     <input type="hidden" id="da-peito"><input type="hidden" id="da-frontal"><input type="hidden" id="da-nuca"><input type="hidden" id="da-larg">
     <label id="da-pub-l" style="margin-top:10px">Este mockup é<select id="da-pub"><option value="">Escolher…</option><option value="ADULTO">Adulto</option><option value="INFANTIL">Infantil</option></select></label>
     <label id="da-dif-l" style="margin-top:10px">É um produto diferenciado?<select id="da-dif"><option value="">Escolher…</option><option value="N">Não</option><option value="S">Sim</option></select></label>
     <p class="aviso" id="da-av-dif" style="margin:4px 0 0">Um produto diferenciado não utiliza as medidas nem as notas padrão: contém apenas o que for registrado nele.</p>
     <label id="da-gola-l" style="margin-top:10px;display:none">Usa a máscara da gola (carimbo interno)?<select id="da-gola"><option value="N">Não</option><option value="S">Sim</option></select></label>
     <label id="da-tec-l" style="margin-top:10px">Tecido<input type="text" id="da-tec" list="mk-tecidos" placeholder="EX.: MALHA PENTEADA 30.1 · vai para a ficha"></label>
-    <p class="aviso" id="da-av-med" style="margin:6px 0 0">As medidas de cada estampa são preenchidas logo após guardar, dentro do mockup.</p>
+    <p class="aviso" id="da-av-med" style="margin:6px 0 0">As medidas de cada estampa são preenchidas logo após salvar, dentro do mockup.</p>
     <label class="check" style="margin-top:10px;flex-direction:row;align-items:center;gap:8px;display:flex" id="da-cpad-l"><input type="checkbox" id="da-cpad" style="width:22px;height:22px;flex:none"> Usar notas de costura padrão (as mesmas da CAMISETA UNISSEX)</label>
     <div style="margin-top:10px" id="da-cost-w"><span id="da-cost-t" style="display:block;font-size:14px;margin-bottom:6px">Notas de costura</span><div class="mk-notas" id="da-notas"></div><textarea id="da-cost" hidden></textarea></div>
     <label style="margin-top:10px;flex-direction:row;align-items:center;gap:8px;display:flex"><input type="checkbox" id="da-med" style="width:22px;height:22px;flex:none"> Usar medidas padrão de estampa (frontal, mini, nuca)</label>
-    <div class="botoes" style="margin-top:12px"><button class="btn azul" value="ok">Guardar</button><button class="btn cancela" value="cancel" formnovalidate>Cancelar</button><button class="btn perigo" value="del" id="da-del" formnovalidate>Excluir</button></div>
+    <div class="botoes" style="margin-top:12px"><button class="btn azul" value="ok">Salvar</button><button class="btn cancela" value="cancel" formnovalidate>Cancelar</button><button class="btn perigo" value="del" id="da-del" formnovalidate>Apagar</button></div>
   </form>
 </dialog>
 <dialog id="dlg-est" aria-labelledby="dlg-est-tit">
@@ -820,7 +822,7 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
     <label style="margin-top:10px">Observações<input type="text" id="de-obs"></label>
     <label class="btn claro" style="flex-direction:row;justify-content:center;color:var(--ink);margin-top:10px">Trocar o arquivo desta estampa (PDF ou imagem)<input type="file" id="de-arq" accept="application/pdf,.pdf,image/*" hidden></label>
     <p class="aviso" id="de-usada"></p>
-    <div class="botoes" style="margin-top:10px"><button class="btn azul" value="ok">Guardar</button><button class="btn cancela" value="cancel" formnovalidate>Cancelar</button><button class="btn perigo" value="del" id="de-del" formnovalidate>Excluir estampa</button></div>
+    <div class="botoes" style="margin-top:10px"><button class="btn azul" value="ok">Salvar</button><button class="btn cancela" value="cancel" formnovalidate>Cancelar</button><button class="btn perigo" value="del" id="de-del" formnovalidate>Apagar estampa</button></div>
   </form>
 </dialog>
 <div id="zoom" hidden>
@@ -833,6 +835,6 @@ header .acoes button{border:2px solid #ffffff66;box-shadow:none}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
-<script src="nuvem.js?v=169"></script>
+<script src="nuvem.js?v=170"></script>
 </body>
 </html>

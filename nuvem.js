@@ -123,7 +123,7 @@ async function enviarPartes(k,up){const meu={},pad=[];for(const c in up){if(c.st
     const id=dec(c.split('/').pop()),nuvem=(await db.ref(c).once('value')).val();(N.pad[k]=N.pad[k]||new Set()).add(id);(N.padVal[k]=N.padVal[k]||{})[id]=nuvem;
     if(nuvem!==up[c])await db.ref(`u/${N.uid}/meus/${k}/${c.split('/').pop()}`).set(up[c])}}}
 N.subir=function(){N.fila=N.fila.then(async()=>{if(!N.on||!navigator.onLine)return;const s=sujo();if(!s.size)return;
-  for(const k of[...s]){try{const raw=await subirChave(k);const s2=sujo();if(lsGet(PFX+k)===raw)s2.delete(k); /* v148: mudou durante o envio = continua na fila */lsSet('al__sujo',JSON.stringify([...s2]))}catch(e){console.error('subir',k,e);window.avisoErro&&avisoErro('Não foi possível enviar para a nuvem neste momento. Os dados estão guardados neste aparelho e o envio será tentado novamente.')}}}).catch(e=>console.error(e));return N.fila};
+  for(const k of[...s]){try{const raw=await subirChave(k);const s2=sujo();if(lsGet(PFX+k)===raw)s2.delete(k); /* v148: mudou durante o envio = continua na fila */lsSet('al__sujo',JSON.stringify([...s2]))}catch(e){console.error('subir',k,e);window.avisoErro&&avisoErro('Não foi possível enviar para a nuvem neste momento. Os dados estão salvos neste aparelho e o envio será tentado novamente.')}}}).catch(e=>console.error(e));return N.fila};
 
 /* imagens, fichas e mapas (IndexedDB) */
 const idbSujo=()=>J(lsGet('al__sujoIdb'))||[];
@@ -151,7 +151,7 @@ N.subirIdb=function(){N.fila=N.fila.then(async()=>{if(!N.on||!navigator.onLine)r
     lsSet('al__sujoIdb',JSON.stringify(idbSujo().filter(y=>!(y.st===x.st&&y.id===x.id&&y.op===x.op&&y.n===x.n))))
   }catch(e){console.error('subirIdb',x,e);/* v148: imagem recusada (tipo/tamanho) sai da fila de envio: tentar de novo nunca daria certo. Ela continua guardada neste computador. */
     if(/imagem recusada/.test(e&&e.message||'')){lsSet('al__sujoIdb',JSON.stringify(idbSujo().filter(y=>!(y.st===x.st&&y.id===x.id&&y.op===x.op&&y.n===x.n))));continue}
-    if(x.st==='imgs'&&x.op!=='del')cldAvisar('Não foi possível guardar a imagem na nuvem. Ela continua salva neste computador e será enviada de novo.')}}N.pendentes=idbSujo().length}).catch(e=>console.error(e));return N.fila};
+    if(x.st==='imgs'&&x.op!=='del')cldAvisar('Não foi possível salvar a imagem na nuvem. Ela continua salva neste computador e será enviada de novo.')}}N.pendentes=idbSujo().length}).catch(e=>console.error(e));return N.fila};
 N.esvaziar=async function(cb){for(let i=0;i<200;i++){await N.subir();await N.subirIdb();const n=idbSujo().length+sujo().size;if(cb)cb(n);if(!n)return true;if(!navigator.onLine)return false;await new Promise(r=>setTimeout(r,500))}return false};
 N.ligarIdb=()=>ligarIdb();
 function ligarIdb(){const IDB=window.__IDB;if(!IDB||IDB.__ligado)return;IDB.__ligado=1;
@@ -264,14 +264,14 @@ async function entrou(user){
         if(N.papel!=='dona'){msg('O cadastro da sua empresa ainda não foi concluído pelo responsável. Tente novamente mais tarde.');mostra('nv-sair');return}
         N.info=r.emp.info;msg('Conclua o cadastro da empresa para começar.');await primeiroCadastro();msg('Carregando a empresa…');r=await carregarEmpresa()}
       usarEmpresa(r.emp,r.alf)}
-    catch(e){console.error(e);if(temCache&&temLocal()){usarEmpresa(cache,J(lsGet('al__alf')));avisar('Sem conexão: abrindo o conteúdo guardado neste aparelho',5000)}
+    catch(e){console.error(e);if(temCache&&temLocal()){usarEmpresa(cache,J(lsGet('al__alf')));avisar('Sem conexão: abrindo o conteúdo salvo neste aparelho',5000)}
       else{msg('Não foi possível conectar à nuvem. Verifique a conexão com a internet e tente novamente.');mostra('nv-sair');return}}}
   if(lsGet('al__dono')&&lsGet('al__dono')!==N.uid||lsGet('al__eid')&&lsGet('al__eid')!==N.eid){ /* outra pessoa (ou outra empresa) neste aparelho: limpa o que era da anterior */
     const emp=lsGet('al__emp'),al=lsGet('al__alf');for(const k of Object.keys(localStorage))if(k.startsWith(PFX))remOrig.call(localStorage,k);try{indexedDB.deleteDatabase('jottas-aline')}catch(e){}
     if(emp)lsSet('al__emp',emp);if(al)lsSet('al__alf',al)}
   lsSet('al__dono',N.uid);lsSet('al__eid',N.eid);N.on=true;
-  if(!navigator.onLine&&temLocal()){avisar('Sem conexão: abrindo o conteúdo guardado neste aparelho',5000);abrirSite();return}
-  try{await puxar()}catch(e){console.error(e);if(!lsGet('al__b_artx')&&!lsGet(PFX+'atual')){msg('Não foi possível conectar à nuvem. Verifique a conexão com a internet e tente novamente.');mostra('nv-sair');return}avisar('Sem conexão: abrindo o conteúdo guardado neste aparelho',5000)}
+  if(!navigator.onLine&&temLocal()){avisar('Sem conexão: abrindo o conteúdo salvo neste aparelho',5000);abrirSite();return}
+  try{await puxar()}catch(e){console.error(e);if(!lsGet('al__b_artx')&&!lsGet(PFX+'atual')){msg('Não foi possível conectar à nuvem. Verifique a conexão com a internet e tente novamente.');mostra('nv-sair');return}avisar('Sem conexão: abrindo o conteúdo salvo neste aparelho',5000)}
   if(!lsGet('al__levou')&&temDadosAntigos()){ /* pergunta em cada aparelho que tem o site antigo */
     msg('Este computador contém peças, fichas, estampas e mockups da versão anterior. Deseja levar todo o conteúdo para a sua conta? Nada será apagado deste computador.');mostra('nv-levar','nv-pular');
     $n('nv-levar').onclick=async()=>{mostra('nv-barra');msg('Consolidando os dados…');N.levarDepois=await lerAntigos();abrirSite()};
@@ -394,7 +394,7 @@ N.pessoas=async function(alvo){if(!podeEmpresa())return;const E='empresas/'+N.ei
       ${eu?'<span class="nv-eu">Você</span>':`<button class="btn perigo leve" type="button" data-tira="${hh(k)}">Remover</button>`}</div>`}).join('')||'<p class="aviso">Nenhum usuário cadastrado.</p>';
     const cheio=!!pl&&l.length>=pl.acessos;dl.querySelector('#ps-novo-l').hidden=cheio;dl.querySelector('#ps-cheio').hidden=!cheio;
     dl.querySelectorAll('[data-pp]').forEach(x=>x.onchange=async()=>{try{await db.ref(E+'/membros/'+x.dataset.pp).set(x.value);avisoDlg(dl,'Alterado.')}catch(er){avisoDlg(dl,'Não foi possível alterar agora.',1);desenhar()}});
-    dl.querySelectorAll('[data-tira]').forEach(b=>b.onclick=async()=>{const k=b.dataset.tira,up={[E+'/membros/'+k]:null,['usuarios/'+k]:null};
+    dl.querySelectorAll('[data-tira]').forEach(b=>b.onclick=async()=>{const k=b.dataset.tira,quem=(pf[k]||{}).nome||k.replace(/,/g,'.');if(!confirm('Remover '+quem+' da empresa? Essa pessoa não vai mais conseguir entrar no sistema.'))return;const up={[E+'/membros/'+k]:null,['usuarios/'+k]:null};
       if(vg[k]){up[E+'/vaga/'+k]=null;if(sl[vg[k]]===k)up[E+'/slot/'+vg[k]]=null}
       try{await db.ref().update(up);avisoDlg(dl,'Usuário removido.');desenhar();N.atualizarPlano&&N.atualizarPlano()}catch(er){console.error(er);avisoDlg(dl,'Não foi possível remover agora.',1)}})};
   dl.querySelector('#ps-add').onclick=async()=>{const e=dl.querySelector('#ps-novo').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){avisoDlg(dl,'Informe um e-mail válido.',1);dl.querySelector('#ps-novo').focus();return}

@@ -98,3 +98,9 @@ Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do 
 - Padronizar modelo: o TAMANHO também passa a ser do modelo. O padrão guarda a caixa (largura e altura no desenho) de frente, mini, costas e barra; qualquer estampa posta nesse lugar entra proporcional, com a mesma área da caixa e nunca mais larga que ela. Padrões antigos sem caixa usam a estampa com que o modelo foi padronizado. Peças salvas não mudam sozinhas.
 - Sem o aviso grande "Você alterou um padrão do site": dona/editor/administrador mudam direto para a empresa; os demais, só na própria conta. Sem o aviso "Altura alterada…" ao arrastar. "Salvando na nuvem…" continua e, ao terminar, mostra "Salvo na nuvem" por um instante.
 - Caixas de escolha (artigo, tingimento, cores, estampas) em ordem alfabética. Escolha de estampa abre com todas e tem filtro Frente / Mini / Costas / Barra / Carimbo (clicar de novo no mesmo volta a todas; estampa sem lugar definido só aparece sem filtro; ao pesquisar, procura em todas).
+
+## v170 (28/12)
+- Só "Salvar" e "Apagar" no site todo, em botões, perguntas, avisos e ajudas (antes também havia "Guardar" e "Excluir"). "Remover" pessoa, em Conta, continua: tira o acesso, não apaga nada.
+- "Seguir as medidas de outro mockup" e "Seguir as posições de outro mockup": só os mockups que existem, com o nome do mockup, em ordem alfabética.
+- Remover pessoa pergunta antes. E-mail, site e Instagram aparecem como foram digitados, sem maiúsculas forçadas (Conta e cadastro).
+- Correção de texto vale para o software inteiro, não só para uma conta: saíram do conteúdo de fábrica as anotações internas "[CONFERIR]…" da Oversized, Slim Gola V e Lycra (apareciam nas observações da ficha) e a palavra SEREIA da Calça e das medidas de cada mockup (agora ESTAMPA BARRA). Nomes de peças e estampas de uma empresa são dela e não viram padrão.
