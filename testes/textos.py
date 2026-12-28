@@ -16,6 +16,10 @@ async def main():
       await pg.evaluate(f"ir('{t}')");await pg.wait_for_timeout(300)
     r=await pg.evaluate("[...document.querySelectorAll('button,a,p,span,h3,label,b,small,option')].map(e=>e.textContent).filter(t=>/\\b(Guardar|guardar|guardad[oa]s?|Excluir|excluir)\\b/.test(t)).slice(0,5)")
     F(not r,f'ainda aparece Guardar ou Excluir: {r}')
+    # 1b) o que vem de fábrica (vale para qualquer empresa) não tem anotação interna nem nome de marca; a observação do mockup sai na ficha
+    r=await pg.evaluate("Object.keys(__t().ART).map(k=>(__t().medDe(k)||{}).nota||'').filter(t=>/CONFERIR|SEREIA|SANTACOSTA/i.test(t))")
+    F(not r,f'anotação interna no conteúdo de fábrica: {r}')
+    F(not __import__('re').search(r'"nota": "[^"]*(CONFERIR|SEREIA|SANTACOSTA)',open(os.path.join(RAIZ,'app.js'),encoding='utf-8').read()),'anotação interna em app.js')
     # 2) lista de mockups: nomes iguais aos dos mockups, em ordem alfabética
     await pg.evaluate("ir('mockups')");await pg.evaluate("document.querySelector('#mk-lista details').open=true");await pg.wait_for_timeout(800)
     await pg.evaluate("abrirLoc('camiseta-unissex')");await pg.wait_for_timeout(400)
