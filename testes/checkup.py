@@ -37,6 +37,7 @@ async def abrir(b,w,h,erros,n404):
   pg.on('response',lambda r:n404.append(r.url.split('?')[0]) if r.status>=400 else None)
   pg.on('dialog',lambda d:asyncio.ensure_future(d.dismiss()))
   await pg.goto(URL+'#peca');await pg.wait_for_timeout(3000)
+  await pg.wait_for_function("window.NUVEM&&NUVEM.iniciando===false",timeout=30000)  # ainda abrindo: o que muda fica só no aparelho (computador lento passa dos 3 s)
   return ctx,pg
 
 DESENHO="""()=>{const {ART,IMG}=__t(),r={};for(const k of Object.keys(ART).sort()){if(!IMG[k+'-frente-peca']&&!IMG[k+'-costas-peca'])continue;
