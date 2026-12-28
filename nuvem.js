@@ -55,7 +55,9 @@ const barraPadrao=document.createElement('div');barraPadrao.id='nv-padrao';barra
 /* v149: pode tornar padrão para todos da empresa: dona, quem "pode mudar os padrões" (editor) e o administrador geral */
 async function souEditor(){return !!(N.super||N.papel==='dona'||N.papel==='editor')}
 const PP=()=>'empresas/'+N.eid+'/p'; /* padrões da empresa (antes /p, de todos) */
-function avisoPadrao(nomes,desfazer,tornar){const sp=barraPadrao.querySelector('span'),bt=barraPadrao.querySelector('.nv-todos'),bd=barraPadrao.querySelector('.nv-desf');
+/* v169: sem o aviso grande. Quem pode mudar os padrões da empresa (dona, editor, administrador) muda direto para todos; os demais, só na própria conta */
+function avisoPadrao(nomes,desfazer,tornar){if(tornar)souEditor().then(ok=>{if(ok)tornar().catch(e=>console.error('padrão para todos',e))});}
+function avisoPadraoAntigo(nomes,desfazer,tornar){const sp=barraPadrao.querySelector('span'),bt=barraPadrao.querySelector('.nv-todos'),bd=barraPadrao.querySelector('.nv-desf');
   sp.textContent='Você alterou um padrão do site ('+nomes+'). Por ora, a alteração vale apenas para a sua conta; as demais pessoas continuam vendo o padrão original.';bt.hidden=true;barraPadrao.hidden=false;
   bd.onclick=()=>{barraPadrao.hidden=true;desfazer()};clearTimeout(avisoPadrao.t);avisoPadrao.t=setTimeout(()=>{barraPadrao.hidden=true},tornar?25000:15000);
   if(tornar)souEditor().then(ok=>{if(!ok||barraPadrao.hidden)return;bt.hidden=false;bt.onclick=async()=>{bt.disabled=true;try{await tornar();sp.textContent='Concluído: a alteração agora vale para todas as pessoas.';bt.hidden=true;bd.hidden=true;clearTimeout(avisoPadrao.t);avisoPadrao.t=setTimeout(()=>{barraPadrao.hidden=true;bd.hidden=false},4000)}catch(e){console.error(e);bt.disabled=false;sp.textContent='Não foi possível definir como padrão neste momento. A alteração continua válida apenas na sua conta.'}}})}
@@ -220,7 +222,7 @@ function abrirSite(){
   n.onerror=()=>{msg('Não foi possível abrir o sistema. Verifique a conexão com a internet e recarregue a página.');mostra('nv-sair')};
   document.body.appendChild(n);
   window.addEventListener('online',()=>{N.subir();N.subirIdb()});
-  setInterval(()=>{if(sujo().size||idbSujo().length){avisar(navigator.onLine?'Salvando na nuvem…':'Sem conexão · salvo no aparelho')}else if(!navigator.onLine)avisar('Sem conexão');else aviso.style.display='none'},2000)}
+  let desde=0;setInterval(()=>{if(sujo().size||idbSujo().length){if(!desde)desde=Date.now();if(!navigator.onLine)avisar('Sem conexão · salvo no aparelho');else if(Date.now()-desde>8000)avisar('Salvando na nuvem…')}else{desde=0;if(!navigator.onLine)avisar('Sem conexão');else aviso.style.display='none'}},2000)} /* v169: "Salvando" só aparece se demorar mais de 8 segundos */
 
 /* ---------- v149: empresa ----------
    Cada pessoa faz parte de uma empresa (usuarios/<e-mail> = id da empresa). A empresa guarda o cadastro, o logo, as lojas da grade,

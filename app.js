@@ -88,8 +88,20 @@ const padX=(p,x)=>x&&x.est&&x.onde&&x.lado?`${p.artigo}|x|${x.lado}|${x.onde}|${
    Padrões antigos (por estampa): o lugar vem do da própria estampa, senão do da BRAVA, senão de qualquer um do mesmo lugar. */
 const estrela=k=>k.replace(/\|[^|]*$/,'|*');
 function lugarPad(k){if(!k)return null;const s=estrela(k);if(PAD[s])return PAD[s];if(PAD[k])return PAD[k];const pre=s.slice(0,-1),ks=Object.keys(PAD).filter(c=>c.startsWith(pre)&&PAD[c]);return PAD[ks.find(c=>/brava/i.test(c))||ks[0]]||null}
+/* v169: o TAMANHO também é do modelo. "Padronizar modelo" guarda a caixa (largura e altura no desenho, em cm) de cada lugar;
+   qualquer estampa posta nesse lugar entra proporcional, cabendo nessa caixa. Padrões antigos sem caixa: a caixa vem da estampa
+   com que o modelo foi padronizado (a que tem o mesmo número que o padrão do modelo). Sem padrão do modelo, vale o da estampa, como antes. */
+const PAPEL_PAD={fr:['frente','frente'],co:['costas','costas'],barra:['frente','barra']};
+function medirPad(p,onde,est,vz,larg){const A=ART[p.artigo];if(!A||!EST[est]&&!String(est).startsWith('txt:'))return null;let q;
+  if(onde==='fr')q={...p,fr:{...p.fr,est,vz,larg}};else if(onde==='co')q={...p,co:{...p.co,est,vz,larg}};else q={...p,barra:est,barraVz:vz,barraLarg:larg};
+  const [lado,papel]=PAPEL_PAD[onde];try{const e=posicoes(q,lado).find(z=>z.papel===papel);return e&&e.w>0&&e.h>0?[e.w/A.esc,e.h/A.esc]:null}catch(er){return null}}
+function caixaPad(p,onde,k){const sk=estrela(k),S=PAD[sk];if(!S)return null;if(S.bw>0&&S.bh>0)return [S.bw,S.bh];
+  const pre=sk.slice(0,-1),src=Object.keys(PAD).find(c=>c!==sk&&c.startsWith(pre)&&PAD[c]&&+PAD[c].vz===+S.vz&&String(PAD[c].dist??PAD[c].dy)===String(S.dist??S.dy)&&(PAD[c].larg||'')===(S.larg||''));
+  if(!src)return null;return medirPad(p,onde,src.slice(pre.length),+S.vz||1,S.larg||'')}
+function tamModelo(p,onde,k){const cx=caixaPad(p,onde,k);if(!cx)return null;const est=k.split('|').pop(),m=medirPad(p,onde,est,1,'');if(!m)return null;
+  return {vz:Math.round(Math.min(cx[0]/m[0],cx[1]/m[1])*1000)/1000,larg:''}}
 function aplicarPadroes(p,reset,quais,so){if(!p||!ART[p.artigo])return;const q=quais||['fr','co','barra','car','x'],K=padChaves(p);
-  const vale=k=>!so||so.has(k)||so.has(estrela(k)),tam=k=>(!so||so.has(k))?PAD[k]:null,L=k=>k&&vale(k)?lugarPad(k):null;let d,t;
+  const vale=k=>!so||so.has(k)||so.has(estrela(k)),tam=k=>{if(so&&!so.has(k)&&!so.has(estrela(k)))return null;const o=k.split('|')[1],onde=o==='fr'?'fr':o==='co'?'co':o==='barra'?'barra':null;return (onde&&tamModelo(p,onde,k))||((!so||so.has(k))?PAD[k]:null)},L=k=>k&&vale(k)?lugarPad(k):null;let d,t;
   if(q.includes('fr')&&p.fr&&K.fr){if(d=L(K.fr)){p.fr.dist=d.dist;p.fr.dx=d.dx}if(t=tam(K.fr)){p.fr.vz=t.vz;p.fr.larg=t.larg||''}else if(!so&&!reset){p.fr.vz=1;p.fr.larg=''}}
   if(q.includes('co')&&p.co){if(K.co&&(d=L(K.co))){p.co.dist=d.dist;p.co.dx=d.dx}if(K.co&&(t=tam(K.co))){p.co.vz=t.vz;p.co.larg=t.larg||''}else if(!so&&!reset){p.co.vz=1;p.co.larg=''}}
   if(q.includes('barra')){if(K.barra&&(d=L(K.barra)))p.barraDy=d.dy;else if(reset)p.barraDy=undefined;if(K.barra&&(t=tam(K.barra))){p.barraVz=t.vz;p.barraLarg=t.larg||''}else if(!so&&!reset){p.barraVz=undefined;p.barraLarg=''}}
@@ -104,6 +116,8 @@ function padronizarDe(p){const K=padChaves(p),r=[];r.chaves=new Set();
   for(const x of p.extras||[]){const k=padX(p,x);if(k){PAD[k]={dx:+x.dx||0,dy:+x.dy||0,vz:+x.vz||1,larg:x.larg||''};r.push('estampa extra')}}
   for(const k of Object.values(K))r.chaves.add(k);for(const x of p.extras||[]){const k=padX(p,x);if(k)r.chaves.add(k)}
   for(const k of[...r.chaves]){const s=estrela(k);PAD[s]={...PAD[k]};r.chaves.add(s)} /* v113: o lugar vale para o artigo inteiro */
+  for(const [onde,k] of [['fr',K.fr],['co',K.co],['barra',K.barra]]){if(!k)continue;const pk=PAD[k],m=medirPad(p,onde,k.split('|').pop(),pk.vz,pk.larg);
+    if(m){PAD[estrela(k)].bw=Math.round(m[0]*100)/100;PAD[estrela(k)].bh=Math.round(m[1]*100)/100}} /* v169: a caixa do modelo (tamanho no desenho) */
   gravar('padroes',PAD);return r}
 /* peças salvas do mesmo modelo com as mesmas estampas acompanham o padrão (pedido dele em 04/12) */
 function pecasAfetadas(p,chaves){const K=chaves;return pecas.filter(q=>q.id!==p.id&&q.artigo===p.artigo&&!q.rascunho&&(()=>{const kq=padChaves(q);return Object.entries(kq).some(([r,k])=>r!=='car'&&(K.has(k)||K.has(estrela(k))))||(q.extras||[]).some(x=>{const k=padX(q,x);return k&&(K.has(k)||K.has(estrela(k)))})})())}
@@ -1030,8 +1044,8 @@ function padronizarAgora(Q){Q=Q&&Q.artigo?Q:P;const A=ART[Q.artigo],K=padChaves(
   /* v165: a janela explica o que vai acontecer antes do OK */
   const partes=[K.fr&&(miniOuFr(Q)==='mini'?'frente mini':'frente'),K.co&&'costas',K.barra&&'barra',K.car&&'carimbo',(Q.extras||[]).length&&'estampas a mais'].filter(Boolean);
   const txt='Padronizar '+A.nome+' com esta peça?\n\nO que vai acontecer:\n'
-    +'• As próximas peças de '+A.nome+' já começam com as estampas no mesmo lugar desta peça ('+partes.join(', ')+').\n'
-    +'• Quando você usar estas mesmas estampas neste modelo, elas já vêm com o tamanho desta peça.\n'
+    +'• As próximas peças de '+A.nome+' começam com as estampas no mesmo lugar desta peça ('+partes.join(', ')+').\n'
+    +'• Qualquer estampa colocada nesses lugares entra do mesmo tamanho, proporcional.\n'
     +(jaTem?'• Troca o padrão que este modelo já tinha.\n':'')
     +(afet.length?'• '+afet.length+' peça(s) salva(s) deste modelo com as mesmas estampas mudam junto ('+afet.slice(0,4).map(q=>q.ref||q.nome||'SEM REF.').join(', ')+(afet.length>4?'…':'')+').\n':'')
     +'• As fichas já guardadas na Biblioteca não mudam.'+(afet.length?'':'\n\nSe mudar de ideia, use Desfazer.');
@@ -2487,18 +2501,25 @@ function miniDe(tipo,v){if(tipo==='art'){if(!v||v.startsWith('__'))return '<i cl
   if(tipo==='pant')return `<i class="mini bola" style="background:${esc(hexDe('pant',v))}"></i>`;
   if(v.startsWith('txt:'))return '<i class="mini" style="display:grid;place-items:center;font-size:11px;font-weight:600">Aa</i>';
   const u=UPS.find(x=>x.k===v);return `<i class="mini" style="background-image:url('${u?u.src:''}')"></i>`}
+/* v169: filtro por lugar na escolha de estampas (abre no lugar da caixa; estampa sem lugar definido aparece em todos) */
+const FILTRO_EST=[['fr','Frente',['FRONTAL (PEITO)']],['mini','Mini',['MINI (LADO DO PEITO)']],['co','Costas',['NUCA','COSTAS (GRANDE)']],['barra','Barra',['BARRA']],['todas','Todas',null]];
+function filtroInicial(sel){if(sel.id==='f-fr-est')return String(P&&P.fr&&P.fr.pos).startsWith('mini')?'mini':'fr';if(sel.id==='f-co-est')return 'co';if(sel.id==='f-barra')return 'barra';if(sel.dataset.pp==='est')return 'fr';return 'todas'}
+const ordemOpc=(a,b)=>{const esp=o=>!o.value||o.value.startsWith('__')||o.value==='SEM COR'?(o.value.startsWith('__')?0:1):2;return esp(a)-esp(b)||(esp(a)<2?0:String(a.textContent).localeCompare(String(b.textContent),'pt',{numeric:true,sensitivity:'base'}))};
 function buscavel(sel,tipo){
   const w=document.createElement('div');w.className='cbx';sel.after(w);sel.hidden=true;
   w.innerHTML=`<button type="button" class="cbx-b"></button><div class="cbx-p" hidden><input type="search" placeholder="Pesquisar…" autocomplete="off"><ul></ul></div>`;
   const b=w.querySelector('.cbx-b'),pn=w.querySelector('.cbx-p'),q=w.querySelector('input'),ul=w.querySelector('ul');if(sel.classList.contains('selest'))q.placeholder='Procure ou escreva…';
   w.sync=()=>{const o=sel.selectedOptions[0];if(tipo==='art'&&sel.value)miniArtURL(sel.value);const h=miniDe(tipo,sel.value)+`<span>${esc(o?o.textContent:'')}</span>`;if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;if(tipo==='art')encherArt(b)}};
-  const podeCriar=tipo==='est'&&sel.classList.contains('selest');
-  const lista=()=>{const t=semAcento(q.value),tt=q.value.trim();let extra='';
+  const podeCriar=tipo==='est'&&sel.classList.contains('selest');let filtro='todas';
+  if(podeCriar){const fd=document.createElement('div');fd.className='cbx-f';fd.innerHTML=FILTRO_EST.map(([v,t])=>`<button type="button" data-f="${v}">${t}</button>`).join('');q.after(fd);
+    fd.onclick=e=>{const bt=e.target.closest('button[data-f]');if(!bt)return;filtro=bt.dataset.f;lista();q.focus()}}
+  const passa=o=>{if(!podeCriar||filtro==='todas'||!o.value||o.value.startsWith('__'))return true;const g=FILTRO_EST.find(f=>f[0]===filtro),loc=(INFO[o.value]||{}).loc||'';return !loc||g[2].includes(loc)};
+  const lista=()=>{const t=semAcento(q.value),tt=q.value.trim();let extra='';w.querySelectorAll('.cbx-f button').forEach(b=>b.classList.toggle('on',b.dataset.f===filtro));
     if(podeCriar&&tt&&![...sel.options].some(o=>semAcento(o.textContent.replace(/\s*(\(ALFABETO\))?\s*(·.*)?$/,''))===semAcento(tt)))extra=`<li data-v="__txt:${esc(tt)}">${miniDe(tipo,'__')}<b>✎ ESCREVER “${esc(tt.toUpperCase())}”</b>&nbsp;<small style="color:#888">(só nesta peça, não salva)</small></li>`;
-    ul.innerHTML=extra+[...sel.options].sort((a,b)=>(b.value.startsWith('__')?1:0)-(a.value.startsWith('__')?1:0)).filter(o=>o.value.startsWith('__')||semAcento(o.textContent+' '+o.value).includes(t))
+    ul.innerHTML=extra+[...sel.options].sort(ordemOpc).filter(o=>o.value.startsWith('__')||((t||passa(o))&&semAcento(o.textContent+' '+o.value).includes(t)))
      .map(o=>`<li data-v="${esc(o.value)}" class="${o.value===sel.value?'on':''}">${miniDe(tipo,o.value)}${esc(o.textContent)}</li>`).join('')||'<li style="cursor:default;color:#888">Nada encontrado</li>';if(tipo==='art')encherArt(ul)};
   const fechar=()=>{pn.hidden=true};
-  b.onclick=()=>{const abrir=pn.hidden;$$('.cbx-p').forEach(x=>x.hidden=true);if(abrir){pn.hidden=false;lateral(pn);q.value='';lista();if(matchMedia('(pointer:fine)').matches)q.focus()}};
+  b.onclick=()=>{const abrir=pn.hidden;$$('.cbx-p').forEach(x=>x.hidden=true);if(abrir){pn.hidden=false;lateral(pn);q.value='';if(podeCriar)filtro=filtroInicial(sel);lista();if(matchMedia('(pointer:fine)').matches)q.focus()}};
   q.oninput=lista;q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const li=ul.querySelector('li[data-v]:not([data-v="__up"]):not([data-v="__nova"])')||ul.querySelector('li[data-v]');if(li)li.click()}};
   ul.onclick=e=>{const li=e.target.closest('li[data-v]');if(!li)return;const v=li.dataset.v;fechar();
     if(v.startsWith('__txt:')){const k='txt:'+v.slice(6).trim().toLowerCase();garantirOpcao(sel,k);sel.value=k;w.sync();sel.dispatchEvent(new Event('change',{bubbles:true}));return}
@@ -2535,7 +2556,7 @@ for(const lado of['frente','costas']){const cv=$('#cv-'+lado);let ar=null,raf=0;
     if(p==='frente'||p==='costas')ar.alvo.dist=String(Math.max(0,v));else if(p==='barra')P.barraDy=v;else if(p==='carimbo')CAR.dist=String(Math.max(0,v));else ar.alvo.dy=v;
     if(!raf)raf=requestAnimationFrame(()=>{raf=0;const src=desenhar(P,lado,cv._k||1);cv.getContext('2d').clearRect(0,0,cv.width,cv.height);cv.getContext('2d').drawImage(src,0,0)})});
   const fim=e=>{if(!ar)return;const a=ar;ar=null;if(a.moveu){const p=a.hit.papel;if(p==='carimbo')gravar('carPadrao',CAR);
-      guardarP();if(p==='frente')guardarMiniPadrao();preencher();desenharExtras();pintarEditor();toast('Altura alterada apenas no desenho; a ficha não é modificada')}
+      guardarP();if(p==='frente')guardarMiniPadrao();preencher();desenharExtras();pintarEditor()}
     else if(a.hit&&e.type==='pointerup'){const p=a.hit.papel,k=p==='frente'?'fr':p==='costas'?'co':p==='carimbo'?'car':p==='barra'?'barra':p.startsWith('extra')?'x'+p.slice(5):null;
       if(k&&$(`#tiles [data-tile="${k}"]`)){painelSel=k;mostrarPainel();/* v162: sem pulo e sem luz amarela; a seleção fica no quadrinho preto da estampa. Só rola a tela se o quadro Estampas estiver fora da vista */
         const t=$('#tiles').getBoundingClientRect();if(t.bottom<0||t.top>innerHeight-60)$('#b-est').scrollIntoView({behavior:'smooth',block:'start'})}}
