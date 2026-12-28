@@ -1427,7 +1427,7 @@ function figsMed(id,m){const A=ART[id];if(!A)return '';const dif=!!(ARTX[id]&&AR
   if(m.mini.length&&A.fr&&!SEM.includes('mini'))f.push(fig(diagrama(id,'mini',m),`ESTAMPA MINI ABAIXO DO PONTO MAIS ALTO DO OMBRO: ${m.mini.map(r=>esc(r[0])+' '+String(r[1]).replace('.',',')+'CM').join(' · ')}`));
   if(m.ass.length&&A.fr&&!SEM.includes('fr'))f.push(fig(diagrama(id,'ass',m),`ASSINATURA BORDADO ABAIXO DO PONTO MAIS ALTO DO OMBRO: ${m.ass.map(r=>esc(r[0])+' '+String(r[1]).replace('.',',')+'CM').join(' · ')}`));
   if(A.co&&!SEM.includes('nuca'))f.push(fig(diagrama(id,'nuca',m),`ESTAMPA NUCA ${v(m.nuca)}CM ABAIXO DA COSTURA DA GOLA`+(SEM.includes('car')?'':` · CARIMBO INTERNO ${v(m.car)}CM (POR DENTRO)`)));
-  if(A.fr&&!SEM.includes('bar'))f.push(fig(diagrama(id,'barra',m),m.bar===''?'ESTAMPA BARRA: —CM DA COSTURA LATERAL, —CM DA COSTURA DA BARRA':'SEREIA BARRA: 3,5CM DA COSTURA LATERAL, 3,5CM DA COSTURA DA BARRA, LADO ESQUERDO DE QUEM VESTE'));
+  if(A.fr&&!SEM.includes('bar'))f.push(fig(diagrama(id,'barra',m),m.bar===''?'ESTAMPA BARRA: —CM DA COSTURA LATERAL, —CM DA COSTURA DA BARRA':'ESTAMPA BARRA: 3,5CM DA COSTURA LATERAL, 3,5CM DA COSTURA DA BARRA, LADO ESQUERDO DE QUEM VESTE'));
   return f.length?`<div class="md-figs">${f.join('')}</div>`:''}
 /* medidas de um artigo (antes ficavam na aba Medidas; agora ficam dentro do mockup) */
 /* v131: 'Seguir as medidas de outro mockup' vale para TODOS os produtos (normais e diferenciados), como origem e como destino */
