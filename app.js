@@ -89,7 +89,7 @@ const padX=(p,x)=>x&&x.est&&x.onde&&x.lado?`${p.artigo}|x|${x.lado}|${x.onde}|${
 const estrela=k=>k.replace(/\|[^|]*$/,'|*');
 function lugarPad(k){if(!k)return null;const s=estrela(k);if(PAD[s])return PAD[s];if(PAD[k])return PAD[k];const pre=s.slice(0,-1),ks=Object.keys(PAD).filter(c=>c.startsWith(pre)&&PAD[c]);return PAD[ks.find(c=>/brava/i.test(c))||ks[0]]||null}
 /* v169: o TAMANHO também é do modelo. "Padronizar modelo" guarda a caixa (largura e altura no desenho, em cm) de cada lugar;
-   qualquer estampa posta nesse lugar entra proporcional, cabendo nessa caixa. Padrões antigos sem caixa: a caixa vem da estampa
+   qualquer estampa posta nesse lugar entra proporcional, com a mesma área da caixa e nunca mais larga que ela. Padrões antigos sem caixa: a caixa vem da estampa
    com que o modelo foi padronizado (a que tem o mesmo número que o padrão do modelo). Sem padrão do modelo, vale o da estampa, como antes. */
 const PAPEL_PAD={fr:['frente','frente'],co:['costas','costas'],barra:['frente','barra']};
 function medirPad(p,onde,est,vz,larg){const A=ART[p.artigo];if(!A||!EST[est]&&!String(est).startsWith('txt:'))return null;let q;
@@ -99,7 +99,7 @@ function caixaPad(p,onde,k){const sk=estrela(k),S=PAD[sk];if(!S)return null;if(S
   const pre=sk.slice(0,-1),src=Object.keys(PAD).find(c=>c!==sk&&c.startsWith(pre)&&PAD[c]&&+PAD[c].vz===+S.vz&&String(PAD[c].dist??PAD[c].dy)===String(S.dist??S.dy)&&(PAD[c].larg||'')===(S.larg||''));
   if(!src)return null;return medirPad(p,onde,src.slice(pre.length),+S.vz||1,S.larg||'')}
 function tamModelo(p,onde,k){const cx=caixaPad(p,onde,k);if(!cx)return null;const est=k.split('|').pop(),m=medirPad(p,onde,est,1,'');if(!m)return null;
-  return {vz:Math.round(Math.min(cx[0]/m[0],cx[1]/m[1])*1000)/1000,larg:''}}
+  return {vz:Math.round(Math.min(Math.sqrt(cx[0]*cx[1]/(m[0]*m[1])),cx[0]/m[0])*1000)/1000,larg:''}} /* mesma área da caixa, nunca mais larga que ela (arte da mesma proporção fica idêntica) */
 function aplicarPadroes(p,reset,quais,so){if(!p||!ART[p.artigo])return;const q=quais||['fr','co','barra','car','x'],K=padChaves(p);
   const vale=k=>!so||so.has(k)||so.has(estrela(k)),tam=k=>{if(so&&!so.has(k)&&!so.has(estrela(k)))return null;const o=k.split('|')[1],onde=o==='fr'?'fr':o==='co'?'co':o==='barra'?'barra':null;return (onde&&tamModelo(p,onde,k))||((!so||so.has(k))?PAD[k]:null)},L=k=>k&&vale(k)?lugarPad(k):null;let d,t;
   if(q.includes('fr')&&p.fr&&K.fr){if(d=L(K.fr)){p.fr.dist=d.dist;p.fr.dx=d.dx}if(t=tam(K.fr)){p.fr.vz=t.vz;p.fr.larg=t.larg||''}else if(!so&&!reset){p.fr.vz=1;p.fr.larg=''}}

@@ -95,6 +95,6 @@ Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do 
 - A janela abre com o desenho do tamanho da Peça e pode ser aumentada puxando o canto.
 
 ## v169 (28/12)
-- Padronizar modelo: o TAMANHO também passa a ser do modelo. O padrão guarda a caixa (largura e altura no desenho) de frente, mini, costas e barra; qualquer estampa posta nesse lugar entra proporcional, cabendo na caixa. Padrões antigos sem caixa usam a estampa com que o modelo foi padronizado. Peças salvas não mudam sozinhas.
+- Padronizar modelo: o TAMANHO também passa a ser do modelo. O padrão guarda a caixa (largura e altura no desenho) de frente, mini, costas e barra; qualquer estampa posta nesse lugar entra proporcional, com a mesma área da caixa e nunca mais larga que ela. Padrões antigos sem caixa usam a estampa com que o modelo foi padronizado. Peças salvas não mudam sozinhas.
 - Sem o aviso grande "Você alterou um padrão do site": dona/editor/administrador mudam direto para a empresa; os demais, só na própria conta. Sem o aviso "Altura alterada…" ao arrastar; "Salvando na nuvem…" só se demorar mais de 8 s.
 - Caixas de escolha (artigo, tingimento, cores, estampas) em ordem alfabética. Escolha de estampa com filtro Frente / Mini / Costas / Barra / Todas (abre no lugar da caixa; estampa sem lugar definido aparece em todos; ao pesquisar, procura em todas).
