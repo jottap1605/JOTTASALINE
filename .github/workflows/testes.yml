@@ -22,7 +22,7 @@ jobs:
       - name: Testes do site
         run: |
           set -e
-          for t in checkup pedido empresa cadastro seguir-todos seguir-medidas seguir-posicoes tipo-mockup; do
+          for t in checkup pedido empresa cadastro textos seguir-todos seguir-medidas seguir-posicoes tipo-mockup; do
             echo "::group::$t"
             python testes/$t.py
             echo "::endgroup::"

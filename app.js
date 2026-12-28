@@ -69,11 +69,11 @@ const CARTELA=(EMP.cartela||[]).map(String); // nomes da cartela de cores da emp
 
 // ---------- guardar no aparelho ----------
 const ler=(k,d)=>{try{const v=localStorage.getItem('al_'+k);return v?JSON.parse(v):d}catch(e){return d}};
-const gravar=(k,v)=>{try{localStorage.setItem('al_'+k,JSON.stringify(v));try{undoHook(k)}catch(e){console.warn(e)}const s=document.getElementById('salvo');if(s){s.classList.add('on');clearTimeout(gravar.t);gravar.t=setTimeout(()=>s.classList.remove('on'),1600)}}catch(e){toast('Não foi possível guardar neste aparelho')}};
+const gravar=(k,v)=>{try{localStorage.setItem('al_'+k,JSON.stringify(v));try{undoHook(k)}catch(e){console.warn(e)}const s=document.getElementById('salvo');if(s){s.classList.add('on');clearTimeout(gravar.t);gravar.t=setTimeout(()=>s.classList.remove('on'),1600)}}catch(e){toast('Não foi possível salvar neste aparelho')}};
 let cores=ler('cores2',null);
 if(!cores){const velhas=ler('cores',null);cores={ting:TING0.map(([n,h])=>({n,h})),pant:PANT0.map(([n,h])=>({n,h}))};
   if(velhas){for(const c of velhas.pant||[]){const n=c.n.toUpperCase();if(!cores.pant.some(x=>x.n===n))cores.pant.push({n,h:c.h})}}
-  try{localStorage.setItem('al_cores2',JSON.stringify(cores))}catch(e){console.error(e);avisoErro('Não foi possível guardar as cores neste aparelho.')}}
+  try{localStorage.setItem('al_cores2',JSON.stringify(cores))}catch(e){console.error(e);avisoErro('Não foi possível salvar as cores neste aparelho.')}}
 let LIN=ler('linhas',{});if(!ler('linMig2',0)){for(const a in LIN){const o=LIN[a];for(const k in o){const v=o[k];if(/^b/.test(k)&&Array.isArray(v)&&v[0]>=790&&v[0]<=1040&&v[1]>=255&&v[1]<=600)o[k]=[v[0]+60,v[1]+13]}}gravar('linhas',LIN);gravar('linMig2',1)}
 let CAR=ler('carPadrao',{dist:2,larg:''}); // pontas das linhas da ficha por artigo
 /* v95: PADRÃO POR MODELO + ESTAMPA. Cada modelo de peça guarda o lugar e o tamanho de cada estampa (frente, costas, barra,
@@ -135,7 +135,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTim
 // ---------- imagens ----------
 const IMG={};
 let UPS=ler('ups',[]); /* estampas e carimbos que ele sobe: {k,nome,w,h,src,car}. Só os dados pequenos ficam no espaço pequeno; a imagem (src) fica no espaço grande (imgs) */
-function guardarUPS(){try{localStorage.setItem('al_ups',JSON.stringify(UPS.map(u=>{const {src,semIdb,...r}=u;if(semIdb)return {...r,src};r.idb=1;return r})));return true}catch(e){console.error(e);avisoErro('Não foi possível guardar a estampa neste aparelho por falta de espaço. Ela pode desaparecer ao recarregar a página.');return false}}
+function guardarUPS(){try{localStorage.setItem('al_ups',JSON.stringify(UPS.map(u=>{const {src,semIdb,...r}=u;if(semIdb)return {...r,src};r.idb=1;return r})));return true}catch(e){console.error(e);avisoErro('Não foi possível salvar a estampa neste aparelho por falta de espaço. Ela pode desaparecer ao recarregar a página.');return false}}
 function guardarUpImg(u){return IDB.put('imgs',{id:'estampa-'+u.k,src:u.src})}
 async function carregarUPS(){
   let migrou=false;
@@ -149,7 +149,7 @@ async function carregarUPS(){
       }else u.src=(j&&j.src)||''
     }catch(e){if(u.src)u.semIdb=1}
   }
-  if(migrou){try{guardarUPS()}catch(e){console.error(e);avisoErro('Não foi possível guardar a estampa neste aparelho.')}}
+  if(migrou){try{guardarUPS()}catch(e){console.error(e);avisoErro('Não foi possível salvar a estampa neste aparelho.')}}
   await semearEstampas();
 }
 /* v149: estampas de partida da empresa (v151: a imagem vem do endereço src guardado na nuvem, nada no código): entram como estampas da empresa,
@@ -569,7 +569,7 @@ function nLinhas(t,larg,fonte){medCtx.font=fonte;let n=0;for(const par of String
 /* estampa tirada do artigo (Onde ficam as estampas) não vai para a ficha nem para as listas */
 function semPos(p){const A=p&&ART[p.artigo];if(!A||!A.sem||!A.sem.length)return p;const S=A.sem,q={...p};
   if(S.includes(String(p.fr.pos).startsWith('mini')?'mini':'fr'))q.fr={...p.fr,est:''};if(S.includes('nuca'))q.co={...p.co,est:''};if(S.includes('bar'))q.barra='';if(S.includes('car'))q.carimbo='';return q}
-function fichaHTML(p){try{return fichaHTML0(semPos(p))}catch(err){console.error(err);return `<div class="vazio" style="padding:30px;text-align:center">Não foi possível montar esta ficha (erro: ${esc(String(err&&err.message||err))}).<br>As suas fichas guardadas continuam em Biblioteca → Fichas. Mande um print desta mensagem.</div>`}}
+function fichaHTML(p){try{return fichaHTML0(semPos(p))}catch(err){console.error(err);return `<div class="vazio" style="padding:30px;text-align:center">Não foi possível montar esta ficha (erro: ${esc(String(err&&err.message||err))}).<br>As suas fichas salvas continuam em Biblioteca → Fichas. Mande um print desta mensagem.</div>`}}
 function fichaHTML0(p){
   trocaLoja(p);sincCost(p);const A=ART[p.artigo],n=k=>+p.grade[k]||0, num=v=>String(v).replace('.',',');
   const ed=(c,v)=>`<span class="ed" contenteditable="true" data-c="${c}">${esc(v==null?'':String(v))}</span>`;
@@ -805,7 +805,7 @@ window.__IDB=null;const IDB={p:null,abrir(){return this.p||(this.p=new Promise((
       catch(e){r.falhas++;console.error('ficha '+id,e);try{await this.op('fichas','readwrite',s=>s.put(o))}catch(e2){console.error(e2)}}}}finally{this.migrando=0}
     window.__fichasMig=r;this.v++;try{await this.limparFotos()}catch(e){console.warn(e)}return r},
   /* foto de mockup: se o aparelho não conseguir guardar, avisa (antes falhava calado e a foto sumia ao abrir de novo) */
-  salvarImg(v){return this.put('imgs',v).catch(e=>{console.error('foto',v.id,e);toast('Não foi possível guardar a foto neste aparelho. Tente novamente.')})}};
+  salvarImg(v){return this.put('imgs',v).catch(e=>{console.error('foto',v.id,e);toast('Não foi possível salvar a foto neste aparelho. Tente novamente.')})}};
 window.__IDB=IDB;window.NUVEM&&NUVEM.ligarIdb&&NUVEM.ligarIdb(); /* v149: a nuvem acompanha o banco do aparelho desde já (app.js agora carrega à parte) */
 setTimeout(()=>IDB.migrarFichas().catch(e=>console.warn(e)),5000); /* o site principal carrega depois do 'load', então não dá para esperar por ele */
 const dataBR=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
@@ -817,7 +817,7 @@ function fixarRascunho(q){delete q.rascunho;const ch=chavePeca(q);const o=pecas.
   gravar('pecas',pecas);return q}
 function fixarDaFicha(r){const q=pecaDe(r);if(q&&q===F)return F;if(q===P){salvar(true);return P}if(q&&q.rascunho)return fixarRascunho(q);return q}
 async function guardarFicha(raiz,q0){const q=q0||pecaDe(raiz)||P;if(!q)return;try{const clone=raiz.cloneNode(true);clone.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
-  await IDB.put('fichas',{id:'f'+q.id,pid:q.fonte||q.id,dados:q===F?JSON.parse(JSON.stringify(F)):undefined,ref:q.ref||'',nome:descricaoPeca(q),artigo:ART[q.artigo]?ART[q.artigo].nome:'',data:Date.now(),html:clone.outerHTML,thumb:fichaPNG(raiz,.4).toDataURL('image/jpeg',.75)})}catch(e){toast('Não foi possível guardar a ficha na Biblioteca')}}
+  await IDB.put('fichas',{id:'f'+q.id,pid:q.fonte||q.id,dados:q===F?JSON.parse(JSON.stringify(F)):undefined,ref:q.ref||'',nome:descricaoPeca(q),artigo:ART[q.artigo]?ART[q.artigo].nome:'',data:Date.now(),html:clone.outerHTML,thumb:fichaPNG(raiz,.4).toDataURL('image/jpeg',.75)})}catch(e){toast('Não foi possível salvar a ficha na Biblioteca')}}
 let saidaAlvo=null;
 /* v100: SALVAR UNIFICADO + PEÇA QUE SUMIA DA FICHA.
    Erro antigo: o botão guardava a folha que estava na tela quando ele foi clicado. Se a ficha fosse redesenhada antes de salvar
@@ -839,7 +839,7 @@ function saida(tela,modo='salvar',pid){const a={tela,pid,guardar:tela!=='fichave
   $('#ds-tit').textContent=(imp?'Imprimir ':'Salvar ')+(m?'mapa':emLote(a)?'todas as fichas':'ficha');
   $('#ds-fmt-w').hidden=imp;$('#ds-ok').value=imp?'print':'salvar';$('#ds-ok').textContent=imp?'Imprimir':'Salvar';
   const cf=ler('impressao',{papel:'A4',margem:'5'});$('#ds-papel').value=cf.papel;$('#ds-margem').value=cf.margem;
-  $('#ds-aviso').textContent=imp?'Papel e margem também valem para o PDF.':m?'O mapa também fica guardado em Biblioteca → Mapas.':a.guardar?'Também fica guardado em Biblioteca → Fichas.':'';
+  $('#ds-aviso').textContent=imp?'Papel e margem também valem para o PDF.':m?'O mapa também fica salvo em Biblioteca → Mapas.':a.guardar?'Também fica salvo em Biblioteca → Fichas.':'';
   $('#dlg-saida').showModal()}
 $('#dlg-saida').addEventListener('close',()=>{const a=saidaAlvo,v=$('#dlg-saida').returnValue;saidaAlvo=null;if(!a||!['salvar','print'].includes(v))return;
   gravar('impressao',{papel:$('#ds-papel').value,margem:$('#ds-margem').value});executarSaida(a,v,$('#ds-fmt').value)});
@@ -862,17 +862,17 @@ let fichaAberta=null;
 /* v141: a lista de fichas lia as fichas INTEIRAS (uns 1 MB cada) a cada letra digitada na busca. Agora lê uma vez, guarda só o resumo (nome, miniatura) e só lê de novo se alguma ficha mudar */
 let fichasResumo=null;
 async function fichasLeves(){if(fichasResumo&&fichasResumo.v===IDB.v)return fichasResumo.l;const v=IDB.v,todas=await IDB.todos('fichas',1);const l=todas.map(({html,...m})=>m);fichasResumo={v,l};return l}
-async function listarFichas(){const q=semAcento($('#fg-busca').value||'').trim();let fs=[];try{fs=[...await fichasLeves()]}catch(e){console.error(e);avisoErro('Não foi possível abrir as fichas guardadas. Recarregue a página.')}
+async function listarFichas(){const q=semAcento($('#fg-busca').value||'').trim();let fs=[];try{fs=[...await fichasLeves()]}catch(e){console.error(e);avisoErro('Não foi possível abrir as fichas salvas. Recarregue a página.')}
   fs=fs.filter(f=>!q||semAcento([f.ref,f.nome,f.artigo].join(' ')).includes(q));fs=ordenar(fs,'fg-ord',{az:f=>f.ref||f.nome,novo:f=>+f.data||0,art:f=>f.artigo});
   $('#fg-lista').innerHTML=fs.length?fs.map(f=>`<div class="cartao"><img loading="lazy" decoding="async" src="${f.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc([f.ref,f.nome||f.artigo].filter(Boolean).join(' - ')||'SEM REF.')}</b><span>${dataCurta(f.data)}</span>
-    <div class="botoes caixa-bt"><button class="btn azul leve" data-fver="${f.id}">Ver</button><button class="btn perigo leve" data-fdel="${f.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhuma ficha guardada ainda. Ela entra aqui quando você clica em Salvar ou Imprimir na ficha.</div>'}
+    <div class="botoes caixa-bt"><button class="btn azul leve" data-fver="${f.id}">Ver</button><button class="btn perigo leve" data-fdel="${f.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhuma ficha salva ainda. Ela entra aqui quando você clica em Salvar ou Imprimir na ficha.</div>'}
 $('#fg-busca').addEventListener('input',listarFichas);
 $('#fc-mk-l').addEventListener('click',e=>{const b=e.target.closest('[data-fmk]');if(b)escolherMockup(b.dataset.fmk)});
 {let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
 {let tb=0;$('#fc-mk-b').addEventListener('input',()=>{clearTimeout(tb);tb=setTimeout(listarMockupsFicha,200)})}
 $('#fg-lista').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.fver){const f=await IDB.get('fichas',b.dataset.fver);if(!f)return;fichaAberta=f;$('#fv').innerHTML=logoAntigo(f.html);ir('fichaver');encaixar()}
-  if(b.dataset.fdel){if(!confirm('Excluir esta ficha guardada? A peça permanecerá salva.'))return;await IDB.del('fichas',b.dataset.fdel);listarFichas()}});
+  if(b.dataset.fdel){if(!confirm('Apagar esta ficha? A peça permanecerá salva.'))return;await IDB.del('fichas',b.dataset.fdel);listarFichas()}});
 $('#b-fv-peca').onclick=()=>{const f=fichaAberta;let q=f&&pecas.find(p=>p.id===f.pid&&!p.rascunho);if(!q&&f&&f.dados){q={...f.dados,id:idNovoPeca()};delete q.fonte;delete q.t}if(!q){toast('A peça desta ficha não consta mais em Peças salvas');return}P=JSON.parse(JSON.stringify(q));gravar('atual',P);desenharExtras();preencher();pintarEditor();ir('peca')};
 function estavel(o){return JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,c)=>{r[c]=v[c];return r},{}):v)}
 async function guardarMapa(avisar){try{const nome=(mapa.nome||'MAPA').toUpperCase();const conteudo=JSON.parse(JSON.stringify(mapa));
@@ -880,7 +880,7 @@ async function guardarMapa(avisar){try{const nome=(mapa.nome||'MAPA').toUpperCas
   const ch=estavel([nome,conteudo]);let id=null;
   for(const m of await IDB.todos('mapas')){if(estavel([String(m.nome||'').toUpperCase(),m.mapa])===ch){id=m.id;break}}
   if(!id)id='m'+semAcento(nome).replace(/[^a-z0-9]+/g,'-')+'-'+Date.now().toString(36);
-  await IDB.put('mapas',{id,nome,data:Date.now(),mapa:conteudo,thumb:fichaPNG($('#mapa'),.4).toDataURL('image/jpeg',.75)});if(avisar)toast('Mapa guardado na Biblioteca → Mapas')}catch(e){toast('Não foi possível guardar o mapa')}}
+  await IDB.put('mapas',{id,nome,data:Date.now(),mapa:conteudo,thumb:fichaPNG($('#mapa'),.4).toDataURL('image/jpeg',.75)});if(avisar)toast('Mapa salvo na Biblioteca → Mapas')}catch(e){toast('Não foi possível salvar o mapa')}}
 /* ---------- juntar dados (usado ao levar os dados do site antigo para a nuvem; Exportar/Importar saíram na v76) ---------- */
 function mesclarDados(a,b){
   if(a===undefined||a===null)return b;
@@ -893,7 +893,7 @@ function mesclarDados(a,b){
   return a}
 async function importarDados(d,migracao){
   if(d&&d.ls){const l2={};for(const k in d.ls)l2[k.replace(/^sc_/,'al_')]=d.ls[k];d.ls=l2}
-  if(!d||d.app!=='estudio-santacosta'||!d.ls||!d.idb){toast('Este arquivo não é uma Biblioteca exportada do Estúdio');return}
+  if(!d||d.app!=='estudio-santacosta'||!d.ls||!d.idb){toast('Este arquivo não é uma Biblioteca exportada deste sistema');return}
   const JUNTAR=['pecas','ups','artx','estinfo','medidas','linhas','cores2'],r={pecas:0,fichas:0,mapas:0,imagens:0};
   try{
     const saida={};
@@ -920,14 +920,14 @@ async function importarDados(d,migracao){
   location.reload()}
 window.__importarDados=importarDados;
 
-async function listarMapas(){const q=semAcento($('#mg-busca').value||'').trim();let ms=[];try{ms=await IDB.todos('mapas')}catch(e){console.error(e);avisoErro('Não foi possível abrir os mapas guardados. Recarregue a página.')}
+async function listarMapas(){const q=semAcento($('#mg-busca').value||'').trim();let ms=[];try{ms=await IDB.todos('mapas')}catch(e){console.error(e);avisoErro('Não foi possível abrir os mapas salvos. Recarregue a página.')}
   ms=ms.filter(m=>!q||semAcento(m.nome).includes(q));ms=ordenar(ms,'mg-ord',{az:m=>m.nome,novo:m=>+m.data||0});
   $('#mg-lista').innerHTML=ms.length?ms.map(m=>`<div class="cartao"><img loading="lazy" decoding="async" src="${m.thumb}" alt="" style="aspect-ratio:auto;background:#fff"><b>${esc(m.nome)}</b><span>${m.mapa.itens.length} peça(s) · ${dataCurta(m.data)}</span>
-    <div class="botoes caixa-bt"><button class="btn azul leve" data-mabrir="${m.id}">Abrir</button><button class="btn perigo leve" data-mdel="${m.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhum mapa guardado ainda.</div>'}
+    <div class="botoes caixa-bt"><button class="btn azul leve" data-mabrir="${m.id}">Abrir</button><button class="btn perigo leve" data-mdel="${m.id}">Apagar</button></div></div>`).join(''):'<div class="vazio">Nenhum mapa salvo ainda.</div>'}
 $('#mg-busca').addEventListener('input',listarMapas);
 $('#mg-lista').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const ms=await IDB.todos('mapas');
   if(b.dataset.mabrir){const m=ms.find(x=>x.id===b.dataset.mabrir);if(!m)return;mapa=JSON.parse(JSON.stringify(m.mapa));mapa.itens=mapa.itens.filter(id=>pecas.some(p=>p.id===id));gravar('mapa',mapa);ir('mapa')}
-  if(b.dataset.mdel){if(!confirm('Excluir este mapa guardado?'))return;await IDB.del('mapas',b.dataset.mdel);listarMapas()}});
+  if(b.dataset.mdel){if(!confirm('Apagar este mapa?'))return;await IDB.del('mapas',b.dataset.mdel);listarMapas()}});
 
 // ---------- telas ----------
 document.addEventListener('click',e=>{const b=e.target.closest('.amplia');if(!b)return;const w=b.parentElement,on=!w.classList.contains('cheia');w.classList.toggle('cheia',on);b.textContent=on?'Fechar':'Ampliar';document.documentElement.style.overflow=on?'hidden':'';encaixar()});
@@ -1049,11 +1049,11 @@ function padronizarAgora(Q){Q=Q&&Q.artigo?Q:P;const A=ART[Q.artigo],K=padChaves(
     +'• Qualquer estampa colocada nesses lugares entra do mesmo tamanho, proporcional.\n'
     +(jaTem?'• Troca o padrão que este modelo já tinha.\n':'')
     +(afet.length?'• '+afet.length+' peça(s) salva(s) deste modelo com as mesmas estampas mudam junto ('+afet.slice(0,4).map(q=>q.ref||q.nome||'SEM REF.').join(', ')+(afet.length>4?'…':'')+').\n':'')
-    +'• As fichas já guardadas na Biblioteca não mudam.'+(afet.length?'':'\n\nSe mudar de ideia, use Desfazer.');
+    +'• As fichas já salvas na Biblioteca não mudam.'+(afet.length?'':'\n\nSe mudar de ideia, use Desfazer.');
   if(!confirm(txt))return;
   const r=padronizarDe(Q);let n=0;for(const q of afet){aplicarPadroes(q,false,['fr','co','barra','x'],r.chaves);n++}
   if(n)gravar('pecas',pecas);
-  toast('Padrão de '+A.nome+' guardado ('+r.join(', ')+')'+(n?' e '+n+' peça(s) salva(s) atualizada(s)':''));if(Q===P)preencher();if(typeof atualizarMapa==='function')try{atualizarMapa()}catch(e){console.warn(e)}}
+  toast('Padrão de '+A.nome+' salvo ('+r.join(', ')+')'+(n?' e '+n+' peça(s) salva(s) atualizada(s)':''));if(Q===P)preencher();if(typeof atualizarMapa==='function')try{atualizarMapa()}catch(e){console.warn(e)}}
 $('#b-padronizar').onclick=()=>padronizarAgora(P);
 $('#b-padronizar-f').onclick=()=>padronizarAgora(F);
 
@@ -1081,7 +1081,7 @@ $('#b-dock-grande').onclick=()=>{dockGrande=!dockGrande;atualizarDock('pedido')}
 $('#b-dock-ficha').onclick=()=>ir('ficha');
 
 
-if($('#b-dup-atual'))$('#b-dup-atual').onclick=()=>{const c=JSON.parse(JSON.stringify(P));c.id='p'+Date.now();c.ref=(P.ref?P.ref+' ':'')+'(CÓPIA)';delete c.rascunho;P=c;gravar('atual',P);desenharExtras();preencher();pintarEditor();guardarP();toast('Cópia aberta. Selecione Salvar para guardá-la.')};
+if($('#b-dup-atual'))$('#b-dup-atual').onclick=()=>{const c=JSON.parse(JSON.stringify(P));c.id='p'+Date.now();c.ref=(P.ref?P.ref+' ':'')+'(CÓPIA)';delete c.rascunho;P=c;gravar('atual',P);desenharExtras();preencher();pintarEditor();guardarP();toast('Cópia aberta. Ela ainda não foi salva.')};
 if($('#b-nova'))$('#b-nova').onclick=()=>{let msg='Nova peça';
   /* peça não salva: OK = salva e começa outra; Cancelar = pergunta de novo antes de perder o que foi feito (antes ela sumia e o aviso dizia "foi salva") */
   if(!pecas.some(q=>q.id===P.id&&!q.rascunho)){if(confirm('Esta peça ainda não foi salva na Biblioteca. Deseja salvá-la antes de iniciar outra?')){salvar(true);msg='Nova peça (a anterior foi salva)'}
@@ -1325,11 +1325,11 @@ $('#e-lista').addEventListener('click',e=>{const b=e.target.closest('[data-est]'
 $('#dlg-est').addEventListener('close',()=>{const k=estAberta,v=$('#dlg-est').returnValue;estAberta=null;if(!k)return;
   if(v==='ok'){const I0=INFO[k]||{},up=x=>x.trim().toUpperCase();INFO[k]={salva:1,nome:up($('#de-nome').value),loc:$('#de-loc').value,tipo:$('#de-tipo').value,larg:$('#de-larg').value.replace(',','.'),cor:$('#de-cor').value,ref:up($('#de-ref').value),cli:up($('#de-cli').value),obs:up($('#de-obs').value)};if(I0.vis)INFO[k].vis=I0.vis;
     if(!INFO[k].nome)delete INFO[k].nome;gravar('estinfo',INFO);
-    if(k.startsWith('up:')){const u=UPS.find(u=>u.k===k);if(u&&INFO[k].nome){u.nome=INFO[k].nome;EST[k].nome=u.nome;try{guardarUPS()}catch(e){console.error(e);avisoErro('Não foi possível guardar a estampa neste aparelho.')}}}
-    aplicarTroca(k);toast('Estampa guardada')}
-  if(v==='del'){const us=usosEst(k);if(!confirm('Excluir a estampa '+nomeEst(k)+'?'+(us.length?' Ela continua nas '+us.length+' peça(s) que já usam.':'')))return;
-    if(k.startsWith('up:')&&!us.length){UPS=UPS.filter(u=>u.k!==k);try{guardarUPS()}catch(e){console.error(e);avisoErro('Não foi possível guardar a estampa neste aparelho.')}try{IDB.del('imgs','estampa-'+k)}catch(e){console.warn(e)}delete EST[k];delete INFO[k]}else INFO[k]={apagado:1};
-    gravar('estinfo',INFO);toast('Estampa excluída')}
+    if(k.startsWith('up:')){const u=UPS.find(u=>u.k===k);if(u&&INFO[k].nome){u.nome=INFO[k].nome;EST[k].nome=u.nome;try{guardarUPS()}catch(e){console.error(e);avisoErro('Não foi possível salvar a estampa neste aparelho.')}}}
+    aplicarTroca(k);toast('Estampa salva')}
+  if(v==='del'){const us=usosEst(k);if(!confirm('Apagar a estampa '+nomeEst(k)+'?'+(us.length?' Ela continua nas '+us.length+' peça(s) que já usam.':'')))return;
+    if(k.startsWith('up:')&&!us.length){UPS=UPS.filter(u=>u.k!==k);try{guardarUPS()}catch(e){console.error(e);avisoErro('Não foi possível salvar a estampa neste aparelho.')}try{IDB.del('imgs','estampa-'+k)}catch(e){console.warn(e)}delete EST[k];delete INFO[k]}else INFO[k]={apagado:1};
+    gravar('estinfo',INFO);toast('Estampa apagada')}
   atualizarTudo();listarEst()});
 $('#e-subir').onclick=()=>abrirUp(null,0);
 $('#e-escrever').onclick=()=>{const t=prompt('O que vai ser escrito com o alfabeto?');if(!t||!t.trim())return;const k='txt:'+t.trim().toLowerCase();INFO[k]=INFO[k]&&!INFO[k].apagado?INFO[k]:{};INFO[k].salva=1;gravar('estinfo',INFO);atualizarTudo();listarEst();abrirEst(k)};
@@ -1435,7 +1435,8 @@ const ehDif=k=>!!(ARTX[k]&&ARTX[k].dif);
 /* v146: máscara da gola em todo mockup; no produto diferenciado só se ele marcar Sim em "Usa a máscara da gola" */
 function usaGola(k){const x=ARTX[k];return !(x&&x.dif)||!!x.golaDif}
 const nomeMk=k=>(ARTX[k]&&ARTX[k].nome)||(ART[k]&&ART[k].nome)||k;
-function segueSel(id){return `<label class="md-seg" style="display:block;margin:0 0 10px">Seguir as medidas de outro mockup<select data-seguir="${id}" style="font-size:16px;min-height:44px;width:100%"><option value="">Escolher mockup…</option>${[...Object.keys(ART),...MED0.map(m=>m.id).filter(k=>!ART[k])].filter(k=>k!==id).map(k=>`<option value="${esc(k)}">${esc(nomeMk(k))}${ehDif(k)?' (diferenciado)':''}</option>`).join('')}</select></label>`}
+const mkAZ=l=>l.sort((a,b)=>nomeMk(a).localeCompare(nomeMk(b),'pt-BR')); /* v170: listas de mockups pelo nome, em ordem alfabética */
+function segueSel(id){return `<label class="md-seg" style="display:block;margin:0 0 10px">Seguir as medidas de outro mockup<select data-seguir="${id}" style="font-size:16px;min-height:44px;width:100%"><option value="">Escolher mockup…</option>${mkAZ(Object.keys(ART).filter(k=>k!==id)).map(k=>`<option value="${esc(k)}">${esc(nomeMk(k))}${ehDif(k)?' (diferenciado)':''}</option>`).join('')}</select></label>`}
 function posDif(id){const A=ART[id]||{},SEM=A.sem||[],pos=[];
   if(A.fr&&!SEM.includes('fr'))pos.push(['fr','FRENTE','EX.: 8CM ABAIXO DO CÓS, NO MEIO']);if(A.fr&&!SEM.includes('bar'))pos.push(['bar','BARRA','EX.: 3CM DA COSTURA DA BARRA, LADO ESQUERDO']);
   if(A.co&&!SEM.includes('nuca'))pos.push(['nuca','COSTAS','EX.: 5CM ABAIXO DO CÓS']);if(!SEM.includes('car'))pos.push(['car','CARIMBO','EX.: 2CM ABAIXO DO CÓS, POR DENTRO']);
@@ -1515,7 +1516,7 @@ $('#mk-lista').addEventListener('click',e=>{const b=e.target.closest('[data-qd]'
 $('#mk-lista').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.qv!==undefined){const[id,q,c,i]=t.dataset.qv.split('|'),Q=QD[q],m=JSON.parse(JSON.stringify(medDe(id))),n=t.value.trim().replace(',','.'),v=n===''||isNaN(+n)?'':+n;
     if(c==='um'){if(Q.um)m[Q.um]=v;else m[Q.g]=[['TODOS',v]]}else{const{R,L}=lerGrupos(m,q);if(c==='cm')R[+i][1]=v;else L[+i]=v;porGrupos(m,q,R,L)}
-    gravarMed(id,m);toast('Medida guardada');return}
+    gravarMed(id,m);toast('Medida salva');return}
   if(t.dataset.quso!==undefined){const[id,q]=t.dataset.quso.split('|'),Q=QD[q];
     if(q==='ass'){const m=JSON.parse(JSON.stringify(medDe(id)));if(t.checked)delete m.semAss;else m.semAss=1;gravarMed(id,m);return}
     const x=ARTX[id]=ARTX[id]||{},S=new Set((ART[id]&&ART[id].sem)||[]);if(t.checked)S.delete(Q.sem);else S.add(Q.sem);x.sem=[...S];x.semMini=1;if(!salvarArtx())return;aplicarArtx();aplicarMed();atualizarTudo();redesenharMed(id)}});
@@ -1523,17 +1524,17 @@ $('#mk-lista').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.pub!==undefined){const id=t.dataset.pub;mudarPub(id,t.value);atualizarTudo();toast(t.value==='INFANTIL'?'Agora é infantil':'Agora é adulto');redesenharMed(id);return}
   if(t.dataset.seguir!==undefined){const id=t.dataset.seguir,src=t.value;if(!src||!ART[id])return;const av=copiarMedidas(id,src);
     toast('Medidas copiadas de '+nomeMk(src)+av+' — pode ajustar');redesenharMed(id);return}
-  if(t.dataset.mktec!==undefined){const k=t.dataset.mktec,x=ARTX[k]=ARTX[k]||{};x.tecido=t.value.trim().toUpperCase();t.value=x.tecido;if(!x.tecido)delete x.tecido;if(!salvarArtx())return;atualizarTudo();toast('Tecido guardado');return}
+  if(t.dataset.mktec!==undefined){const k=t.dataset.mktec,x=ARTX[k]=ARTX[k]||{};x.tecido=t.value.trim().toUpperCase();t.value=x.tecido;if(!x.tecido)delete x.tecido;if(!salvarArtx())return;atualizarTudo();toast('Tecido salvo');return}
   if(!t.dataset.md)return;const[id,campo,i,j]=t.dataset.md.split('|');const m=JSON.parse(JSON.stringify(medDe(id)));
   const v=t.value.trim().toUpperCase(),n=v.replace(',','.');
   if(campo==='locs'){m.locs=m.locs||{};m.locs[i]=v}else if(i!=null){m[campo][+i][+j]=+j?(n===''?'':+n):v}else m[campo]=campo==='nota'?v:(n===''?null:+n);
   if(campo==='frG'&&+j===0){m.arteG=m.arteG||[];if(m.arteG[+i])m.arteG[+i][0]=v;if(!v){m.frG.splice(+i,1);m.arteG.splice(+i,1)}}
-  m.editado=1;MEDX[id]=m;gravar('medidas',MEDX);aplicarMed();toast('Medida guardada — vale para as próximas peças');redesenharMed(id)});
+  m.editado=1;MEDX[id]=m;gravar('medidas',MEDX);aplicarMed();toast('Medida salva — vale para as próximas peças');redesenharMed(id)});
 $('#mk-lista').addEventListener('click',e=>{const b=e.target.closest('[data-mdv]');if(!b)return;const id=b.dataset.mdv;delete MEDX[id];gravar('medidas',MEDX);aplicarMed();redesenharMed(id)});
 function redesenharMed(id){const c=[...document.querySelectorAll('[data-mkmedc]')].find(x=>x.dataset.mkmedc===id);if(c)c.innerHTML=mdCorpo(id)}
 
 // ---------- mockups (artigos) ----------
-function salvarArtx(){try{localStorage.setItem('al_artx',JSON.stringify(ARTX));gravar('x',0);return true}catch(e){console.error(e);toast(e&&e.name==='QuotaExceededError'?'Não há espaço neste aparelho para guardar esta foto':'Não foi possível guardar (erro: '+(e&&e.message||e)+')');return false}}
+function salvarArtx(){try{localStorage.setItem('al_artx',JSON.stringify(ARTX));gravar('x',0);return true}catch(e){console.error(e);toast(e&&e.name==='QuotaExceededError'?'Não há espaço neste aparelho para salvar esta foto':'Não foi possível salvar (erro: '+(e&&e.message||e)+')');return false}}
 function listarMockups(){const q=semAcento($('#mk-busca').value||'').trim();
   const abertos=new Set([...document.querySelectorAll('#mk-lista details[open]')].map(d=>d.dataset.k));
   const resumo=(k,a)=>[a.fr?'FRENTE':'',a.co?'COSTAS':''].filter(Boolean).join(' + ')+(ehDif(k)?'':` · FRONTAL ${String(a.frontal).replace('.',',')} CM · NUCA ${String(a.nuca).replace('.',',')} CM`)+(a.largMax?` · MÁX. ${String(a.largMax).replace('.',',')} CM`:'');
@@ -1579,8 +1580,8 @@ $('#mk-lista').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.ma
 $('#mk-busca').addEventListener('input',listarMockups);
 /* notas de costura e "usar medidas padrão" mudam direto aqui */
 $('#mk-lista').addEventListener('change',e=>{const t=e.target;
-  if(t.dataset.mknota){const k=t.dataset.mknota;t.value=t.value.toUpperCase();if(guardarNotasMk(k,t.closest('[data-mknotas]')))toast('Notas de costura guardadas');return}
-  if(t.dataset.mkcost){const k=t.dataset.mkcost,x=ARTX[k]=ARTX[k]||{};x.costura=t.value.toUpperCase();t.value=x.costura;if(!salvarArtx())return;aplicarArtx();atualizarTudo();toast('Notas de costura guardadas');return}
+  if(t.dataset.mknota){const k=t.dataset.mknota;t.value=t.value.toUpperCase();if(guardarNotasMk(k,t.closest('[data-mknotas]')))toast('Notas de costura salvas');return}
+  if(t.dataset.mkcost){const k=t.dataset.mkcost,x=ARTX[k]=ARTX[k]||{};x.costura=t.value.toUpperCase();t.value=x.costura;if(!salvarArtx())return;aplicarArtx();atualizarTudo();toast('Notas de costura salvas');return}
   if(t.dataset.mkcpad){const k=t.dataset.mkcpad,x=ARTX[k]=ARTX[k]||{};if(t.checked)x.costPad=1;else{delete x.costPad;if(!String(x.costura||'').trim())x.costura=(ART['camiseta-unissex']&&ART['camiseta-unissex'].costura)||''}if(!salvarArtx())return;aplicarArtx();atualizarTudo();const d=t.closest('details');if(d)abrirMk(d);toast(t.checked?'Este artigo segue as notas da CAMISETA UNISSEX':'Notas próprias deste artigo');return}
   if(t.dataset.mkusa){const k=t.dataset.mkusa;usarMed(k,t.checked);const w=[...document.querySelectorAll('[data-mkmedw]')].find(x=>x.dataset.mkmedw===k);if(w)w.hidden=!t.checked;redesenharMed(k);return}});
 /* ligar/desligar as medidas padrão de um mockup; desligar não apaga as medidas guardadas */
@@ -1746,11 +1747,11 @@ function locPainel(){if(!LOC)return;const A=ART[LOC.k],ch=[];const f1=v=>String(
   if(LOC.temF)ch.push(['fr','FRENTE'],['mini','FRENTE · MINI'],['bar','BARRA'],['car','CARIMBO']);if(LOC.temC)ch.push(['nuca','COSTAS']);
   const sel=LOC.sel&&locVe(LOC.sel)?LOC.sel:null,b=sel&&LOC.b[sel];
   if(LOC.cart==null)LOC.cart=cartelaDoArtigo(LOC.k);const X=ARTX[LOC.k]||{};
-  const cartHtml=`<label style="display:block;margin-top:14px">Seguir as posições de outro mockup<select id="dl-seguir" style="font-size:16px;min-height:44px;width:100%"><option value="">Escolher mockup…</option>${Object.keys(ART).filter(k2=>k2!==LOC.k&&(IMG[`${k2}-frente-peca`]||IMG[`${k2}-costas-peca`])).map(k2=>`<option value="${esc(k2)}">${esc(nomeMk(k2))}${ehDif(k2)?' (diferenciado)':''}</option>`).join('')}</select></label>`;
+  const cartHtml=`<label style="display:block;margin-top:14px">Seguir as posições de outro mockup<select id="dl-seguir" style="font-size:16px;min-height:44px;width:100%"><option value="">Escolher mockup…</option>${mkAZ(Object.keys(ART).filter(k2=>k2!==LOC.k&&(IMG[`${k2}-frente-peca`]||IMG[`${k2}-costas-peca`]))).map(k2=>`<option value="${esc(k2)}">${esc(nomeMk(k2))}${ehDif(k2)?' (diferenciado)':''}</option>`).join('')}</select></label>`;
   const ex=t=>`<p class="aviso" style="margin:4px 0 0">${t}</p>`; /* v157: explicação de cada opção (pedido dele) */
-  $('#dl-painel').innerHTML=`${cartHtml.replace('margin-top:14px','margin:0 0 4px')}${ex('Copia o lugar das estampas de outro mockup que já está certo. Depois é só conferir e clicar em Guardar.')}<div class="mk-sec" style="margin-top:14px">ESTAMPAS DESTE ARTIGO <span style="font-weight:400">(clique para tirar ou pôr)</span></div>
+  $('#dl-painel').innerHTML=`${cartHtml.replace('margin-top:14px','margin:0 0 4px')}${ex('Copia o lugar das estampas de outro mockup que já está certo. Depois é só conferir e clicar em Salvar.')}<div class="mk-sec" style="margin-top:14px">ESTAMPAS DESTE ARTIGO <span style="font-weight:400">(clique para tirar ou pôr)</span></div>
     ${ex('Tire os lugares que este modelo não tem (ex.: regata sem carimbo). Clique de novo para voltar.')}
-    <div class="botoes">${ch.map(([g,t])=>`<button type="button" class="btn${LOC.sem.has(g)?' claro':''}" data-lsem="${g}">${LOC.sem.has(g)?'+ ':'✓ '}${t}</button>`).join('')}${Object.keys(LOC.b).filter(n=>/^n\d/.test(n)).map(n=>`<button type="button" class="btn" data-lsel="${n}">✓ ${esc(locNome(n))}</button><button type="button" class="btn perigo leve" data-ltira="${n}" title="Excluir ${esc(LOC.b[n].nome)}">✕</button>`).join('')}</div>
+    <div class="botoes">${ch.map(([g,t])=>`<button type="button" class="btn${LOC.sem.has(g)?' claro':''}" data-lsem="${g}">${LOC.sem.has(g)?'+ ':'✓ '}${t}</button>`).join('')}${Object.keys(LOC.b).filter(n=>/^n\d/.test(n)).map(n=>`<button type="button" class="btn" data-lsel="${n}">✓ ${esc(locNome(n))}</button><button type="button" class="btn perigo leve" data-ltira="${n}" title="Apagar ${esc(LOC.b[n].nome)}">✕</button>`).join('')}</div>
     <div class="procura" style="margin-top:10px"><label>Nova posição<input type="text" id="dl-novo-nome" placeholder="EX.: BUNDA, ETIQUETA, MANGA"></label><label>Lado<select id="dl-novo-lado">${LOC.temF?'<option value="frente">Frente</option>':''}${LOC.temC?'<option value="costas">Costas</option>':''}${LOC.temF?'<option value="dentro">Dentro</option>':''}</select></label></div>
     <div class="botoes" style="margin-top:8px"><button type="button" class="btn claro" id="dl-novo">+ Adicionar posição</button></div>
     ${ex('Cria um lugar novo para estampa (ex.: manga, etiqueta). Ele aparece no meio da peça: arraste até o ponto certo.')}
@@ -1775,7 +1776,7 @@ $('#mk-lista').addEventListener('click',e=>{const b=e.target.closest('[data-loc]
 addEventListener('resize',()=>{if($('#dlg-loc').open)locDesenhar()});
 if(window.ResizeObserver){let rl=0,w0=0;new ResizeObserver(()=>{const w=$('#dlg-loc .loc-wrap').clientWidth;if(!$('#dlg-loc').open||!LOC||w===w0)return;w0=w;cancelAnimationFrame(rl);rl=requestAnimationFrame(()=>locDesenhar(true))}).observe($('#dlg-loc'))}
 $('#dlg-loc').addEventListener('click',e=>{if(!LOC)return;const t=e.target.closest('[data-lsem],[data-lsel],[data-ltira],#dl-novo,#dl-cart-ok,#dl-cart-volta');if(!t)return;
-  if(t.id==='dl-cart-ok'){if(!LOC.cart){toast('Selecione o modelo da peça');return}const n=locCartela(LOC.cart);toast(n?'Estampas nas posições padrão. Confira e clique em Guardar':'Este modelo não tem posições para este artigo')}
+  if(t.id==='dl-cart-ok'){if(!LOC.cart){toast('Selecione o modelo da peça');return}const n=locCartela(LOC.cart);toast(n?'Estampas nas posições padrão. Confira e clique em Salvar':'Este modelo não tem posições para este artigo')}
   else if(t.id==='dl-cart-volta'){const k=LOC.k;if(!confirm('Voltar este artigo como era antes de usar as posições padrão?'))return;if(cartelaDesfazer(k)&&salvarArtx()){aplicarArtx();for(const k2 in miniCache)delete miniCache[k2];vistaCache.clear();atualizarTudo();if($('#t-mockups').classList.contains('on'))try{listarMockups()}catch(e){console.warn(e)}LOC=locIni(k);toast('Voltou como era antes')}}
   else if(t.dataset.lsem){const g=t.dataset.lsem;if(LOC.sem.has(g))LOC.sem.delete(g);else LOC.sem.add(g)}
   else if(t.dataset.lsel)LOC.sel=t.dataset.lsel;
@@ -1785,7 +1786,7 @@ $('#dlg-loc').addEventListener('click',e=>{if(!LOC)return;const t=e.target.close
     LOC.b['n'+i]={l,x:LOC.meio[l]!=null?LOC.meio[l]:300,y:Math.round((LOC.topo[l]||0)+(H-(LOC.topo[l]||0))*.45),w:8,h:8,a:'centro',nome,livre:1,dentro:dentro?1:0};LOC.sel='n'+i}
   locDesenhar()});
 $('#dlg-loc').addEventListener('change',e=>{if(!LOC||e.target.id!=='dl-seguir'||!e.target.value)return;const src=e.target.value,n=locSeguir(src);
-  toast(n<0?'Este mockup ainda não tem foto':n?'Posições copiadas de '+nomeMk(src)+'. Confira e clique em Guardar':'Nada para copiar deste mockup');locDesenhar()});
+  toast(n<0?'Este mockup ainda não tem foto':n?'Posições copiadas de '+nomeMk(src)+'. Confira e clique em Salvar':'Nada para copiar deste mockup');locDesenhar()});
 $('#dlg-loc').addEventListener('input',e=>{if(!LOC)return;
   if(e.target.id==='dl-cart'){LOC.cart=e.target.value;return}
   if(e.target.id==='dl-larg'){const v=parseFloat(String(e.target.value).replace(',','.'));if(v>5&&v<400&&LOC.largPx){LOC.esc=LOC.largPx/v;locDesenhar();const i=$('#dl-larg');i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
@@ -1804,7 +1805,7 @@ $('#dlg-loc').addEventListener('input',e=>{if(!LOC)return;
   const fim=()=>{ar=null};
   for(const l of['frente','costas']){const c=$('#dl-'+l);c.addEventListener('pointerdown',ini);c.addEventListener('pointermove',mov);c.addEventListener('pointerup',fim);c.addEventListener('pointercancel',fim)}}
 $('#dlg-loc').addEventListener('close',()=>{const S=LOC;LOC=null;if(!S||$('#dlg-loc').returnValue!=='ok')return;if(!locGuardar(S))return;
-  if(!salvarArtx())return;aplicarArtx();for(const k2 in miniCache)delete miniCache[k2];vistaCache.clear();atualizarTudo();if($('#t-mockups').classList.contains('on'))try{listarMockups()}catch(e){console.warn(e)}toast('Guardado: vale para todas as peças deste artigo')});
+  if(!salvarArtx())return;aplicarArtx();for(const k2 in miniCache)delete miniCache[k2];vistaCache.clear();atualizarTudo();if($('#t-mockups').classList.contains('on'))try{listarMockups()}catch(e){console.warn(e)}toast('Salvo: vale para todas as peças deste artigo')});
 function locGuardar(S){const k=S.k,A=ART[k];if(!A)return false;
   if(S.cartela){cartelaAntes(k);ARTX[k].cartela=S.cartela}
   const x=ARTX[k]=ARTX[k]||{};if(!x.nome)x.nome=A.nome;const e=S.esc,aj=(A.ajY||0)*e,B=S.b;x.esc=e;
@@ -1864,7 +1865,7 @@ function prevArt(){const k=artAberto,v=l=>artImgs[l]?(()=>{const c=document.crea
 /* mockup novo: o formulário abre dentro da própria lista, no mesmo formato da tela de alterar (sem janela separada) */
 let rascCard=null;
 function artDentro(){const f=$('#dlg-art form');rascCard=document.createElement('details');rascCard.className='mk-art mk-rasc';rascCard.open=true;
-  rascCard.innerHTML='<summary><span class="mk-mini mk-vazio">NOVO</span><div><b>NOVO MOCKUP</b><small>Preencha tudo aqui e guarde</small></div></summary><div class="mk-corpo"></div>';
+  rascCard.innerHTML='<summary><span class="mk-mini mk-vazio">NOVO</span><div><b>NOVO MOCKUP</b><small>Preencha tudo aqui e salve</small></div></summary><div class="mk-corpo"></div>';
   rascCard.querySelector('.mk-corpo').appendChild(f);$('#mk-lista').prepend(rascCard);f.classList.add('mk-form-dentro');
   rascCard.scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>{const n=$('#da-nome');n&&n.focus({preventScroll:true})},350)}
 function artFora(){if(!rascCard)return;const f=rascCard.querySelector('form');if(f){f.classList.remove('mk-form-dentro');$('#dlg-art').appendChild(f)}rascCard.remove();rascCard=null}
@@ -2014,7 +2015,7 @@ for(const[id,l]of[['#da-foto-fr','frente'],['#da-foto-co','costas']])$(id).oncha
   $('#da-prev').innerHTML='<span class="aviso">Preparando a foto…</span>';const c=await lerFoto(f,2400);tirarFundo(c);const r=separarLado(c,1000);artImgs[l+'Cab']=r.cab;artImgs[l]=r.peca;prevArt();try{linPrep()}catch(e){console.error(e)}};
 $('#dlg-art').addEventListener('close',()=>fecharArt($('#dlg-art').returnValue));
 function fecharArt(v){const k=artAberto;artAberto=null;if(!k)return;
-  if(v==='del'){if(P.artigo===k||pecas.some(p=>p.artigo===k)){toast('Há peças salvas que utilizam este mockup. Altere o artigo dessas peças antes de continuar.');return}if(!confirm('Excluir este mockup?'))return;ARTX[k]={apagado:1};salvarArtx();delete ART[k];listarMockups();atualizarTudo();return}
+  if(v==='del'){if(P.artigo===k||pecas.some(p=>p.artigo===k)){toast('Há peças salvas que utilizam este mockup. Altere o artigo dessas peças antes de continuar.');return}if(!confirm('Apagar este mockup?'))return;ARTX[k]={apagado:1};salvarArtx();delete ART[k];listarMockups();atualizarTudo();return}
   if(v!=='ok')return;const novo=$('#dlg-art').dataset.novo;if(novo&&!artImgs.frente&&!artImgs.costas){toast('Selecione ao menos uma foto');return}
   const x=ARTX[k]=ARTX[k]||{};const num=id=>{const t=$(id).value.replace(',','.');return t===''?null:+t};
   x.mod=Date.now();x.nome=$('#da-nome').value.trim().toUpperCase()||'PEÇA NOVA';x.costura=novo?($('#da-cpad').checked?'':notasDlgTexto()):$('#da-cost').value.toUpperCase();if(novo&&$('#da-cpad').checked)x.costPad=1;if(novo){const tc=$('#da-tec').value.trim().toUpperCase();if(tc)x.tecido=tc;if($('#da-pub').value)x.pub=$('#da-pub').value}
@@ -2031,10 +2032,10 @@ function fecharArt(v){const k=artAberto;artAberto=null;if(!k)return;
   if($('#dlg-art').dataset.dif){x.dif=1;if($('#da-gola').value==='S')x.golaDif=1;else delete x.golaDif}const comMed=$('#dlg-art').dataset.dif?false:(novo?$('#da-med').checked:!x.semMed);if(comMed)delete x.semMed;else x.semMed=1;salvarArtx();
   const novoMed=novo&&!$('#dlg-art').dataset.dif;if(novoMed){MEDX[k]=medNovo(k,$('#da-pub').value||'ADULTO',x.nome);gravar('medidas',MEDX);aplicarMed()}else if(comMed&&!MEDX[k]){MEDX[k]={...medDe(k),nome:x.nome};gravar('medidas',MEDX);aplicarMed()}
   if(MEDX[k]&&MEDX[k].nome!==x.nome){MEDX[k].nome=x.nome;gravar('medidas',MEDX)}
-  listarMockups();atualizarTudo();if(!novo)toast('Mockup guardado');
+  listarMockups();atualizarTudo();if(!novo)toast('Mockup salvo');
   /* mockup novo: já abre na lista, para conferir os lugares das estampas e preencher as medidas sem procurar */
   if(novo){const d=[...document.querySelectorAll('#mk-lista details.mk-art')].find(e=>e.dataset.k===k);if(d){d.open=true;abrirMk(d);setTimeout(()=>d.scrollIntoView({block:'start',behavior:'smooth'}),60)}
-    toast(novoMed?'Mockup guardado. Falta conferir onde ficam as estampas e preencher as medidas, logo abaixo.':'Produto diferenciado guardado. Falta conferir onde ficam as estampas e escrever as medidas, logo abaixo.')}}
+    toast(novoMed?'Mockup salvo. Falta conferir onde ficam as estampas e preencher as medidas, logo abaixo.':'Produto diferenciado salvo. Falta conferir onde ficam as estampas e escrever as medidas, logo abaixo.')}}
 
 // ---------- cores ----------
 const FAMS=[['AM','AMARELO'],['AZ','AZUL'],['BG','BEGE'],['BO','BORDÔ'],['CH','CHUMBO'],['CL','CORAL'],['CQ','CAQUI'],['CZ','CINZA'],['LJ','LARANJA'],['LS','LILÁS'],['MR','MARROM'],['RS','ROSA'],['RX','ROXO'],['VD','VERDE'],['VM','VERMELHO']];
@@ -2139,14 +2140,14 @@ $('#du-arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
 let trocaArq=null;
 $('#de-arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#de-prev').innerHTML='<span class="aviso">Lendo o arquivo…</span>';
   try{trocaArq=await processarArquivo(f)}catch(err){$('#de-prev').innerHTML='<span class="aviso">Não foi possível abrir este arquivo.</span>';return}
-  $('#de-prev').innerHTML='';$('#de-prev').append(miniCanvas(trocaArq.c));if(trocaArq.larg)$('#de-larg').value=trocaArq.larg;toast('Novo arquivo pronto. Selecione Guardar.')};
+  $('#de-prev').innerHTML='';$('#de-prev').append(miniCanvas(trocaArq.c));if(trocaArq.larg)$('#de-larg').value=trocaArq.larg;toast('Novo arquivo pronto. Selecione Salvar.')};
 async function aplicarTroca(k){const r=trocaArq;trocaArq=null;if(!r)return;const E=EST[k]||{},w=+String($('#de-larg').value).replace(',','.')||r.larg||E.w||10,h=w*r.c.height/r.c.width;
   const u={k,nome:(INFO[k]&&INFO[k].nome)||nomeEst(k),w,h,src:r.c.toDataURL('image/png'),car:E.car?1:0,knock:r.knock?1:0};const i=UPS.findIndex(x=>x.k===k);const antes=UPS.slice();if(i>=0)UPS[i]=u;else UPS.push(u);
-  try{await guardarUpImg(u);guardarUPS()}catch(e){UPS=antes;toast('O arquivo é grande demais para ser guardado neste aparelho');return}
+  try{await guardarUpImg(u);guardarUPS()}catch(e){UPS=antes;toast('O arquivo é grande demais para ser salvo neste aparelho');return}
   EST[k]={...E,nome:u.nome,w,h,up:1,knock:u.knock};IMG['e-'+k]=r.c;delete cacheURL[k];for(const c in cacheMini)if(c.startsWith(k+'|'))delete cacheMini[c];pintarEditor()}
 $('#dlg-up').addEventListener('close',async()=>{const {sel,car}=subindo||{};subindo=null;if($('#dlg-up').returnValue!=='ok'||!upImg){if(sel)sel.dispatchEvent(new Event('voltar'));return}
   const nome=($('#du-nome').value||'ESTAMPA').toUpperCase(),w=+$('#du-larg').value||10,h=w*upImg.height/upImg.width,k='up:'+Date.now(),src=upImg.toDataURL('image/png');
-  const u={k,nome,w,h,src,car:car?1:0,knock:upImg._knock?1:0};UPS.push(u);try{await guardarUpImg(u);guardarUPS()}catch(e){UPS.pop();toast('O arquivo é grande demais para ser guardado neste aparelho');return}
+  const u={k,nome,w,h,src,car:car?1:0,knock:upImg._knock?1:0};UPS.push(u);try{await guardarUpImg(u);guardarUPS()}catch(e){UPS.pop();toast('O arquivo é grande demais para ser salvo neste aparelho');return}
   EST[k]={nome:u.nome,w,h,car:u.car,up:1,knock:u.knock};IMG['e-'+k]=upImg;
   if($('#du-semcor').checked){INFO[k]={...(INFO[k]||{}),cor:'SEM COR'};gravar('estinfo',INFO)} /* v96: ilustração colorida entra sem aplicar cor */
   if(sel){garantirOpcao(sel,k);sel.querySelector(`option[value="${k}"]`).textContent=u.nome;sel.value=k;sel.dispatchEvent(new Event('change',{bubbles:true}))}
