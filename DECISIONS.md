@@ -103,6 +103,7 @@ Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do 
 - Só "Salvar" e "Apagar" no site todo, em botões, perguntas, avisos e ajudas (antes também havia "Guardar" e "Excluir"). "Remover" pessoa, em Conta, continua: tira o acesso, não apaga nada.
 - "Seguir as medidas de outro mockup" e "Seguir as posições de outro mockup": só os mockups que existem, com o nome do mockup, em ordem alfabética.
 - Remover pessoa pergunta antes. E-mail, site e Instagram aparecem como foram digitados, sem maiúsculas forçadas (Conta e cadastro).
+- Correção de texto vale para o software inteiro, não só para uma conta: saíram do conteúdo de fábrica as anotações internas "[CONFERIR]…" da Oversized, Slim Gola V e Lycra (apareciam nas observações da ficha) e a palavra SEREIA da Calça. Nomes de peças e estampas de uma empresa são dela e não viram padrão.
 
 ## v171 (28/12): o trabalho é da empresa
 - Pedido dele: numa empresa com 2 ou mais acessos, tudo o que uma pessoa faz a outra vê. Peças salvas, fichas, mapas, padrões do Padronizar modelo e linhas da ficha são da empresa, não do funcionário (substitui a parte da v71 "fichas, mapas e peças salvas são de cada um"). O mapa leva junto as peças do pedido ainda não salvas.
