@@ -5,11 +5,17 @@ const K='__nuvem_teste',ler=()=>{try{return JSON.parse(localStorage.getItem(K))|
 const partes=p=>String(p||'').split('/').filter(Boolean);
 function pega(o,ps){for(const x of ps){if(o==null||typeof o!=='object')return null;o=o[x]}return o===undefined?null:o}
 function poe(o,ps,v){let c=o;for(let i=0;i<ps.length-1;i++){if(typeof c[ps[i]]!=='object'||c[ps[i]]===null)c[ps[i]]={};c=c[ps[i]]}if(v===null||v===undefined)delete c[ps[ps.length-1]];else c[ps[ps.length-1]]=v}
-function ref(p){const ps=partes(p);return{child:c=>ref(ps.concat(partes(c)).join('/')),
+/* v171: hora do servidor, escuta e busca por hora (o suficiente para o site; as regras de verdade são testadas no simulador do Firebase) */
+const AG={'.sv':'timestamp'},hora=v=>{if(v&&typeof v==='object'){if(v['.sv'])return Date.now();const o=Array.isArray(v)?[]:{};for(const k in v)if(v[k]!==null&&v[k]!==undefined)o[k]=hora(v[k]);return o}return v};
+const ouv=[];const avisa=()=>{for(const o of[...ouv])setTimeout(o,0)};window.addEventListener('storage',e=>{if(e.key===K)avisa()});
+const foto=(k,v)=>({key:k,val:()=>v==null?null:JSON.parse(JSON.stringify(v))});
+function escuta(ps,desde,tipo,f){let ant=null,prim=1;const roda=()=>{const v=pega(ler(),ps);if(tipo==='value'){const j=JSON.stringify(v);if(prim||j!==ant){prim=0;ant=j;f(foto(ps[ps.length-1],v))}return}
+    const agora={};for(const k in v||{})if((v[k].t||0)>=desde)agora[k]=JSON.stringify(v[k]);const a=ant||{};ant=agora;for(const k in agora)if(tipo==='child_added'?!(k in a):(k in a&&a[k]!==agora[k]))f(foto(k,v[k]))};ouv.push(roda);setTimeout(roda,0)}
+function ref(p,desde=0){const ps=partes(p);return{key:ps[ps.length-1],on:(t,f)=>escuta(ps,desde,t,f),off(){},orderByChild:()=>({startAt:t=>{const r=ref(p,t);return{on:r.on,once:async()=>{const v=pega(ler(),ps)||{},o={};for(const k in v)if((v[k].t||0)>=t)o[k]=v[k];return foto('',Object.keys(o).length?o:null)}}}}),child:c=>ref(ps.concat(partes(c)).join('/')),
   once:async()=>{const v=pega(ler(),ps);return{val:()=>v==null?null:JSON.parse(JSON.stringify(v))}},
-  set:async v=>{const o=ler();if(!ps.length)return;poe(o,ps,v);gravar(o)},
-  update:async m=>{const o=ler();for(const k in m)poe(o,ps.concat(partes(k)),m[k]);gravar(o)},
-  remove:async()=>{const o=ler();poe(o,ps,null);gravar(o)}}}
+  set:async v=>{const o=ler();if(!ps.length)return;poe(o,ps,hora(v));gravar(o);avisa()},
+  update:async m=>{const o=ler();for(const k in m)poe(o,ps.concat(partes(k)),hora(m[k]));gravar(o);avisa()},
+  remove:async()=>{const o=ler();poe(o,ps,null);gravar(o);avisa()}}}
 /* v151: a nuvem de teste já começa com a empresa Santacosta, como a nuvem real (imagens genéricas em testes/nuvem-teste) */
 (function(){const o=ler();if(o.empresas&&o.empresas.santacosta&&o.empresas.santacosta.info)return;
   const pega1=u=>{const x=new XMLHttpRequest();x.open('GET',u,false);x.send();return JSON.parse(x.responseText)};
@@ -32,4 +38,4 @@ const A={currentUser:conta,onAuthStateChanged(cb){ouvinte=cb;setTimeout(()=>cb(c
   async signInWithEmailAndPassword(e,s){const o=SEN();if(!o[e]||o[e].senha!==s)throw erro('auth/invalid-credential');const u=usuarioSenha(e);A.currentUser=u;localStorage.setItem('__conta_teste',JSON.stringify({senha:1,email:e}));setTimeout(()=>ouvinte&&ouvinte(u),10);return {user:u}},
   async sendPasswordResetEmail(e){localStorage.setItem('__reset_teste',e)}};
 const auth=()=>A;auth.GoogleAuthProvider=function(){};
-window.firebase={initializeApp(){},auth,database:()=>({ref})};})();
+window.firebase={initializeApp(){},auth,database:Object.assign(()=>({ref}),{ServerValue:{TIMESTAMP:AG}})};})();

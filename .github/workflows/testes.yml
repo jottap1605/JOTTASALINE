@@ -42,6 +42,16 @@ jobs:
       - name: Testes das regras do Firebase (simulador)
         run: |
           npm i --no-save --no-package-lock firebase-tools@14 @firebase/rules-unit-testing@5 firebase@12
-          echo '{"database":{"rules":"database.rules.json"},"emulators":{"database":{"port":9000}}}' > firebase.json
+          echo '{"database":{"rules":"database.rules.json"},"emulators":{"database":{"port":9000},"auth":{"port":9099},"ui":{"enabled":false}}}' > firebase.json
           npx firebase emulators:exec --only database --project demo-testes "node testes/regras-empresa.mjs" | tee saida.txt
           grep -q " 0 falhas" saida.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Duas pessoas na mesma empresa (site inteiro no simulador)
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          mkdir -p /tmp/sdk /tmp/v169 && (cd /tmp/sdk && npm init -y && npm i firebase@10.12.2)
+          git fetch --depth 1 origin 79645a958c0d723aa628ceb46d7bcee0feb054e7 && git archive FETCH_HEAD | tar -x -C /tmp/v169
+          SDK=/tmp/sdk/node_modules/firebase V169=/tmp/v169 npx firebase emulators:exec --only database,auth --project demo-testes "python testes/duas-pessoas.py"

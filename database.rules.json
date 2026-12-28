@@ -53,7 +53,7 @@
           ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))",
           "$chave": {
             "$item": {
-              ".write": "((auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists()) && ((auth != null && auth.token.email_verified === true && (root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'dona' || root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'editor')) || !data.exists())) || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))"
+              ".write": "((auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists()) && ((auth != null && auth.token.email_verified === true && (root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'dona' || root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'editor')) || !data.exists() || data.val() === '{\"__x\":1}' || root.child('trabalho').child($eid).child('au').child($chave).child($item).val() === auth.token.email.toLowerCase().replace('.', ','))) || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))"
             }
           }
         },
@@ -103,6 +103,57 @@
       "$uid": {
         ".read": "auth != null && auth.uid === $uid && auth != null && auth.token.email_verified === true && (root.child('usuarios').child(auth.token.email.toLowerCase().replace('.', ',')).exists() || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)) || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
         ".write": "auth != null && auth.uid === $uid && auth != null && auth.token.email_verified === true && (root.child('usuarios').child(auth.token.email.toLowerCase().replace('.', ',')).exists() || (auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'jottap1605@gmail.com' || root.child('super').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)) || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)"
+      }
+    },
+    "trabalho": {
+      "$eid": {
+        ".read": "(auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists())",
+        "pc": {
+          ".indexOn": [
+            "t"
+          ],
+          "$id": {
+            ".write": "(auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists()) && newData.exists()",
+            ".validate": "newData.hasChildren(['v','q','t']) && newData.child('v').isNumber() && ((!data.exists() && newData.child('v').val() === 1) || (data.exists() && newData.child('v').val() === data.child('v').val() + 1)) && newData.child('q').val() === auth.token.email.toLowerCase().replace('.', ',') && newData.child('t').val() === now && (newData.child('d').isString() || newData.child('x').val() === true)"
+          }
+        },
+        "fi": {
+          ".indexOn": [
+            "t"
+          ],
+          "$id": {
+            ".write": "(auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists()) && newData.exists()",
+            ".validate": "newData.hasChildren(['v','q','t']) && newData.child('v').isNumber() && ((!data.exists() && newData.child('v').val() === 1) || (data.exists() && newData.child('v').val() === data.child('v').val() + 1)) && newData.child('q').val() === auth.token.email.toLowerCase().replace('.', ',') && newData.child('t').val() === now && (newData.child('d').isString() || newData.child('x').val() === true)"
+          }
+        },
+        "ma": {
+          ".indexOn": [
+            "t"
+          ],
+          "$id": {
+            ".write": "(auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists()) && newData.exists()",
+            ".validate": "newData.hasChildren(['v','q','t']) && newData.child('v').isNumber() && ((!data.exists() && newData.child('v').val() === 1) || (data.exists() && newData.child('v').val() === data.child('v').val() + 1)) && newData.child('q').val() === auth.token.email.toLowerCase().replace('.', ',') && newData.child('t').val() === now && (newData.child('d').isString() || newData.child('x').val() === true)"
+          }
+        },
+        "fh": {
+          "$id": {
+            ".write": "(auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists()) && ((newData.exists() && newData.parent().parent().child('fi').child($id).child('v').val() === newData.child('v').val() && newData.parent().parent().child('fi').child($id).child('d').exists()) || (!newData.exists() && newData.parent().parent().child('fi').child($id).child('x').val() === true))",
+            ".validate": "newData.hasChildren(['v','h']) && newData.child('h').isString()"
+          }
+        },
+        "ft": {
+          "$h": {
+            ".write": "(auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists()) && !data.exists() && newData.exists()",
+            ".validate": "newData.isString()"
+          }
+        },
+        "au": {
+          "$chave": {
+            "$item": {
+              ".write": "(auth != null && auth.token.email_verified === true && root.child('empresas').child($eid).child('membros').child(auth.token.email.toLowerCase().replace('.', ',')).exists()) && !data.exists() && newData.val() === auth.token.email.toLowerCase().replace('.', ',') && (!root.child('empresas').child($eid).child('p').child($chave).child($item).exists() || root.child('empresas').child($eid).child('p').child($chave).child($item).val() === '{\"__x\":1}')"
+            }
+          }
+        }
       }
     }
   }
