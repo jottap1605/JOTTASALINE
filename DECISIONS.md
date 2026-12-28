@@ -111,5 +111,5 @@ Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do 
 - O que um colega salva aparece em segundos na lista, sem mexer no que está aberto. Mockup, estampa, cor e medida mudados por um colega entram na próxima troca de tela.
 - Duas pessoas mudaram a mesma peça ou ficha: a segunda vira cópia, com "Cópia de (nome)" no cartão. A trava é do banco (número de versão). Nos padrões vale o último.
 - Só o responsável e quem muda os padrões alteram mockups, estampas, cores e padrões que já existem (escolha dele no plano). Quem usa o sistema cria novos e continua mudando o que criou; o resto aparece travado. As linhas que essa pessoa arrasta valem só naquela ficha.
-- Passagem do trabalho antigo: só copia (u/<uid> fica intacto), baixa uma cópia no computador antes e lê tudo de volta para comparar. Voltar à 169: rodar NUVEM.voltarParaPessoa() no console (leva também o que foi feito depois) e só então voltar a versão.
+- Passagem do trabalho antigo: só copia (u/<uid> fica intacto), baixa uma cópia no computador antes e lê tudo de volta para comparar. Voltar à 170: rodar NUVEM.voltarParaPessoa() no console (leva também o que foi feito depois) e só então voltar a versão.
 - Quem é removido da empresa sai na hora e a cópia no computador dele é apagada; o trabalho fica. O administrador não abre peças, fichas nem mapas de outra empresa.
