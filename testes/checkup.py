@@ -88,21 +88,14 @@ async def novos_testes(b,erros,n404,falhas):
   """v142: testes que antes eram só meus (agora rodam sempre)"""
   ctx,pg=await abrir(b,1280,800,erros,n404)
   dialogos=[];pg.on('dialog',lambda d:dialogos.append(d.message))
-  # 1) mudar um padrão do site: aviso com Desfazer, sem janela e sem recarregar sozinho
+  # 1) v169: mudar um padrão do site não mostra aviso, não abre janela nem recarrega; a dona muda direto para todos (empresas/<id>/p)
   await pg.evaluate("window.__marca=1")
-  await pg.evaluate("""()=>{const a=JSON.parse(localStorage.getItem('al_artx')||'{}');a['camiseta-unissex']=Object.assign({},a['camiseta-unissex'],{teste:Date.now()});localStorage.setItem('al_artx',JSON.stringify(a))}""");await pg.wait_for_timeout(600)
-  if not await pg.evaluate("!document.querySelector('#nv-padrao').hidden"):falhas.append('mudar padrão: não apareceu o aviso com Desfazer')
+  await pg.evaluate("""()=>{const a=JSON.parse(localStorage.getItem('al_artx')||'{}');a['camiseta-unissex']=Object.assign({},a['camiseta-unissex'],{teste2:7});localStorage.setItem('al_artx',JSON.stringify(a))}""");await pg.wait_for_timeout(2500)
+  if not await pg.evaluate("document.querySelector('#nv-padrao').hidden"):falhas.append('mudar padrão: apareceu o aviso grande')
   if dialogos:falhas.append('mudar padrão: abriu janela do navegador')
   if not await pg.evaluate("window.__marca===1"):falhas.append('mudar padrão: a página recarregou sozinha')
-  await pg.click('#nv-padrao .nv-desf');await pg.wait_for_timeout(2500)
-  if not await pg.evaluate("!((JSON.parse(localStorage.getItem('al_artx')||'{}')['camiseta-unissex']||{}).teste)"):falhas.append('Desfazer não devolveu o valor anterior')
-  # 1b) dona vê "Tornar padrão para todos": grava nos padrões da empresa (empresas/<id>/p) e tira a cópia própria
-  await pg.evaluate("""()=>{const a=JSON.parse(localStorage.getItem('al_artx')||'{}');a['camiseta-unissex']=Object.assign({},a['camiseta-unissex'],{teste2:7});localStorage.setItem('al_artx',JSON.stringify(a))}""");await pg.wait_for_timeout(1500)
-  if not await pg.evaluate("!document.querySelector('#nv-padrao .nv-todos').hidden"):falhas.append('Tornar padrão: botão não apareceu para a dona')
-  else:
-    await pg.click('#nv-padrao .nv-todos');await pg.wait_for_timeout(1500)
-    n=await pg.evaluate("(()=>{const o=JSON.parse(localStorage.getItem('__nuvem_teste')||'{}');return JSON.stringify((((o.empresas||{}).santacosta||{}).p||{}).artx||{}).includes('teste2')})()")
-    if not n:falhas.append('Tornar padrão: não gravou na parte de todos')
+  n=await pg.evaluate("(()=>{const o=JSON.parse(localStorage.getItem('__nuvem_teste')||'{}');return JSON.stringify((((o.empresas||{}).santacosta||{}).p||{}).artx||{}).includes('teste2')})()")
+  if not n:falhas.append('mudar padrão (dona): não gravou na parte de todos')
   await pg.evaluate("(()=>{const a=JSON.parse(localStorage.getItem('al_artx')||'{}');if(a['camiseta-unissex'])delete a['camiseta-unissex'].teste2;localStorage.setItem('al_artx',JSON.stringify(a))})()");await pg.wait_for_timeout(800)
   # 1c) v143: fichas guardam cada foto uma vez só e voltam IDÊNTICAS (letra por letra)
   r=await pg.evaluate("""async()=>{const I=window.__IDB,uri=(n,t)=>'data:image/'+t+';base64,'+('QUJD'+n).repeat(3000);

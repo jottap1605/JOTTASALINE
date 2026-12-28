@@ -93,3 +93,8 @@ Histórico completo: `knowledge/sites/estudio-santacosta/registro.md` (pasta do 
 - Carimbo que ficava escondido inteiro abaixo da abertura da gola (lugar nunca ajustado) volta para o lugar padrão, logo abaixo da costura da gola. Carimbos que já aparecem não mudam.
 - Peça e "Onde ficam as estampas" integrados: a janela mostra as estampas na altura e no tamanho em que estão na peça aberta; ao Guardar, a referência é tirada com essa mesma distância (abrir e guardar sem arrastar não muda nada). O que se arrasta na janela vale para a Peça.
 - A janela abre com o desenho do tamanho da Peça e pode ser aumentada puxando o canto.
+
+## v169 (28/12)
+- Padronizar modelo: o TAMANHO também passa a ser do modelo. O padrão guarda a caixa (largura e altura no desenho) de frente, mini, costas e barra; qualquer estampa posta nesse lugar entra proporcional, com a mesma área da caixa e nunca mais larga que ela. Padrões antigos sem caixa usam a estampa com que o modelo foi padronizado. Peças salvas não mudam sozinhas.
+- Sem o aviso grande "Você alterou um padrão do site": dona/editor/administrador mudam direto para a empresa; os demais, só na própria conta. Sem o aviso "Altura alterada…" ao arrastar. "Salvando na nuvem…" continua e, ao terminar, mostra "Salvo na nuvem" por um instante.
+- Caixas de escolha (artigo, tingimento, cores, estampas) em ordem alfabética. Escolha de estampa abre com todas e tem filtro Frente / Mini / Costas / Barra / Carimbo (clicar de novo no mesmo volta a todas; estampa sem lugar definido só aparece sem filtro; ao pesquisar, procura em todas).
