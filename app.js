@@ -332,7 +332,9 @@ function posicoes(p,lado){ // onde cada estampa cai, em pixels da foto da peça
       else por(f.est,f.cor,A.fr.cx,A.fr.gola+(+f.dist||0)*A.esc+aj,'topo','frente',1,f.larg,f.vz)}
     const bar=p.barra===undefined?(p.sereia===false?'':'sereia'):p.barra;
     if(bar&&!SEM.includes('bar'))por(bar,p.barraCor||p.sereiaCor||'BRANCO',(A.fr.ladoB||A.fr.lado)-3.5*A.esc,(A.fr.barraB||A.fr.barra)-3.5*A.esc+(+p.barraDy||0)*A.esc,'barra','barra',0,p.barraLarg,p.barraVz);
-    if(p.carimbo&&EST[p.carimbo]&&!SEM.includes('car')){const g=A.fr.gola-A.fr.ombro,costura=A.carCos!=null?A.carCos:A.fr.ombro+g*.35,topo=costura+(CAR.dist===''||CAR.dist==null?2:+CAR.dist)*A.esc;por(p.carimbo,corCar(p),A.carX!=null?A.carX:A.fr.cx,topo,'topo','carimbo',0,CAR.larg);const e=out[out.length-1];if(e&&e.papel==='carimbo'&&usaGola(p.artigo)){e.clip=A.fr.gola-1*A.esc;e.gola=A.golaM?{...A.golaM}:golaPadrao(A,p.artigo)}}
+    if(p.carimbo&&EST[p.carimbo]&&!SEM.includes('car')){const g=A.fr.gola-A.fr.ombro,costura=A.carCos!=null?A.carCos:A.fr.ombro+g*.35,topo=costura+(CAR.dist===''||CAR.dist==null?2:+CAR.dist)*A.esc;por(p.carimbo,corCar(p),A.carX!=null?A.carX:A.fr.cx,topo,'topo','carimbo',0,CAR.larg);const e=out[out.length-1];if(e&&e.papel==='carimbo'&&usaGola(p.artigo)){e.clip=A.fr.gola-1*A.esc;e.gola=A.golaM?{...A.golaM}:golaPadrao(A,p.artigo);
+      /* carimbo escondido inteiro abaixo da abertura da gola (lugar nunca ajustado): volta para o lugar padrão, logo abaixo da costura da gola; se ainda ficar escondido, a abertura desce até o fim dele (igual ao Ajustar estampas) */
+      const fundo=G=>G.cy+Math.max(1,G.ry);if(e.y>=fundo(e.gola)){const y0=A.fr.ombro+g*.35+(A.carimboCm!=null?+A.carimboCm:2)*A.esc;e.y=y0;if(e.y>=fundo(e.gola))e.gola.ry=e.y+e.h-e.gola.cy}}}
   }else{const f=p.co;if(f.est&&!SEM.includes('nuca'))por(f.est,f.cor,A.co.cx,A.co.gola+(+f.dist||0)*A.esc,'topo','costas',1,f.larg,f.vz)}
   (p.extras||[]).forEach((x,i)=>{if(x.lado!==lado||!x.est)return;
     const nv=(A.novas||[]).find(v=>v.n===x.onde&&v.lado===lado);if(nv){por(x.est,x.cor,nv.x+(+x.dx||0)*A.esc,nv.y+(+x.dy||0)*A.esc,'centro','extra'+i,0,x.larg||nv.w,x.vz);const e=out[out.length-1];if(e&&e.papel==='extra'+i){const tw=(+String(x.larg||'').replace(',','.')||nv.w)*A.esc*(+x.vz||1),f=tw/e.w;if(f>0&&isFinite(f)){const w=e.w*f,h=e.h*f;e.x+=(e.w-w)/2;e.y+=(e.h-h)/2;e.w=w;e.h=h}if(nv.rot)e.rot=nv.rot}return}
@@ -1642,7 +1644,7 @@ function locCartela(nome){const C=CART_LOC[nome];if(!LOC||!C)return 0;const k=LO
   por('fr','frente',C.fr,'frente');por('mini','frente',C.mini,'mini');por('bar','frente',C.bar,'barra');por('nuca','costas',C.nuca,'costas');por('car','frente',C.car,'carimbo');
   /* carimbo interno: se a abertura da gola (máscara) esconde o carimbo inteiro (ex.: cropped), a abertura desce até o fim do carimbo (ele ajusta no quadro azul) */
   {const c=LOC.b.car,g=LOC.b.gola,m=M.frente,e=LOC.esc;if(C.car&&c&&g&&m){const cb=c.y+c.h*e,gb=g.y+g.h*e;if(gb<=c.y+2){g.x=c.x;g.y=Math.min(g.y,m.gm);g.h=Math.max(.5,(cb-g.y)/e);g.w=Math.max(g.w,c.w*1.4)}}}
-  if(n)LOC.cartela=nome;return n}
+  if(n){LOC.cartela=nome;{const A0=ART[LOC.k];LOC.dFr=A0.frontal;LOC.dMini=(A0.mini||[])[0];LOC.dNuca=A0.nuca;LOC.dBar=0}}return n}
 /* v132: 'Seguir as posições de outro mockup' (Onde ficam as estampas): cada quadro vai para o mesmo lugar RELATIVO à peça (largura e altura da peça), em qualquer produto
    (normal, infantil, diferenciado), como origem e destino. Só muda a tela aberta; vale quando ele clicar em Guardar. Retorna quantos quadros mudaram (-1 = origem sem foto). */
 function locSeguir(src){if(!LOC||!ART[src]||src===LOC.k)return 0;const S=locIni(src);if(!S)return -1;
@@ -1652,6 +1654,7 @@ function locSeguir(src){if(!LOC||!ART[src]||src===LOC.k)return 0;const S=locIni(
     db.x=Math.round(m.cx+(sb.x-m0.cx)/m0.hw*m.hw);db.y=Math.round(gm[1]+(sb.y-gm[0])/H0*H);
     const w=sb.w*S.esc/m0.hw*m.hw/LOC.esc;if(w>0&&sb.w>0){const f=w/(db.w0||db.w);db.w=db.w0?db.w0*f:w;db.h=db.h0?db.h0*f:db.h*(w/db.w)}return true};
   let n=0;for(const nb of['fr','mini','bar','nuca','car']){const sb=S.b[nb],db=LOC.b[nb];if(sb&&db){db._n=nb;if(cp(sb,db))n++;delete db._n}}
+  if(n){const A0=ART[LOC.k];LOC.dFr=A0.frontal;LOC.dMini=(A0.mini||[])[0];LOC.dNuca=A0.nuca;LOC.dBar=0} /* v168: posições copiadas de outro mockup valem com as distâncias padrão do artigo */
   for(const nb of Object.keys(S.b).filter(k=>/^n\d/.test(k))){const sb=S.b[nb];if(sb.l==='frente'?!LOC.temF:!LOC.temC)continue;
     let dn=Object.keys(LOC.b).find(k=>/^n\d/.test(k)&&LOC.b[k].nome===sb.nome);
     if(!dn){let i=0;while(LOC.b['n'+i])i++;dn='n'+i;LOC.b[dn]={l:sb.l,x:0,y:0,w:sb.w,h:sb.h,a:'centro',nome:sb.nome,livre:1,dentro:sb.dentro?1:0}}
@@ -1670,14 +1673,18 @@ function golaPadrao(A,k){let g=A.fr.gola-A.fr.ombro;if(k&&!ART0[k]){const H=(A.f
 function locIni(k){const A=ART[k];if(!A)return null;const temF=!!(A.fr&&IMG[`${k}-frente-peca`]),temC=!!(A.co&&IMG[`${k}-costas-peca`]);if(!temF&&!temC)return null;
   const e=A.esc,aj=(A.ajY||0)*e,T=A.tam||{},S={k,esc:e,b:{},sem:new Set(A.sem||[]),rot:{...(A.rot||{})},topo:{},meio:{},largPx:0,sel:null,temF,temC};
   const semAnt=A.sem,tamAnt=A.tam;A.sem=null;A.tam=null;
-  try{const q={...novaPeca(),artigo:k,ting:'BRANCO',fr:{est:'',pos:'frontal',cor:'BRANCO',dist:A.frontal},co:{est:refEst('co'),pos:'nuca',cor:'BRANCO',dist:A.nuca},barra:refEst('barra'),carimbo:refEst('carimbo'),extras:[]};
-    if(temF){S.b.fr={l:'frente',x:A.fr.cx,y:A.fr.gola+A.frontal*e+aj,w:LOC_FR,h:12,a:'topo'};
-      S.b.mini={l:'frente',x:A.fr.cx+(A.miniDx!=null?A.miniDx:miniLado(A)*e),y:A.fr.ombro+A.mini[0]*e+aj,w:8,h:8,a:'centro'};
+  /* v168: com uma peça deste artigo aberta, os quadros aparecem na altura em que estão na Peça (a distância dela); ao Guardar, a referência é tirada com essa mesma distância, então abrir e guardar sem arrastar não muda nada */
+  const Pa=(typeof P!=='undefined'&&P&&P.artigo===k)?P:null,ehMiniP=Pa&&String(Pa.fr&&Pa.fr.pos).startsWith('mini');
+  S.dFr=Pa&&!ehMiniP&&Pa.fr&&Pa.fr.dist!==''&&Pa.fr.dist!=null?+Pa.fr.dist||0:A.frontal;S.dMini=ehMiniP&&+Pa.fr.dist?+Pa.fr.dist:(A.mini||[])[0];
+  S.dNuca=Pa&&Pa.co&&Pa.co.dist!==''&&Pa.co.dist!=null?+Pa.co.dist||0:A.nuca;S.dBar=Pa?+Pa.barraDy||0:0;
+  try{const q={...novaPeca(),artigo:k,ting:'BRANCO',fr:{est:'',pos:'frontal',cor:'BRANCO',dist:S.dFr},co:{est:refEst('co'),pos:'nuca',cor:'BRANCO',dist:S.dNuca},barraDy:S.dBar,barra:refEst('barra'),carimbo:refEst('carimbo'),extras:[]};
+    if(temF){S.b.fr={l:'frente',x:A.fr.cx,y:A.fr.gola+S.dFr*e+aj,w:LOC_FR,h:12,a:'topo'};
+      S.b.mini={l:'frente',x:A.fr.cx+(A.miniDx!=null?A.miniDx:miniLado(A)*e),y:A.fr.ombro+S.dMini*e+aj,w:8,h:8,a:'centro'};
       const fe=posicoes(q,'frente'),c=fe.find(z=>z.papel==='carimbo'),b=fe.find(z=>z.papel==='barra');
       if(c)S.b.car={l:'frente',x:c.x+c.w/2,y:c.y,w:c.w/e,h:c.h/e,a:'topo'};
       if(b)S.b.bar={l:'frente',x:b.x+b.w,y:b.y+b.h,w:Math.max(2,b.w/e),h:Math.max(2,b.h/e),a:'barra'}}
     if(temF&&usaGola(k)){const G=A.golaM||golaPadrao(A,k);S.b.gola={l:'frente',x:G.cx,y:G.cy,w:2*G.rx/e,h:Math.max(.5,G.ry/e),a:'topo',livre:1,mascara:1}}
-    if(temC){const z=posicoes(q,'costas').find(z=>z.papel==='costas');S.b.nuca={l:'costas',x:z?z.x+z.w/2:A.co.cx,y:z?z.y:A.co.gola+A.nuca*e,w:z?z.w/e:8,h:z?z.h/e:2,a:'topo'}}
+    if(temC){const z=posicoes(q,'costas').find(z=>z.papel==='costas');S.b.nuca={l:'costas',x:z?z.x+z.w/2:A.co.cx,y:z?z.y:A.co.gola+S.dNuca*e,w:z?z.w/e:8,h:z?z.h/e:2,a:'topo'}}
     /* v87: no Ajustar aparece a estampa de verdade, no tamanho da peça aberta (se for deste artigo) ou no padrão; não muda nada guardado */
     try{const P0=(typeof P!=='undefined'&&P&&P.artigo===k)?P:null,qr=P0?{...P0,extras:[]}:{...q,fr:{...q.fr,est:refEst('fr')}};
       const ach=(qq,l,pp)=>posicoes(qq,l).find(z=>z.papel===pp),pr=(n,z)=>{if(z&&S.b[n]){S.b[n].rw=z.w;S.b[n].rh=z.h;S.b[n].chave=z.chave}};
@@ -1686,7 +1693,7 @@ function locIni(k){const A=ART[k];if(!A)return null;const temF=!!(A.fr&&IMG[`${k
         pr('bar',ach({...qr,barra:qr.barra||refEst('barra')},'frente','barra'));pr('car',ach({...qr,carimbo:qr.carimbo||q.carimbo},'frente','carimbo'))}
       if(temC)pr('nuca',ach({...qr,co:{...qr.co,est:qr.co.est||q.co.est,pos:'nuca'}},'costas','costas'))}catch(e){console.error(e)}
   }finally{A.sem=semAnt;A.tam=tamAnt}
-  for(const n in S.b){const b=S.b[n],f=T[n]||1;b.w0=b.w;b.h0=b.h;b.w*=f;b.h*=f}
+  for(const n in S.b){const b=S.b[n],f=T[n]||1;b.w0=b.w;b.h0=b.h;b.w*=f;b.h*=f;if(b.rw){b.rw*=f;b.rh*=f}} /* v168: a estampa aparece do mesmo tamanho que na Peça (antes ficava sem o ajuste de tamanho do artigo) */
   if(S.b.gola){const g=S.b.gola;delete S.b.gola;S.b={gola:g,...S.b}} /* a gola fica por baixo: tocar no carimbo pega o carimbo */
   (A.novas||[]).forEach((v,i)=>{if(v.lado==='frente'?temF:temC){S.b['n'+i]={l:v.lado,x:v.x,y:v.y,w:+v.w||8,h:+v.h||8,a:'centro',nome:v.n,livre:1,dentro:v.dentro?1:0};if(v.rot)S.rot['n'+i]=v.rot}});
   for(const l of['frente','costas']){const im=IMG[`${k}-${l}-peca`];if(im&&(l==='frente'?temF:temC)){const c=contorno(im);S.topo[l]=c.y0;S.meio[l]=c.cx;if(!S.largPx)S.largPx=c.x1-c.x0}}
@@ -1697,7 +1704,7 @@ function locRet(b){const e=LOC.esc,mn=b.mascara?0:2.5*e,w=b.rw||Math.max(b.w*e,m
 function locCanto(b){const[rx,ry,rw,rh]=locRet(b);return b.a==='barra'?[rx,ry]:[rx+rw,ry+rh]}
 function locDesenhar(semPainel){if(!LOC)return;const k=LOC.k,wrap=$('#dlg-loc .loc-wrap'),duas=LOC.temF&&LOC.temC;
   for(const l of['frente','costas']){const c=$('#dl-'+l),im=IMG[`${k}-${l}-peca`],cab=IMG[`${k}-${l}-cabide`],tem=l==='frente'?LOC.temF:LOC.temC;$('#dl-f'+(l==='frente'?'fr':'co')).hidden=!tem;if(!tem||!im)continue;
-    const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,ww=(wrap.clientWidth||320)-4,larg=Math.min(duas&&ww>=530?(ww-10)/2:ww,460*W/H,460),esc=larg/W,dpr=devicePixelRatio||1;
+    const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,ww=(wrap.clientWidth||320)-4,larg=Math.min(duas&&ww>=530?(ww-10)/2:ww,1400*W/H,1400),esc=larg/W,dpr=devicePixelRatio||1;
     c.style.width=larg+'px';c.style.height=Math.round(H*esc)+'px';c.width=Math.round(larg*dpr);c.height=Math.round(H*esc*dpr);c._esc=esc;c._l=l;
     const x=c.getContext('2d');x.setTransform(dpr*esc,0,0,dpr*esc,0,0);x.clearRect(0,0,W,H);x.drawImage(im,0,0,W,H);if(cab)x.drawImage(cab,0,0,W,H);
     /* v87: sem a grade de cm (dependia da medida da peça); só a linha do meio */
@@ -1736,7 +1743,10 @@ function locPainel(){if(!LOC)return;const A=ART[LOC.k],ch=[];const f1=v=>String(
       ${b?`<label><span>Girar ${esc(locNome(sel))} (<b id="dl-rot-v" style="font-weight:inherit">${LOC.rot[sel]||0}</b>°)</span><input type="range" id="dl-rot" min="-180" max="180" step="5" value="${LOC.rot[sel]||0}"></label>`:'<span class="aviso"><b>Girar:</b> clique numa estampa no desenho e aparece aqui a barra para girar.</span>'}</div>
     ${b?`<p class="aviso" style="margin:6px 0 0">${esc(locNome(sel))}: ${f1(b.w)} × ${f1(b.h)} cm no desenho.</p>`:''}`}
 function abrirLoc(k){if(typeof k!=='string')k=P&&P.artigo;if(!k||!ART[k]){toast('Selecione um artigo antes');return}LOC=locIni(k);if(!LOC){toast('Este artigo ainda não possui foto de mockup');return}
-  $('#dl-tit').textContent='Onde ficam as estampas · '+(ART[k].nome||'');$('#dlg-loc').showModal();requestAnimationFrame(()=>locDesenhar())}
+  $('#dl-tit').textContent='Onde ficam as estampas · '+(ART[k].nome||'');
+  /* v168: a janela abre com o desenho do mesmo tamanho da tela Peça; dá para aumentar ou diminuir puxando o canto de baixo */
+  {const d=$('#dlg-loc'),pw=$('#cv-frente').getBoundingClientRect().width||460,duas=LOC.temF&&LOC.temC;d.style.height='';d.style.width=Math.round(Math.min(innerWidth*.96,Math.max(520,(duas?2*pw+10:pw)+44)))+'px'}
+  $('#dlg-loc').showModal();requestAnimationFrame(()=>locDesenhar())}
 $('#b-loc').onclick=()=>abrirLoc();
 /* "Posições da cartela em todos": cada mockup (menos os diferenciados) vai para as posições do seu modelo na cartela de localização.
    Só quando ele toca no botão; cada artigo guarda como era antes, e dá para voltar em "Onde ficam as estampas". */
@@ -1748,6 +1758,7 @@ if(0)window._mkCartela=()=>{const vivos=Object.keys(ART).filter(k=>!(ARTX[k]&&(A
   if(!n){toast('Nenhum mockup mudou');return}if(!salvarArtx())return;aplicarArtx();for(const k2 in miniCache)delete miniCache[k2];vistaCache.clear();atualizarTudo();try{listarMockups()}catch(e){console.warn(e)}toast(n+' mockups nas posições padrão agora')};
 $('#mk-lista').addEventListener('click',e=>{const b=e.target.closest('[data-loc]');if(b)abrirLoc(b.dataset.loc)}); /* também dentro de cada mockup, em Biblioteca → Mockups */
 addEventListener('resize',()=>{if($('#dlg-loc').open)locDesenhar()});
+if(window.ResizeObserver){let rl=0,w0=0;new ResizeObserver(()=>{const w=$('#dlg-loc .loc-wrap').clientWidth;if(!$('#dlg-loc').open||!LOC||w===w0)return;w0=w;cancelAnimationFrame(rl);rl=requestAnimationFrame(()=>locDesenhar(true))}).observe($('#dlg-loc'))}
 $('#dlg-loc').addEventListener('click',e=>{if(!LOC)return;const t=e.target.closest('[data-lsem],[data-lsel],[data-ltira],#dl-novo,#dl-cart-ok,#dl-cart-volta');if(!t)return;
   if(t.id==='dl-cart-ok'){if(!LOC.cart){toast('Selecione o modelo da peça');return}const n=locCartela(LOC.cart);toast(n?'Estampas nas posições padrão. Confira e clique em Guardar':'Este modelo não tem posições para este artigo')}
   else if(t.id==='dl-cart-volta'){const k=LOC.k;if(!confirm('Voltar este artigo como era antes de usar as posições padrão?'))return;if(cartelaDesfazer(k)&&salvarArtx()){aplicarArtx();for(const k2 in miniCache)delete miniCache[k2];vistaCache.clear();atualizarTudo();if($('#t-mockups').classList.contains('on'))try{listarMockups()}catch(e){console.warn(e)}LOC=locIni(k);toast('Voltou como era antes')}}
@@ -1782,14 +1793,14 @@ $('#dlg-loc').addEventListener('close',()=>{const S=LOC;LOC=null;if(!S||$('#dlg-
 function locGuardar(S){const k=S.k,A=ART[k];if(!A)return false;
   if(S.cartela){cartelaAntes(k);ARTX[k].cartela=S.cartela}
   const x=ARTX[k]=ARTX[k]||{};if(!x.nome)x.nome=A.nome;const e=S.esc,aj=(A.ajY||0)*e,B=S.b;x.esc=e;
-  if(A.fr&&S.temF){const f={...A.fr};if(B.fr){f.cx=B.fr.x;f.gola=Math.round(B.fr.y-A.frontal*e-aj)}
-    if(B.mini){f.ombro=Math.round(B.mini.y-A.mini[0]*e-aj);x.miniDx=Math.round(Math.abs(B.mini.x-f.cx))}
+  if(A.fr&&S.temF){const f={...A.fr};if(B.fr){f.cx=B.fr.x;f.gola=Math.round(B.fr.y-(S.dFr!=null?S.dFr:A.frontal)*e-aj)}
+    if(B.mini){f.ombro=Math.round(B.mini.y-(S.dMini!=null?S.dMini:A.mini[0])*e-aj);x.miniDx=Math.round(Math.abs(B.mini.x-f.cx))}
     if(B.car){x.carCos=Math.round(B.car.y-(CAR.dist===''||CAR.dist==null?2:+CAR.dist)*e);x.carX=Math.round(B.car.x)}
-    if(B.bar){f.ladoB=Math.round(B.bar.x+3.5*e);f.barra=Math.round(B.bar.y+3.5*e);delete f.barraB}
+    if(B.bar){f.ladoB=Math.round(B.bar.x+3.5*e);f.barra=Math.round(B.bar.y+3.5*e-(S.dBar||0)*e);delete f.barraB}
     x.geoFr=f}
   if(B.gola)x.golaM={cx:Math.round(B.gola.x),cy:Math.round(B.gola.y),rx:Math.round(B.gola.w*e/2),ry:Math.round(B.gola.h*e)};
   if(S.largPx)x.peito=Math.round(S.largPx/e*2)/2;
-  if(B.nuca)x.geoCo={...A.co,cx:B.nuca.x,gola:Math.round(B.nuca.y-A.nuca*e)};
+  if(B.nuca)x.geoCo={...A.co,cx:B.nuca.x,gola:Math.round(B.nuca.y-(S.dNuca!=null?S.dNuca:A.nuca)*e)};
   x.tam={};for(const n of['fr','mini','car','bar','nuca'])if(B[n]&&B[n].w0){const t=B[n].w/B[n].w0;if(Math.abs(t-1)>.01)x.tam[n]=Math.round(t*1000)/1000}
   x.sem=[...S.sem];x.semMini=1;x.rot={};for(const n of['fr','mini','car','bar','nuca'])if(S.rot[n])x.rot[n]=S.rot[n];
   x.novas=Object.keys(B).filter(n=>/^n\d/.test(n)).map(n=>({n:B[n].nome,lado:B[n].l,x:Math.round(B[n].x),y:Math.round(B[n].y),w:Math.round(B[n].w*10)/10,h:Math.round(B[n].h*10)/10,rot:S.rot[n]||0,dentro:B[n].dentro?1:0}));
